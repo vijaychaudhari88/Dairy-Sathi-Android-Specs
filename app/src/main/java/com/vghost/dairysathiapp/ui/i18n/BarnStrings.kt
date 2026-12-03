@@ -60,6 +60,25 @@ object BarnStringKeys {
     const val REPRO_DRY = "repro_dry"
     const val REPRO_BRED_AI = "repro_bred_ai"
     const val EN_FALLBACK_PROBE = "en_fallback_probe"
+    const val ONBOARDING_LANGUAGE_TITLE = "onboarding_language_title"
+    const val ONBOARDING_IDENTITY_TITLE = "onboarding_identity_title"
+    const val ONBOARDING_LAUNCH_TITLE = "onboarding_launch_title"
+    const val ONBOARDING_CONTINUE = "onboarding_continue"
+    const val ONBOARDING_BACK = "onboarding_back"
+    const val ONBOARDING_OWNER_NAME = "onboarding_owner_name"
+    const val ONBOARDING_FARM_NAME = "onboarding_farm_name"
+    const val ONBOARDING_VILLAGE = "onboarding_village"
+    const val ONBOARDING_COOP_NAME = "onboarding_coop_name"
+    const val ONBOARDING_ADD_FIRST_ANIMAL = "onboarding_add_first_animal"
+    const val ONBOARDING_RESTORE_BACKUP = "onboarding_restore_backup"
+    const val ONBOARDING_SPOTLIGHT = "onboarding_spotlight"
+    const val SPOTLIGHT_NEXT = "spotlight_next"
+    const val SPOTLIGHT_DONE = "spotlight_done"
+    const val APPLOCK_TITLE = "applock_title"
+    const val APPLOCK_BIOMETRIC = "applock_biometric"
+    const val APPLOCK_CLEAR = "applock_clear"
+    const val APPLOCK_WRONG_PIN = "applock_wrong_pin"
+    const val APPLOCK_LOCKED_OUT = "applock_locked_out"
 }
 
 object BarnStrings {
@@ -91,7 +110,26 @@ object BarnStrings {
         BarnStringKeys.REPRO_CALVING to "વિયાણ",
         BarnStringKeys.REPRO_PREGNANT to "ગાભણ",
         BarnStringKeys.REPRO_DRY to "વસૂકેલ",
-        BarnStringKeys.REPRO_BRED_AI to "બીજદાન"
+        BarnStringKeys.REPRO_BRED_AI to "બીજદાન",
+        BarnStringKeys.ONBOARDING_LANGUAGE_TITLE to "ભાષા પસંદ કરો",
+        BarnStringKeys.ONBOARDING_IDENTITY_TITLE to "ફાર્મની ઓળખ",
+        BarnStringKeys.ONBOARDING_LAUNCH_TITLE to "શરૂ કરવા માટે પસંદ કરો",
+        BarnStringKeys.ONBOARDING_CONTINUE to "આગળ વધો",
+        BarnStringKeys.ONBOARDING_BACK to "પાછા",
+        BarnStringKeys.ONBOARDING_OWNER_NAME to "માલિકનું નામ *",
+        BarnStringKeys.ONBOARDING_FARM_NAME to "ફાર્મનું નામ (વૈકલ્પિક)",
+        BarnStringKeys.ONBOARDING_VILLAGE to "ગામ (વૈકલ્પિક)",
+        BarnStringKeys.ONBOARDING_COOP_NAME to "ડેરી / મંડળી (વૈકલ્પિક)",
+        BarnStringKeys.ONBOARDING_ADD_FIRST_ANIMAL to "પ્રથમ પશુ ઉમેરો",
+        BarnStringKeys.ONBOARDING_RESTORE_BACKUP to "બેકઅપ રિસ્ટોર કરો",
+        BarnStringKeys.ONBOARDING_SPOTLIGHT to "૪-પગલાની માર્ગદર્શિકા",
+        BarnStringKeys.SPOTLIGHT_NEXT to "આગળ",
+        BarnStringKeys.SPOTLIGHT_DONE to "પૂર્ણ",
+        BarnStringKeys.APPLOCK_TITLE to "પિન દાખલ કરો",
+        BarnStringKeys.APPLOCK_BIOMETRIC to "બાયોમેટ્રિક વડે ખોલો",
+        BarnStringKeys.APPLOCK_CLEAR to "સાફ કરો",
+        BarnStringKeys.APPLOCK_WRONG_PIN to "ખોટો પિન",
+        BarnStringKeys.APPLOCK_LOCKED_OUT to "૩૦ સેકન્ડ રાહ જુઓ"
     )
 
     private val hiStrings = mapOf(
@@ -122,7 +160,26 @@ object BarnStrings {
         BarnStringKeys.REPRO_CALVING to "ब्यांत",
         BarnStringKeys.REPRO_PREGNANT to "गाभिन",
         BarnStringKeys.REPRO_DRY to "सूखा",
-        BarnStringKeys.REPRO_BRED_AI to "एआई"
+        BarnStringKeys.REPRO_BRED_AI to "एआई",
+        BarnStringKeys.ONBOARDING_LANGUAGE_TITLE to "भाषा चुनें",
+        BarnStringKeys.ONBOARDING_IDENTITY_TITLE to "फ़ार्म की पहचान",
+        BarnStringKeys.ONBOARDING_LAUNCH_TITLE to "शुरू करने के लिए चुनें",
+        BarnStringKeys.ONBOARDING_CONTINUE to "आगे बढ़ें",
+        BarnStringKeys.ONBOARDING_BACK to "वापस",
+        BarnStringKeys.ONBOARDING_OWNER_NAME to "मालिक का नाम *",
+        BarnStringKeys.ONBOARDING_FARM_NAME to "फ़ार्म का नाम (वैकल्पिक)",
+        BarnStringKeys.ONBOARDING_VILLAGE to "गाँव (वैकल्पिक)",
+        BarnStringKeys.ONBOARDING_COOP_NAME to "डेयरी / समिति (वैकल्पिक)",
+        BarnStringKeys.ONBOARDING_ADD_FIRST_ANIMAL to "पहला पशु जोड़ें",
+        BarnStringKeys.ONBOARDING_RESTORE_BACKUP to "बैकअप रीस्टोर करें",
+        BarnStringKeys.ONBOARDING_SPOTLIGHT to "4-चरण गाइड देखें",
+        BarnStringKeys.SPOTLIGHT_NEXT to "आगे",
+        BarnStringKeys.SPOTLIGHT_DONE to "पूर्ण",
+        BarnStringKeys.APPLOCK_TITLE to "पिन दर्ज करें",
+        BarnStringKeys.APPLOCK_BIOMETRIC to "बायोमेट्रिक से खोलें",
+        BarnStringKeys.APPLOCK_CLEAR to "साफ़ करें",
+        BarnStringKeys.APPLOCK_WRONG_PIN to "गलत पिन",
+        BarnStringKeys.APPLOCK_LOCKED_OUT to "30 सेकंड प्रतीक्षा करें"
     )
 
     private val enStrings = mapOf(
@@ -154,7 +211,26 @@ object BarnStrings {
         BarnStringKeys.REPRO_PREGNANT to "Pregnant",
         BarnStringKeys.REPRO_DRY to "Dry",
         BarnStringKeys.REPRO_BRED_AI to "Bred / AI",
-        BarnStringKeys.EN_FALLBACK_PROBE to "English Fallback Probe"
+        BarnStringKeys.EN_FALLBACK_PROBE to "English Fallback Probe",
+        BarnStringKeys.ONBOARDING_LANGUAGE_TITLE to "Choose Language",
+        BarnStringKeys.ONBOARDING_IDENTITY_TITLE to "Farm Identity",
+        BarnStringKeys.ONBOARDING_LAUNCH_TITLE to "Get Started",
+        BarnStringKeys.ONBOARDING_CONTINUE to "Continue",
+        BarnStringKeys.ONBOARDING_BACK to "Back",
+        BarnStringKeys.ONBOARDING_OWNER_NAME to "Owner Name *",
+        BarnStringKeys.ONBOARDING_FARM_NAME to "Farm Name (Optional)",
+        BarnStringKeys.ONBOARDING_VILLAGE to "Village (Optional)",
+        BarnStringKeys.ONBOARDING_COOP_NAME to "Dairy Co-op (Optional)",
+        BarnStringKeys.ONBOARDING_ADD_FIRST_ANIMAL to "Add First Animal",
+        BarnStringKeys.ONBOARDING_RESTORE_BACKUP to "Restore Backup",
+        BarnStringKeys.ONBOARDING_SPOTLIGHT to "4-Step Spotlight Tutorial",
+        BarnStringKeys.SPOTLIGHT_NEXT to "Next",
+        BarnStringKeys.SPOTLIGHT_DONE to "Done",
+        BarnStringKeys.APPLOCK_TITLE to "Enter 4-Digit PIN",
+        BarnStringKeys.APPLOCK_BIOMETRIC to "Unlock with Biometric",
+        BarnStringKeys.APPLOCK_CLEAR to "Clear",
+        BarnStringKeys.APPLOCK_WRONG_PIN to "Incorrect PIN",
+        BarnStringKeys.APPLOCK_LOCKED_OUT to "Locked out for 30s"
     )
 
     fun resolve(key: String, locale: BarnLocale): ResolvedBarnText = when (locale) {
