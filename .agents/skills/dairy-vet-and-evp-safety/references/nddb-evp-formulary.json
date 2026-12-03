@@ -1,0 +1,20 @@
+{
+  "categories": {
+    "EVP_HERBAL": {
+      "defaultMilkWithdrawalDays": 0,
+      "notes": "NDDB Ethno-Veterinary Practice home remedies; verify zero chemical adulteration."
+    },
+    "ANTIBIOTIC_INTRAMAMMARY": {
+      "defaultMilkWithdrawalDays": 4,
+      "notes": "Strict milk sale lock until withdrawalEndDate passes."
+    },
+    "ANTIBIOTIC_SYSTEMIC": {
+      "defaultMilkWithdrawalDays": 5,
+      "notes": "Strict milk sale lock until withdrawalEndDate passes."
+    },
+    "ANTHELMINTIC": {
+      "defaultMilkWithdrawalDays": 3,
+      "notes": "Follow label withdrawal days if longer than default."
+    }
+  }
+}

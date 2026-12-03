@@ -1,0 +1,26 @@
+{
+  "species": {
+    "CATTLE": {
+      "gu": "ગાય",
+      "hi": "गाय",
+      "gestationDays": 280,
+      "minViableGestationDays": 250,
+      "estrusCycleDays": 21,
+      "dryOffDaysBeforeCalving": 60,
+      "dehorningAllowed": true,
+      "dehorningMaxAgeDaysExclusive": 30,
+      "commonBreeds": ["Gir", "Kankrej", "HF Cross", "Jersey Cross", "Sahiwal"]
+    },
+    "BUFFALO": {
+      "gu": "ભેંસ",
+      "hi": "भैंस",
+      "gestationDays": 310,
+      "minViableGestationDays": 270,
+      "estrusCycleDays": 21,
+      "dryOffDaysBeforeCalving": 60,
+      "dehorningAllowed": false,
+      "dehorningMaxAgeDaysExclusive": 0,
+      "commonBreeds": ["Jaffarabadi", "Mehsana", "Surti", "Banni", "Murrah"]
+    }
+  }
+}
