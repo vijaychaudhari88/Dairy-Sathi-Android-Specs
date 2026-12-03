@@ -56,6 +56,7 @@ Enforced at both `domain/` validation and UI layers:
   - Local Room write: `< 10ms`
   - Phonetic / fuzzy animal search (1,000+ animals): `< 50ms`
   - Screen transition: `< 100ms`
-- **Change Sizing**: Target `~100` lines per commit/slice where practical; keep diffs surgical and single-purpose.
+- **Change Sizing**: Target `~100` lines per commit/slice where practical; frame deliverables into stacked PRs separating reversible two-way doors from explicitly flagged one-way doors (Room schema migrations, security rules).
+- **16 KB Page-Size Alignment**: Release APKs and AABs MUST pass `zipalign -v -c -P 16 4` (`0x4000` ELF page-size alignment) in CI before distribution.
 - **No Autonomous Merge**: `autopilot-full` and autonomous merging are **disabled**. Room schema migrations and branch merges require explicit human approval.
 - **Verification Gate**: No task is complete until `adev ./gradlew testDebugUnitTest` and `adev ./gradlew assembleDebug` pass after the final edit.

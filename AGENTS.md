@@ -14,6 +14,10 @@ Single source of truth for Antigravity, Claude Code, and OpenCode.
 - Never invoke `sudo`, `su`, `adb`, or `rish` unless explicitly asked by the user.
 - Show created files as clickable links: `[name](/abs/path/file.ext)`.
 - **Codebase Graph**: Use `graphify` (`~/graphify-out/` or project `graphify-out/`) for architecture/relationship queries (`pxpipe`, `basemind`, and `trail` are not used on this device).
+- **AntiGem v2.0.6 Guardrails**:
+  - Never install duplicate skills into global `~/.agents/skills`.
+  - If `agy` hub hits Issue #190 (`/bin` vs. `/system/bin` PATH bug) on shell commands, fall back to **OpenCode** (`opencode serve`).
+  - Always pass `--no-daemon` to `./gradlew` on-device when RAM is tight.
 
 ## Build & Test Commands
 - Unit tests: `adev ./gradlew testDebugUnitTest`
@@ -26,8 +30,20 @@ Single source of truth for Antigravity, Claude Code, and OpenCode.
 | `SessionStart` Hook | **`obra/superpowers`** (`using-superpowers`) | Sole startup process hook |
 | `pstack-claude` | `session hook: off` (`PSTACK_SESSION_HOOK=off`) | Verification playbooks & `/interrogate` (no startup hook, `autopilot-full` disabled) |
 | `addyosmani/agent-skills` | `using-agent-skills` suppressed | Stage-gated SDLC checklists & `CONSTRAINTS.md` |
-| Prose Compressor | **`caveman`** only | Single active prose/commit compressor |
+| Prose Compressor | **`caveman`** only | Single active prose/commit compressor (never stack `chisle + tokenleak` on top) |
 | Goldfish Review Cap | **Sequential (1–2 max)** | Prevent Android ARM64 OOM kills during `/egm:egm-review` |
+
+## Cross-Provider Anti-Collusion Matrix & Errand Scoping
+To prevent generator/evaluator collusion, builders and reviewers MUST use distinct model providers:
+| Harness | Primary Workflow Roles | Provider / Anti-Collusion Pair | Active Phases |
+| :--- | :--- | :--- | :--- |
+| **Antigravity (`agy` CLI)** | Primary Elephant orchestrator, Compose UI (`ui/`, `screens/`), sequential Goldfish dispatch (`invoke_subagent`, max 1–2); fallback to OpenCode on Issue #190 `/bin` PATH errors | Google Gemini / Claude account models (separate from OpenCode NIM builders) | Phases 0, 1, 2, 3, 5 |
+| **Claude Code** (`claude` / `free-claude-code` `localhost:8082`) | Domain modeling (`GLOSSARY.md`), `CONSTRAINTS.md`, `/formal-dairy-sathi`, `/blast-radius`, `/ship` parallel panel | Anthropic Claude or NVIDIA NIM Account #2 (`free-claude-code`) | Phases 0, 1, 2, 4, 6 |
+| **OpenCode** (`opencode serve`) | Kotlin `domain/` math, Room DAOs/migrations, JUnit/property tests, CLI `/verify-dairy-sathi` runner, `/egm:egm-drift-report` | Dual NVIDIA NIM accounts (`nvidia-1` / `nvidia-2`: `z-ai/glm5`, `kimi-k2.5`) | Phases 0, 3, 4, 5, 6, 7 |
+| **Codex** (`codex app-server`) | Independent adversarial `/interrogate` diff reviewer, Plan Mode cross-checks, queued review tasks during Gradle builds | OpenAI ChatGPT / API (orthogonal failure modes vs. Claude & GLM-5) | Phases 2, 4, 6 |
+| **GitHub Actions** (`ubuntu-latest`) | Clean signed release `.apk`/`.aab` builds, `zipalign -v -c -P 16 4` 16 KB page-alignment verification | Deterministic x86_64 CI runner | Phase 6 (Milestones) |
+
+- **Errand Subagent Scoping**: Delegated subagent tasks must be unifunctional, unidirectional, and side-effect-free where possible—discarding noisy reasoning traces and returning only compact `<result>` payloads.
 
 ## 8-Phase Unified Engineering Workflow
 - **Phase 0 — Setup & Contracts**: Verify `CONSTRAINTS.md`, `AGENTS.md`, `GLOSSARY.md`, `SKILLS_REGISTRY.md`, and `openspec/project.md`.
