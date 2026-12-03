@@ -18,6 +18,7 @@ Canonical routing table for Antigravity, Claude Code, and OpenCode. All project-
 | :--- | :--- | :--- | :--- |
 | `superpowers@superpowers-dev` | `7.0.2` | Process backbone (`SessionStart`, `brainstorming`, `writing-plans`, `executing-plans`, `using-git-worktrees`, `test-driven-development`, `finishing-a-development-branch`) | Phases 0, 2, 3, 6 |
 | `egm@egm` | `0.2.0` | Elephant Discovery (`/egm:egm-discover`), Stateless Goldfish Review (`/egm:egm-review`, sequential 1–2 max), Drift Audit (`/egm:egm-drift-report`) | Phases 1, 2, 7 |
+| `agent-skills@addy-agent-skills` | `1.x` | Full SDLC plugin (`agents/` + `references/`); `using-agent-skills` startup hook suppressed in favor of `superpowers` | Phases 0, 1, 3, 4, 6 |
 
 ---
 
@@ -37,15 +38,24 @@ Canonical routing table for Antigravity, Claude Code, and OpenCode. All project-
 | Group | Key Skills | Active Phases |
 | :--- | :--- | :--- |
 | **pstack-claude** | `setup-pstack`, `poteto-mode`, `architect`, `blast-radius`, `benchmark-checklist`, `principle-prove-it-works`, `create-verification-skill`, `create-formal-verification-skill`, `automate-me`, `interrogate`, `no-comments` | Phases 2, 4, 6 |
-| **mattpocock/skills** | `setup-matt-pocock-skills`, `domain-modeling`, `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `improve-codebase-architecture`, `retro`, `handoff`, `pr` | Phases 1, 2, 7 |
+| **mattpocock/skills** | `setup-matt-pocock-skills`, `domain-modeling`, `grill-with-docs`, `prototype`, `to-spec`, `to-tickets`, `wayfinder`, `improve-codebase-architecture`, `retro`, `handoff`, `pr` | Phases 1, 2, 7 |
 | **addyosmani/agent-skills** | `constraint-driven-development`, `interview-me`, `spec-driven-development`, `incremental-implementation`, `code-review-and-quality`, `security-and-hardening`, `doubt-driven-development`, `shipping-and-launch` | Phases 0, 1, 3, 4, 6 |
 | **OpenSpec & Planning** | `openspec-archive-change`, `planning-with-files` | Phases 2, 7 |
-| **Native Android & Compose** | `android-compose-architecture`, `android-compose-best-practices`, `android-compose-ui-guidelines`, `android-compose-ui-patterns`, `android-coroutines-flow`, `android-room-offline-cache`, `jetpack-compose-performance`, `navigation-3`, `agp-9-upgrade`, `edge-to-edge`, `camerax`, `android-profiler`, `anr-audit-and-fix`, `testing-setup` | Phases 3, 4, 5 |
+| **Native Android & Compose** | `android-compose-architecture`, `android-compose-best-practices`, `android-compose-ui-guidelines`, `android-compose-ui-patterns`, `android-coroutines-flow`, `android-room-offline-cache`, `jetpack-compose-performance`, `mobile-android-design`, `material-3`, `navigation-3`, `agp-9-upgrade`, `edge-to-edge`, `camerax`, `android-profiler`, `anr-audit-and-fix`, `testing-setup` | Phases 3, 4, 5 |
 | **UI, Locale & A11y** | `interface-design`, `impeccable`, `localization-l10n`, `accessibility-a11y` | Phases 1, 5 |
-| **DB, Security & Testing** | `database-schema-designer`, `sql-optimization-patterns`, `differential-review`, `fp-check`, `sharp-edges`, `dimensional-analysis`, `supply-chain-risk-auditor`, `agentic-actions-auditor`, `property-based-testing`, `agent-device`, `ci-cd-and-automation`, `github-actions` | Phases 2, 3, 4 |
+| **DB, Security & Testing** | `database-schema-designer`, `sql-database-assistant`, `sql-optimization-patterns`, `turso-db`, `turso-cloud`, `differential-review`, `fp-check`, `sharp-edges`, `dimensional-analysis`, `security-audit`, `security-fuzzing`, `supply-chain-risk-auditor`, `agentic-actions-auditor`, `property-based-testing`, `agent-device`, `ci-cd-and-automation`, `github-actions` | Phases 2, 3, 4 |
 | **Token Economy** | `caveman`, `caveman-commit`, `caveman-review` | All Phases |
 
 ---
 
-## 5. Deferred Tier 3 Milestone Packs
+## 5. Cross-Provider Anti-Collusion & CI Offload
+- **Antigravity (`agy` CLI)**: Primary Elephant orchestrator, Compose UI, sequential Goldfish dispatch (1–2 max); fallback to OpenCode on Issue #190 `/bin` PATH errors.
+- **Claude Code** (`claude` / `free-claude-code` `localhost:8082`): Domain modeling, `CONSTRAINTS.md`, `/formal-dairy-sathi`, `/blast-radius`, `/ship` parallel panel.
+- **OpenCode** (`opencode serve`, dual NVIDIA NIM `z-ai/glm5` / `kimi-k2.5`): Kotlin `domain/` math, Room DAOs/migrations, JUnit/property tests, `/verify-dairy-sathi`, `/egm:egm-drift-report`.
+- **Codex** (`codex app-server`): Independent adversarial `/interrogate` reviewer & Plan Mode cross-checks.
+- **GitHub Actions** (`.github/workflows/build-android-apk.yml`): Cloud release `.apk` builds, `zipalign -v -c -P 16 4` 16 KB alignment check, `retention-days: 7`.
+
+---
+
+## 6. Deferred Tier 3 Milestone Packs
 Deferred until needed (e.g., Play Store release, multi-module extraction, or ML Kit on-device OCR): `play-policy-insights`, `r8-analyzer`, `litert-lm` (already staged in `.agents/skills/` for future milestones).

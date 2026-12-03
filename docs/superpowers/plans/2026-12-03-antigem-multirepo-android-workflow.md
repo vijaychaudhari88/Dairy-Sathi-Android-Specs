@@ -44,9 +44,9 @@
 - Create/Modify: `.agents/skills/<delta-skill>/SKILL.md`
 - Verify: `claude plugin list` / `agplugin list`
 
-- [ ] **Step 1: Verify `addyosmani/agent-skills` full plugin installation (with `agents/` and `references/`)**
-- [ ] **Step 2: Pull missing Tier 2 delta skills sequentially into `.agents/skills/`**
-- [ ] **Step 3: Audit shell-capable newly added skills and commit**
+- [x] **Step 1: Verify `addyosmani/agent-skills` full plugin installation (with `agents/` and `references/`)**
+- [x] **Step 2: Pull missing Tier 2 delta skills sequentially into `.agents/skills/`**
+- [x] **Step 3: Audit shell-capable newly added skills and commit**
 
 ---
 
@@ -56,9 +56,9 @@
 - Modify: `AGENTS.md`
 - Modify: `CONSTRAINTS.md`
 
-- [ ] **Step 1: Update `AGENTS.md` with Cross-Provider Anti-Collusion & Errand Rules**
-- [ ] **Step 2: Update `CONSTRAINTS.md` with Change-Sizing & 16 KB Alignment Bars**
-- [ ] **Step 3: Commit updated `AGENTS.md` and `CONSTRAINTS.md`**
+- [x] **Step 1: Update `AGENTS.md` with Cross-Provider Anti-Collusion & Errand Rules**
+- [x] **Step 2: Update `CONSTRAINTS.md` with Change-Sizing & 16 KB Alignment Bars**
+- [x] **Step 3: Commit updated `AGENTS.md` and `CONSTRAINTS.md`**
 
 ---
 
@@ -67,8 +67,8 @@
 **Files:**
 - Create: `.github/workflows/build-android-apk.yml`
 
-- [ ] **Step 1: Author `.github/workflows/build-android-apk.yml` following `agentic-actions-auditor` security rules**
-- [ ] **Step 2: Validate YAML syntax and commit**
+- [x] **Step 1: Author `.github/workflows/build-android-apk.yml` following `agentic-actions-auditor` security rules**
+- [x] **Step 2: Validate YAML syntax and commit**
 
 ---
 
@@ -77,7 +77,7 @@
 **Files:**
 - Modify: `SKILLS_REGISTRY.md`
 
-- [ ] **Step 1: Update `SKILLS_REGISTRY.md` with all installed skills, CI workflow, and cross-provider harness table**
-- [ ] **Step 2: Run `/egm:egm-drift-report` to verify zero spec-to-repo drift**
-- [ ] **Step 3: Execute fresh CLI unit tests and debug APK build (prove-it-works gate)**
-- [ ] **Step 4: Commit `SKILLS_REGISTRY.md` and output clickable file links**
+- [x] **Step 1: Update `SKILLS_REGISTRY.md` with all installed skills, CI workflow, and cross-provider harness table**
+- [x] **Step 2: Run `/egm:egm-drift-report` to verify zero spec-to-repo drift**
+- [x] **Step 3: Execute fresh CLI unit tests and debug APK build (prove-it-works gate)**
+- [x] **Step 4: Commit `SKILLS_REGISTRY.md` and output clickable file links**
