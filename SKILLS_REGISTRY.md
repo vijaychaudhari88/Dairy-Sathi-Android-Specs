@@ -1,0 +1,51 @@
+# Dairy Sathi — Skills & Plugin Registry (`SKILLS_REGISTRY.md`)
+
+Canonical routing table for Antigravity, Claude Code, and OpenCode. All project-local and Tier 2 skills live in `.agents/skills/` (symlinked from `.agent/skills` and `.claude/skills`).
+
+---
+
+## 1. Hook Arbitration & Token Economy
+- **Sole `SessionStart` Hook**: `obra/superpowers` (`using-superpowers`).
+- **Disabled Startup Hooks**: `pstack-claude` (`session hook: off`, `PSTACK_SESSION_HOOK=off` in `.agents/skills/pstack-models.md`) and `addyosmani/agent-skills` (`using-agent-skills` suppressed).
+- **Autonomous Merge**: Disabled (`autonomous_merge: disabled`, `autopilot-full: disabled`).
+- **Prose Compressor**: `caveman` (`caveman`, `caveman-commit`, `caveman-review`) only.
+- **Codebase Graph**: `graphify` (`~/graphify-out/` and project-local `graphify-out/`). `pxpipe`, `basemind`, and `trail` are not used on this device.
+
+---
+
+## 2. Tier 1 Plugins (Global `claude plugin`)
+| Plugin | Version | Role | Active Phases |
+| :--- | :--- | :--- | :--- |
+| `superpowers@superpowers-dev` | `7.0.2` | Process backbone (`SessionStart`, `brainstorming`, `writing-plans`, `executing-plans`, `using-git-worktrees`, `test-driven-development`, `finishing-a-development-branch`) | Phases 0, 2, 3, 6 |
+| `egm@egm` | `0.2.0` | Elephant Discovery (`/egm:egm-discover`), Stateless Goldfish Review (`/egm:egm-review`, sequential 1–2 max), Drift Audit (`/egm:egm-drift-report`) | Phases 1, 2, 7 |
+
+---
+
+## 3. Project-Local Domain & Verification Skills (`.agents/skills/`)
+| Skill | Purpose | Active Phases |
+| :--- | :--- | :--- |
+| `dairy-herd-reproduction` | Cattle (`280d`/`250d`) vs. Buffalo (`310d`/`270d`) gestation, `<30d` cattle-only dehorning, male exclusions | Phases 1, 3, 4 |
+| `dairy-vet-and-evp-safety` | Drug milk withdrawal locks (`Sold = 0`), quarantine locks, NDDB EVP formulary | Phases 1, 3, 4 |
+| `dairy-milk-and-coop-math` | Sold-first reverse allocation (`Home = Total - Sold - Calf - Waste`), fat/SNF payouts | Phases 1, 3, 4 |
+| `dairy-indian-farm-accounting` | Integer paise precision, `₹1,50,000` lakhs/crores grouping, `DD/MM/YYYY`, `L`/`kg` | Phases 1, 3, 4 |
+| `verify-dairy-sathi` | `/verify-dairy-sathi`: `adev ./gradlew testDebugUnitTest && adev ./gradlew assembleDebug` + Barn UI & anti-drift gate | Phase 6 |
+| `formal-dairy-sathi` | `/formal-dairy-sathi`: Property & state-machine invariant tests for biological/withdrawal/quarantine/ledger rules | Phases 3, 4 |
+
+---
+
+## 4. Tier 2 Workflow & Specialist Skills (`.agents/skills/`)
+| Group | Key Skills | Active Phases |
+| :--- | :--- | :--- |
+| **pstack-claude** | `setup-pstack`, `poteto-mode`, `architect`, `blast-radius`, `benchmark-checklist`, `principle-prove-it-works`, `create-verification-skill`, `create-formal-verification-skill`, `automate-me`, `interrogate`, `no-comments` | Phases 2, 4, 6 |
+| **mattpocock/skills** | `setup-matt-pocock-skills`, `domain-modeling`, `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `improve-codebase-architecture`, `retro`, `handoff`, `pr` | Phases 1, 2, 7 |
+| **addyosmani/agent-skills** | `constraint-driven-development`, `interview-me`, `spec-driven-development`, `incremental-implementation`, `code-review-and-quality`, `security-and-hardening`, `doubt-driven-development`, `shipping-and-launch` | Phases 0, 1, 3, 4, 6 |
+| **OpenSpec & Planning** | `openspec-archive-change`, `planning-with-files` | Phases 2, 7 |
+| **Native Android & Compose** | `android-compose-architecture`, `android-compose-best-practices`, `android-compose-ui-guidelines`, `android-compose-ui-patterns`, `android-coroutines-flow`, `android-room-offline-cache`, `jetpack-compose-performance`, `navigation-3`, `agp-9-upgrade`, `edge-to-edge`, `camerax`, `android-profiler`, `anr-audit-and-fix`, `testing-setup` | Phases 3, 4, 5 |
+| **UI, Locale & A11y** | `interface-design`, `impeccable`, `localization-l10n`, `accessibility-a11y` | Phases 1, 5 |
+| **DB, Security & Testing** | `database-schema-designer`, `sql-optimization-patterns`, `differential-review`, `fp-check`, `sharp-edges`, `dimensional-analysis`, `supply-chain-risk-auditor`, `agentic-actions-auditor`, `property-based-testing`, `agent-device`, `ci-cd-and-automation`, `github-actions` | Phases 2, 3, 4 |
+| **Token Economy** | `caveman`, `caveman-commit`, `caveman-review` | All Phases |
+
+---
+
+## 5. Deferred Tier 3 Milestone Packs
+Deferred until needed (e.g., Play Store release, multi-module extraction, or ML Kit on-device OCR): `play-policy-insights`, `r8-analyzer`, `litert-lm` (already staged in `.agents/skills/` for future milestones).

@@ -13,20 +13,20 @@
 - [x] **Task 1: Persist Implementation Plan & Record Graphify Infrastructure**
   - Skip `pxpipe`, `basemind`, and `trail` (using `graphify` for codebase graph queries).
   - Enforce single prose compressor rule (`caveman` only).
-- [ ] **Task 2: Verify Canonical Skill Symlinks & Install Tier 1 Plugins (`obra/superpowers` + `google/elephant-goldfish-model`)**
+- [x] **Task 2: Verify Canonical Skill Symlinks & Install Tier 1 Plugins (`obra/superpowers` + `google/elephant-goldfish-model`)**
   - Verify `.agent/skills -> ../.agents/skills` and `.claude/skills -> ../.agents/skills`.
   - Install `obra/superpowers` and `google/elephant-goldfish-model`.
-- [ ] **Task 3: Install & Arbitrate `pstack-claude` + Curated Tier 2 Workflow & Android Skills**
+- [x] **Task 3: Install & Arbitrate `pstack-claude` + Curated Tier 2 Workflow & Android Skills**
   - Configure `.agents/skills/pstack-models.md` with `session hook: off` (`PSTACK_SESSION_HOOK=off`) and `autonomous_merge: disabled`.
   - Install curated Tier 2 skills into `.agents/skills/` (native Android stack only; no React/Vite/Expo packs).
   - Add `.maestro/diffs/` to `.gitignore`.
-- [ ] **Task 4: Author `CONSTRAINTS.md` (Quality Contract & Anti-Drift Lock)**
+- [x] **Task 4: Author `CONSTRAINTS.md` (Quality Contract & Anti-Drift Lock)**
   - Lock Kotlin + Jetpack Compose + Room (`SDK 36`), ₹0 cost cap, deterministic `domain/` math, `60dp` touch targets, `7:1` sunlight flat + `4:00 AM` dark themes, `1.45–1.6x` Indic line-height, `+30%` width buffer, `<10ms`/`<50ms`/`<100ms` latency budgets, and `~100-line` commit norm.
-- [ ] **Task 5: Reconcile `AGENTS.md`, `docs/agents/GLOSSARY.md`, OpenSpec & Design System Tokens**
+- [x] **Task 5: Reconcile `AGENTS.md`, `docs/agents/GLOSSARY.md`, OpenSpec & Design System Tokens**
   - Update `AGENTS.md` with 8-phase workflow, hook arbitration table, Karpathy's 4 rules, and sequential 1–2 Goldfish cap.
   - Create `.interface-design/system.md`, `openspec/project.md`, `openspec/specs/.gitkeep`, `openspec/changes/.gitkeep`, and `.maestro/baselines/.gitkeep`.
-- [ ] **Task 6: Generate Repo-Local Domain & Verification Skills**
+- [x] **Task 6: Generate Repo-Local Domain & Verification Skills**
   - Create `dairy-herd-reproduction`, `dairy-vet-and-evp-safety`, `dairy-milk-and-coop-math`, `dairy-indian-farm-accounting`, `verify-dairy-sathi`, and `formal-dairy-sathi` in `.agents/skills/`.
-- [ ] **Task 7: Generate `SKILLS_REGISTRY.md`, Run EGM/Graphify Baseline & Verify Build**
+- [x] **Task 7: Generate `SKILLS_REGISTRY.md`, Run EGM/Graphify Baseline & Verify Build**
   - Write `SKILLS_REGISTRY.md`.
   - Verify `adev ./gradlew testDebugUnitTest && adev ./gradlew assembleDebug` passes cleanly.
