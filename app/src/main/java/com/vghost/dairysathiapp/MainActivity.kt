@@ -24,11 +24,20 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.vghost.dairysathiapp.data.local.DairySathiDatabase
 import com.vghost.dairysathiapp.data.local.entity.FarmerEntity
+import com.vghost.dairysathiapp.data.media.LocalPhotoCompressor
+import com.vghost.dairysathiapp.data.repository.RoomAnimalRepository
 import com.vghost.dairysathiapp.data.repository.RoomAppLockRepository
+import com.vghost.dairysathiapp.data.repository.RoomDraftRepository
 import com.vghost.dairysathiapp.data.repository.RoomOnboardingRepository
+import com.vghost.dairysathiapp.data.repository.RoomShedRepository
 import com.vghost.dairysathiapp.domain.model.BarnLocale
 import com.vghost.dairysathiapp.domain.model.BarnThemeMode
 import com.vghost.dairysathiapp.domain.model.FabSize
+import com.vghost.dairysathiapp.domain.model.FarmerId
+import com.vghost.dairysathiapp.domain.model.FormMode
+import com.vghost.dairysathiapp.domain.rules.DefaultPhoneticSearchMatcher
+import com.vghost.dairysathiapp.ui.animals.AnimalFormScreen
+import com.vghost.dairysathiapp.ui.animals.AnimalFormViewModel
 import com.vghost.dairysathiapp.ui.applock.AppLockAction
 import com.vghost.dairysathiapp.ui.applock.AppLockCurtainScreen
 import com.vghost.dairysathiapp.ui.applock.AppLockViewModel
@@ -192,16 +201,41 @@ class MainActivity : FragmentActivity() {
                                     }
                                 }
                             ) { innerPadding ->
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .padding(innerPadding),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    BarnText(
-                                        textKey = titleKey,
-                                        style = BarnTypography.headline
+                                if (currentRoute == BarnRoutes.ANIMAL_FORM) {
+                                    val activeFarmerId = FarmerId(
+                                        activeFarmer?.farmerId ?: prefs?.activeFarmerId ?: "guest_pending"
                                     )
+                                    val initialFormMode = prefs?.let {
+                                        runCatching { FormMode.valueOf(it.formMode) }.getOrDefault(FormMode.QUICK)
+                                    } ?: FormMode.QUICK
+                                    val formViewModel = remember(activeFarmerId.value) {
+                                        AnimalFormViewModel(
+                                            farmerId = activeFarmerId,
+                                            animalRepository = RoomAnimalRepository(db, DefaultPhoneticSearchMatcher()),
+                                            draftRepository = RoomDraftRepository(db),
+                                            shedRepository = RoomShedRepository(db),
+                                            photoCompressor = LocalPhotoCompressor(applicationContext),
+                                            initialMode = initialFormMode
+                                        )
+                                    }
+                                    AnimalFormScreen(
+                                        viewModel = formViewModel,
+                                        onBack = { currentRoute = BarnRoutes.ANIMALS },
+                                        onSaved = { currentRoute = BarnRoutes.ANIMALS },
+                                        modifier = Modifier.padding(innerPadding)
+                                    )
+                                } else {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .padding(innerPadding),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        BarnText(
+                                            textKey = titleKey,
+                                            style = BarnTypography.headline
+                                        )
+                                    }
                                 }
                             }
                         }

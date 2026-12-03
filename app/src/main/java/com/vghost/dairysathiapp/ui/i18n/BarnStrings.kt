@@ -79,6 +79,29 @@ object BarnStringKeys {
     const val APPLOCK_CLEAR = "applock_clear"
     const val APPLOCK_WRONG_PIN = "applock_wrong_pin"
     const val APPLOCK_LOCKED_OUT = "applock_locked_out"
+    const val FORM_MODE_QUICK = "form_mode_quick"
+    const val FORM_MODE_DETAILED = "form_mode_detailed"
+    const val FORM_RESUME_DRAFT = "form_resume_draft"
+    const val FORM_DISCARD_DRAFT = "form_discard_draft"
+    const val FORM_NAME = "form_name"
+    const val FORM_TAG = "form_tag"
+    const val FORM_SPECIES = "form_species"
+    const val FORM_BREED = "form_breed"
+    const val FORM_SEX = "form_sex"
+    const val FORM_AGE_MODE = "form_age_mode"
+    const val FORM_LINEAGE = "form_lineage"
+    const val FORM_SHED = "form_shed"
+    const val FORM_ACQUISITION = "form_acquisition"
+    const val FORM_REPRO_STATUS = "form_repro_status"
+    const val FORM_HEALTH_SAFETY = "form_health_safety"
+    const val FORM_QUARANTINED = "form_quarantined"
+    const val FORM_NOTES = "form_notes"
+    const val FORM_SAVE = "form_save"
+    const val FORM_RESTORE_FROM_TRASH = "form_restore_from_trash"
+    const val SPECIES_COW = "species_cow"
+    const val SPECIES_BUFFALO = "species_buffalo"
+    const val SEX_FEMALE = "sex_female"
+    const val SEX_MALE = "sex_male"
 }
 
 object BarnStrings {
@@ -129,7 +152,30 @@ object BarnStrings {
         BarnStringKeys.APPLOCK_BIOMETRIC to "બાયોમેટ્રિક વડે ખોલો",
         BarnStringKeys.APPLOCK_CLEAR to "સાફ કરો",
         BarnStringKeys.APPLOCK_WRONG_PIN to "ખોટો પિન",
-        BarnStringKeys.APPLOCK_LOCKED_OUT to "૩૦ સેકન્ડ રાહ જુઓ"
+        BarnStringKeys.APPLOCK_LOCKED_OUT to "૩૦ સેકન્ડ રાહ જુઓ",
+        BarnStringKeys.FORM_MODE_QUICK to "ઝડપી (૬ ખાના)",
+        BarnStringKeys.FORM_MODE_DETAILED to "વિગતવાર (૯ વિભાગ)",
+        BarnStringKeys.FORM_RESUME_DRAFT to "ડ્રાફ્ટ ફરી શરૂ કરો",
+        BarnStringKeys.FORM_DISCARD_DRAFT to "રદ કરો",
+        BarnStringKeys.FORM_NAME to "પશુનું નામ *",
+        BarnStringKeys.FORM_TAG to "ટેગ નંબર",
+        BarnStringKeys.FORM_SPECIES to "પ્રજાતિ",
+        BarnStringKeys.FORM_BREED to "ઓલાદ",
+        BarnStringKeys.FORM_SEX to "લિંગ",
+        BarnStringKeys.FORM_AGE_MODE to "ઉંમર / વેતર",
+        BarnStringKeys.FORM_LINEAGE to "વંશાવળી",
+        BarnStringKeys.FORM_SHED to "ગમાણ / શેડ",
+        BarnStringKeys.FORM_ACQUISITION to "પ્રાપ્તિ",
+        BarnStringKeys.FORM_REPRO_STATUS to "સંવર્ધન સ્થિતિ",
+        BarnStringKeys.FORM_HEALTH_SAFETY to "આરોગ્ય અને સુરક્ષા",
+        BarnStringKeys.FORM_QUARANTINED to "ક્વોરેન્ટાઇન",
+        BarnStringKeys.FORM_NOTES to "નોંધ",
+        BarnStringKeys.FORM_SAVE to "પશુ સાચવો",
+        BarnStringKeys.FORM_RESTORE_FROM_TRASH to "કચરાપેટીમાંથી પાછું લાવો",
+        BarnStringKeys.SPECIES_COW to "ગાય",
+        BarnStringKeys.SPECIES_BUFFALO to "ભેંસ",
+        BarnStringKeys.SEX_FEMALE to "માદા",
+        BarnStringKeys.SEX_MALE to "નર"
     )
 
     private val hiStrings = mapOf(
@@ -179,7 +225,30 @@ object BarnStrings {
         BarnStringKeys.APPLOCK_BIOMETRIC to "बायोमेट्रिक से खोलें",
         BarnStringKeys.APPLOCK_CLEAR to "साफ़ करें",
         BarnStringKeys.APPLOCK_WRONG_PIN to "गलत पिन",
-        BarnStringKeys.APPLOCK_LOCKED_OUT to "30 सेकंड प्रतीक्षा करें"
+        BarnStringKeys.APPLOCK_LOCKED_OUT to "30 सेकंड प्रतीक्षा करें",
+        BarnStringKeys.FORM_MODE_QUICK to "त्वरित (6 फ़ील्ड)",
+        BarnStringKeys.FORM_MODE_DETAILED to "विस्तृत (9 अनुभाग)",
+        BarnStringKeys.FORM_RESUME_DRAFT to "ड्राफ्ट पुनः शुरू करें",
+        BarnStringKeys.FORM_DISCARD_DRAFT to "हटाएँ",
+        BarnStringKeys.FORM_NAME to "पशु का नाम *",
+        BarnStringKeys.FORM_TAG to "टैग नंबर",
+        BarnStringKeys.FORM_SPECIES to "प्रजाति",
+        BarnStringKeys.FORM_BREED to "नस्ल",
+        BarnStringKeys.FORM_SEX to "लिंग",
+        BarnStringKeys.FORM_AGE_MODE to "उम्र / ब्यात",
+        BarnStringKeys.FORM_LINEAGE to "वंशावली",
+        BarnStringKeys.FORM_SHED to "शेड / बाड़ा",
+        BarnStringKeys.FORM_ACQUISITION to "प्राप्ति",
+        BarnStringKeys.FORM_REPRO_STATUS to "प्रजनन स्थिति",
+        BarnStringKeys.FORM_HEALTH_SAFETY to "स्वास्थ्य और सुरक्षा",
+        BarnStringKeys.FORM_QUARANTINED to "क्वारंटाइन",
+        BarnStringKeys.FORM_NOTES to "टिप्पणी",
+        BarnStringKeys.FORM_SAVE to "पशु सहेजें",
+        BarnStringKeys.FORM_RESTORE_FROM_TRASH to "ट्रैश से पुनर्स्थापित करें",
+        BarnStringKeys.SPECIES_COW to "गाय",
+        BarnStringKeys.SPECIES_BUFFALO to "भैंस",
+        BarnStringKeys.SEX_FEMALE to "मादा",
+        BarnStringKeys.SEX_MALE to "नर"
     )
 
     private val enStrings = mapOf(
@@ -230,7 +299,30 @@ object BarnStrings {
         BarnStringKeys.APPLOCK_BIOMETRIC to "Unlock with Biometric",
         BarnStringKeys.APPLOCK_CLEAR to "Clear",
         BarnStringKeys.APPLOCK_WRONG_PIN to "Incorrect PIN",
-        BarnStringKeys.APPLOCK_LOCKED_OUT to "Locked out for 30s"
+        BarnStringKeys.APPLOCK_LOCKED_OUT to "Locked out for 30s",
+        BarnStringKeys.FORM_MODE_QUICK to "Quick (6-Field)",
+        BarnStringKeys.FORM_MODE_DETAILED to "Detailed (9-Section)",
+        BarnStringKeys.FORM_RESUME_DRAFT to "Resume Draft",
+        BarnStringKeys.FORM_DISCARD_DRAFT to "Discard",
+        BarnStringKeys.FORM_NAME to "Animal Name *",
+        BarnStringKeys.FORM_TAG to "Tag Number",
+        BarnStringKeys.FORM_SPECIES to "Species",
+        BarnStringKeys.FORM_BREED to "Breed",
+        BarnStringKeys.FORM_SEX to "Sex",
+        BarnStringKeys.FORM_AGE_MODE to "Age / Lactation",
+        BarnStringKeys.FORM_LINEAGE to "Lineage",
+        BarnStringKeys.FORM_SHED to "Shed",
+        BarnStringKeys.FORM_ACQUISITION to "Acquisition",
+        BarnStringKeys.FORM_REPRO_STATUS to "Reproductive Baseline",
+        BarnStringKeys.FORM_HEALTH_SAFETY to "Health & Safety Flags",
+        BarnStringKeys.FORM_QUARANTINED to "Quarantined",
+        BarnStringKeys.FORM_NOTES to "Notes",
+        BarnStringKeys.FORM_SAVE to "Save Animal",
+        BarnStringKeys.FORM_RESTORE_FROM_TRASH to "Restore from Trash",
+        BarnStringKeys.SPECIES_COW to "Cow",
+        BarnStringKeys.SPECIES_BUFFALO to "Buffalo",
+        BarnStringKeys.SEX_FEMALE to "Female",
+        BarnStringKeys.SEX_MALE to "Male"
     )
 
     fun resolve(key: String, locale: BarnLocale): ResolvedBarnText = when (locale) {

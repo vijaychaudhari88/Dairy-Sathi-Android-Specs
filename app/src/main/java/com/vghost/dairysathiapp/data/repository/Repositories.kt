@@ -57,6 +57,19 @@ class RoomAnimalRepository(
         }
     }
 
+    suspend fun isActiveNameTaken(
+        farmerId: FarmerId,
+        name: String,
+        excludeId: AnimalId? = null
+    ): Boolean {
+        val trimmed = name.trim()
+        val count = animalDao.countActiveByName(farmerId.value, trimmed)
+        if (count == 0) return false
+        if (excludeId == null) return true
+        val existing = animalDao.getById(excludeId.value)
+        return !(existing != null && existing.status == AnimalStatus.ACTIVE.name && existing.name == trimmed && count == 1)
+    }
+
     suspend fun upsertAnimal(animal: Animal): Result<Unit> = runCatching {
         require(AnimalDomainRules.validateAnimalName(animal.name)) { "Invalid animal name" }
         val normalizedTag = AnimalDomainRules.normalizeTag(animal.tagNumber)
