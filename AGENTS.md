@@ -74,3 +74,11 @@ To prevent generator/evaluator collusion, builders and reviewers MUST use distin
 - **Deterministic Math**: All dairy, yield, ration, financial, and withdrawal calculations must be pure deterministic Kotlin in `domain/` (never LLM arithmetic).
 - **Hard Safety Locks**: Enforce strict blocks for male animals (where female-only actions apply), active drug milk withdrawal periods, and quarantined animals.
 - **Verification Gate**: Never claim any task complete without passing `adev ./gradlew testDebugUnitTest` and `adev ./gradlew assembleDebug`.
+
+## Token-Saving Routing (Use When Useful)
+- **Symbol & Blast-Radius Lookups (`jcodemunch` MCP)**: Prefer `jcodemunch` (`jcodemunch_guide`, `search_symbols`, `get_symbol_source`, `get_blast_radius`) over whole-file reads or broad greps when exploring unfamiliar code or tracing callers. Keep native `read_file` for known exact line ranges, pre-edit line verification, and full reads of `AGENTS.md`/`CONSTRAINTS.md`.
+- **Batched File/Search Ops (`agy-fast`, Antigravity)**: Use `quick_outline` for large unknown files (`>800` lines or `>=3` files), `batch_search` for `>=2` searches, `apply_edits` for multi-hunk/multi-file edits, and `run_checks` for `>=2` shell checks.
+- **Architecture & Relationship Queries (`graphify`)**: Run `graphify query "<question>"` (or `path`/`explain`) against project `graphify-out/` or `~/graphify-out/graph.json` before raw file sweeps.
+- **Shell Output Compression (`rtk`)**: Let `rtk` rewrite shell commands automatically (`rtk bypass <cmd>` only if output is unusable).
+- **Prose & Code Minimality (`Chisle` + `Ponytail`)**: Follow `Chisle` for terse prose and `Ponytail`'s 7-rung ladder (reuse before writing; never cut validation, error handling, security, or accessibility).
+- **Session Cost & Continuity (`TokenEconomizer` + `token-optimizer`)**: Let hooks manage loop-guards, checkpoints, and quality scoring automatically.
