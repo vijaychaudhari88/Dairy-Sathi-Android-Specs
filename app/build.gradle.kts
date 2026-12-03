@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.app"
+    namespace = "com.vghost.dairysathiapp"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.app"
+        applicationId = "com.vghost.dairysathiapp"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
