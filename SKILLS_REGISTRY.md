@@ -9,6 +9,7 @@ Canonical routing table for Antigravity, Claude Code, and OpenCode. All project-
 - **Disabled Startup Hooks**: `pstack-claude` (`session hook: off`, `PSTACK_SESSION_HOOK=off` in `.agents/skills/pstack-models.md`) and `addyosmani/agent-skills` (`using-agent-skills` suppressed).
 - **Autonomous Merge**: Disabled (`autonomous_merge: disabled`, `autopilot-full: disabled`).
 - **Prose Compressor**: `caveman` (`caveman`, `caveman-commit`, `caveman-review`) only.
+- **Session Cost & Loop Control**: `microsoft/TokenEconomizer` (`~/.local/share/TokenEconomizer`, `microskills=envfacts+distiller`, `toolprune=auto`, `loopguard=nudge`) wired across Antigravity (`agy`), Claude Code (`tokeneconomizer@tokeneconomizer`), and OpenCode (`~/.config/opencode/plugins/tokeneconomizer.ts`).
 - **Codebase Graph**: `graphify` (`~/graphify-out/` and project-local `graphify-out/`). `pxpipe`, `basemind`, and `trail` are not used on this device.
 
 ---
