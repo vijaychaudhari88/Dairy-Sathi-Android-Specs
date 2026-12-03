@@ -46,6 +46,12 @@ interface ShedDao {
     @Query("SELECT * FROM sheds WHERE shed_id = :shedId LIMIT 1")
     suspend fun getById(shedId: String): ShedEntity?
 
+    @Query("SELECT * FROM sheds WHERE farmer_id = :farmerId ORDER BY sort_order ASC, name ASC")
+    suspend fun getAllForFarmer(farmerId: String): List<ShedEntity>
+
+    @Query("DELETE FROM sheds WHERE farmer_id = :farmerId")
+    suspend fun deleteAllForFarmer(farmerId: String)
+
     @Query("UPDATE sheds SET is_deleted = 1 WHERE shed_id = :shedId")
     suspend fun markDeleted(shedId: String)
 }
@@ -121,6 +127,24 @@ interface AnimalDao {
     @Query("SELECT * FROM animals WHERE farmer_id = :farmerId AND status != 'TRASHED' LIMIT :limit")
     suspend fun listNonTrashedBounded(farmerId: String, limit: Int = 200): List<AnimalEntity>
 
+    @Query("SELECT * FROM animals WHERE farmer_id = :farmerId ORDER BY created_at ASC")
+    suspend fun getAllForFarmer(farmerId: String): List<AnimalEntity>
+
+    @Query("DELETE FROM animals WHERE farmer_id = :farmerId")
+    suspend fun deleteAllForFarmer(farmerId: String)
+
+    @Query(
+        """
+        UPDATE animals
+        SET is_grandfathered = 1
+        WHERE acquisition_type = 'PURCHASED'
+          AND purchase_date_epoch_day IS NOT NULL
+          AND purchase_date_epoch_day + 7 <= :todayEpochDay
+          AND is_grandfathered = 0
+        """
+    )
+    suspend fun ratchetGrandfathered(todayEpochDay: Long)
+
     @Query("DELETE FROM animals WHERE animal_id IN (:animalIds)")
     suspend fun deleteByIds(animalIds: List<String>)
 }
@@ -165,6 +189,12 @@ interface BackupRecordDao {
 
     @Query("SELECT * FROM backup_records WHERE farmer_id = :farmerId ORDER BY created_at DESC")
     suspend fun getForFarmer(farmerId: String): List<BackupRecordEntity>
+
+    @Query("SELECT * FROM backup_records WHERE farmer_id = :farmerId AND backup_type = :backupType ORDER BY created_at DESC")
+    suspend fun getByTypeForFarmer(farmerId: String, backupType: String): List<BackupRecordEntity>
+
+    @Query("DELETE FROM backup_records WHERE backup_id IN (:backupIds)")
+    suspend fun deleteByIds(backupIds: List<String>)
 
     @Query("DELETE FROM backup_records WHERE expires_at IS NOT NULL AND expires_at <= :nowEpochMs")
     suspend fun deleteExpired(nowEpochMs: Long)
