@@ -12,8 +12,9 @@ Primary locale is Gujarati (`gu-IN`), alongside Hindi (`hi-IN`) and Indian Engli
 | :--- | :--- | :--- | :--- |
 | **Heat (Estrus)** | **વેતર** (Vetar) | **हीट / मद** | Fertile estrus window indicating readiness for breeding / AI. |
 | **Calving** | **વિયાણ** (Viyan) | **ब्याना** | Parturition event ending gestation and initiating a lactation cycle. |
-| **AI (Artificial Insemination)** | **કૃત્રિમ બીજદાન** | **कृत्रिम गर्भाधान** | Recorded breeding event tied to a female animal in heat. |
-| **Dry-off** | **દૂધ બંધ કરવું** | **दूध सुखाना** | Transitioning a pregnant female out of active milking prior to calving. |
+| **AI (Artificial Insemination)** | **કૃત્રિમ બીજદાન / બીજદાન** | **कृत्रिम गर्भाधान** | Recorded breeding event tied to a female animal in heat. |
+| **Pregnant** | **ગાભણ** (Gabhan) | **गाभिन** | Confirmed gravid female carrying an active gestation. |
+| **Dry / Dry-off** | **વસૂકેલ / દૂધ બંધ કરવું** | **सूखा / दूध सुखाना** | Non-lactating state or transition out of active milking prior to calving. |
 | **Cattle** | **ગાય** | **गाय** | Bovine (*Bos indicus* / *Bos taurus* / crossbred). |
 | **Buffalo** | **ભેંસ** | **भैंस** | Water buffalo (*Bubalus bubalis*). |
 | **Calf** | **વાછરડું / પાડું** | **बछड़ा / पड़िया** | Young offspring (cattle or buffalo) prior to maturity. |
@@ -69,3 +70,31 @@ These locks must be enforced at both the `domain/` rule layer (infallible valida
    - Milk produced during an active withdrawal period must be routed to `Waste` (or non-commercial handling per veterinary guidance) and cannot enter the sellable pool.
 3. **Quarantine Lock**:
    - Any animal currently marked in **Quarantine** is **strictly blocked from sales, dispatches, or herd transfers** until quarantine is explicitly cleared.
+
+---
+
+## 5. Animal Master Identity, Lineage & Lifecycle Rules (`schema_v3.2.0`)
+
+- **`animal_id`**: Immutable UUID primary key.
+- **`tag_number`**: Optional, globally unique across all animals (active + archived/trash), immutable once set (`^[A-Z0-9-]+$`, max `20 chars`, validated via `ON_BLUR` duplicate check). Changing a physical ear tag uses **Replace Tag**, which moves the old tag into `previous_tags` and never silently overwrites history.
+- **`name` & Display Label**: Active-unique vernacular name (`2–50 chars`), rendered canonically as `Name (Tag)` when tagged.
+- **`species` Lock**: Locked after creation (`Cow` = `280d` gestation / `Buffalo` = `310d` gestation); breed picker is strictly filtered by selected species.
+- **Lineage**: Optional `mother_id` and `father_id` foreign keys referencing `animals.animal_id`.
+- **Age Estimators**: Three mutually explicit estimation modes: `actual` (exact DOB), `age_group_estimate`, and `lactation_estimate`.
+- **Entry Modes**: **Quick Mode** (`6` core fields) vs. **Detailed Mode** (`9` sections).
+- **7-Day Purchased Grace Period**: Newly purchased animals enter a 7-day grace window (`is_grandfathered = false`); on Day 8, `is_grandfathered` flips to `true`.
+- **Local Photo Compression**: Target `< 200 KB` (`500 KB` hard cap), EXIF-stripped local file storage.
+- **30-Day Soft-Delete Trash**: Recursive soft-delete into `deletion_metadata` with a `30-day` recovery window before permanent purge; archived animals are strictly read-only.
+
+---
+
+## 6. Offline Identity, Security, Backup, Search & Barn UI Invariants
+
+- **Offline Guest Identity**: 3-step Golden Path Onboarding (Language Cards → Owner Name `>= 2 chars` + optional Farm/Village/Co-op → First Animal / Restore / 4-step Spotlight) initializes `guest_<UUID>` in Room SQLite (`farmers` + `user_preferences`).
+- **App Lock & Destructive Guards**: Optional 4-digit locally hashed PIN + `BiometricPrompt`, `15-minute` auto-lock timeout, `30s` failed-attempt lockout, Recent Apps preview blur, and graduated `"DELETE"` / Tag-ID confirmation.
+- **Backup & Recovery**: Manual JSON/CSV/ZIP export & restore (`Documents/DairySathi/Backups/`), automated daily `02:00 AM` `WorkManager` rolling backups (`1–10` retention), mandatory `7-day` `PreAction` snapshots, optional Google Drive (`drive.file`) backup, and schema migration rollback guard.
+- **Draft Auto-Save (`form_drafts`)**: `30s` periodic / `1,000ms` debounce auto-save with `7-day` retention.
+- **Offline Search**: `< 50ms` Room FTS4/FTS5 + Latin-to-Gujarati/Devanagari phonetic transliteration & Levenshtein (`1–2` edit distance) fuzzy search (`300ms` debounce, `>= 2 chars` query).
+- **Localization Cascade & Typography**: `gu-IN` (default) → `hi-IN` → `en-IN` (shown with `"EN"` badge) fallback cascade; `Inter` + `Noto Sans Gujarati` + `Noto Sans Devanagari` + tabular `Roboto Mono`; LTR locked; `1.45–1.6x` line-height; `+30%` horizontal width buffer; `< 100ms` theme/locale hot-swap; language toggle isolated from Top Header Bar.
+- **Barn Chrome & Themes**: `60dp` Top Header (`60dp × 60dp` hit boxes, `16dp` buffers), `56dp` zero-animation Bottom Nav (`4` MVP tabs → `5` V2 tabs, `10ms` haptic, `16dp` FAB clearance), `280dp` Hamburger Drawer (`schema_v3.2.0` footer), Context-aware FAB (`56dp` Normal / `64dp` Large, `1s` long-press `50ms` haptic for Quick Actions with `>= 3` pinned actions, hidden on forms/settings). **7:1 Sunlight Flat** (`#FFFFFF` canvas, `#F8FAFC` cards, `1px–2px` `#111827`/`#CBD5E1` borders, `0dp` shadow, no light-gray text `#111827`/`#374151`) vs. **4:00 AM Night Vision Dark** (`#000000` canvas, `#1A0505` cards, `1px–2px #7F1D1D` borders, `#EF4444` text, `#F59E0B` amber FAB, zero blue/white light, red-tint media filter).
+- **Alert Priority Ranking**: Read-time deterministic sort `Red -> Orange -> Yellow`.
