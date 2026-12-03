@@ -102,6 +102,18 @@ object BarnStringKeys {
     const val SPECIES_BUFFALO = "species_buffalo"
     const val SEX_FEMALE = "sex_female"
     const val SEX_MALE = "sex_male"
+    const val SEARCH_HINT = "search_hint"
+    const val SEARCH_NO_RESULTS = "search_no_results"
+    const val LIST_TAB_ALL = "list_tab_all"
+    const val LIST_TAB_MILKING = "list_tab_milking"
+    const val LIST_TAB_DRY_PREGNANT = "list_tab_dry_pregnant"
+    const val LIST_TAB_CALVES = "list_tab_calves"
+    const val LIST_TAB_ARCHIVED = "list_tab_archived"
+    const val LIST_EMPTY = "list_empty"
+    const val TRASH_EMPTY = "trash_empty"
+    const val TRASH_RESTORE = "trash_restore"
+    const val TRASH_DELETE_FOREVER = "trash_delete_forever"
+    const val TRASH_CONFIRM_DELETE = "trash_confirm_delete"
 }
 
 object BarnStrings {
@@ -175,7 +187,19 @@ object BarnStrings {
         BarnStringKeys.SPECIES_COW to "ગાય",
         BarnStringKeys.SPECIES_BUFFALO to "ભેંસ",
         BarnStringKeys.SEX_FEMALE to "માદા",
-        BarnStringKeys.SEX_MALE to "નર"
+        BarnStringKeys.SEX_MALE to "નર",
+        BarnStringKeys.SEARCH_HINT to "નામ, ટેગ અથવા ઓલાદ શોધો (૨+ અક્ષરો)",
+        BarnStringKeys.SEARCH_NO_RESULTS to "કોઈ પશુ મળ્યું નથી",
+        BarnStringKeys.LIST_TAB_ALL to "બધા સક્રિય",
+        BarnStringKeys.LIST_TAB_MILKING to "દૂઝણાં",
+        BarnStringKeys.LIST_TAB_DRY_PREGNANT to "વસૂકેલ / ગાભણ",
+        BarnStringKeys.LIST_TAB_CALVES to "વાછરડાં",
+        BarnStringKeys.LIST_TAB_ARCHIVED to "આર્કાઇવ",
+        BarnStringKeys.LIST_EMPTY to "કોઈ પશુ નથી",
+        BarnStringKeys.TRASH_EMPTY to "૩૦-દિવસ કચરાપેટી ખાલી છે",
+        BarnStringKeys.TRASH_RESTORE to "પાછું લાવો",
+        BarnStringKeys.TRASH_DELETE_FOREVER to "હંમેશા માટે કાઢી નાખો",
+        BarnStringKeys.TRASH_CONFIRM_DELETE to "DELETE અથવા ટેગ લખો"
     )
 
     private val hiStrings = mapOf(
@@ -248,7 +272,19 @@ object BarnStrings {
         BarnStringKeys.SPECIES_COW to "गाय",
         BarnStringKeys.SPECIES_BUFFALO to "भैंस",
         BarnStringKeys.SEX_FEMALE to "मादा",
-        BarnStringKeys.SEX_MALE to "नर"
+        BarnStringKeys.SEX_MALE to "नर",
+        BarnStringKeys.SEARCH_HINT to "नाम, टैग या नस्ल खोजें (2+ अक्षर)",
+        BarnStringKeys.SEARCH_NO_RESULTS to "कोई पशु नहीं मिला",
+        BarnStringKeys.LIST_TAB_ALL to "सभी सक्रिय",
+        BarnStringKeys.LIST_TAB_MILKING to "दुधारू",
+        BarnStringKeys.LIST_TAB_DRY_PREGNANT to "शुष्क / गाभिन",
+        BarnStringKeys.LIST_TAB_CALVES to "बछड़े / युवा",
+        BarnStringKeys.LIST_TAB_ARCHIVED to "आर्काइव",
+        BarnStringKeys.LIST_EMPTY to "कोई पशु नहीं है",
+        BarnStringKeys.TRASH_EMPTY to "30-दिन ट्रैश खाली है",
+        BarnStringKeys.TRASH_RESTORE to "पुनर्स्थापित करें",
+        BarnStringKeys.TRASH_DELETE_FOREVER to "हमेशा के लिए हटाएं",
+        BarnStringKeys.TRASH_CONFIRM_DELETE to "DELETE या टैग लिखें"
     )
 
     private val enStrings = mapOf(
@@ -322,7 +358,19 @@ object BarnStrings {
         BarnStringKeys.SPECIES_COW to "Cow",
         BarnStringKeys.SPECIES_BUFFALO to "Buffalo",
         BarnStringKeys.SEX_FEMALE to "Female",
-        BarnStringKeys.SEX_MALE to "Male"
+        BarnStringKeys.SEX_MALE to "Male",
+        BarnStringKeys.SEARCH_HINT to "Search name, tag, breed (2+ chars)",
+        BarnStringKeys.SEARCH_NO_RESULTS to "No matching animals",
+        BarnStringKeys.LIST_TAB_ALL to "All Active",
+        BarnStringKeys.LIST_TAB_MILKING to "Milking",
+        BarnStringKeys.LIST_TAB_DRY_PREGNANT to "Dry / Pregnant",
+        BarnStringKeys.LIST_TAB_CALVES to "Calves / Young",
+        BarnStringKeys.LIST_TAB_ARCHIVED to "Archived",
+        BarnStringKeys.LIST_EMPTY to "No animals found",
+        BarnStringKeys.TRASH_EMPTY to "30-day Trash is empty",
+        BarnStringKeys.TRASH_RESTORE to "Restore",
+        BarnStringKeys.TRASH_DELETE_FOREVER to "Delete Forever",
+        BarnStringKeys.TRASH_CONFIRM_DELETE to "Type DELETE or exact tag"
     )
 
     fun resolve(key: String, locale: BarnLocale): ResolvedBarnText = when (locale) {

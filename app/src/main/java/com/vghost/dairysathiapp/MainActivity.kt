@@ -22,6 +22,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
+import com.vghost.dairysathiapp.data.backup.LocalBackupManager
 import com.vghost.dairysathiapp.data.local.DairySathiDatabase
 import com.vghost.dairysathiapp.data.local.entity.FarmerEntity
 import com.vghost.dairysathiapp.data.media.LocalPhotoCompressor
@@ -30,6 +31,7 @@ import com.vghost.dairysathiapp.data.repository.RoomAppLockRepository
 import com.vghost.dairysathiapp.data.repository.RoomDraftRepository
 import com.vghost.dairysathiapp.data.repository.RoomOnboardingRepository
 import com.vghost.dairysathiapp.data.repository.RoomShedRepository
+import com.vghost.dairysathiapp.domain.model.AnimalId
 import com.vghost.dairysathiapp.domain.model.BarnLocale
 import com.vghost.dairysathiapp.domain.model.BarnThemeMode
 import com.vghost.dairysathiapp.domain.model.FabSize
@@ -38,6 +40,14 @@ import com.vghost.dairysathiapp.domain.model.FormMode
 import com.vghost.dairysathiapp.domain.rules.DefaultPhoneticSearchMatcher
 import com.vghost.dairysathiapp.ui.animals.AnimalFormScreen
 import com.vghost.dairysathiapp.ui.animals.AnimalFormViewModel
+import com.vghost.dairysathiapp.ui.animals.AnimalListScreenContent
+import com.vghost.dairysathiapp.ui.animals.AnimalListViewModel
+import com.vghost.dairysathiapp.ui.search.OfflineSearchAction
+import com.vghost.dairysathiapp.ui.search.OfflineSearchOverlay
+import com.vghost.dairysathiapp.ui.search.OfflineSearchViewModel
+import com.vghost.dairysathiapp.ui.trash.TrashScreenContent
+import com.vghost.dairysathiapp.ui.trash.TrashViewModel
+import java.io.File
 import com.vghost.dairysathiapp.ui.applock.AppLockAction
 import com.vghost.dairysathiapp.ui.applock.AppLockCurtainScreen
 import com.vghost.dairysathiapp.ui.applock.AppLockViewModel
@@ -153,6 +163,24 @@ class MainActivity : FragmentActivity() {
                             )
                         }
                         else -> {
+                            val activeFarmerId = FarmerId(
+                                activeFarmer?.farmerId ?: prefs?.activeFarmerId ?: "guest_pending"
+                            )
+                            var selectedAnimalId by remember { mutableStateOf<AnimalId?>(null) }
+                            val animalRepo = remember(db) {
+                                RoomAnimalRepository(db, DefaultPhoneticSearchMatcher())
+                            }
+                            val shedRepo = remember(db) { RoomShedRepository(db) }
+                            val backupManager = remember(db) {
+                                LocalBackupManager(
+                                    db = db,
+                                    backupsRootDir = File(applicationContext.filesDir, "backups"),
+                                    photosRootDir = File(applicationContext.filesDir, "animal_photos")
+                                )
+                            }
+                            val searchViewModel = remember(activeFarmerId.value) {
+                                OfflineSearchViewModel(activeFarmerId, animalRepo)
+                            }
                             val topLevelRoutes = remember {
                                 setOf(
                                     BarnRoutes.HOME,
@@ -179,7 +207,7 @@ class MainActivity : FragmentActivity() {
                                 currentRoute = currentRoute,
                                 titleKey = titleKey,
                                 isTopLevel = currentRoute in topLevelRoutes,
-                                farmerId = activeFarmer?.farmerId ?: prefs?.activeFarmerId ?: "guest_pending",
+                                farmerId = activeFarmerId.value,
                                 ownerName = activeFarmer?.ownerName ?: "Dairy Sathi",
                                 farmSubtitle = listOfNotNull(
                                     activeFarmer?.farmName,
@@ -190,7 +218,7 @@ class MainActivity : FragmentActivity() {
                                 pinnedQuickActionIds = DefaultQuickActions.map { it.id },
                                 onNavigate = { currentRoute = it },
                                 onBack = { currentRoute = BarnRoutes.HOME },
-                                onSearchClick = { currentRoute = BarnRoutes.ANIMALS },
+                                onSearchClick = { searchViewModel.onAction(OfflineSearchAction.Open) },
                                 onNotificationsClick = { currentRoute = BarnRoutes.HOME },
                                 onFabPrimaryClick = { currentRoute = BarnRoutes.ANIMAL_FORM },
                                 onQuickActionClick = { actionId ->
@@ -201,41 +229,77 @@ class MainActivity : FragmentActivity() {
                                     }
                                 }
                             ) { innerPadding ->
-                                if (currentRoute == BarnRoutes.ANIMAL_FORM) {
-                                    val activeFarmerId = FarmerId(
-                                        activeFarmer?.farmerId ?: prefs?.activeFarmerId ?: "guest_pending"
-                                    )
-                                    val initialFormMode = prefs?.let {
-                                        runCatching { FormMode.valueOf(it.formMode) }.getOrDefault(FormMode.QUICK)
-                                    } ?: FormMode.QUICK
-                                    val formViewModel = remember(activeFarmerId.value) {
-                                        AnimalFormViewModel(
-                                            farmerId = activeFarmerId,
-                                            animalRepository = RoomAnimalRepository(db, DefaultPhoneticSearchMatcher()),
-                                            draftRepository = RoomDraftRepository(db),
-                                            shedRepository = RoomShedRepository(db),
-                                            photoCompressor = LocalPhotoCompressor(applicationContext),
-                                            initialMode = initialFormMode
-                                        )
+                                Box(modifier = Modifier.fillMaxSize()) {
+                                    when (currentRoute) {
+                                        BarnRoutes.ANIMAL_FORM -> {
+                                            val initialFormMode = prefs?.let {
+                                                runCatching { FormMode.valueOf(it.formMode) }.getOrDefault(FormMode.QUICK)
+                                            } ?: FormMode.QUICK
+                                            val formViewModel = remember(activeFarmerId.value) {
+                                                AnimalFormViewModel(
+                                                    farmerId = activeFarmerId,
+                                                    animalRepository = animalRepo,
+                                                    draftRepository = RoomDraftRepository(db),
+                                                    shedRepository = shedRepo,
+                                                    photoCompressor = LocalPhotoCompressor(applicationContext),
+                                                    initialMode = initialFormMode
+                                                )
+                                            }
+                                            AnimalFormScreen(
+                                                viewModel = formViewModel,
+                                                onBack = { currentRoute = BarnRoutes.ANIMALS },
+                                                onSaved = { currentRoute = BarnRoutes.ANIMALS },
+                                                modifier = Modifier.padding(innerPadding)
+                                            )
+                                        }
+                                        BarnRoutes.ANIMALS -> {
+                                            val listViewModel = remember(activeFarmerId.value) {
+                                                AnimalListViewModel(activeFarmerId, animalRepo, shedRepo)
+                                            }
+                                            AnimalListScreenContent(
+                                                state = listViewModel.state.value,
+                                                onAction = listViewModel::onAction,
+                                                onAnimalClick = { id ->
+                                                    selectedAnimalId = id
+                                                    currentRoute = BarnRoutes.ANIMAL_DETAIL
+                                                },
+                                                modifier = Modifier.padding(innerPadding)
+                                            )
+                                        }
+                                        BarnRoutes.TRASH -> {
+                                            val trashViewModel = remember(activeFarmerId.value) {
+                                                TrashViewModel(activeFarmerId, db, animalRepo, backupManager)
+                                            }
+                                            TrashScreenContent(
+                                                state = trashViewModel.state.value,
+                                                onAction = trashViewModel::onAction,
+                                                modifier = Modifier.padding(innerPadding)
+                                            )
+                                        }
+                                        else -> {
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxSize()
+                                                    .padding(innerPadding),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                BarnText(
+                                                    textKey = titleKey,
+                                                    style = BarnTypography.headline
+                                                )
+                                            }
+                                        }
                                     }
-                                    AnimalFormScreen(
-                                        viewModel = formViewModel,
-                                        onBack = { currentRoute = BarnRoutes.ANIMALS },
-                                        onSaved = { currentRoute = BarnRoutes.ANIMALS },
+
+                                    OfflineSearchOverlay(
+                                        state = searchViewModel.state.value,
+                                        onAction = searchViewModel::onAction,
+                                        onSelectAnimal = { id ->
+                                            selectedAnimalId = id
+                                            currentRoute = BarnRoutes.ANIMAL_DETAIL
+                                        },
                                         modifier = Modifier.padding(innerPadding)
                                     )
-                                } else {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .padding(innerPadding),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        BarnText(
-                                            textKey = titleKey,
-                                            style = BarnTypography.headline
-                                        )
-                                    }
                                 }
                             }
                         }

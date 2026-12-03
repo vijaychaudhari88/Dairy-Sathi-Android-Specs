@@ -127,6 +127,12 @@ interface AnimalDao {
     @Query("SELECT * FROM animals WHERE farmer_id = :farmerId AND status != 'TRASHED' LIMIT :limit")
     suspend fun listNonTrashedBounded(farmerId: String, limit: Int = 200): List<AnimalEntity>
 
+    @Query("SELECT * FROM animals WHERE farmer_id = :farmerId AND status != 'TRASHED' AND LOWER(phonetic_tokens) LIKE :prefixPattern LIMIT :limit")
+    suspend fun listNonTrashedByPrefix(farmerId: String, prefixPattern: String, limit: Int = 200): List<AnimalEntity>
+
+    @Query("SELECT * FROM animals WHERE farmer_id = :farmerId AND status = 'TRASHED' ORDER BY updated_at DESC")
+    suspend fun getTrashedForFarmer(farmerId: String): List<AnimalEntity>
+
     @Query("SELECT * FROM animals WHERE farmer_id = :farmerId ORDER BY created_at ASC")
     suspend fun getAllForFarmer(farmerId: String): List<AnimalEntity>
 

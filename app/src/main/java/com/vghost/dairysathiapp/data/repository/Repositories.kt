@@ -168,13 +168,31 @@ class RoomAnimalRepository(
             if (ftsHits.isNotEmpty()) return ftsHits.map { it.toDomain() }
         }
         val qLower = trimmed.lowercase()
-        val candidates = animalDao.listNonTrashedBounded(farmerId.value, limit = 200)
-        return candidates.filter { entity ->
+        val maxDist = if (qLower.length <= 4) 1 else 2
+        val prefixCandidates = animalDao.listNonTrashedByPrefix(
+            farmerId.value,
+            "%${qLower.take(2)}%",
+            limit = 200
+        ).ifEmpty {
+            animalDao.listNonTrashedByPrefix(farmerId.value, "%${qLower.take(1)}%", limit = 200)
+        }.ifEmpty {
+            animalDao.listNonTrashedBounded(farmerId.value, limit = 200)
+        }
+        return prefixCandidates.filter { entity ->
             entity.phoneticTokens.split(' ').any { token ->
                 token.startsWith(qLower) ||
-                    phoneticMatcher.boundedLevenshteinDistance(qLower, token, maxDistance = 2) != null
+                    phoneticMatcher.boundedLevenshteinDistance(qLower, token, maxDistance = maxDist) != null
             }
         }.map { it.toDomain() }
+    }
+
+    suspend fun permanentlyDeleteAnimal(animalId: AnimalId, deletionId: String?) {
+        db.withTransaction {
+            animalDao.deleteByIds(listOf(animalId.value))
+            if (deletionId != null) {
+                deletionDao.deleteByIds(listOf(deletionId))
+            }
+        }
     }
 
     private fun buildFtsQuery(raw: String): String {
@@ -182,8 +200,10 @@ class RoomAnimalRepository(
             .map { it.replace(Regex("[\"'*():]"), "").trim().lowercase() }
             .filter { it.isNotEmpty() }
         val phoneticVariants = rawTokens.flatMap { token ->
+            val abugidaCollapsed = token.replace(Regex("(?<=[^aeiou])a"), "")
             listOf(
                 token,
+                abugidaCollapsed,
                 token.replace("ou", "au").replace("oo", "u").replace("ee", "i").replace("aa", "a")
             )
         }
