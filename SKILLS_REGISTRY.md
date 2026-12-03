@@ -10,6 +10,7 @@ Canonical routing table for Antigravity, Claude Code, and OpenCode. All project-
 - **Autonomous Merge**: Disabled (`autonomous_merge: disabled`, `autopilot-full: disabled`).
 - **Prose Compressor**: `caveman` (`caveman`, `caveman-commit`, `caveman-review`) only.
 - **Session Cost & Loop Control**: `microsoft/TokenEconomizer` (`~/.local/share/TokenEconomizer`, `microskills=envfacts+distiller`, `toolprune=auto`, `loopguard=nudge`) wired across Antigravity (`agy`), Claude Code (`tokeneconomizer@tokeneconomizer`), and OpenCode (`~/.config/opencode/plugins/tokeneconomizer.ts`).
+- **Context Continuity & Quality Scoring**: `alexgreensh/token-optimizer` (`5.13.87`) wired across Claude Code (`token-optimizer@alexgreensh-token-optimizer`, quality bar + smart compaction + trends/dashboard, patched for Termux Python missing `os.link`), Google Antigravity (`~/.gemini/config/plugins/token-optimizer`, `TOKEN_OPTIMIZER_BASH_COMPRESS=0` so `rtk` stays sole `run_command` rewriter), and OpenCode (`"plugin": ["token-optimizer-opencode"]` in `~/.config/opencode/opencode.json`).
 - **Antigravity Latency & Batching**: `INK-Q/agy-fast` (`v0.3.4`, `~/.gemini/config/plugins/agy-fast`, 5 eager MCP tools: `batch_search`, `apply_edits`, `read_slices`, `quick_outline`, `run_checks` + sub-500ms `SessionStart` snapshot).
 - **Codebase Graph**: `graphify` (`~/graphify-out/` and project-local `graphify-out/`). `pxpipe`, `basemind`, and `trail` are not used on this device.
 
