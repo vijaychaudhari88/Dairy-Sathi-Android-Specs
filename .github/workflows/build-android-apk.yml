@@ -1,0 +1,83 @@
+name: Build & Verify Android APK (16 KB Aligned)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Test, Build & Verify 16 KB Alignment
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle with caching
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest --no-daemon
+
+      - name: Build release or debug APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+            export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release.jks"
+            ./gradlew assembleRelease --no-daemon
+          else
+            echo "ANDROID_KEYSTORE_BASE64 not set; building debug APK."
+            ./gradlew assembleDebug --no-daemon
+          fi
+
+      - name: Clean up temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Verify 16 KB page-size alignment (zipalign -P 16)
+        run: |
+          ZIPALIGN=$(find "$ANDROID_HOME/build-tools" -name zipalign | sort -V | tail -n 1)
+          if [ -z "$ZIPALIGN" ]; then
+            echo "::error::zipalign not found under $ANDROID_HOME/build-tools"
+            exit 1
+          fi
+          APK_FILES=$(find app/build/outputs/apk -name "*.apk" -type f)
+          if [ -z "$APK_FILES" ]; then
+            echo "::error::No APK files found under app/build/outputs/apk"
+            exit 1
+          fi
+          for apk in $APK_FILES; do
+            echo "Checking 16 KB alignment: $apk"
+            "$ZIPALIGN" -v -c -P 16 4 "$apk"
+          done
+
+      - name: Upload APK artifact (7-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dairy-sathi-apk
+          path: app/build/outputs/apk/**/*.apk
+          retention-days: 7
+          if-no-files-found: error
