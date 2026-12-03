@@ -1,0 +1,61 @@
+# Dairy Sathi — Project Quality Contract (`CONSTRAINTS.md`)
+
+> Written under `constraint-driven-development`. Agents MUST NOT weaken, silence, bypass, or delete these constraints to pass a check.
+
+---
+
+## 1. Stack & Platform Lock (Anti-Drift)
+- **Target Platform**: Personal, offline-first **native Android application**.
+- **Allowed Stack**:
+  - Kotlin + Jetpack Compose + Material 3
+  - Room SQLite (local persistence)
+  - Android SDK: `compileSdk = 36`, `targetSdk = 36`, `minSdk = 26`
+  - On-device build/test runner: `adev ./gradlew testDebugUnitTest` and `adev ./gradlew assembleDebug`
+- **Explicitly Banned**:
+  - React, Vite, Next.js, Expo, React Native, Dexie, IndexedDB, Workbox, Capacitor, Cordova, or any PWA/WebView wrapper.
+  - Cloud-required runtime dependencies (app must remain 100% functional offline in the barn).
+  - Coding-time skills, MCP servers, or agent prompts MUST NOT be bundled into shipped runtime app code.
+
+---
+
+## 2. Cost & Deterministic Computation Cap
+- **Runtime Cost Cap**: **₹0** (no paid APIs, no cloud LLM calls in runtime app flows).
+- **Deterministic Math Only**: All herd reproduction dates, milk yield reverse allocation (`Home = Total - Sold - Calf - Waste`), ration, cooperative fat/SNF payouts, veterinary withdrawal end dates, and Indian farm accounting MUST be pure deterministic Kotlin in `domain/` using integer paise/mL where precision matters. Never delegate arithmetic to an LLM.
+
+---
+
+## 3. Barn Ergonomics, Themes & Indian Locale
+- **Touch Targets**: `>= 60dp` minimum interactive target size for gloved/wet hands.
+- **Thumb Reach**: Primary milking/logging actions placed in the **bottom-40%** dominant thumb reach zone.
+- **Themes**:
+  - **Sunlight Flat Theme**: `>= 7:1` WCAG AAA contrast, solid `2px` (`2.dp`) borders, `0.dp` shadow/elevation.
+  - **4:00 AM Night Vision Dark Theme**: Low-glare dark palette for pre-dawn milking.
+- **Languages & Typography**:
+  - Primary: Gujarati (`gu-IN`), Secondary: Hindi (`hi-IN`), English (`en-IN`).
+  - Line-height: `1.45x – 1.6x` for Indic script ascenders/descenders.
+  - Horizontal buffer: `+30%` label width allowance for Indic string expansion.
+- **Formatting**:
+  - Currency: Indian `₹` lakhs/crores grouping (e.g., `₹1,50,000`).
+  - Dates: `DD/MM/YYYY`.
+  - Units: Metric (`L`, `kg`).
+
+---
+
+## 4. Hard Biological & Safety Locks
+Enforced at both `domain/` validation and UI layers:
+1. **Cattle vs. Buffalo Gestation**: Cattle `280d` (min `250d`); Buffalo `310d` (min `270d`).
+2. **Calf Dehorning Cap**: Cattle-only, strictly `< 30` days (`ageDays < 30`). Never buffalo.
+3. **Male Animal Exclusion**: `Sex.MALE` blocked from Heat (`વેતર`), AI/Breeding, Pregnancy, Calving (`વિયાણ`), Dry-off, and Milking.
+4. **Active Drug Withdrawal Lock**: `currentDate <= withdrawalEndDate` forces `Sold = 0` and routes milk to `Waste`.
+5. **Quarantine Lock**: Quarantined animals blocked from sales, dispatches, and herd transfers.
+
+---
+
+## 5. Performance, Diff Sizing & Governance
+- **Latency Budgets** (on-device ARM64 target):
+  - Local Room write: `< 10ms`
+  - Phonetic / fuzzy animal search (1,000+ animals): `< 50ms`
+  - Screen transition: `< 100ms`
+- **Change Sizing**: Target `~100` lines per commit/slice where practical; keep diffs surgical and single-purpose.
+- **No Autonomous Merge**: `autopilot-full` and autonomous merging are **disabled**. Room schema migrations and branch merges require explicit human approval.
+- **Verification Gate**: No task is complete until `adev ./gradlew testDebugUnitTest` and `adev ./gradlew assembleDebug` pass after the final edit.
