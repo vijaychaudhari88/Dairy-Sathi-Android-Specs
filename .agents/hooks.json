@@ -1,0 +1,16 @@
+{
+  "chisle": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "CHISLE_COMPRESS=0 node ./chisle-hooks/chisle-run.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

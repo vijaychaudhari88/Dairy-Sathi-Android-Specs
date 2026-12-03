@@ -30,7 +30,7 @@ Single source of truth for Antigravity, Claude Code, and OpenCode.
 | `SessionStart` Hook | **`obra/superpowers`** (`using-superpowers`) | Sole startup process hook |
 | `pstack-claude` | `session hook: off` (`PSTACK_SESSION_HOOK=off`) | Verification playbooks & `/interrogate` (no startup hook, `autopilot-full` disabled) |
 | `addyosmani/agent-skills` | `using-agent-skills` suppressed | Stage-gated SDLC checklists & `CONSTRAINTS.md` |
-| Prose Compressor | **`caveman`** only | Single active prose/commit compressor (never stack `chisle + tokenleak` on top) |
+| Prose Compressor | **`Chisle`** only (`3.14.2`) | Single active prose compressor across Claude Code, OpenCode, and Antigravity (`CHISLE_COMPRESS=0` on Antigravity `run_command` so `rtk` stays sole shell rewriter; never stack `caveman` + `tokenleak` on top) |
 | Goldfish Review Cap | **Sequential (1–2 max)** | Prevent Android ARM64 OOM kills during `/egm:egm-review` |
 
 ## Cross-Provider Anti-Collusion Matrix & Errand Scoping

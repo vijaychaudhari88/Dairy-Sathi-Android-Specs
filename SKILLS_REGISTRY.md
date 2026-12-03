@@ -8,7 +8,7 @@ Canonical routing table for Antigravity, Claude Code, and OpenCode. All project-
 - **Sole `SessionStart` Hook**: `obra/superpowers` (`using-superpowers`).
 - **Disabled Startup Hooks**: `pstack-claude` (`session hook: off`, `PSTACK_SESSION_HOOK=off` in `.agents/skills/pstack-models.md`) and `addyosmani/agent-skills` (`using-agent-skills` suppressed).
 - **Autonomous Merge**: Disabled (`autonomous_merge: disabled`, `autopilot-full: disabled`).
-- **Prose Compressor**: `caveman` (`caveman`, `caveman-commit`, `caveman-review`) only.
+- **Prose Compressor**: `JayPokale/Chisle` (`3.14.2`, sole active prose compressor across Claude Code `chisle@chisle`, OpenCode `~/.config/opencode/AGENTS.md` + `plugins/chisle.js`, and Antigravity `.agents/rules/chisle.md`; `CHISLE_COMPRESS=0` on Antigravity `run_command` so `rtk` stays sole shell rewriter; `caveman` retired to avoid stacking).
 - **Session Cost & Loop Control**: `microsoft/TokenEconomizer` (`~/.local/share/TokenEconomizer`, `microskills=envfacts+distiller`, `toolprune=auto`, `loopguard=nudge`) wired across Antigravity (`agy`), Claude Code (`tokeneconomizer@tokeneconomizer`), and OpenCode (`~/.config/opencode/plugins/tokeneconomizer.ts`).
 - **Context Continuity & Quality Scoring**: `alexgreensh/token-optimizer` (`5.13.87`) wired across Claude Code (`token-optimizer@alexgreensh-token-optimizer`, quality bar + smart compaction + trends/dashboard, patched for Termux Python missing `os.link`), Google Antigravity (`~/.gemini/config/plugins/token-optimizer`, `TOKEN_OPTIMIZER_BASH_COMPRESS=0` so `rtk` stays sole `run_command` rewriter), and OpenCode (`"plugin": ["token-optimizer-opencode"]` in `~/.config/opencode/opencode.json`).
 - **Symbol-Level AST Code Retrieval**: `jgravelle/jcodemunch-mcp` (`1.108.524`, installed in `proot-distro` `ubuntu` `/opt/jcodemunch-venv` and wrapped at `~/.local/bin/jcodemunch-mcp`) wired across Claude Code (`claude mcp add -s user jcodemunch` + `~/.claude/skills/jcodemunch/SKILL.md`), Google Antigravity (`~/.gemini/config/mcp_config.json` + `~/.gemini/skills/jcodemunch`), and OpenCode (`~/.config/opencode/opencode.json` under `mcp.jcodemunch`).
@@ -48,7 +48,7 @@ Canonical routing table for Antigravity, Claude Code, and OpenCode. All project-
 | **Native Android & Compose** | `android-compose-architecture`, `android-compose-best-practices`, `android-compose-ui-guidelines`, `android-compose-ui-patterns`, `android-coroutines-flow`, `android-room-offline-cache`, `jetpack-compose-performance`, `mobile-android-design`, `material-3`, `navigation-3`, `agp-9-upgrade`, `edge-to-edge`, `camerax`, `android-profiler`, `anr-audit-and-fix`, `testing-setup` | Phases 3, 4, 5 |
 | **UI, Locale & A11y** | `interface-design`, `impeccable`, `localization-l10n`, `accessibility-a11y` | Phases 1, 5 |
 | **DB, Security & Testing** | `database-schema-designer`, `sql-database-assistant`, `sql-optimization-patterns`, `turso-db`, `turso-cloud`, `differential-review`, `fp-check`, `sharp-edges`, `dimensional-analysis`, `security-audit`, `security-fuzzing`, `supply-chain-risk-auditor`, `agentic-actions-auditor`, `property-based-testing`, `agent-device`, `ci-cd-and-automation`, `github-actions` | Phases 2, 3, 4 |
-| **Token Economy** | `caveman`, `caveman-commit`, `caveman-review` | All Phases |
+| **Token Economy** | `chisle` (`chisle@chisle` `3.14.2` — active prose + PostToolUse compressor; `caveman` retired) | All Phases |
 
 ---
 
