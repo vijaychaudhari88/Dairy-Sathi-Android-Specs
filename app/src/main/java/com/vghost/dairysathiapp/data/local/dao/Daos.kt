@@ -1,0 +1,180 @@
+package com.vghost.dairysathiapp.data.local.dao
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import com.vghost.dairysathiapp.data.local.entity.AnimalEntity
+import com.vghost.dairysathiapp.data.local.entity.BackupRecordEntity
+import com.vghost.dairysathiapp.data.local.entity.DeletionMetadataEntity
+import com.vghost.dairysathiapp.data.local.entity.FarmActivityEntity
+import com.vghost.dairysathiapp.data.local.entity.FarmerEntity
+import com.vghost.dairysathiapp.data.local.entity.FormDraftEntity
+import com.vghost.dairysathiapp.data.local.entity.ShedEntity
+import com.vghost.dairysathiapp.data.local.entity.UserPreferencesEntity
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface FarmerDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(farmer: FarmerEntity)
+
+    @Query("SELECT * FROM farmers WHERE farmer_id = :farmerId LIMIT 1")
+    suspend fun getById(farmerId: String): FarmerEntity?
+}
+
+@Dao
+interface UserPreferencesDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(prefs: UserPreferencesEntity)
+
+    @Query("SELECT * FROM user_preferences WHERE pref_id = 1")
+    fun observe(): Flow<UserPreferencesEntity?>
+
+    @Query("SELECT * FROM user_preferences WHERE pref_id = 1")
+    suspend fun get(): UserPreferencesEntity?
+}
+
+@Dao
+interface ShedDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(shed: ShedEntity)
+
+    @Query("SELECT * FROM sheds WHERE farmer_id = :farmerId AND is_deleted = 0 ORDER BY sort_order ASC, name ASC")
+    fun observeActiveSheds(farmerId: String): Flow<List<ShedEntity>>
+
+    @Query("SELECT * FROM sheds WHERE shed_id = :shedId LIMIT 1")
+    suspend fun getById(shedId: String): ShedEntity?
+
+    @Query("UPDATE sheds SET is_deleted = 1 WHERE shed_id = :shedId")
+    suspend fun markDeleted(shedId: String)
+}
+
+@Dao
+interface AnimalDao {
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insert(animal: AnimalEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(animal: AnimalEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(animals: List<AnimalEntity>)
+
+    @Query("SELECT * FROM animals WHERE farmer_id = :farmerId AND status != 'TRASHED' ORDER BY updated_at DESC")
+    fun observeByFarmer(farmerId: String): Flow<List<AnimalEntity>>
+
+    @Query("SELECT * FROM animals WHERE animal_id = :animalId LIMIT 1")
+    fun observeById(animalId: String): Flow<AnimalEntity?>
+
+    @Query("SELECT * FROM animals WHERE animal_id = :animalId LIMIT 1")
+    suspend fun getById(animalId: String): AnimalEntity?
+
+    @Query("SELECT * FROM animals WHERE farmer_id = :farmerId AND tag_number = :tagNumber LIMIT 1")
+    suspend fun findByTagNumber(farmerId: String, tagNumber: String): AnimalEntity?
+
+    @Query("SELECT COUNT(*) FROM animals WHERE farmer_id = :farmerId AND name = :name AND status = 'ACTIVE'")
+    suspend fun countActiveByName(farmerId: String, name: String): Int
+
+    @Query("SELECT COUNT(*) FROM animals WHERE shed_id = :shedId AND status = 'ACTIVE'")
+    suspend fun countActiveInShed(shedId: String): Int
+
+    @Query("UPDATE animals SET status = :status, updated_at = :updatedAt WHERE animal_id = :animalId")
+    suspend fun updateStatus(animalId: String, status: String, updatedAt: Long)
+
+    @Query("UPDATE animals SET status = 'ACTIVE', name = :name, updated_at = :updatedAt WHERE animal_id = :animalId")
+    suspend fun restoreActive(animalId: String, name: String, updatedAt: Long)
+
+    @Query(
+        """
+        UPDATE animals
+        SET tag_number = :newTag,
+            previous_tags_json = :previousTagsJson,
+            previous_tags_search = :previousTagsSearch,
+            phonetic_tokens = :phoneticTokens,
+            updated_at = :updatedAt
+        WHERE animal_id = :animalId
+        """
+    )
+    suspend fun replaceTagFields(
+        animalId: String,
+        newTag: String,
+        previousTagsJson: String,
+        previousTagsSearch: String,
+        phoneticTokens: String,
+        updatedAt: Long
+    )
+
+    @Query(
+        """
+        SELECT animals.* FROM animals
+        JOIN animals_fts ON animals.rowid = animals_fts.rowid
+        WHERE animals_fts MATCH :ftsQuery
+          AND animals.farmer_id = :farmerId
+          AND animals.status != 'TRASHED'
+        ORDER BY animals.updated_at DESC
+        LIMIT :limit
+        """
+    )
+    suspend fun searchFts(farmerId: String, ftsQuery: String, limit: Int = 200): List<AnimalEntity>
+
+    @Query("SELECT * FROM animals WHERE farmer_id = :farmerId AND status != 'TRASHED' LIMIT :limit")
+    suspend fun listNonTrashedBounded(farmerId: String, limit: Int = 200): List<AnimalEntity>
+
+    @Query("DELETE FROM animals WHERE animal_id IN (:animalIds)")
+    suspend fun deleteByIds(animalIds: List<String>)
+}
+
+@Dao
+interface DeletionMetadataDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(metadata: DeletionMetadataEntity)
+
+    @Query("SELECT * FROM deletion_metadata WHERE farmer_id = :farmerId AND restored_at IS NULL ORDER BY deleted_at DESC")
+    suspend fun getPendingForFarmer(farmerId: String): List<DeletionMetadataEntity>
+
+    @Query("UPDATE deletion_metadata SET restored_at = :restoredAt WHERE entity_id = :entityId AND restored_at IS NULL")
+    suspend fun markRestored(entityId: String, restoredAt: Long)
+
+    @Query("SELECT * FROM deletion_metadata WHERE entity_type = 'ANIMAL' AND restored_at IS NULL AND purge_after <= :nowEpochMs")
+    suspend fun getExpiredAnimals(nowEpochMs: Long): List<DeletionMetadataEntity>
+
+    @Query("DELETE FROM deletion_metadata WHERE deletion_id IN (:deletionIds)")
+    suspend fun deleteByIds(deletionIds: List<String>)
+}
+
+@Dao
+interface FormDraftDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(draft: FormDraftEntity)
+
+    @Query("SELECT * FROM form_drafts WHERE farmer_id = :farmerId AND form_type = :formType AND target_entity_id = :targetEntityId LIMIT 1")
+    suspend fun getDraft(farmerId: String, formType: String, targetEntityId: String): FormDraftEntity?
+
+    @Query("DELETE FROM form_drafts WHERE farmer_id = :farmerId AND form_type = :formType AND target_entity_id = :targetEntityId")
+    suspend fun deleteDraft(farmerId: String, formType: String, targetEntityId: String)
+
+    @Query("DELETE FROM form_drafts WHERE expires_at <= :nowEpochMs")
+    suspend fun deleteExpired(nowEpochMs: Long)
+}
+
+@Dao
+interface BackupRecordDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(record: BackupRecordEntity)
+
+    @Query("SELECT * FROM backup_records WHERE farmer_id = :farmerId ORDER BY created_at DESC")
+    suspend fun getForFarmer(farmerId: String): List<BackupRecordEntity>
+
+    @Query("DELETE FROM backup_records WHERE expires_at IS NOT NULL AND expires_at <= :nowEpochMs")
+    suspend fun deleteExpired(nowEpochMs: Long)
+}
+
+@Dao
+interface FarmActivityDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(activity: FarmActivityEntity)
+
+    @Query("SELECT * FROM farm_activities WHERE farmer_id = :farmerId ORDER BY occurred_at DESC LIMIT :limit")
+    fun observeRecent(farmerId: String, limit: Int = 50): Flow<List<FarmActivityEntity>>
+}
