@@ -38,15 +38,26 @@ import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.domain.model.FarmerId
 import com.vghost.dairysathiapp.domain.model.FormMode
 import com.vghost.dairysathiapp.domain.rules.DefaultPhoneticSearchMatcher
+import com.vghost.dairysathiapp.ui.animals.AnimalDetailEvent
+import com.vghost.dairysathiapp.ui.animals.AnimalDetailScreenContent
+import com.vghost.dairysathiapp.ui.animals.AnimalDetailViewModel
 import com.vghost.dairysathiapp.ui.animals.AnimalFormScreen
 import com.vghost.dairysathiapp.ui.animals.AnimalFormViewModel
 import com.vghost.dairysathiapp.ui.animals.AnimalListScreenContent
 import com.vghost.dairysathiapp.ui.animals.AnimalListViewModel
+import com.vghost.dairysathiapp.ui.home.HomeScreenContent
+import com.vghost.dairysathiapp.ui.home.HomeViewModel
 import com.vghost.dairysathiapp.ui.search.OfflineSearchAction
 import com.vghost.dairysathiapp.ui.search.OfflineSearchOverlay
 import com.vghost.dairysathiapp.ui.search.OfflineSearchViewModel
+import com.vghost.dairysathiapp.ui.settings.SettingsScreenContent
+import com.vghost.dairysathiapp.ui.settings.SettingsViewModel
+import com.vghost.dairysathiapp.ui.stubs.BreedingHealthStubScreen
+import com.vghost.dairysathiapp.ui.stubs.EvpGuideStubScreen
+import com.vghost.dairysathiapp.ui.stubs.HelpAboutStubScreen
 import com.vghost.dairysathiapp.ui.trash.TrashScreenContent
 import com.vghost.dairysathiapp.ui.trash.TrashViewModel
+import org.json.JSONArray
 import java.io.File
 import com.vghost.dairysathiapp.ui.applock.AppLockAction
 import com.vghost.dairysathiapp.ui.applock.AppLockCurtainScreen
@@ -167,6 +178,7 @@ class MainActivity : FragmentActivity() {
                                 activeFarmer?.farmerId ?: prefs?.activeFarmerId ?: "guest_pending"
                             )
                             var selectedAnimalId by remember { mutableStateOf<AnimalId?>(null) }
+                            var editingAnimalId by remember { mutableStateOf<AnimalId?>(null) }
                             val animalRepo = remember(db) {
                                 RoomAnimalRepository(db, DefaultPhoneticSearchMatcher())
                             }
@@ -180,6 +192,16 @@ class MainActivity : FragmentActivity() {
                             }
                             val searchViewModel = remember(activeFarmerId.value) {
                                 OfflineSearchViewModel(activeFarmerId, animalRepo)
+                            }
+                            val pinnedQuickActions = remember(prefs?.pinnedQuickActionsJson) {
+                                val raw = prefs?.pinnedQuickActionsJson.orEmpty()
+                                val defaults = DefaultQuickActions.map { it.id }
+                                if (raw.isBlank() || raw == "[]") defaults
+                                else runCatching {
+                                    val arr = JSONArray(raw)
+                                    val list = List(arr.length()) { idx -> arr.getString(idx) }
+                                    if (list.size >= 3) list else defaults
+                                }.getOrDefault(defaults)
                             }
                             val topLevelRoutes = remember {
                                 setOf(
@@ -215,40 +237,65 @@ class MainActivity : FragmentActivity() {
                                 ).joinToString(" · ").ifBlank { null },
                                 isOffline = true,
                                 fabSize = activeFabSize,
-                                pinnedQuickActionIds = DefaultQuickActions.map { it.id },
+                                pinnedQuickActionIds = pinnedQuickActions,
                                 onNavigate = { currentRoute = it },
                                 onBack = { currentRoute = BarnRoutes.HOME },
                                 onSearchClick = { searchViewModel.onAction(OfflineSearchAction.Open) },
                                 onNotificationsClick = { currentRoute = BarnRoutes.HOME },
-                                onFabPrimaryClick = { currentRoute = BarnRoutes.ANIMAL_FORM },
+                                onFabPrimaryClick = {
+                                    editingAnimalId = null
+                                    currentRoute = BarnRoutes.ANIMAL_FORM
+                                },
                                 onQuickActionClick = { actionId ->
-                                    currentRoute = if (actionId == "open_trash") {
-                                        BarnRoutes.TRASH
+                                    if (actionId == "open_trash") {
+                                        currentRoute = BarnRoutes.TRASH
                                     } else {
-                                        BarnRoutes.ANIMAL_FORM
+                                        editingAnimalId = null
+                                        currentRoute = BarnRoutes.ANIMAL_FORM
                                     }
                                 }
                             ) { innerPadding ->
                                 Box(modifier = Modifier.fillMaxSize()) {
                                     when (currentRoute) {
+                                        BarnRoutes.HOME -> {
+                                            val homeViewModel = remember(activeFarmerId.value) {
+                                                HomeViewModel(activeFarmerId, animalRepo, db)
+                                            }
+                                            HomeScreenContent(
+                                                state = homeViewModel.state.value,
+                                                onOpenAnimals = { currentRoute = BarnRoutes.ANIMALS },
+                                                onOpenAnimalDetail = { id ->
+                                                    selectedAnimalId = id
+                                                    currentRoute = BarnRoutes.ANIMAL_DETAIL
+                                                },
+                                                modifier = Modifier.padding(innerPadding)
+                                            )
+                                        }
                                         BarnRoutes.ANIMAL_FORM -> {
                                             val initialFormMode = prefs?.let {
                                                 runCatching { FormMode.valueOf(it.formMode) }.getOrDefault(FormMode.QUICK)
                                             } ?: FormMode.QUICK
-                                            val formViewModel = remember(activeFarmerId.value) {
+                                            val formViewModel = remember(activeFarmerId.value, editingAnimalId?.value) {
                                                 AnimalFormViewModel(
                                                     farmerId = activeFarmerId,
                                                     animalRepository = animalRepo,
                                                     draftRepository = RoomDraftRepository(db),
                                                     shedRepository = shedRepo,
                                                     photoCompressor = LocalPhotoCompressor(applicationContext),
+                                                    editingAnimalId = editingAnimalId,
                                                     initialMode = initialFormMode
                                                 )
                                             }
                                             AnimalFormScreen(
                                                 viewModel = formViewModel,
-                                                onBack = { currentRoute = BarnRoutes.ANIMALS },
-                                                onSaved = { currentRoute = BarnRoutes.ANIMALS },
+                                                onBack = {
+                                                    editingAnimalId = null
+                                                    currentRoute = BarnRoutes.ANIMALS
+                                                },
+                                                onSaved = {
+                                                    editingAnimalId = null
+                                                    currentRoute = BarnRoutes.ANIMALS
+                                                },
                                                 modifier = Modifier.padding(innerPadding)
                                             )
                                         }
@@ -266,6 +313,34 @@ class MainActivity : FragmentActivity() {
                                                 modifier = Modifier.padding(innerPadding)
                                             )
                                         }
+                                        BarnRoutes.ANIMAL_DETAIL -> {
+                                            val detailId = selectedAnimalId
+                                            if (detailId != null) {
+                                                val detailViewModel = remember(activeFarmerId.value, detailId.value) {
+                                                    AnimalDetailViewModel(activeFarmerId, detailId, animalRepo, shedRepo, db)
+                                                }
+                                                LaunchedEffect(detailViewModel) {
+                                                    detailViewModel.events.collect { event ->
+                                                        if (event is AnimalDetailEvent.Deleted) {
+                                                            selectedAnimalId = null
+                                                            currentRoute = BarnRoutes.ANIMALS
+                                                        }
+                                                    }
+                                                }
+                                                AnimalDetailScreenContent(
+                                                    state = detailViewModel.state.value,
+                                                    onAction = detailViewModel::onAction,
+                                                    onNavigateToAnimal = { targetId ->
+                                                        selectedAnimalId = targetId
+                                                    },
+                                                    onEditAnimal = { editId ->
+                                                        editingAnimalId = editId
+                                                        currentRoute = BarnRoutes.ANIMAL_FORM
+                                                    },
+                                                    modifier = Modifier.padding(innerPadding)
+                                                )
+                                            }
+                                        }
                                         BarnRoutes.TRASH -> {
                                             val trashViewModel = remember(activeFarmerId.value) {
                                                 TrashViewModel(activeFarmerId, db, animalRepo, backupManager)
@@ -275,6 +350,32 @@ class MainActivity : FragmentActivity() {
                                                 onAction = trashViewModel::onAction,
                                                 modifier = Modifier.padding(innerPadding)
                                             )
+                                        }
+                                        BarnRoutes.SETTINGS, BarnRoutes.BACKUP_RESTORE -> {
+                                            val settingsViewModel = remember(activeFarmerId.value) {
+                                                SettingsViewModel(
+                                                    farmerId = activeFarmerId,
+                                                    onboardingRepo = onboardingRepo,
+                                                    shedRepo = shedRepo,
+                                                    appLockRepo = appLockRepo,
+                                                    backupManager = backupManager,
+                                                    db = db
+                                                )
+                                            }
+                                            SettingsScreenContent(
+                                                state = settingsViewModel.state.value,
+                                                onAction = settingsViewModel::onAction,
+                                                modifier = Modifier.padding(innerPadding)
+                                            )
+                                        }
+                                        BarnRoutes.BREEDING_HEALTH, BarnRoutes.BREEDING_STUB, BarnRoutes.HEALTH_STUB -> {
+                                            BreedingHealthStubScreen(modifier = Modifier.padding(innerPadding))
+                                        }
+                                        BarnRoutes.EVP_GUIDE -> {
+                                            EvpGuideStubScreen(modifier = Modifier.padding(innerPadding))
+                                        }
+                                        BarnRoutes.HELP_ABOUT -> {
+                                            HelpAboutStubScreen(modifier = Modifier.padding(innerPadding))
                                         }
                                         else -> {
                                             Box(
