@@ -60,3 +60,11 @@ Enforced at both `domain/` validation and UI layers:
 - **16 KB Page-Size Alignment**: Release APKs and AABs MUST pass `zipalign -v -c -P 16 4` (`0x4000` ELF page-size alignment) in CI before distribution.
 - **No Autonomous Merge**: `autopilot-full` and autonomous merging are **disabled**. Room schema migrations and branch merges require explicit human approval.
 - **Verification Gate**: No task is complete until `adev ./gradlew testDebugUnitTest` and `adev ./gradlew assembleDebug` pass after the final edit.
+
+---
+
+## 6. Slice 1 Ratcheted Guardrails (Inherited by Slice 2+)
+- **Chrome Touch Target Floor**: `BarnDimens.BottomNavHeight` and all interactive header/nav/action controls MUST remain `>= 60.dp` (verified by `BarnVisualProofTest`).
+- **Room Integrity & Test Executors**: Production `DairySathiDatabase` MUST enforce `JournalMode.WRITE_AHEAD_LOGGING` and `PRAGMA foreign_keys = ON`; Robolectric `inMemoryDatabaseBuilder` tests with ViewModel coroutines MUST wire `.setQueryExecutor(Runnable::run)` and `.setTransactionExecutor(Runnable::run)`.
+- **Non-Cancellable Draft Flush**: Form draft persistence (`form_drafts`) on `ON_STOP` / `onCleared()` MUST run inside `withContext(NonCancellable)`.
+- **Route Scope Disposal**: Non-`AndroidViewModel` route state holders instantiated via `remember` MUST expose `close()` and cancel their `SupervisorJob` inside `DisposableEffect(vm) { onDispose { vm.close() } }`.
