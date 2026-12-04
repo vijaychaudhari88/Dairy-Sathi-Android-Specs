@@ -27,6 +27,8 @@ enum class CycleRegularity { REGULAR, SLIGHTLY_IRREGULAR, IRREGULAR, SHORT_CYCLE
 
 enum class AiWindowZone { GREEN, YELLOW, RED }
 
+enum class PendingAiAction { SPLIT_SERVICE_MERGE, PROMPT_AUTO_FAIL, AUTO_FAIL_CASCADE, NO_CONFLICT }
+
 enum class SemenType { CONVENTIONAL, SEX_SORTED }
 
 enum class BullType { REGISTERED_SEMEN, LOCAL_BULL }
