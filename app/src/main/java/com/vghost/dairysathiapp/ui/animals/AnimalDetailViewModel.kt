@@ -19,6 +19,7 @@ import com.vghost.dairysathiapp.domain.rules.AnimalDomainRules
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -287,5 +288,9 @@ class AnimalDetailViewModel(
                 occurredAt = System.currentTimeMillis()
             )
         )
+    }
+
+    fun close() {
+        scope.cancel()
     }
 }

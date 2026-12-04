@@ -24,6 +24,7 @@ import com.vghost.dairysathiapp.ui.navigation.DefaultQuickActions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.json.JSONArray
@@ -264,5 +265,9 @@ class SettingsViewModel(
             val parsed = List(arr.length()) { idx -> arr.getString(idx) }
             if (parsed.size >= 3) parsed else defaults
         }.getOrDefault(defaults)
+    }
+
+    fun close() {
+        scope.cancel()
     }
 }

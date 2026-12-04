@@ -74,7 +74,7 @@ object BarnDimens {
     val MinTouchTarget = 60.dp
     val HeaderHeight = 60.dp
     val HeaderHorizontalBuffer = 16.dp
-    val BottomNavHeight = 56.dp
+    val BottomNavHeight = 60.dp
     val DrawerWidth = 280.dp
     val FabNormal = 56.dp
     val FabLarge = 64.dp

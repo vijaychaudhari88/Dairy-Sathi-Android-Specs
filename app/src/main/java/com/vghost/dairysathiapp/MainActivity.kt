@@ -8,6 +8,7 @@ import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -261,6 +262,9 @@ class MainActivity : FragmentActivity() {
                                             val homeViewModel = remember(activeFarmerId.value) {
                                                 HomeViewModel(activeFarmerId, animalRepo, db)
                                             }
+                                            DisposableEffect(homeViewModel) {
+                                                onDispose { homeViewModel.close() }
+                                            }
                                             HomeScreenContent(
                                                 state = homeViewModel.state.value,
                                                 onOpenAnimals = { currentRoute = BarnRoutes.ANIMALS },
@@ -319,6 +323,9 @@ class MainActivity : FragmentActivity() {
                                                 val detailViewModel = remember(activeFarmerId.value, detailId.value) {
                                                     AnimalDetailViewModel(activeFarmerId, detailId, animalRepo, shedRepo, db)
                                                 }
+                                                DisposableEffect(detailViewModel) {
+                                                    onDispose { detailViewModel.close() }
+                                                }
                                                 LaunchedEffect(detailViewModel) {
                                                     detailViewModel.events.collect { event ->
                                                         if (event is AnimalDetailEvent.Deleted) {
@@ -361,6 +368,9 @@ class MainActivity : FragmentActivity() {
                                                     backupManager = backupManager,
                                                     db = db
                                                 )
+                                            }
+                                            DisposableEffect(settingsViewModel) {
+                                                onDispose { settingsViewModel.close() }
                                             }
                                             SettingsScreenContent(
                                                 state = settingsViewModel.state.value,
