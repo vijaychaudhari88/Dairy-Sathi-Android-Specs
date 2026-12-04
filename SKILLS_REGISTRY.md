@@ -64,3 +64,27 @@ Canonical routing table for Antigravity, Claude Code, and OpenCode. All project-
 
 ## 6. Deferred Tier 3 Milestone Packs
 Deferred until needed (e.g., Play Store release, multi-module extraction, or ML Kit on-device OCR): `play-policy-insights`, `r8-analyzer`, `litert-lm` (already staged in `.agents/skills/` for future milestones).
+
+---
+
+## 7. Official Android CLI / Studio & Community UI/UX Skill Routing Matrix
+Curated Jetpack Compose hot-set for Phases 1–5 (conserves RAM/context on-device):
+
+| Skill (`@skill-name` / `/slash`) | Dairy Sathi Scope | Active Phases | Mandatory Barn Override |
+| :--- | :--- | :--- | :--- |
+| `@edge-to-edge` | `enableEdgeToEdge()`, `WindowInsets.statusBars`, `WindowInsets.navigationBars`, `imePadding()` (`targetSdk = 36`) | Phases 3, 5 | Extend solid `#FFFFFF` / `#000000` bar surfaces behind system bars; apply `statusBarsPadding()` (`BarnTopHeader`) and `navigationBarsPadding()` (`BarnBottomNavBar`) so `60.dp` controls never overlap system clocks or 3-button/gesture bars |
+| `@navigation-3`, `@adaptive`, `android-cross-module-navigation` | Type-safe backstack, predictive back, `WindowSizeClass` (`360dp+` phone, `280.dp`/`320.dp` drawer) | Phases 2, 3, 5 | Zero horizontal slide animation (`animation: 'none'` / instant state switch) on `60.dp` bottom nav |
+| `@mobile-android-design`, `@material-3`, `material-design-3` | Semantic M3 tokens, `contentDescription` a11y, stateless `ScreenContent` + MVI ViewModel hoisting | Phases 1, 3, 5 | Override MD3 `48.dp` targets with `60.dp` (`72.dp` primary Save/Delete CTAs); override Dynamic Color with `7:1` Sunlight Flat (`2.dp` borders, `0.dp` shadow, explicit `contentColor = #FFFFFF` on `#111827`) & `4:00 AM` Night Vision (`#000000` / `#1A0505` / `#7F1D1D` / `#FCA5A5` / `#F59E0B` amber FAB) |
+| `@interface-design`, `@impeccable`, `@ui-ux-pro-max` | Persistent `.interface-design/system.md` tokens, deterministic overflow/contrast checks, lactation/financial charts | Phases 1, 3, 5 | Wrapping `FlowRow` (`>= 60.dp` chips) instead of single-line `Row`s for Indic chips; `1.45x–1.6x` line-height, `+30%` horizontal buffer, zero `...` ellipsis truncation on animal names/tags |
+| `@compose-animations`, `android-motion-animations` | State-driven transitions, Reduce Motion, barn haptics | Phases 3, 5 | Exact haptics: `10ms` tab tap, `30ms` save, `50ms` FAB 1s long-press, `2×20ms` validation error |
+| `@compose-ui-testing-patterns`, `testing-setup`, `accessibility-a11y`, `localization-l10n` | Previews, Robolectric `ui-test-junit4` (`w360dp` & `w412dp`), TalkBack labels, Loopback ADB screenshots | Phases 3, 5 | Assert visible non-zero CTA text bounds, `FlowRow` width containment, `>= 16.dp` FAB clearance, and `<100ms` `gu-IN` → `hi-IN` → `en-IN` hot-swap |
+
+### Dormant / Excluded Skills (Never Invoke)
+100% greenfield Jetpack Compose app — keep uninstalled/untriggered to conserve context and phone storage:
+- XML-to-Compose: `migrate-xml-views-to-jetpack-compose`, `android-xml-to-compose-migration`
+- Non-phone/tablet form factors: Wear OS (`wear-compose-m3`, `wear-widgets`), TV (`leanback-to-compose-tv-migration`), XR (`display-glasses-with-jetpack-compose-glimmer`, `projected-hardware`), Android Auto (`android-for-cars-parked-apps`)
+
+### Pre-Install Skill Script Security Gate (Phase 0)
+Before installing or updating any community or CLI skill:
+1. Install strictly into `.agents/skills/` via `android skills add <skill-name> --project=.` (or lean `npx skills@latest add ... --skill <name>`), never global `~/.agents/skills/`.
+2. Inspect any bundled scripts inside `.agents/skills/<skill-name>/` before adding or executing them.

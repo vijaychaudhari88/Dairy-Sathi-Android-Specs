@@ -69,6 +69,7 @@ To prevent generator/evaluator collusion, builders and reviewers MUST use distin
 - **Themes**:
   - **Sunlight Flat Theme**: `7:1` minimum contrast, solid `2px` borders, zero shadows/elevation.
   - **4:00 AM Night Vision Dark Theme**: Low-glare dark palette for pre-dawn milking.
+- **UI/UX Skill Invocation & Harness Rule**: Trigger Compose/UI skills via `@skill-name` in Antigravity (`agy`) or `/skill-name` in Claude Code/OpenCode (see [SKILLS_REGISTRY.md](SKILLS_REGISTRY.md) §7). Mandatory Barn overrides ALWAYS supersede generic Material 3 defaults: `60.dp`/`72.dp` targets, `enableEdgeToEdge()` with `statusBarsPadding()`/`navigationBarsPadding()`, explicit `#FFFFFF`-on-`#111827` CTAs, `#111827`/`#374151` bottom tabs, wrapping `FlowRow` for Indic chips, and zero `.px(`/`.shadow(`.
 
 ## Domain & Proof Guardrails
 - **Deterministic Math**: All dairy, yield, ration, financial, and withdrawal calculations must be pure deterministic Kotlin in `domain/` (never LLM arithmetic).

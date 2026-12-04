@@ -22,3 +22,9 @@
 - **Currency**: `₹1,50,000` (Indian lakhs/crores grouping).
 - **Dates**: `DD/MM/YYYY`.
 - **Units**: `L` (liters), `kg` (kilograms).
+
+## 4. Slice 1 On-Device Ergonomic & Edge-to-Edge Invariants (Slice 2+)
+- **Edge-to-Edge (`targetSdk = 36`):** Call `enableEdgeToEdge()` synced to active theme (`SystemBarStyle.light(TRANSPARENT, TRANSPARENT)` for `SUNLIGHT_FLAT`; `SystemBarStyle.dark(TRANSPARENT)` for `NIGHT_VISION`). Extend solid `canvas` (`#FFFFFF` / `#000000`) behind system bars while applying `Modifier.statusBarsPadding()` on `BarnTopHeader` and `Modifier.navigationBarsPadding()` on `BarnBottomNavBar` (`60.dp` interactive height), plus `imePadding()` on forms.
+- **High-Contrast CTAs & Tabs:** Set explicit `contentColor = #FFFFFF` on `#111827` primary `72.dp` CTAs (`#000000` on `#F59E0B` in `NIGHT_VISION`). Bottom nav tabs MUST use explicit `#111827` bold active / `#374151` medium inactive in `SUNLIGHT_FLAT` (`#F59E0B` / `#FCA5A5` in `NIGHT_VISION`) — never faint default M3 gray.
+- **Indic Wrapping & Zero Truncation:** Use wrapping `FlowRow` (`>= 60.dp` chips) instead of single-line `Row`s for multi-option chips (`gu-IN` / `hi-IN` / `en-IN`), `1.45x–1.6x` (`1.5x`) line-height, `+30%` horizontal label buffer, and zero `...` ellipsis truncation on animal names/tags.
+- **Visual Proof Gate (Phase 5):** Robolectric `ui-test-junit4` proofs MUST verify visible non-zero CTA text bounds, `FlowRow` width containment on both `w360dp-h800dp-xhdpi` and `w412dp-h915dp-xxhdpi` (1.0x and 1.5x font scaling), and `>= 16.dp` FAB clearance above `BarnBottomNavBar`.
