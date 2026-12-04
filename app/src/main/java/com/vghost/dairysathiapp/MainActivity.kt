@@ -1,6 +1,7 @@
 package com.vghost.dairysathiapp
 
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.biometric.BiometricManager
@@ -130,6 +131,28 @@ class MainActivity : FragmentActivity() {
             val activeFabSize = prefs?.let {
                 runCatching { FabSize.valueOf(it.fabSize) }.getOrDefault(FabSize.NORMAL)
             } ?: FabSize.NORMAL
+
+            LaunchedEffect(activeTheme) {
+                val isNight = activeTheme == BarnThemeMode.NIGHT_VISION
+                enableEdgeToEdge(
+                    statusBarStyle = if (isNight) {
+                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(
+                            android.graphics.Color.TRANSPARENT,
+                            android.graphics.Color.TRANSPARENT
+                        )
+                    },
+                    navigationBarStyle = if (isNight) {
+                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(
+                            android.graphics.Color.TRANSPARENT,
+                            android.graphics.Color.TRANSPARENT
+                        )
+                    }
+                )
+            }
 
             LaunchedEffect(prefs?.pinHash) {
                 AppLockWindowPolicy.applyRecentsPrivacy(

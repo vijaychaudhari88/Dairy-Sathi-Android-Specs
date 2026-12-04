@@ -8,6 +8,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.WindowInsets
+import androidx.core.graphics.Insets
+import androidx.core.view.WindowInsetsCompat
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -311,5 +315,85 @@ class BarnVisualProofTest {
         composeRule.waitForIdle()
         composeRule.onNodeWithTag(AnimalDetailTestTags.CARD_IDENTITY).assertIsDisplayed()
         composeRule.onNodeWithTag(SettingsTestTags.SECTION_PROFILE).assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-xhdpi")
+    fun compact360dp_edgeToEdgeSystemBarInsetsAndGujaratiNavLabel_doNotOverlapOrClip() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            val statusTopPx = with(density) { 32.dp.roundToPx() }
+            val navBottomPx = with(density) { 48.dp.roundToPx() }
+            val simulatedInsets = WindowInsetsCompat.Builder()
+                .setInsets(
+                    WindowInsetsCompat.Type.statusBars(),
+                    Insets.of(0, statusTopPx, 0, 0)
+                )
+                .setInsets(
+                    WindowInsetsCompat.Type.navigationBars(),
+                    Insets.of(0, 0, 0, navBottomPx)
+                )
+                .build()
+            DeviceConfigurationOverride(
+                DeviceConfigurationOverride.WindowInsets(simulatedInsets)
+            ) {
+                BarnTheme(BarnThemeMode.SUNLIGHT_FLAT) {
+                    BarnLocalizationProvider(BarnLocale.GU) {
+                        BarnScaffold(
+                            currentRoute = BarnRoutes.HOME,
+                            titleKey = BarnStringKeys.NAV_HOME,
+                            isTopLevel = true,
+                            farmerId = "guest_vp",
+                            ownerName = "રમેશભાઈ",
+                            farmSubtitle = "આણંદ",
+                            isOffline = true,
+                            fabSize = FabSize.NORMAL,
+                            pinnedQuickActionIds = DefaultQuickActions.map { it.id },
+                            onNavigate = {},
+                            onBack = {},
+                            onSearchClick = {},
+                            onNotificationsClick = {},
+                            onFabPrimaryClick = {},
+                            onQuickActionClick = {}
+                        ) { innerPadding ->
+                            Box(modifier = Modifier.fillMaxSize().padding(innerPadding))
+                        }
+                    }
+                }
+            }
+        }
+        composeRule.waitForIdle()
+
+        val headerBounds = composeRule.onNodeWithTag(BarnTestTags.TOP_HEADER).getUnclippedBoundsInRoot()
+        val menuBounds = composeRule.onNodeWithTag(BarnTestTags.HEADER_LEFT_BUTTON).getUnclippedBoundsInRoot()
+        val bottomNavBounds = composeRule.onNodeWithTag(BarnTestTags.BOTTOM_NAV).getUnclippedBoundsInRoot()
+        val homeTabBounds = composeRule.onNodeWithTag(BarnTestTags.bottomTab(BarnRoutes.HOME)).getUnclippedBoundsInRoot()
+        val fabBounds = composeRule.onNodeWithTag(BarnTestTags.FAB).getUnclippedBoundsInRoot()
+
+        assertTrue(
+            "Expected TOP_HEADER height >= 92.dp with 32.dp status bar inset, got ${headerBounds.bottom - headerBounds.top}",
+            headerBounds.bottom - headerBounds.top >= BarnDimens.HeaderHeight + 32.dp - 1.dp
+        )
+        assertTrue(
+            "Expected menu button top (${menuBounds.top}) >= 32.dp status bar inset",
+            menuBounds.top >= 31.dp
+        )
+        assertTrue(
+            "Expected BOTTOM_NAV height >= 108.dp with 48.dp nav bar inset, got ${bottomNavBounds.bottom - bottomNavBounds.top}",
+            bottomNavBounds.bottom - bottomNavBounds.top >= BarnDimens.BottomNavHeight + 48.dp - 1.dp
+        )
+        assertTrue(
+            "Expected bottom tab (${homeTabBounds.bottom}) above 48.dp nav bar inset (bottom=${bottomNavBounds.bottom})",
+            bottomNavBounds.bottom - homeTabBounds.bottom >= 47.dp
+        )
+        assertTrue(
+            "Expected >= 16.dp clearance between FAB bottom (${fabBounds.bottom}) and BottomNav top (${bottomNavBounds.top})",
+            bottomNavBounds.top - fabBounds.bottom >= 16.dp
+        )
+        composeRule.onNodeWithText("સંવર્ધન/આરોગ્ય").assertIsDisplayed()
+        assertEquals(Color(0xFF111827), SunlightFlatColors.primaryText)
+        assertEquals(Color(0xFF374151), SunlightFlatColors.secondaryText)
+        assertEquals(Color(0xFFF59E0B), NightVisionColors.fabContainer)
+        assertEquals(Color(0xFFFCA5A5), NightVisionColors.secondaryText)
     }
 }

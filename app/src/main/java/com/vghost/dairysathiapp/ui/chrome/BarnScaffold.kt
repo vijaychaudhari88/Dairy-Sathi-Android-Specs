@@ -15,8 +15,10 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -55,7 +57,9 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.ui.i18n.BarnStringKeys
 import com.vghost.dairysathiapp.ui.i18n.BarnStrings
@@ -117,6 +121,7 @@ fun BarnTopHeader(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .statusBarsPadding()
                     .defaultMinSize(minHeight = BarnDimens.HeaderHeight)
                     .padding(horizontal = BarnDimens.HeaderHorizontalBuffer),
                 verticalAlignment = Alignment.CenterVertically
@@ -196,15 +201,21 @@ fun BarnBottomNavBar(
     val colors = LocalBarnColors.current
     val haptic = LocalHapticFeedback.current
     val locale = LocalBarnLocale.current
+    val activeTabColor = if (colors.isNightVision) colors.fabContainer else colors.primaryText
+    val inactiveTabColor = colors.secondaryText
 
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .testTag(BarnTestTags.BOTTOM_NAV),
-        color = colors.cardSurface,
+        color = colors.canvas,
         shadowElevation = BarnDimens.ZeroElevation
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+        ) {
             HorizontalDivider(
                 thickness = BarnDimens.DividerBorder,
                 color = colors.dividerBorder
@@ -212,16 +223,17 @@ fun BarnBottomNavBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(BarnDimens.BottomNavHeight),
+                    .defaultMinSize(minHeight = BarnDimens.BottomNavHeight),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 destinations.forEach { dest ->
                     val selected = dest.route == currentRoute
+                    val itemColor = if (selected) activeTabColor else inactiveTabColor
                     val label = BarnStrings.resolve(dest.labelResKey, locale).text
                     Column(
                         modifier = Modifier
                             .weight(1f)
-                            .fillMaxHeight()
+                            .defaultMinSize(minHeight = BarnDimens.BottomNavHeight)
                             .testTag(BarnTestTags.bottomTab(dest.route))
                             .clickable {
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -234,15 +246,19 @@ fun BarnBottomNavBar(
                         Icon(
                             imageVector = dest.icon,
                             contentDescription = label,
-                            tint = if (selected) colors.primaryText else colors.secondaryText
+                            tint = itemColor
                         )
                         Text(
                             text = label,
                             style = BarnTypography.label.copy(
+                                fontSize = 11.sp,
+                                lineHeight = 16.sp,
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                             ),
-                            color = if (selected) colors.primaryText else colors.secondaryText,
-                            maxLines = 1,
+                            color = itemColor,
+                            maxLines = 2,
+                            softWrap = true,
+                            overflow = TextOverflow.Ellipsis,
                             textAlign = TextAlign.Center
                         )
                     }
@@ -289,6 +305,7 @@ fun BarnNavigationDrawerContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(colors.canvas)
+                    .statusBarsPadding()
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {

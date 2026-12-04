@@ -121,7 +121,7 @@ object BarnStrings {
         BarnStringKeys.APP_TITLE to "ડેરી સાથી",
         BarnStringKeys.NAV_HOME to "હોમ",
         BarnStringKeys.NAV_ANIMALS to "પશુઓ",
-        BarnStringKeys.NAV_BREEDING_HEALTH to "સંવર્ધન અને આરોગ્ય",
+        BarnStringKeys.NAV_BREEDING_HEALTH to "સંવર્ધન/આરોગ્ય",
         BarnStringKeys.NAV_SETTINGS to "સેટિંગ્સ",
         BarnStringKeys.NAV_TRASH to "આર્કાઇવ / ૩૦-દિવસ કચરાપેટી",
         BarnStringKeys.NAV_BREEDING to "સંવર્ધન (વાંચવા માટે)",
