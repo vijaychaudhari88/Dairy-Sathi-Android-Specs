@@ -146,6 +146,20 @@ object BarnStringKeys {
     const val TRASH_RESTORE = "trash_restore"
     const val TRASH_DELETE_FOREVER = "trash_delete_forever"
     const val TRASH_CONFIRM_DELETE = "trash_confirm_delete"
+    const val HOME_CENSUS_TITLE = "home_census_title"
+    const val HOME_KPI_TOTAL_ACTIVE = "home_kpi_total_active"
+    const val HOME_KPI_COWS = "home_kpi_cows"
+    const val HOME_KPI_BUFFALOES = "home_kpi_buffaloes"
+    const val HOME_KPI_FEMALES = "home_kpi_females"
+    const val HOME_KPI_MALES = "home_kpi_males"
+    const val HOME_KPI_DEHORNING = "home_kpi_dehorning"
+    const val HOME_REPRO_TITLE = "home_repro_title"
+    const val HOME_KPI_MILKING = "home_kpi_milking"
+    const val HOME_ALERTS_TITLE = "home_alerts_title"
+    const val HOME_ALERTS_EMPTY = "home_alerts_empty"
+    const val HOME_ACTIVITIES_TITLE = "home_activities_title"
+    const val HOME_ACTIVITIES_EMPTY = "home_activities_empty"
+    const val HOME_EMPTY_ADD_FIRST = "home_empty_add_first"
 }
 
 object BarnStrings {
@@ -214,7 +228,7 @@ object BarnStrings {
         BarnStringKeys.FORM_HEALTH_SAFETY to "આરોગ્ય અને સુરક્ષા",
         BarnStringKeys.FORM_QUARANTINED to "ક્વોરેન્ટાઇન",
         BarnStringKeys.FORM_NOTES to "નોંધ",
-        BarnStringKeys.FORM_SAVE to "સાચવો",
+        BarnStringKeys.FORM_SAVE to "પશુ સાચવો",
         BarnStringKeys.FORM_RESTORE_FROM_TRASH to "કચરાપેટીમાંથી પાછું લાવો",
         BarnStringKeys.FORM_MOTHER_ID to "માતા (ડેમ)",
         BarnStringKeys.FORM_FATHER_ID to "પિતા (સાયર)",
@@ -259,7 +273,21 @@ object BarnStrings {
         BarnStringKeys.TRASH_EMPTY to "૩૦-દિવસ કચરાપેટી ખાલી છે",
         BarnStringKeys.TRASH_RESTORE to "પાછું લાવો",
         BarnStringKeys.TRASH_DELETE_FOREVER to "હંમેશા માટે કાઢી નાખો",
-        BarnStringKeys.TRASH_CONFIRM_DELETE to "DELETE અથવા ટેગ લખો"
+        BarnStringKeys.TRASH_CONFIRM_DELETE to "DELETE અથવા ટેગ લખો",
+        BarnStringKeys.HOME_CENSUS_TITLE to "પશુ ગણતરી",
+        BarnStringKeys.HOME_KPI_TOTAL_ACTIVE to "કુલ સક્રિય",
+        BarnStringKeys.HOME_KPI_COWS to "ગાયો",
+        BarnStringKeys.HOME_KPI_BUFFALOES to "ભેંસો",
+        BarnStringKeys.HOME_KPI_FEMALES to "માદા",
+        BarnStringKeys.HOME_KPI_MALES to "નર",
+        BarnStringKeys.HOME_KPI_DEHORNING to "<૩૦દિ શિંગડા",
+        BarnStringKeys.HOME_REPRO_TITLE to "પ્રજનન સ્થિતિ (માદા)",
+        BarnStringKeys.HOME_KPI_MILKING to "દૂધ આપતી",
+        BarnStringKeys.HOME_ALERTS_TITLE to "મુખ્ય ચેતવણીઓ",
+        BarnStringKeys.HOME_ALERTS_EMPTY to "કોઈ સક્રિય ચેતવણી નથી",
+        BarnStringKeys.HOME_ACTIVITIES_TITLE to "તાજેતરની પ્રવૃત્તિઓ",
+        BarnStringKeys.HOME_ACTIVITIES_EMPTY to "હજુ કોઈ પ્રવૃત્તિ નથી",
+        BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ પ્રથમ પશુ ઉમેરો"
     )
 
     private val hiStrings = mapOf(
@@ -327,7 +355,7 @@ object BarnStrings {
         BarnStringKeys.FORM_HEALTH_SAFETY to "स्वास्थ्य और सुरक्षा",
         BarnStringKeys.FORM_QUARANTINED to "क्वारंटाइन",
         BarnStringKeys.FORM_NOTES to "टिप्पणी",
-        BarnStringKeys.FORM_SAVE to "सहेजें",
+        BarnStringKeys.FORM_SAVE to "पशु सहेजें",
         BarnStringKeys.FORM_RESTORE_FROM_TRASH to "ट्रैश से पुनर्स्थापित करें",
         BarnStringKeys.FORM_MOTHER_ID to "माता (डैम)",
         BarnStringKeys.FORM_FATHER_ID to "पिता (सायर)",
@@ -372,7 +400,21 @@ object BarnStrings {
         BarnStringKeys.TRASH_EMPTY to "30-दिन ट्रैश खाली है",
         BarnStringKeys.TRASH_RESTORE to "पुनर्स्थापित करें",
         BarnStringKeys.TRASH_DELETE_FOREVER to "हमेशा के लिए हटाएं",
-        BarnStringKeys.TRASH_CONFIRM_DELETE to "DELETE या टैग लिखें"
+        BarnStringKeys.TRASH_CONFIRM_DELETE to "DELETE या टैग लिखें",
+        BarnStringKeys.HOME_CENSUS_TITLE to "पशु गणना",
+        BarnStringKeys.HOME_KPI_TOTAL_ACTIVE to "कुल सक्रिय",
+        BarnStringKeys.HOME_KPI_COWS to "गायें",
+        BarnStringKeys.HOME_KPI_BUFFALOES to "भैंसें",
+        BarnStringKeys.HOME_KPI_FEMALES to "मादा",
+        BarnStringKeys.HOME_KPI_MALES to "नर",
+        BarnStringKeys.HOME_KPI_DEHORNING to "<30दि सींग",
+        BarnStringKeys.HOME_REPRO_TITLE to "प्रजनन स्थिति (मादा)",
+        BarnStringKeys.HOME_KPI_MILKING to "दुधारू",
+        BarnStringKeys.HOME_ALERTS_TITLE to "मुख्य अलर्ट",
+        BarnStringKeys.HOME_ALERTS_EMPTY to "कोई सक्रिय अलर्ट नहीं",
+        BarnStringKeys.HOME_ACTIVITIES_TITLE to "हाल की गतिविधियां",
+        BarnStringKeys.HOME_ACTIVITIES_EMPTY to "अभी कोई गतिविधि नहीं",
+        BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ पहला पशु जोड़ें"
     )
 
     private val enStrings = mapOf(
@@ -441,7 +483,7 @@ object BarnStrings {
         BarnStringKeys.FORM_HEALTH_SAFETY to "Health & Safety Flags",
         BarnStringKeys.FORM_QUARANTINED to "Quarantined",
         BarnStringKeys.FORM_NOTES to "Notes",
-        BarnStringKeys.FORM_SAVE to "Save",
+        BarnStringKeys.FORM_SAVE to "Save Animal",
         BarnStringKeys.FORM_RESTORE_FROM_TRASH to "Restore from Trash",
         BarnStringKeys.FORM_MOTHER_ID to "Mother ID",
         BarnStringKeys.FORM_FATHER_ID to "Father ID",
@@ -486,7 +528,21 @@ object BarnStrings {
         BarnStringKeys.TRASH_EMPTY to "30-day Trash is empty",
         BarnStringKeys.TRASH_RESTORE to "Restore",
         BarnStringKeys.TRASH_DELETE_FOREVER to "Delete Forever",
-        BarnStringKeys.TRASH_CONFIRM_DELETE to "Type DELETE or exact tag"
+        BarnStringKeys.TRASH_CONFIRM_DELETE to "Type DELETE or exact tag",
+        BarnStringKeys.HOME_CENSUS_TITLE to "Herd Demographic Census",
+        BarnStringKeys.HOME_KPI_TOTAL_ACTIVE to "Active",
+        BarnStringKeys.HOME_KPI_COWS to "Cows",
+        BarnStringKeys.HOME_KPI_BUFFALOES to "Buffaloes",
+        BarnStringKeys.HOME_KPI_FEMALES to "Female",
+        BarnStringKeys.HOME_KPI_MALES to "Male",
+        BarnStringKeys.HOME_KPI_DEHORNING to "<30d Dehorning",
+        BarnStringKeys.HOME_REPRO_TITLE to "Reproductive Matrix (Female)",
+        BarnStringKeys.HOME_KPI_MILKING to "Milking",
+        BarnStringKeys.HOME_ALERTS_TITLE to "Priority Alerts",
+        BarnStringKeys.HOME_ALERTS_EMPTY to "No active alerts",
+        BarnStringKeys.HOME_ACTIVITIES_TITLE to "Recent Farm Activities",
+        BarnStringKeys.HOME_ACTIVITIES_EMPTY to "No activities yet",
+        BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ Add First Animal"
     )
 
     fun resolve(key: String, locale: BarnLocale): ResolvedBarnText = when (locale) {

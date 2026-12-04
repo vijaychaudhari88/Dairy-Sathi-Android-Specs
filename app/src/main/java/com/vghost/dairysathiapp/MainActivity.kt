@@ -295,6 +295,10 @@ class MainActivity : FragmentActivity() {
                                                     selectedAnimalId = id
                                                     currentRoute = BarnRoutes.ANIMAL_DETAIL
                                                 },
+                                                onAddAnimal = {
+                                                    editingAnimalId = null
+                                                    currentRoute = BarnRoutes.ANIMAL_FORM
+                                                },
                                                 modifier = Modifier.padding(innerPadding)
                                             )
                                         }

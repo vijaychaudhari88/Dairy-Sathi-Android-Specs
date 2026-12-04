@@ -52,6 +52,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -243,11 +245,24 @@ fun BarnBottomNavBar(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Icon(
-                            imageVector = dest.icon,
-                            contentDescription = label,
-                            tint = itemColor
-                        )
+                        val pillColor = when {
+                            selected && colors.isNightVision -> colors.cardSurface
+                            selected -> Color(0xFFDBEAFE)
+                            else -> Color.Transparent
+                        }
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(pillColor)
+                                .padding(horizontal = 12.dp, vertical = 2.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = dest.icon,
+                                contentDescription = label,
+                                tint = itemColor
+                            )
+                        }
                         Text(
                             text = label,
                             style = BarnTypography.label.copy(

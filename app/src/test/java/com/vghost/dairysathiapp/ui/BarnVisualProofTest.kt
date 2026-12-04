@@ -18,6 +18,7 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
@@ -219,7 +220,7 @@ class BarnVisualProofTest {
         }
         composeRule.waitForIdle()
         composeRule.onNodeWithTag(AnimalFormTestTags.SAVE_BUTTON).assertHeightIsAtLeast(72.dp)
-        val saveTextNode = composeRule.onNodeWithText("સાચવો")
+        val saveTextNode = composeRule.onNodeWithText("પશુ સાચવો")
         saveTextNode.assertIsDisplayed()
         val saveTextBounds = saveTextNode.getUnclippedBoundsInRoot()
         assertTrue(
@@ -301,6 +302,7 @@ class BarnVisualProofTest {
 
         assertEquals(LayoutDirection.Ltr, observedDirection)
         composeRule.onNodeWithTag(HomeTestTags.WIDGET_CENSUS).assertIsDisplayed()
+        composeRule.onNodeWithText("પશુ ગણતરી").assertIsDisplayed()
         composeRule.onNodeWithTag(BarnTestTags.EN_BADGE).assertIsDisplayed()
 
         val bounds = composeRule.onNodeWithTag(HomeTestTags.WIDGET_CENSUS).getUnclippedBoundsInRoot()
@@ -423,5 +425,32 @@ class BarnVisualProofTest {
         assertEquals(Color(0xFF374151), SunlightFlatColors.secondaryText)
         assertEquals(Color(0xFFF59E0B), NightVisionColors.fabContainer)
         assertEquals(Color(0xFFFCA5A5), NightVisionColors.secondaryText)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-xhdpi")
+    fun homeEmptyState_shows72dpLocalizedAddFirstCtaAndKpiTiles() {
+        var addClicked = false
+        composeRule.setContent {
+            BarnTheme(BarnThemeMode.SUNLIGHT_FLAT) {
+                BarnLocalizationProvider(BarnLocale.GU) {
+                    HomeScreenContent(
+                        state = HomeState(isLoading = false),
+                        onOpenAnimals = {},
+                        onOpenAnimalDetail = {},
+                        onAddAnimal = { addClicked = true }
+                    )
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(HomeTestTags.EMPTY_ADD_FIRST_CTA)
+            .assertIsDisplayed()
+            .assertHeightIsAtLeast(72.dp)
+            .performClick()
+        assertTrue("Expected empty-state CTA click to trigger onAddAnimal", addClicked)
+        composeRule.onNodeWithText("+ પ્રથમ પશુ ઉમેરો").assertIsDisplayed()
+        composeRule.onNodeWithText("પશુ ગણતરી").assertIsDisplayed()
+        composeRule.onNodeWithText("પ્રજનન સ્થિતિ (માદા)").assertIsDisplayed()
     }
 }

@@ -16,9 +16,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -29,9 +35,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -141,7 +149,7 @@ fun AnimalFormScreenContent(
                     .weight(1f)
                     .testTag(AnimalFormTestTags.MODE_TOGGLE_QUICK)
             ) {
-                BarnText(textKey = BarnStringKeys.FORM_MODE_QUICK, style = BarnTypography.label)
+                BarnText(textKey = BarnStringKeys.FORM_MODE_QUICK, style = BarnTypography.label, color = LocalContentColor.current)
             }
             BarnOptionButton(
                 selected = state.mode == FormMode.DETAILED,
@@ -150,7 +158,7 @@ fun AnimalFormScreenContent(
                     .weight(1f)
                     .testTag(AnimalFormTestTags.MODE_TOGGLE_DETAILED)
             ) {
-                BarnText(textKey = BarnStringKeys.FORM_MODE_DETAILED, style = BarnTypography.label)
+                BarnText(textKey = BarnStringKeys.FORM_MODE_DETAILED, style = BarnTypography.label, color = LocalContentColor.current)
             }
         }
 
@@ -177,14 +185,14 @@ fun AnimalFormScreenContent(
                             .weight(1f)
                             .testTag(AnimalFormTestTags.RESUME_DRAFT_BUTTON)
                     ) {
-                        BarnText(textKey = BarnStringKeys.FORM_RESUME_DRAFT, style = BarnTypography.label)
+                        BarnText(textKey = BarnStringKeys.FORM_RESUME_DRAFT, style = BarnTypography.label, color = LocalContentColor.current)
                     }
                     BarnOptionButton(
                         selected = false,
                         onClick = { onAction(AnimalFormAction.DiscardDraft) },
                         modifier = Modifier.testTag(AnimalFormTestTags.DISCARD_DRAFT_BUTTON)
                     ) {
-                        BarnText(textKey = BarnStringKeys.FORM_DISCARD_DRAFT, style = BarnTypography.label)
+                        BarnText(textKey = BarnStringKeys.FORM_DISCARD_DRAFT, style = BarnTypography.label, color = LocalContentColor.current)
                     }
                 }
             }
@@ -206,7 +214,6 @@ fun AnimalFormScreenContent(
                 OutlinedTextField(
                     value = state.name,
                     onValueChange = { onAction(AnimalFormAction.SetName(it)) },
-                    label = { BarnText(textKey = BarnStringKeys.FORM_NAME, style = BarnTypography.label) },
                     isError = state.nameError != null,
                     supportingText = state.nameError?.let { err -> { Text(err) } },
                     modifier = Modifier
@@ -258,7 +265,8 @@ fun AnimalFormScreenContent(
                         ) {
                             BarnText(
                                 textKey = BarnStringKeys.FORM_RESTORE_FROM_TRASH,
-                                style = BarnTypography.label
+                                style = BarnTypography.label,
+                                color = LocalContentColor.current
                             )
                         }
                     }
@@ -281,7 +289,7 @@ fun AnimalFormScreenContent(
                         onClick = { onAction(AnimalFormAction.SetSpecies(Species.COW)) },
                         modifier = Modifier.weight(1f)
                     ) {
-                        BarnText(textKey = BarnStringKeys.SPECIES_COW, style = BarnTypography.label)
+                        BarnText(textKey = BarnStringKeys.SPECIES_COW, style = BarnTypography.label, color = LocalContentColor.current)
                     }
                     BarnOptionButton(
                         selected = state.species == Species.BUFFALO,
@@ -289,7 +297,7 @@ fun AnimalFormScreenContent(
                         onClick = { onAction(AnimalFormAction.SetSpecies(Species.BUFFALO)) },
                         modifier = Modifier.weight(1f)
                     ) {
-                        BarnText(textKey = BarnStringKeys.SPECIES_BUFFALO, style = BarnTypography.label)
+                        BarnText(textKey = BarnStringKeys.SPECIES_BUFFALO, style = BarnTypography.label, color = LocalContentColor.current)
                     }
                 }
 
@@ -307,7 +315,7 @@ fun AnimalFormScreenContent(
                         ) {
                             Text(
                                 text = BarnStrings.breedLabel(breedOption, locale),
-                                color = colors.primaryText,
+                                color = LocalContentColor.current,
                                 style = BarnTypography.label
                             )
                         }
@@ -325,14 +333,14 @@ fun AnimalFormScreenContent(
                         onClick = { onAction(AnimalFormAction.SetSex(Sex.FEMALE)) },
                         modifier = Modifier.weight(1f)
                     ) {
-                        BarnText(textKey = BarnStringKeys.SEX_FEMALE, style = BarnTypography.label)
+                        BarnText(textKey = BarnStringKeys.SEX_FEMALE, style = BarnTypography.label, color = LocalContentColor.current)
                     }
                     BarnOptionButton(
                         selected = state.sex == Sex.MALE,
                         onClick = { onAction(AnimalFormAction.SetSex(Sex.MALE)) },
                         modifier = Modifier.weight(1f)
                     ) {
-                        BarnText(textKey = BarnStringKeys.SEX_MALE, style = BarnTypography.label)
+                        BarnText(textKey = BarnStringKeys.SEX_MALE, style = BarnTypography.label, color = LocalContentColor.current)
                     }
                 }
             }
@@ -354,7 +362,8 @@ fun AnimalFormScreenContent(
                         ) {
                             BarnText(
                                 textKey = BarnStrings.ageEstimatorModeKey(modeOption),
-                                style = BarnTypography.label
+                                style = BarnTypography.label,
+                                color = LocalContentColor.current
                             )
                         }
                     }
@@ -373,7 +382,8 @@ fun AnimalFormScreenContent(
                             ) {
                                 BarnText(
                                     textKey = BarnStrings.ageGroupKey(grp),
-                                    style = BarnTypography.label
+                                    style = BarnTypography.label,
+                                    color = LocalContentColor.current
                                 )
                             }
                         }
@@ -421,7 +431,7 @@ fun AnimalFormScreenContent(
                                 selected = state.shedId?.value == shed.shedId,
                                 onClick = { onAction(AnimalFormAction.SetShedId(ShedId(shed.shedId))) }
                             ) {
-                                Text(shed.name, color = colors.primaryText, style = BarnTypography.label)
+                                Text(shed.name, color = LocalContentColor.current, style = BarnTypography.label)
                             }
                         }
                     }
@@ -444,7 +454,8 @@ fun AnimalFormScreenContent(
                             ) {
                                 BarnText(
                                     textKey = BarnStrings.acquisitionTypeKey(acq),
-                                    style = BarnTypography.label
+                                    style = BarnTypography.label,
+                                    color = LocalContentColor.current
                                 )
                             }
                         }
@@ -469,7 +480,8 @@ fun AnimalFormScreenContent(
                                 ) {
                                     BarnText(
                                         textKey = BarnStrings.reproStatusKey(repro),
-                                        style = BarnTypography.label
+                                        style = BarnTypography.label,
+                                        color = LocalContentColor.current
                                     )
                                 }
                             }
@@ -505,7 +517,6 @@ fun AnimalFormScreenContent(
                     OutlinedTextField(
                         value = state.notes,
                         onValueChange = { onAction(AnimalFormAction.SetNotes(it)) },
-                        label = { BarnText(textKey = BarnStringKeys.FORM_NOTES, style = BarnTypography.label) },
                         modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
                     )
                 }
@@ -515,8 +526,9 @@ fun AnimalFormScreenContent(
         Spacer(modifier = Modifier.height(12.dp))
 
         // Bottom thumb-zone primary CTA (>= 72.dp height, 2.dp border, 0.dp shadow)
+        val saveContainerColor = if (colors.isNightVision) colors.fabContainer else Color(0xFF2563EB)
         Surface(
-            color = colors.fabContainer,
+            color = saveContainerColor,
             contentColor = colors.fabContent,
             shape = RoundedCornerShape(8.dp),
             border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
@@ -527,17 +539,26 @@ fun AnimalFormScreenContent(
                 .clickable(enabled = !state.isSaving) { onAction(AnimalFormAction.Submit) }
                 .testTag(AnimalFormTestTags.SAVE_BUTTON)
         ) {
-            Box(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 72.dp)
                     .padding(horizontal = 16.dp),
-                contentAlignment = Alignment.Center
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    tint = colors.fabContent
+                )
+                Spacer(modifier = Modifier.width(8.dp))
                 BarnText(
                     textKey = BarnStringKeys.FORM_SAVE,
                     color = colors.fabContent,
                     style = BarnTypography.title.copy(
+                        fontSize = 18.sp,
+                        lineHeight = 27.sp,
                         fontWeight = FontWeight.Bold
                     )
                 )
@@ -579,8 +600,15 @@ private fun BarnOptionButton(
     content: @Composable () -> Unit
 ) {
     val colors = LocalBarnColors.current
+    val containerColor = when {
+        selected && colors.isNightVision -> colors.fabContainer
+        selected -> colors.primaryText
+        else -> colors.cardSurface
+    }
+    val contentColor = if (selected) colors.fabContent else colors.primaryText
     Surface(
-        color = if (selected) colors.cardSurface else colors.canvas,
+        color = containerColor,
+        contentColor = contentColor,
         shape = RoundedCornerShape(8.dp),
         border = BorderStroke(
             width = BarnDimens.StructuralBorder,
@@ -591,10 +619,20 @@ private fun BarnOptionButton(
             .defaultMinSize(minWidth = BarnDimens.MinTouchTarget, minHeight = BarnDimens.MinTouchTarget)
             .clickable(enabled = enabled, onClick = onClick)
     ) {
-        Box(
+        Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            contentAlignment = Alignment.Center
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
         ) {
+            if (selected) {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    tint = contentColor,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+            }
             content()
         }
     }

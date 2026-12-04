@@ -379,7 +379,7 @@ class AnimalFormAndPhotoTest {
         composeRule.onNodeWithTag(AnimalFormTestTags.SAVE_BUTTON)
             .assertIsDisplayed()
             .assertHeightIsAtLeast(72.dp)
-        composeRule.onNodeWithText("Save").assertIsDisplayed()
+        composeRule.onNodeWithText("Save Animal").assertIsDisplayed()
 
         // Switching to Detailed shows all 9 sections
         composeRule.onNodeWithTag(AnimalFormTestTags.MODE_TOGGLE_DETAILED).performClick()
