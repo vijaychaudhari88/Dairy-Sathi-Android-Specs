@@ -98,3 +98,42 @@ These locks must be enforced at both the `domain/` rule layer (infallible valida
 - **Localization Cascade & Typography**: `gu-IN` (default) → `hi-IN` → `en-IN` (shown with inline `"EN"` badge) fallback cascade; `Inter` + `Noto Sans Gujarati` + `Noto Sans Devanagari` + tabular `Roboto Mono`; LTR locked; `1.45–1.6x` line-height; `+30%` horizontal width buffer; `< 100ms` theme/locale hot-swap; language toggle isolated from Top Header Bar; currency stored as `Long` paise (`₹1,50,000`).
 - **Barn Chrome & Themes**: `60dp` Top Header (`60dp × 60dp` hit boxes, `16dp` buffers, max `2` right slots), `60dp` zero-animation Bottom Nav (`4` MVP tabs → `5` V2 tabs, `10ms` haptic, `16dp` FAB clearance), `280dp` Hamburger Drawer (`schema_v3.2.0` footer), Context-aware FAB (`56dp` Normal / `64dp` Large, `1s` long-press `50ms` haptic for Quick Actions with `>= 3` pinned actions, hidden on forms/settings). **7:1 Sunlight Flat** (`#FFFFFF` canvas, `#F8FAFC` cards, `1.dp` dividers / `2.dp` structural `#111827`/`#CBD5E1` borders, `0.dp` shadow, no light-gray text `#111827`/`#374151`) vs. **4:00 AM Night Vision Dark** (`#000000` canvas, `#1A0505` cards, `1.dp–2.dp` `#7F1D1D` borders, `#FCA5A5` high-contrast red text `>= 7:1`, `#F59E0B` amber FAB, zero blue/white light, red-tint media filter).
 - **Alert Priority Ranking**: Read-time deterministic sort `(severityRank ASC [Red=0, Orange=1, Yellow=2], dueOrExpiryEpochDay ASC, animalName ASC, animalId ASC)`.
+
+---
+
+## 7. Slice 2: Daily Life Clock, Breeding, Pregnancy Diagnosis & Calving Glossary
+
+### 7.1 Canonical Domain & State Terms
+- **Daily Life Clock**: Deterministic age-category and time-dependent evaluator driven by `dob_epoch_day` against `EffectiveUtcClock` (`max(lastKnownServerNormalizedAt, anchorUtcMs + elapsedRealtimeDelta)`) dynamically on read (`ageDays = todayEpochDay - dobEpochDay`) and persisted daily at `02:00 AM` via `WorkManager` (and on app launch if `>24h` stale). Transitions `Calf` (`0–209d` / `0–6m`) → `Weaner` (`210–394d` / `7–12m`) → `Heifer` (`395+d` / `13+m` female) / `Young Bull` (`395–729d` / `13–24m` male) → `Bull` (`730+d` / `25+m` male); Heat/AI/Calving are hard-blocked `< 450d` (`15m`), and Milk production is hard-blocked `< 730d` (`24m`). A `48m` nulliparous `Heifer` fires a `"Low Fertility"` advisory without changing `age_group`; first calving refines `ESTIMATED` DOB to `REFINED`.
+- **Heifer-to-Adult Gate**: A `Heifer` (`395+d` nulliparous female) upgrades to `Adult` (`Cow` or `Buffalo`) **strictly** upon saving a `CalvingRecord` (live birth or premature live birth `>=250d` Cow / `>=270d` Buffalo, or full-term stillbirth `>=260d` Cow / `>=290d` Buffalo without `skip_lactation_increment`). Never triggered by age alone, positive PD alone, abortion (`<250d` Cow / `<270d` Buffalo), or `Stillbirth + Prolapse` (`skip_lactation_increment = true`).
+- **Adult Female Multi-Stage (`production_status`)**: Normalized active stage set (`Milking`, `Dry`, `Pregnant`, `Open`, `Barren`, `Recently Calved` 7-day temporary overlay) partitioned by `dimension` (`LACTATION` | `REPRODUCTION` | `POST_PARTUM`) with SQLite-enforced mutual exclusions (`Milking ⊕ Dry` and `Pregnant ⊕ Open ⊕ Barren`). Governed by `milking_override` (`Auto` | `Yes` | `No`).
+- **Barren & Repeat Breeder**: Watchlist/alert triggers at `365d` post-calving with no heat/AI (Alert 8/12 Orange), `730d` post-calving with no confirmed pregnancy (Alert 9/12 Red), or `consecutive_ai_failures >= 3` (Alert 10 Repeat Breeder). Formal `Barren` stage is applied via `[Mark as Barren]` with a mandatory reason (`Age`, `Repeat Breeder`, `Vet Diagnosis`, `Unknown`), suppresses Heat Expected and Breeding Pending alerts, and reverses via Category C prompts or automatically on Positive PD / Calving.
+- **Weighted Moving Average (WMA) Heat Predictor**: Computes expected cycle length across the last `3–5` intervals (excluding `<10d` split-heat and `>45d` missed-cycle outliers) using weights `Strong/Very Strong = 1.5x`, `Moderate/Proxy/Auto = 1.0x`, `Weak = 0.7x`, `Silent = 0.5x`, falling back to `21d` (Cow) or `22d` (Buffalo) when `<2` intervals exist.
+- **Night-Aware Optimal AI Window**: Target service window `12–18h` post-heat onset (`6–18h` / `12–18h` traffic-light Green `#22C55E`; `0–12h` or `18–24h` Yellow; `>24h` Red). Any calculated `Window_Start` falling between `19:00` and `06:00` (`07:00`) automatically shifts to `06:00–07:00 AM` the next morning (configurable `ai_service_start_hour = 7`, `ai_service_end_hour = 19`).
+- **48-Hour Backward Proxy Heat Linking**: When saving an `ai_records` row with no `heat_records` entry in the preceding `48h`, prompts `[Auto-Create Proxy Heat]` (`AI_Timestamp - 12h` clamped backward to `19:00` on `D-1` if outside `07:00–19:00`, linking any existing non-deleted `heat_records` on that day; otherwise inserting `is_auto_generated = true`, `entry_method = 'auto_from_ai'`, `generated_from_ai_id = ai_id`, blue `🤖 Auto` badge), `[Skip / Save AI Only]` (`heat_record_missing = true`, `⚠️ No heat record`), or `[Manual Heat Entry]`.
+- **36-Hour Split-Service Merge vs. Auto-Fail Cascade**: A second AI `<36h` after a pending AI merges as a split/double insemination in the same cycle without incrementing failures. Any subsequent Heat or AI at `>=36h` (or Heat return `>=18d` Cow / `>=20d` Buffalo) auto-fails the pending AI (`pd_test_result = 'Negative'`), increments `consecutive_ai_failures += 1`, keeps `Open`, and clears the PD Test Due alert.
+- **Pregnancy Diagnosis (PD) Windows & ECD**: `<21d` post-AI hard block; `21–59d` early soft warning (`<=200`-char `override_reason`); `60–90d` optimal green window (`75d` default PD Test Due alert, escalating Yellow `75–79d` → Orange `80–84d` → Red `85+d`); `>100–120d` late warning. Positive PD locks `conception_date = ai_date`, computes `expected_calving_date` (`ai_date + 280d` Cow / `+310d` Buffalo), and schedules Calving Expected (`-5 to -7d`) and 3-Phase Dry-Off (`Dry_Target_Date = ECD - 75d` Cow / `-90d` Buffalo).
+- **Calving (`વિયાણ`) & Gestation Bounds**: Cow standard `280d` (`260–300d` strict calving window; `250–320d` allowed linked-AI calving range; `<250d` routed to Abortion/Pregnancy Loss) vs. Buffalo standard `310d` (`290–330d` strict calving window; `270–350d` allowed linked-AI calving range; `<270d` routed to Abortion/Pregnancy Loss), `>=240d` minimum inter-calving interval, `1–5` delivery ease scale, Retained Placenta (`12h` check & `18h` non-dismissible Red Alert 17), Twin dual-calf creation (`calf_details` + two `animals` rows with `Calf1.Tag != Calf2.Tag`), and atomic newborn calf creation (`[MotherName]-C[Lactation#]`).
+- **Validation Categories A–F**: `A` (Hard Block — zero override), `B` (Soft Warning + mandatory `<=200`-char `override_reason`; future event dates hard-blocked), `C` (Two-Step Auto-Correct prompt), `D` (Smart Prerequisite prompt; relaxed during 7-day purchased grace period until Day-8 `is_grandfathered = true` ratchet), `E` (Exact duplicate hard block vs. fuzzy duplicate soft warning), `F` (Retroactive edit impact dialog, safe vs. unsafe cascades, `24h` undo, and locked `is_auto_generated` financial ledger links).
+
+### 7.2 Vernacular Barn Glossary (`gu-IN` / `hi-IN` / `en-IN`)
+| Concept | Gujarati (`gu-IN`) | Hindi (`hi-IN`) | English (`en-IN`) |
+|---|---|---|---|
+| Heat / Estrus | વેતરમાં / વેતર (ઘરમી / ગરમ; ઋતુકાળ) | गर्मी | Heat / Estrus |
+| AI / Insemination | બીજદાન (કૃત્રિમ બીજદાન) | कृत्रिम गर्भाधान | AI / Insemination |
+| Pregnancy Diagnosis (PD) | ચેકઅપ / ગર્ભ તપાસ (ગર્ભાવસ્થા નિદાન) | गर्भ जांच / पीडी | Pregnancy Check (PD) |
+| Pregnant | ગાભણ / ગર્ભવતી | गर्भवती | Pregnant |
+| Calving | વાછરડું પેદા થવું / વિયાણ | ब्यांत (प्रसव) | Calving |
+| Dry | વસૂકી / વસૂકેલ / સૂકી | सूखी | Dry |
+| Open | ખાલી / ખુલ્લી | खुला | Open |
+| Barren | બાંઝ / ખસી | बांझ | Barren |
+| Recently Calved | તાજેતરમાં વિયાયેલ | हाल ही में ब्याई | Recently Calved |
+| Calf | વાછરડું / પાડું (માદા: વાછરડી / પાડી) | बछड़ा | Calf |
+| Weaner | ઉછરતું / ઉછરતી | विनर | Weaner |
+| Heifer | વાછરડી / પાડી / યુવાન | बछिया / हीफर | Heifer |
+| Young Bull / Bull | બળદ / આખલો / ખૂંટ / પાડો (ભેંસ) | साँड़ | Young Bull / Bull |
+| Colostrum | ખીર / પેલી | खीस | Colostrum |
+| Retained Placenta | જેર અટકવી / ન પડવી | जेर रुकना | Retained Placenta |
+| Prolapse | ગર્ભાશય બહાર આવવું | प्रोलेप्स | Prolapse |
+| Stillbirth | મરેલું બચ્ચું જન્મવું | मृत बच्चा जन्म | Stillbirth |
+| Abortion | ગર્ભપાત | गर्भपात | Abortion |
