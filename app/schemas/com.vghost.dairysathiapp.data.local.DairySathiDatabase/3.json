@@ -1,0 +1,925 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "e4ccee72a24286a12dbf9693c1619570",
+    "entities": [
+      {
+        "tableName": "farmers",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`farmer_id` TEXT NOT NULL, `owner_name` TEXT NOT NULL, `farm_name` TEXT, `village` TEXT, `coop_name` TEXT, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, PRIMARY KEY(`farmer_id`))",
+        "fields": [
+          {
+            "fieldPath": "farmerId",
+            "columnName": "farmer_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ownerName",
+            "columnName": "owner_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "farmName",
+            "columnName": "farm_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "village",
+            "columnName": "village",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "coopName",
+            "columnName": "coop_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "farmer_id"
+          ]
+        }
+      },
+      {
+        "tableName": "user_preferences",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`pref_id` INTEGER NOT NULL, `active_farmer_id` TEXT NOT NULL, `locale_code` TEXT NOT NULL, `theme_mode` TEXT NOT NULL, `form_mode` TEXT NOT NULL, `fab_size` TEXT NOT NULL, `pinned_quick_actions_json` TEXT NOT NULL, `alert_lead_days_json` TEXT NOT NULL, `pin_hash` TEXT, `pin_salt` TEXT, `biometric_enabled` INTEGER NOT NULL, `auto_lock_minutes` INTEGER NOT NULL, `last_backgrounded_epoch_ms` INTEGER, `is_locked` INTEGER NOT NULL, `failed_pin_attempts` INTEGER NOT NULL, `lockout_until_epoch_ms` INTEGER, `backup_retention_count` INTEGER NOT NULL, `drive_backup_enabled` INTEGER NOT NULL, `onboarding_completed` INTEGER NOT NULL, PRIMARY KEY(`pref_id`))",
+        "fields": [
+          {
+            "fieldPath": "prefId",
+            "columnName": "pref_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activeFarmerId",
+            "columnName": "active_farmer_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localeCode",
+            "columnName": "locale_code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "themeMode",
+            "columnName": "theme_mode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "formMode",
+            "columnName": "form_mode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fabSize",
+            "columnName": "fab_size",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pinnedQuickActionsJson",
+            "columnName": "pinned_quick_actions_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "alertLeadDaysJson",
+            "columnName": "alert_lead_days_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pinHash",
+            "columnName": "pin_hash",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "pinSalt",
+            "columnName": "pin_salt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "biometricEnabled",
+            "columnName": "biometric_enabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "autoLockMinutes",
+            "columnName": "auto_lock_minutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastBackgroundedEpochMs",
+            "columnName": "last_backgrounded_epoch_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "isLocked",
+            "columnName": "is_locked",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "failedPinAttempts",
+            "columnName": "failed_pin_attempts",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lockoutUntilEpochMs",
+            "columnName": "lockout_until_epoch_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "backupRetentionCount",
+            "columnName": "backup_retention_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "driveBackupEnabled",
+            "columnName": "drive_backup_enabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "onboardingCompleted",
+            "columnName": "onboarding_completed",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "pref_id"
+          ]
+        }
+      },
+      {
+        "tableName": "sheds",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`shed_id` TEXT NOT NULL, `farmer_id` TEXT NOT NULL, `name` TEXT NOT NULL, `description` TEXT, `sort_order` INTEGER NOT NULL, `is_deleted` INTEGER NOT NULL, PRIMARY KEY(`shed_id`), FOREIGN KEY(`farmer_id`) REFERENCES `farmers`(`farmer_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "shedId",
+            "columnName": "shed_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "farmerId",
+            "columnName": "farmer_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sortOrder",
+            "columnName": "sort_order",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isDeleted",
+            "columnName": "is_deleted",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "shed_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_sheds_farmer_id",
+            "unique": false,
+            "columnNames": [
+              "farmer_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sheds_farmer_id` ON `${TABLE_NAME}` (`farmer_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "farmers",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "farmer_id"
+            ],
+            "referencedColumns": [
+              "farmer_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "animals",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`animal_id` TEXT NOT NULL, `farmer_id` TEXT NOT NULL, `tag_number` TEXT, `previous_tags_json` TEXT NOT NULL, `previous_tags_search` TEXT NOT NULL, `phonetic_tokens` TEXT NOT NULL, `name` TEXT NOT NULL, `species` TEXT NOT NULL, `breed` TEXT NOT NULL, `sex` TEXT NOT NULL, `age_estimator_mode` TEXT NOT NULL, `dob_epoch_day` INTEGER, `age_group` TEXT, `lactation_number` INTEGER, `mother_id` TEXT, `father_id` TEXT, `shed_id` TEXT, `repro_status` TEXT, `is_quarantined` INTEGER NOT NULL, `withdrawal_end_epoch_day` INTEGER, `acquisition_type` TEXT NOT NULL, `purchase_date_epoch_day` INTEGER, `is_grandfathered` INTEGER NOT NULL, `photo_path` TEXT, `status` TEXT NOT NULL, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, PRIMARY KEY(`animal_id`), FOREIGN KEY(`farmer_id`) REFERENCES `farmers`(`farmer_id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`mother_id`) REFERENCES `animals`(`animal_id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`father_id`) REFERENCES `animals`(`animal_id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`shed_id`) REFERENCES `sheds`(`shed_id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "animalId",
+            "columnName": "animal_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "farmerId",
+            "columnName": "farmer_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tagNumber",
+            "columnName": "tag_number",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "previousTagsJson",
+            "columnName": "previous_tags_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "previousTagsSearch",
+            "columnName": "previous_tags_search",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "phoneticTokens",
+            "columnName": "phonetic_tokens",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "species",
+            "columnName": "species",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "breed",
+            "columnName": "breed",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sex",
+            "columnName": "sex",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ageEstimatorMode",
+            "columnName": "age_estimator_mode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dobEpochDay",
+            "columnName": "dob_epoch_day",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ageGroup",
+            "columnName": "age_group",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lactationNumber",
+            "columnName": "lactation_number",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "motherId",
+            "columnName": "mother_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fatherId",
+            "columnName": "father_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "shedId",
+            "columnName": "shed_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "reproStatus",
+            "columnName": "repro_status",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isQuarantined",
+            "columnName": "is_quarantined",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "withdrawalEndEpochDay",
+            "columnName": "withdrawal_end_epoch_day",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "acquisitionType",
+            "columnName": "acquisition_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "purchaseDateEpochDay",
+            "columnName": "purchase_date_epoch_day",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "isGrandfathered",
+            "columnName": "is_grandfathered",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoPath",
+            "columnName": "photo_path",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "animal_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_animals_farmer_id_status_species",
+            "unique": false,
+            "columnNames": [
+              "farmer_id",
+              "status",
+              "species"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_animals_farmer_id_status_species` ON `${TABLE_NAME}` (`farmer_id`, `status`, `species`)"
+          },
+          {
+            "name": "index_animals_shed_id",
+            "unique": false,
+            "columnNames": [
+              "shed_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_animals_shed_id` ON `${TABLE_NAME}` (`shed_id`)"
+          },
+          {
+            "name": "index_animals_mother_id",
+            "unique": false,
+            "columnNames": [
+              "mother_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_animals_mother_id` ON `${TABLE_NAME}` (`mother_id`)"
+          },
+          {
+            "name": "index_animals_father_id",
+            "unique": false,
+            "columnNames": [
+              "father_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_animals_father_id` ON `${TABLE_NAME}` (`father_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "farmers",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "farmer_id"
+            ],
+            "referencedColumns": [
+              "farmer_id"
+            ]
+          },
+          {
+            "table": "animals",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "mother_id"
+            ],
+            "referencedColumns": [
+              "animal_id"
+            ]
+          },
+          {
+            "table": "animals",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "father_id"
+            ],
+            "referencedColumns": [
+              "animal_id"
+            ]
+          },
+          {
+            "table": "sheds",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "shed_id"
+            ],
+            "referencedColumns": [
+              "shed_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "animals_fts",
+        "createSql": "CREATE VIRTUAL TABLE IF NOT EXISTS `${TABLE_NAME}` USING FTS4(`animal_id` TEXT NOT NULL, `farmer_id` TEXT NOT NULL, `name` TEXT NOT NULL, `tag_number` TEXT, `previous_tags_search` TEXT NOT NULL, `breed` TEXT NOT NULL, `phonetic_tokens` TEXT NOT NULL, content=`animals`)",
+        "fields": [
+          {
+            "fieldPath": "animalId",
+            "columnName": "animal_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "farmerId",
+            "columnName": "farmer_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tagNumber",
+            "columnName": "tag_number",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "previousTagsSearch",
+            "columnName": "previous_tags_search",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "breed",
+            "columnName": "breed",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "phoneticTokens",
+            "columnName": "phonetic_tokens",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": []
+        },
+        "ftsVersion": "FTS4",
+        "ftsOptions": {
+          "tokenizer": "simple",
+          "tokenizerArgs": [],
+          "contentTable": "animals",
+          "languageIdColumnName": "",
+          "matchInfo": "FTS4",
+          "notIndexedColumns": [],
+          "prefixSizes": [],
+          "preferredOrder": "ASC"
+        },
+        "contentSyncTriggers": [
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_animals_fts_BEFORE_UPDATE BEFORE UPDATE ON `animals` BEGIN DELETE FROM `animals_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_animals_fts_BEFORE_DELETE BEFORE DELETE ON `animals` BEGIN DELETE FROM `animals_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_animals_fts_AFTER_UPDATE AFTER UPDATE ON `animals` BEGIN INSERT INTO `animals_fts`(`docid`, `animal_id`, `farmer_id`, `name`, `tag_number`, `previous_tags_search`, `breed`, `phonetic_tokens`) VALUES (NEW.`rowid`, NEW.`animal_id`, NEW.`farmer_id`, NEW.`name`, NEW.`tag_number`, NEW.`previous_tags_search`, NEW.`breed`, NEW.`phonetic_tokens`); END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_animals_fts_AFTER_INSERT AFTER INSERT ON `animals` BEGIN INSERT INTO `animals_fts`(`docid`, `animal_id`, `farmer_id`, `name`, `tag_number`, `previous_tags_search`, `breed`, `phonetic_tokens`) VALUES (NEW.`rowid`, NEW.`animal_id`, NEW.`farmer_id`, NEW.`name`, NEW.`tag_number`, NEW.`previous_tags_search`, NEW.`breed`, NEW.`phonetic_tokens`); END"
+        ]
+      },
+      {
+        "tableName": "deletion_metadata",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`deletion_id` TEXT NOT NULL, `farmer_id` TEXT NOT NULL, `entity_type` TEXT NOT NULL, `entity_id` TEXT NOT NULL, `parent_entity_id` TEXT, `deleted_at` INTEGER NOT NULL, `purge_after` INTEGER NOT NULL, `cascade_payload_json` TEXT NOT NULL, `restored_at` INTEGER, PRIMARY KEY(`deletion_id`), FOREIGN KEY(`farmer_id`) REFERENCES `farmers`(`farmer_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "deletionId",
+            "columnName": "deletion_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "farmerId",
+            "columnName": "farmer_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityType",
+            "columnName": "entity_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityId",
+            "columnName": "entity_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parentEntityId",
+            "columnName": "parent_entity_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deletedAt",
+            "columnName": "deleted_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "purgeAfter",
+            "columnName": "purge_after",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cascadePayloadJson",
+            "columnName": "cascade_payload_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "restoredAt",
+            "columnName": "restored_at",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "deletion_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_deletion_metadata_farmer_id_purge_after",
+            "unique": false,
+            "columnNames": [
+              "farmer_id",
+              "purge_after"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_deletion_metadata_farmer_id_purge_after` ON `${TABLE_NAME}` (`farmer_id`, `purge_after`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "farmers",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "farmer_id"
+            ],
+            "referencedColumns": [
+              "farmer_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "form_drafts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`draft_id` TEXT NOT NULL, `farmer_id` TEXT NOT NULL, `form_type` TEXT NOT NULL, `target_entity_id` TEXT NOT NULL, `payload_json` TEXT NOT NULL, `updated_at` INTEGER NOT NULL, `expires_at` INTEGER NOT NULL, PRIMARY KEY(`draft_id`), FOREIGN KEY(`farmer_id`) REFERENCES `farmers`(`farmer_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "draftId",
+            "columnName": "draft_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "farmerId",
+            "columnName": "farmer_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "formType",
+            "columnName": "form_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetEntityId",
+            "columnName": "target_entity_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payloadJson",
+            "columnName": "payload_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "expiresAt",
+            "columnName": "expires_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "draft_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_form_drafts_farmer_id_form_type_target_entity_id",
+            "unique": true,
+            "columnNames": [
+              "farmer_id",
+              "form_type",
+              "target_entity_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_form_drafts_farmer_id_form_type_target_entity_id` ON `${TABLE_NAME}` (`farmer_id`, `form_type`, `target_entity_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "farmers",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "farmer_id"
+            ],
+            "referencedColumns": [
+              "farmer_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "backup_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`backup_id` TEXT NOT NULL, `farmer_id` TEXT NOT NULL, `backup_type` TEXT NOT NULL, `file_path` TEXT NOT NULL, `schema_version` TEXT NOT NULL, `checksum_sha256` TEXT NOT NULL, `created_at` INTEGER NOT NULL, `expires_at` INTEGER, PRIMARY KEY(`backup_id`), FOREIGN KEY(`farmer_id`) REFERENCES `farmers`(`farmer_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "backupId",
+            "columnName": "backup_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "farmerId",
+            "columnName": "farmer_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "backupType",
+            "columnName": "backup_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "filePath",
+            "columnName": "file_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schema_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "checksumSha256",
+            "columnName": "checksum_sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "expiresAt",
+            "columnName": "expires_at",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "backup_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_backup_records_farmer_id_backup_type_created_at",
+            "unique": false,
+            "columnNames": [
+              "farmer_id",
+              "backup_type",
+              "created_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_backup_records_farmer_id_backup_type_created_at` ON `${TABLE_NAME}` (`farmer_id`, `backup_type`, `created_at`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "farmers",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "farmer_id"
+            ],
+            "referencedColumns": [
+              "farmer_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "farm_activities",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`activity_id` TEXT NOT NULL, `farmer_id` TEXT NOT NULL, `animal_id` TEXT, `activity_type` TEXT NOT NULL, `summary_key` TEXT NOT NULL, `summary_args_json` TEXT, `occurred_at` INTEGER NOT NULL, PRIMARY KEY(`activity_id`), FOREIGN KEY(`farmer_id`) REFERENCES `farmers`(`farmer_id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`animal_id`) REFERENCES `animals`(`animal_id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "activityId",
+            "columnName": "activity_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "farmerId",
+            "columnName": "farmer_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "animalId",
+            "columnName": "animal_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "activityType",
+            "columnName": "activity_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "summaryKey",
+            "columnName": "summary_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "summaryArgsJson",
+            "columnName": "summary_args_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "occurredAt",
+            "columnName": "occurred_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "activity_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_farm_activities_farmer_id_occurred_at",
+            "unique": false,
+            "columnNames": [
+              "farmer_id",
+              "occurred_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_farm_activities_farmer_id_occurred_at` ON `${TABLE_NAME}` (`farmer_id`, `occurred_at`)"
+          },
+          {
+            "name": "index_farm_activities_animal_id",
+            "unique": false,
+            "columnNames": [
+              "animal_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_farm_activities_animal_id` ON `${TABLE_NAME}` (`animal_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "farmers",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "farmer_id"
+            ],
+            "referencedColumns": [
+              "farmer_id"
+            ]
+          },
+          {
+            "table": "animals",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "animal_id"
+            ],
+            "referencedColumns": [
+              "animal_id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e4ccee72a24286a12dbf9693c1619570')"
+    ]
+  }
+}

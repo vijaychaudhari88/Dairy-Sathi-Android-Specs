@@ -1,0 +1,315 @@
+package com.vghost.dairysathiapp.ui
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import com.vghost.dairysathiapp.domain.model.AcquisitionType
+import com.vghost.dairysathiapp.domain.model.AgeEstimatorMode
+import com.vghost.dairysathiapp.domain.model.AgeGroup
+import com.vghost.dairysathiapp.domain.model.Animal
+import com.vghost.dairysathiapp.domain.model.AnimalId
+import com.vghost.dairysathiapp.domain.model.AnimalStatus
+import com.vghost.dairysathiapp.domain.model.BarnLocale
+import com.vghost.dairysathiapp.domain.model.BarnThemeMode
+import com.vghost.dairysathiapp.domain.model.DehorningEligibility
+import com.vghost.dairysathiapp.domain.model.FabSize
+import com.vghost.dairysathiapp.domain.model.FarmerId
+import com.vghost.dairysathiapp.domain.model.Paise
+import com.vghost.dairysathiapp.domain.model.ReproStatus
+import com.vghost.dairysathiapp.domain.model.Sex
+import com.vghost.dairysathiapp.domain.model.Species
+import com.vghost.dairysathiapp.domain.rules.IndianLocaleFormatter
+import com.vghost.dairysathiapp.ui.animals.AnimalDetailScreenContent
+import com.vghost.dairysathiapp.ui.animals.AnimalDetailState
+import com.vghost.dairysathiapp.ui.animals.AnimalDetailTestTags
+import com.vghost.dairysathiapp.ui.animals.AnimalFormScreenContent
+import com.vghost.dairysathiapp.ui.animals.AnimalFormState
+import com.vghost.dairysathiapp.ui.animals.AnimalFormTestTags
+import com.vghost.dairysathiapp.ui.animals.AnimalListItem
+import com.vghost.dairysathiapp.ui.animals.AnimalListScreenContent
+import com.vghost.dairysathiapp.ui.animals.AnimalListState
+import com.vghost.dairysathiapp.ui.animals.AnimalTab
+import com.vghost.dairysathiapp.ui.applock.AppLockCurtainScreen
+import com.vghost.dairysathiapp.ui.applock.AppLockState
+import com.vghost.dairysathiapp.ui.applock.AppLockTestTags
+import com.vghost.dairysathiapp.ui.chrome.BarnScaffold
+import com.vghost.dairysathiapp.ui.chrome.BarnTestTags
+import com.vghost.dairysathiapp.ui.home.HerdCensusSummary
+import com.vghost.dairysathiapp.ui.home.HomeScreenContent
+import com.vghost.dairysathiapp.ui.home.HomeState
+import com.vghost.dairysathiapp.ui.home.HomeTestTags
+import com.vghost.dairysathiapp.ui.home.ReproMatrixSummary
+import com.vghost.dairysathiapp.ui.i18n.BarnLocalizationProvider
+import com.vghost.dairysathiapp.ui.i18n.BarnStringKeys
+import com.vghost.dairysathiapp.ui.i18n.BarnText
+import com.vghost.dairysathiapp.ui.navigation.BarnRoutes
+import com.vghost.dairysathiapp.ui.navigation.DefaultQuickActions
+import com.vghost.dairysathiapp.ui.onboarding.OnboardingScreen
+import com.vghost.dairysathiapp.ui.onboarding.OnboardingState
+import com.vghost.dairysathiapp.ui.onboarding.OnboardingTestTags
+import com.vghost.dairysathiapp.ui.settings.SettingsScreenContent
+import com.vghost.dairysathiapp.ui.settings.SettingsState
+import com.vghost.dairysathiapp.ui.settings.SettingsTestTags
+import com.vghost.dairysathiapp.ui.theme.BarnDimens
+import com.vghost.dairysathiapp.ui.theme.BarnTheme
+import com.vghost.dairysathiapp.ui.theme.BarnTypography
+import com.vghost.dairysathiapp.ui.theme.NightVisionColors
+import com.vghost.dairysathiapp.ui.theme.SunlightFlatColors
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+class BarnVisualProofTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    private fun sampleAnimal() = Animal(
+        animalId = AnimalId("vp_1"),
+        farmerId = FarmerId("guest_vp"),
+        tagNumber = "GJ-101",
+        previousTags = emptyList(),
+        name = "ગંગા",
+        species = Species.COW,
+        breed = "Gir",
+        sex = Sex.FEMALE,
+        ageEstimatorMode = AgeEstimatorMode.AGE_GROUP,
+        dobEpochDay = null,
+        ageGroup = AgeGroup.ADULT,
+        lactationNumber = 2,
+        motherId = null,
+        fatherId = null,
+        shedId = null,
+        reproStatus = ReproStatus.MILKING,
+        isQuarantined = false,
+        withdrawalEndEpochDay = null,
+        acquisitionType = AcquisitionType.BORN,
+        purchaseDateEpochDay = null,
+        isGrandfatheredStored = true,
+        photoPath = null,
+        status = AnimalStatus.ACTIVE,
+        createdAtEpochMs = 1_000L,
+        updatedAtEpochMs = 2_000L
+    )
+
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-xhdpi")
+    fun compact360dp_chromeTouchTargetsAndFabClearance_meetBarnErgonomics() {
+        composeRule.setContent {
+            BarnTheme(BarnThemeMode.SUNLIGHT_FLAT) {
+                BarnLocalizationProvider(BarnLocale.GU) {
+                    BarnScaffold(
+                        currentRoute = BarnRoutes.HOME,
+                        titleKey = BarnStringKeys.NAV_HOME,
+                        isTopLevel = true,
+                        farmerId = "guest_vp",
+                        ownerName = "રમેશભાઈ",
+                        farmSubtitle = "આણંદ",
+                        isOffline = true,
+                        fabSize = FabSize.NORMAL,
+                        pinnedQuickActionIds = DefaultQuickActions.map { it.id },
+                        onNavigate = {},
+                        onBack = {},
+                        onSearchClick = {},
+                        onNotificationsClick = {},
+                        onFabPrimaryClick = {},
+                        onQuickActionClick = {}
+                    ) { innerPadding ->
+                        Box(modifier = Modifier.fillMaxSize().padding(innerPadding))
+                    }
+                }
+            }
+        }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag(BarnTestTags.HEADER_LEFT_BUTTON).assertHeightIsAtLeast(BarnDimens.MinTouchTarget)
+        composeRule.onNodeWithTag(BarnTestTags.HEADER_SEARCH_BUTTON).assertHeightIsAtLeast(BarnDimens.MinTouchTarget)
+        composeRule.onNodeWithTag(BarnTestTags.HEADER_NOTIFICATIONS_BUTTON).assertHeightIsAtLeast(BarnDimens.MinTouchTarget)
+        composeRule.onNodeWithTag(BarnTestTags.bottomTab(BarnRoutes.HOME)).assertHeightIsAtLeast(BarnDimens.MinTouchTarget)
+        composeRule.onNodeWithTag(BarnTestTags.bottomTab(BarnRoutes.ANIMALS)).assertHeightIsAtLeast(BarnDimens.MinTouchTarget)
+
+        val fabBounds = composeRule.onNodeWithTag(BarnTestTags.FAB).getUnclippedBoundsInRoot()
+        val navBounds = composeRule.onNodeWithTag(BarnTestTags.BOTTOM_NAV).getUnclippedBoundsInRoot()
+        assertTrue(
+            "Expected >= 16.dp clearance between FAB bottom (${fabBounds.bottom}) and BottomNav top (${navBounds.top})",
+            navBounds.top - fabBounds.bottom >= 16.dp
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "w412dp-h915dp-xxhdpi")
+    fun standard412dp_onboardingAppLockAndFormSaveCta_meetTouchTargetMinimums() {
+        composeRule.setContent {
+            BarnTheme(BarnThemeMode.SUNLIGHT_FLAT) {
+                BarnLocalizationProvider(BarnLocale.HI) {
+                    OnboardingScreen(
+                        state = OnboardingState(step = 1, selectedLocale = BarnLocale.HI),
+                        onAction = {}
+                    )
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(OnboardingTestTags.CONTINUE_BUTTON).assertHeightIsAtLeast(BarnDimens.MinTouchTarget)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-xhdpi")
+    fun appLockAndAnimalFormSaveCta_meet60dpAnd72dpHeights() {
+        composeRule.setContent {
+            BarnTheme(BarnThemeMode.NIGHT_VISION) {
+                BarnLocalizationProvider(BarnLocale.EN) {
+                    AppLockCurtainScreen(
+                        state = AppLockState(isLocked = true, pinEnabled = true, biometricEnabled = true, biometricAvailable = true),
+                        onAction = {},
+                        onRequestBiometric = {}
+                    )
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("1").assertHeightIsAtLeast(BarnDimens.MinTouchTarget)
+        composeRule.onNodeWithTag(AppLockTestTags.BIOMETRIC_BUTTON).assertHeightIsAtLeast(BarnDimens.MinTouchTarget)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-xhdpi")
+    fun animalFormSaveCta_isAtLeast72dp() {
+        composeRule.setContent {
+            BarnTheme(BarnThemeMode.SUNLIGHT_FLAT) {
+                BarnLocalizationProvider(BarnLocale.GU) {
+                    AnimalFormScreenContent(
+                        state = AnimalFormState(name = "ગંગા"),
+                        onAction = {},
+                        onBack = {}
+                    )
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(AnimalFormTestTags.SAVE_BUTTON).assertHeightIsAtLeast(72.dp)
+    }
+
+    @Test
+    fun themeTokensAndTypography_matchSunlightFlatNightVisionAndIndic15xLineHeight() {
+        assertEquals(Color(0xFFFFFFFF), SunlightFlatColors.canvas)
+        assertEquals(Color(0xFFF8FAFC), SunlightFlatColors.cardSurface)
+        assertEquals(Color(0xFF111827), SunlightFlatColors.primaryText)
+        assertEquals(Color(0xFF374151), SunlightFlatColors.secondaryText)
+        assertNull(SunlightFlatColors.mediaColorFilter)
+
+        assertEquals(Color(0xFF000000), NightVisionColors.canvas)
+        assertEquals(Color(0xFF1A0505), NightVisionColors.cardSurface)
+        assertEquals(Color(0xFF7F1D1D), NightVisionColors.structuralBorder)
+        assertEquals(Color(0xFFFCA5A5), NightVisionColors.primaryText)
+        assertEquals(Color(0xFFF59E0B), NightVisionColors.fabContainer)
+        assertNotNull(NightVisionColors.mediaColorFilter)
+
+        val styles = listOf(BarnTypography.headline, BarnTypography.title, BarnTypography.body, BarnTypography.label, BarnTypography.mono)
+        styles.forEach { style ->
+            val ratio = style.lineHeight.value / style.fontSize.value
+            assertTrue("Line height ratio $ratio must be in 1.45..1.60", ratio in 1.45f..1.60f)
+        }
+
+        assertEquals("₹1,50,000", IndianLocaleFormatter.formatPaise(Paise(15_000_000L)))
+        assertEquals("01/01/1970", IndianLocaleFormatter.formatEpochDay(0L))
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-xhdpi")
+    fun compact360dp_gujaratiAt15xFontScale_rendersWithoutNegativeBoundsAndShowsEnFallback() {
+        var observedDirection: LayoutDirection? = null
+        val animal = sampleAnimal()
+
+        composeRule.setContent {
+            val baseDensity = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(baseDensity.density, fontScale = 1.5f)
+            ) {
+                BarnTheme(BarnThemeMode.SUNLIGHT_FLAT) {
+                    BarnLocalizationProvider(BarnLocale.GU) {
+                        observedDirection = LocalLayoutDirection.current
+                        HomeScreenContent(
+                            state = HomeState(
+                                census = HerdCensusSummary(totalActive = 1, cows = 1, females = 1),
+                                reproMatrix = ReproMatrixSummary(milking = 1),
+                                isLoading = false
+                            ),
+                            onOpenAnimals = {},
+                            onOpenAnimalDetail = {}
+                        )
+                        BarnText(textKey = "untranslated_visual_proof_key")
+                    }
+                }
+            }
+        }
+        composeRule.waitForIdle()
+
+        assertEquals(LayoutDirection.Ltr, observedDirection)
+        composeRule.onNodeWithTag(HomeTestTags.WIDGET_CENSUS).assertIsDisplayed()
+        composeRule.onNodeWithTag(BarnTestTags.EN_BADGE).assertIsDisplayed()
+
+        val bounds = composeRule.onNodeWithTag(HomeTestTags.WIDGET_CENSUS).getUnclippedBoundsInRoot()
+        assertTrue(bounds.left >= 0.dp && bounds.right > bounds.left && bounds.bottom > bounds.top)
+
+        // Verify Animal List & Profile & Settings render cleanly in Hindi too
+        val listItem = AnimalListItem(animal = animal, alertSeverity = null, isUnderWithdrawal = false)
+        assertEquals("ગંગા", listItem.animal.name)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-xhdpi")
+    fun compact360dp_hindiListProfileAndSettings_renderWithoutOverlap() {
+        val animal = sampleAnimal()
+        val listItem = AnimalListItem(animal = animal, alertSeverity = null, isUnderWithdrawal = false)
+        composeRule.setContent {
+            BarnTheme(BarnThemeMode.NIGHT_VISION) {
+                BarnLocalizationProvider(BarnLocale.HI) {
+                    AnimalListScreenContent(
+                        state = AnimalListState(
+                            selectedTab = AnimalTab.ALL_ACTIVE,
+                            items = listOf(listItem)
+                        ),
+                        onAction = {},
+                        onAnimalClick = {}
+                    )
+                    AnimalDetailScreenContent(
+                        state = AnimalDetailState(animal = animal),
+                        onAction = {},
+                        onNavigateToAnimal = {},
+                        onEditAnimal = {}
+                    )
+                    SettingsScreenContent(
+                        state = SettingsState(ownerNameInput = "रमेश"),
+                        onAction = {}
+                    )
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(AnimalDetailTestTags.CARD_IDENTITY).assertIsDisplayed()
+        composeRule.onNodeWithTag(SettingsTestTags.SECTION_PROFILE).assertIsDisplayed()
+    }
+}

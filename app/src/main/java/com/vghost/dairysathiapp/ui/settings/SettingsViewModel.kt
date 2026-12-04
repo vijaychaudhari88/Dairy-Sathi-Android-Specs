@@ -1,0 +1,273 @@
+package com.vghost.dairysathiapp.ui.settings
+
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
+import com.vghost.dairysathiapp.data.backup.BackupExportFormat
+import com.vghost.dairysathiapp.data.backup.LocalBackupManager
+import com.vghost.dairysathiapp.data.backup.RestoreBackupResult
+import com.vghost.dairysathiapp.data.local.DairySathiDatabase
+import com.vghost.dairysathiapp.data.local.entity.BackupRecordEntity
+import com.vghost.dairysathiapp.data.local.entity.FarmerEntity
+import com.vghost.dairysathiapp.data.local.entity.ShedEntity
+import com.vghost.dairysathiapp.data.local.entity.UserPreferencesEntity
+import com.vghost.dairysathiapp.data.repository.RoomAppLockRepository
+import com.vghost.dairysathiapp.data.repository.RoomOnboardingRepository
+import com.vghost.dairysathiapp.data.repository.RoomShedRepository
+import com.vghost.dairysathiapp.domain.model.BarnLocale
+import com.vghost.dairysathiapp.domain.model.BarnThemeMode
+import com.vghost.dairysathiapp.domain.model.FabSize
+import com.vghost.dairysathiapp.domain.model.FarmerId
+import com.vghost.dairysathiapp.domain.model.FormMode
+import com.vghost.dairysathiapp.domain.model.ShedId
+import com.vghost.dairysathiapp.domain.rules.AnimalDomainRules
+import com.vghost.dairysathiapp.ui.navigation.DefaultQuickActions
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import org.json.JSONArray
+import java.io.File
+import java.util.UUID
+
+data class SettingsState(
+    val farmer: FarmerEntity? = null,
+    val ownerNameInput: String = "",
+    val farmNameInput: String = "",
+    val villageInput: String = "",
+    val coopNameInput: String = "",
+    val profileError: String? = null,
+    val prefs: UserPreferencesEntity? = null,
+    val sheds: List<ShedEntity> = emptyList(),
+    val newShedName: String = "",
+    val shedError: String? = null,
+    val backupRecords: List<BackupRecordEntity> = emptyList(),
+    val pinnedQuickActions: List<String> = DefaultQuickActions.map { it.id },
+    val pinInput: String = "",
+    val pinError: String? = null,
+    val statusMessage: String? = null
+)
+
+sealed interface SettingsAction {
+    data class UpdateOwnerName(val value: String) : SettingsAction
+    data class UpdateFarmName(val value: String) : SettingsAction
+    data class UpdateVillage(val value: String) : SettingsAction
+    data class UpdateCoopName(val value: String) : SettingsAction
+    data object SaveFarmerProfile : SettingsAction
+    data class UpdateNewShedName(val value: String) : SettingsAction
+    data object AddShed : SettingsAction
+    data class DeleteShed(val shedId: ShedId) : SettingsAction
+    data class SetTheme(val mode: BarnThemeMode) : SettingsAction
+    data class SetLocale(val locale: BarnLocale) : SettingsAction
+    data class SetFabSize(val size: FabSize) : SettingsAction
+    data class SetFormMode(val mode: FormMode) : SettingsAction
+    data class TogglePinnedQuickAction(val actionId: String) : SettingsAction
+    data class UpdatePinInput(val value: String) : SettingsAction
+    data object SavePin : SettingsAction
+    data class ToggleBiometric(val enabled: Boolean) : SettingsAction
+    data class SetRetentionCount(val count: Int) : SettingsAction
+    data class ToggleDriveBackup(val enabled: Boolean) : SettingsAction
+    data object ExportBackupNow : SettingsAction
+    data object RestoreLatestBackup : SettingsAction
+}
+
+class SettingsViewModel(
+    private val farmerId: FarmerId,
+    private val onboardingRepo: RoomOnboardingRepository,
+    private val shedRepo: RoomShedRepository,
+    private val appLockRepo: RoomAppLockRepository,
+    private val backupManager: LocalBackupManager,
+    private val db: DairySathiDatabase
+) {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val _state = mutableStateOf(SettingsState())
+    val state: State<SettingsState> = _state
+
+    init {
+        scope.launch {
+            val farmer = onboardingRepo.getFarmer(farmerId.value)
+            if (farmer != null) {
+                _state.value = _state.value.copy(
+                    farmer = farmer,
+                    ownerNameInput = farmer.ownerName,
+                    farmNameInput = farmer.farmName.orEmpty(),
+                    villageInput = farmer.village.orEmpty(),
+                    coopNameInput = farmer.coopName.orEmpty()
+                )
+            }
+            refreshBackups()
+        }
+        scope.launch {
+            onboardingRepo.observePreferences().collectLatest { prefs ->
+                if (prefs != null) {
+                    val pinned = decodePinnedActions(prefs.pinnedQuickActionsJson)
+                    _state.value = _state.value.copy(prefs = prefs, pinnedQuickActions = pinned)
+                }
+            }
+        }
+        scope.launch {
+            shedRepo.observeSheds(farmerId).collectLatest { sheds ->
+                _state.value = _state.value.copy(sheds = sheds)
+            }
+        }
+    }
+
+    fun onAction(action: SettingsAction) {
+        when (action) {
+            is SettingsAction.UpdateOwnerName -> _state.value = _state.value.copy(ownerNameInput = action.value, profileError = null)
+            is SettingsAction.UpdateFarmName -> _state.value = _state.value.copy(farmNameInput = action.value)
+            is SettingsAction.UpdateVillage -> _state.value = _state.value.copy(villageInput = action.value)
+            is SettingsAction.UpdateCoopName -> _state.value = _state.value.copy(coopNameInput = action.value)
+            SettingsAction.SaveFarmerProfile -> saveProfile()
+            is SettingsAction.UpdateNewShedName -> _state.value = _state.value.copy(newShedName = action.value, shedError = null)
+            SettingsAction.AddShed -> addShed()
+            is SettingsAction.DeleteShed -> deleteShed(action.shedId)
+            is SettingsAction.SetTheme -> updatePrefs { it.copy(themeMode = action.mode.name) }
+            is SettingsAction.SetLocale -> updatePrefs { it.copy(localeCode = action.locale.tag) }
+            is SettingsAction.SetFabSize -> updatePrefs { it.copy(fabSize = action.size.name) }
+            is SettingsAction.SetFormMode -> updatePrefs { it.copy(formMode = action.mode.name) }
+            is SettingsAction.TogglePinnedQuickAction -> togglePinned(action.actionId)
+            is SettingsAction.UpdatePinInput -> _state.value = _state.value.copy(pinInput = action.value.take(4), pinError = null)
+            SettingsAction.SavePin -> savePin()
+            is SettingsAction.ToggleBiometric -> toggleBiometric(action.enabled)
+            is SettingsAction.SetRetentionCount -> updatePrefs { it.copy(backupRetentionCount = action.count.coerceIn(1, 10)) }
+            is SettingsAction.ToggleDriveBackup -> updatePrefs { it.copy(driveBackupEnabled = action.enabled) }
+            SettingsAction.ExportBackupNow -> exportBackup()
+            SettingsAction.RestoreLatestBackup -> restoreLatest()
+        }
+    }
+
+    private fun saveProfile() {
+        val owner = _state.value.ownerNameInput.trim()
+        if (!AnimalDomainRules.validateOwnerName(owner)) {
+            _state.value = _state.value.copy(profileError = "Owner name must be at least 2 characters")
+            return
+        }
+        val current = _state.value.farmer ?: return
+        val updated = current.copy(
+            ownerName = owner,
+            farmName = _state.value.farmNameInput.trim().ifBlank { null },
+            village = _state.value.villageInput.trim().ifBlank { null },
+            coopName = _state.value.coopNameInput.trim().ifBlank { null },
+            updatedAt = System.currentTimeMillis()
+        )
+        scope.launch {
+            db.farmerDao().upsert(updated)
+            _state.value = _state.value.copy(farmer = updated, profileError = null, statusMessage = "Profile saved")
+        }
+    }
+
+    private fun addShed() {
+        val name = _state.value.newShedName.trim()
+        if (name.isEmpty()) {
+            _state.value = _state.value.copy(shedError = "Enter shed name")
+            return
+        }
+        val nextOrder = (_state.value.sheds.maxOfOrNull { it.sortOrder } ?: -1) + 1
+        val shed = ShedEntity(
+            shedId = UUID.randomUUID().toString(),
+            farmerId = farmerId.value,
+            name = name,
+            description = null,
+            sortOrder = nextOrder
+        )
+        scope.launch {
+            shedRepo.upsertShed(shed)
+            _state.value = _state.value.copy(newShedName = "", shedError = null)
+        }
+    }
+
+    private fun deleteShed(shedId: ShedId) {
+        scope.launch {
+            shedRepo.softDeleteShed(shedId, System.currentTimeMillis())
+                .onSuccess { _state.value = _state.value.copy(shedError = null, statusMessage = "Shed deleted") }
+                .onFailure { err -> _state.value = _state.value.copy(shedError = err.message ?: "Cannot delete shed") }
+        }
+    }
+
+    private fun togglePinned(actionId: String) {
+        val current = _state.value.pinnedQuickActions.toMutableList()
+        if (current.contains(actionId)) {
+            if (current.size <= 3) {
+                _state.value = _state.value.copy(statusMessage = "At least 3 quick actions must stay pinned")
+                return
+            }
+            current.remove(actionId)
+        } else {
+            current.add(actionId)
+        }
+        _state.value = _state.value.copy(pinnedQuickActions = current)
+        val encoded = JSONArray(current).toString()
+        updatePrefs { it.copy(pinnedQuickActionsJson = encoded) }
+    }
+
+    private fun savePin() {
+        scope.launch {
+            appLockRepo.configurePin(_state.value.pinInput)
+                .onSuccess { _state.value = _state.value.copy(pinInput = "", pinError = null, statusMessage = "PIN saved") }
+                .onFailure { err -> _state.value = _state.value.copy(pinError = err.message) }
+        }
+    }
+
+    private fun toggleBiometric(enabled: Boolean) {
+        scope.launch {
+            appLockRepo.setBiometricEnabled(enabled)
+                .onFailure { err -> _state.value = _state.value.copy(pinError = err.message) }
+        }
+    }
+
+    private fun exportBackup() {
+        scope.launch {
+            backupManager.exportBackup(farmerId.value, LocalBackupManager.TYPE_MANUAL, BackupExportFormat.ZIP)
+                .onSuccess {
+                    refreshBackups()
+                    _state.value = _state.value.copy(statusMessage = "Backup exported")
+                }
+                .onFailure { err ->
+                    _state.value = _state.value.copy(statusMessage = err.message ?: "Backup failed")
+                }
+        }
+    }
+
+    private fun restoreLatest() {
+        val latest = _state.value.backupRecords.firstOrNull() ?: return
+        scope.launch {
+            val res = backupManager.restoreFromBackup(farmerId.value, File(latest.filePath), latest.checksumSha256)
+            val msg = when (res) {
+                RestoreBackupResult.Success -> "Backup restored"
+                is RestoreBackupResult.SchemaTooNew -> res.message
+                RestoreBackupResult.ChecksumMismatch -> "Checksum mismatch"
+                is RestoreBackupResult.RolledBack -> "Restore rolled back: ${res.cause.message}"
+                is RestoreBackupResult.InvalidFormat -> res.message
+            }
+            _state.value = _state.value.copy(statusMessage = msg)
+        }
+    }
+
+    private suspend fun refreshBackups() {
+        val records = db.backupRecordDao().getForFarmer(farmerId.value)
+        _state.value = _state.value.copy(backupRecords = records)
+    }
+
+    private fun updatePrefs(transform: (UserPreferencesEntity) -> UserPreferencesEntity) {
+        scope.launch {
+            val current = db.preferencesDao().get() ?: return@launch
+            db.preferencesDao().upsert(transform(current))
+        }
+    }
+
+    private fun decodePinnedActions(json: String): List<String> {
+        val defaults = DefaultQuickActions.map { it.id }
+        if (json.isBlank() || json == "[]") return defaults
+        return runCatching {
+            val arr = JSONArray(json)
+            val parsed = List(arr.length()) { idx -> arr.getString(idx) }
+            if (parsed.size >= 3) parsed else defaults
+        }.getOrDefault(defaults)
+    }
+
+    fun close() {
+        scope.cancel()
+    }
+}
