@@ -34,7 +34,8 @@ Canonical routing table for Antigravity, Claude Code, and OpenCode. All project-
 | `dairy-vet-and-evp-safety` | Drug milk withdrawal locks (`Sold = 0`), quarantine locks, NDDB EVP formulary | Phases 1, 3, 4 |
 | `dairy-milk-and-coop-math` | Sold-first reverse allocation (`Home = Total - Sold - Calf - Waste`), fat/SNF payouts | Phases 1, 3, 4 |
 | `dairy-indian-farm-accounting` | Integer paise precision, `₹1,50,000` lakhs/crores grouping, `DD/MM/YYYY`, `L`/`kg` | Phases 1, 3, 4 |
-| `verify-dairy-sathi` | `/verify-dairy-sathi`: `adev ./gradlew testDebugUnitTest && adev ./gradlew assembleDebug` + Barn UI & anti-drift gate | Phase 6 |
+| `verify-dairy-sathi` | `/verify-dairy-sathi`: `adev ./gradlew testDebugUnitTest --no-daemon && adev ./gradlew assembleDebug --no-daemon` + Barn UI & anti-drift gate (executes `/verification-before-completion` 5-step gate) | Phases 3, 4, 5, 6 |
+| `verification-before-completion` | `/verification-before-completion`: Universal Iron Law + 5-Step Gate (`Identify → Run → Read → Verify → Claim`) before any completion claim, commit, or merge | Phases 3, 4, 5, 6 |
 | `formal-dairy-sathi` | `/formal-dairy-sathi`: Property & state-machine invariant tests for biological/withdrawal/quarantine/ledger rules | Phases 3, 4 |
 
 ---

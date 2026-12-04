@@ -74,7 +74,21 @@ To prevent generator/evaluator collusion, builders and reviewers MUST use distin
 ## Domain & Proof Guardrails
 - **Deterministic Math**: All dairy, yield, ration, financial, and withdrawal calculations must be pure deterministic Kotlin in `domain/` (never LLM arithmetic).
 - **Hard Safety Locks**: Enforce strict blocks for male animals (where female-only actions apply), active drug milk withdrawal periods, and quarantined animals.
-- **Verification Gate**: Never claim any task complete without passing `adev ./gradlew testDebugUnitTest` and `adev ./gradlew assembleDebug`.
+- **Verification Gate (`verification-before-completion` Iron Law):**
+  - **Iron Law:** *No completion claims without fresh verification evidence.* Never claim `"Done"`, `"Fixed"`, or `"Should pass now"` from memory, prior runs, or partial checks.
+  - **5-Step Gate Function** (mandatory precondition before any ticket commit, bug-fix claim, or Phase 6 merge):
+    1. **Identify:** Name the exact command and acceptance criteria that prove the claim.
+    2. **Run:** Execute one `adev ./gradlew ... --no-daemon` command at a time (single-process Gradle rule).
+    3. **Read:** Inspect the full current-turn stdout/stderr and exit code (`0`), never assuming success.
+    4. **Verify:** Confirm zero skipped/relaxed assertions and line-by-line requirement parity.
+    5. **Claim:** State only verified facts with command output and exit code `0`.
+  - **Valid vs. Rejected Evidence:**
+    | Claim Type | Required Valid Evidence (Current Turn) | Rejected Evidence |
+    | :--- | :--- | :--- |
+    | **Ticket / Slice Commit** | Fresh `adev ./gradlew testDebugUnitTest --no-daemon` (`exit 0`, zero skipped) + `adev ./gradlew assembleDebug --no-daemon` (`BUILD SUCCESSFUL`) | Prior-turn test results, `"only changed docs/comments"`, or build-only without tests |
+    | **Bug Fix** | Full Red → Green test output (`exit 0`) reproducing and proving the fix | `"Looks fixed"`, `"Should pass now"`, or reading code without running tests |
+    | **Requirement / Spec Parity** | Line-by-line acceptance checklist audit against `CONSTRAINTS.md` & ticket invariants | High-level summary without checking each requirement |
+    | **Phase 6 Merge** | Uncached `adev ./gradlew testDebugUnitTest --rerun-tasks --no-daemon` + `adev ./gradlew assembleDebug --no-daemon` (`exit 0`) + `/verify-dairy-sathi` | Cached incremental pass or partial test filter |
 
 ## Token-Saving Routing (Use When Useful)
 - **Symbol & Blast-Radius Lookups (`jcodemunch` MCP)**: Prefer `jcodemunch` (`jcodemunch_guide`, `search_symbols`, `get_symbol_source`, `get_blast_radius`) over whole-file reads or broad greps when exploring unfamiliar code or tracing callers. Keep native `read_file` for known exact line ranges, pre-edit line verification, and full reads of `AGENTS.md`/`CONSTRAINTS.md`.
