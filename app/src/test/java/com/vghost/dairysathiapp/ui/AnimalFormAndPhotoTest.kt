@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -378,6 +379,7 @@ class AnimalFormAndPhotoTest {
         composeRule.onNodeWithTag(AnimalFormTestTags.SAVE_BUTTON)
             .assertIsDisplayed()
             .assertHeightIsAtLeast(72.dp)
+        composeRule.onNodeWithText("Save").assertIsDisplayed()
 
         // Switching to Detailed shows all 9 sections
         composeRule.onNodeWithTag(AnimalFormTestTags.MODE_TOGGLE_DETAILED).performClick()
@@ -385,6 +387,7 @@ class AnimalFormAndPhotoTest {
         composeRule.onNodeWithTag(AnimalFormTestTags.SECTION_LINEAGE)
             .performScrollTo()
             .assertIsDisplayed()
+        composeRule.onNodeWithText("Mother ID").assertIsDisplayed()
     }
 
     private fun sampleAnimal(

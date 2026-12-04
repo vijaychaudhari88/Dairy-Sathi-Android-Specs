@@ -19,7 +19,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.vghost.dairysathiapp.domain.model.AcquisitionType
+import com.vghost.dairysathiapp.domain.model.AgeEstimatorMode
+import com.vghost.dairysathiapp.domain.model.AgeGroup
 import com.vghost.dairysathiapp.domain.model.BarnLocale
+import com.vghost.dairysathiapp.domain.model.ReproStatus
 import com.vghost.dairysathiapp.ui.chrome.BarnTestTags
 import com.vghost.dairysathiapp.ui.theme.BarnDimens
 import com.vghost.dairysathiapp.ui.theme.BarnTypography
@@ -98,6 +102,34 @@ object BarnStringKeys {
     const val FORM_NOTES = "form_notes"
     const val FORM_SAVE = "form_save"
     const val FORM_RESTORE_FROM_TRASH = "form_restore_from_trash"
+    const val FORM_MOTHER_ID = "form_mother_id"
+    const val FORM_FATHER_ID = "form_father_id"
+    const val AGE_MODE_ACTUAL = "age_mode_actual"
+    const val AGE_MODE_GROUP = "age_mode_group"
+    const val AGE_MODE_LACTATION = "age_mode_lactation"
+    const val AGE_GROUP_CALF = "age_group_calf"
+    const val AGE_GROUP_HEIFER = "age_group_heifer"
+    const val AGE_GROUP_ADULT = "age_group_adult"
+    const val AGE_GROUP_SENIOR = "age_group_senior"
+    const val ACQ_BORN = "acq_born"
+    const val ACQ_PURCHASED = "acq_purchased"
+    const val REPRO_STATUS_IN_HEAT = "repro_status_in_heat"
+    const val REPRO_STATUS_BRED_AI = "repro_status_bred_ai"
+    const val REPRO_STATUS_PREGNANT = "repro_status_pregnant"
+    const val REPRO_STATUS_DRY = "repro_status_dry"
+    const val REPRO_STATUS_MILKING = "repro_status_milking"
+    const val BREED_GIR = "breed_gir"
+    const val BREED_KANKREJ = "breed_kankrej"
+    const val BREED_SAHIWAL = "breed_sahiwal"
+    const val BREED_RED_SINDHI = "breed_red_sindhi"
+    const val BREED_CROSSBRED_HF = "breed_crossbred_hf"
+    const val BREED_CROSSBRED_JERSEY = "breed_crossbred_jersey"
+    const val BREED_MURRAH = "breed_murrah"
+    const val BREED_MEHSANA = "breed_mehsana"
+    const val BREED_JAFFARABADI = "breed_jaffarabadi"
+    const val BREED_SURTI = "breed_surti"
+    const val BREED_BANNI = "breed_banni"
+    const val BREED_NON_DESCRIPT = "breed_non_descript"
     const val SPECIES_COW = "species_cow"
     const val SPECIES_BUFFALO = "species_buffalo"
     const val SEX_FEMALE = "sex_female"
@@ -182,8 +214,36 @@ object BarnStrings {
         BarnStringKeys.FORM_HEALTH_SAFETY to "આરોગ્ય અને સુરક્ષા",
         BarnStringKeys.FORM_QUARANTINED to "ક્વોરેન્ટાઇન",
         BarnStringKeys.FORM_NOTES to "નોંધ",
-        BarnStringKeys.FORM_SAVE to "પશુ સાચવો",
+        BarnStringKeys.FORM_SAVE to "સાચવો",
         BarnStringKeys.FORM_RESTORE_FROM_TRASH to "કચરાપેટીમાંથી પાછું લાવો",
+        BarnStringKeys.FORM_MOTHER_ID to "માતા (ડેમ)",
+        BarnStringKeys.FORM_FATHER_ID to "પિતા (સાયર)",
+        BarnStringKeys.AGE_MODE_ACTUAL to "જન્મ તારીખ",
+        BarnStringKeys.AGE_MODE_GROUP to "ઉંમર જૂથ",
+        BarnStringKeys.AGE_MODE_LACTATION to "વેતર મુજબ",
+        BarnStringKeys.AGE_GROUP_CALF to "વાછરડું",
+        BarnStringKeys.AGE_GROUP_HEIFER to "વાછરડી",
+        BarnStringKeys.AGE_GROUP_ADULT to "પુખ્ત",
+        BarnStringKeys.AGE_GROUP_SENIOR to "વૃદ્ધ",
+        BarnStringKeys.ACQ_BORN to "ફાર્મ પર જન્મેલ",
+        BarnStringKeys.ACQ_PURCHASED to "ખરીદેલ",
+        BarnStringKeys.REPRO_STATUS_IN_HEAT to "વેતરમાં",
+        BarnStringKeys.REPRO_STATUS_BRED_AI to "બીજદાન",
+        BarnStringKeys.REPRO_STATUS_PREGNANT to "ગાભણ",
+        BarnStringKeys.REPRO_STATUS_DRY to "વસૂકેલ",
+        BarnStringKeys.REPRO_STATUS_MILKING to "દૂઝણું",
+        BarnStringKeys.BREED_GIR to "ગીર",
+        BarnStringKeys.BREED_KANKREJ to "કાંકરેજ",
+        BarnStringKeys.BREED_SAHIWAL to "સાહીવાલ",
+        BarnStringKeys.BREED_RED_SINDHI to "લાલ સિંધી",
+        BarnStringKeys.BREED_CROSSBRED_HF to "એચ.એફ. ક્રોસ",
+        BarnStringKeys.BREED_CROSSBRED_JERSEY to "જર્સી ક્રોસ",
+        BarnStringKeys.BREED_MURRAH to "મુર્રાહ",
+        BarnStringKeys.BREED_MEHSANA to "મહેસાણી",
+        BarnStringKeys.BREED_JAFFARABADI to "જાફરાબાદી",
+        BarnStringKeys.BREED_SURTI to "સુરતી",
+        BarnStringKeys.BREED_BANNI to "બન્ની",
+        BarnStringKeys.BREED_NON_DESCRIPT to "દેશી / મિશ્ર",
         BarnStringKeys.SPECIES_COW to "ગાય",
         BarnStringKeys.SPECIES_BUFFALO to "ભેંસ",
         BarnStringKeys.SEX_FEMALE to "માદા",
@@ -267,8 +327,36 @@ object BarnStrings {
         BarnStringKeys.FORM_HEALTH_SAFETY to "स्वास्थ्य और सुरक्षा",
         BarnStringKeys.FORM_QUARANTINED to "क्वारंटाइन",
         BarnStringKeys.FORM_NOTES to "टिप्पणी",
-        BarnStringKeys.FORM_SAVE to "पशु सहेजें",
+        BarnStringKeys.FORM_SAVE to "सहेजें",
         BarnStringKeys.FORM_RESTORE_FROM_TRASH to "ट्रैश से पुनर्स्थापित करें",
+        BarnStringKeys.FORM_MOTHER_ID to "माता (डैम)",
+        BarnStringKeys.FORM_FATHER_ID to "पिता (सायर)",
+        BarnStringKeys.AGE_MODE_ACTUAL to "जन्म तिथि",
+        BarnStringKeys.AGE_MODE_GROUP to "उम्र समूह",
+        BarnStringKeys.AGE_MODE_LACTATION to "ब्यात अनुसार",
+        BarnStringKeys.AGE_GROUP_CALF to "बछड़ा",
+        BarnStringKeys.AGE_GROUP_HEIFER to "बछिया",
+        BarnStringKeys.AGE_GROUP_ADULT to "वयस्क",
+        BarnStringKeys.AGE_GROUP_SENIOR to "वृद्ध",
+        BarnStringKeys.ACQ_BORN to "फ़ार्म पर जन्मा",
+        BarnStringKeys.ACQ_PURCHASED to "खरीदा गया",
+        BarnStringKeys.REPRO_STATUS_IN_HEAT to "हीट में",
+        BarnStringKeys.REPRO_STATUS_BRED_AI to "बीजदान (AI)",
+        BarnStringKeys.REPRO_STATUS_PREGNANT to "गाभिन",
+        BarnStringKeys.REPRO_STATUS_DRY to "सूखा",
+        BarnStringKeys.REPRO_STATUS_MILKING to "दुधारू",
+        BarnStringKeys.BREED_GIR to "गीर",
+        BarnStringKeys.BREED_KANKREJ to "कांकरेज",
+        BarnStringKeys.BREED_SAHIWAL to "साहीवाल",
+        BarnStringKeys.BREED_RED_SINDHI to "लाल सिंधी",
+        BarnStringKeys.BREED_CROSSBRED_HF to "एच.एफ. क्रॉस",
+        BarnStringKeys.BREED_CROSSBRED_JERSEY to "जर्सी क्रॉस",
+        BarnStringKeys.BREED_MURRAH to "मुर्राह",
+        BarnStringKeys.BREED_MEHSANA to "मेहसाणी",
+        BarnStringKeys.BREED_JAFFARABADI to "जाफराबादी",
+        BarnStringKeys.BREED_SURTI to "सूरती",
+        BarnStringKeys.BREED_BANNI to "बन्नी",
+        BarnStringKeys.BREED_NON_DESCRIPT to "देसी / मिश्रित",
         BarnStringKeys.SPECIES_COW to "गाय",
         BarnStringKeys.SPECIES_BUFFALO to "भैंस",
         BarnStringKeys.SEX_FEMALE to "मादा",
@@ -353,8 +441,36 @@ object BarnStrings {
         BarnStringKeys.FORM_HEALTH_SAFETY to "Health & Safety Flags",
         BarnStringKeys.FORM_QUARANTINED to "Quarantined",
         BarnStringKeys.FORM_NOTES to "Notes",
-        BarnStringKeys.FORM_SAVE to "Save Animal",
+        BarnStringKeys.FORM_SAVE to "Save",
         BarnStringKeys.FORM_RESTORE_FROM_TRASH to "Restore from Trash",
+        BarnStringKeys.FORM_MOTHER_ID to "Mother ID",
+        BarnStringKeys.FORM_FATHER_ID to "Father ID",
+        BarnStringKeys.AGE_MODE_ACTUAL to "Date of Birth",
+        BarnStringKeys.AGE_MODE_GROUP to "Age Group",
+        BarnStringKeys.AGE_MODE_LACTATION to "By Lactation",
+        BarnStringKeys.AGE_GROUP_CALF to "Calf",
+        BarnStringKeys.AGE_GROUP_HEIFER to "Heifer",
+        BarnStringKeys.AGE_GROUP_ADULT to "Adult",
+        BarnStringKeys.AGE_GROUP_SENIOR to "Senior",
+        BarnStringKeys.ACQ_BORN to "Born on Farm",
+        BarnStringKeys.ACQ_PURCHASED to "Purchased",
+        BarnStringKeys.REPRO_STATUS_IN_HEAT to "In Heat",
+        BarnStringKeys.REPRO_STATUS_BRED_AI to "Bred / AI",
+        BarnStringKeys.REPRO_STATUS_PREGNANT to "Pregnant",
+        BarnStringKeys.REPRO_STATUS_DRY to "Dry",
+        BarnStringKeys.REPRO_STATUS_MILKING to "Milking",
+        BarnStringKeys.BREED_GIR to "Gir",
+        BarnStringKeys.BREED_KANKREJ to "Kankrej",
+        BarnStringKeys.BREED_SAHIWAL to "Sahiwal",
+        BarnStringKeys.BREED_RED_SINDHI to "Red Sindhi",
+        BarnStringKeys.BREED_CROSSBRED_HF to "Crossbred HF",
+        BarnStringKeys.BREED_CROSSBRED_JERSEY to "Crossbred Jersey",
+        BarnStringKeys.BREED_MURRAH to "Murrah",
+        BarnStringKeys.BREED_MEHSANA to "Mehsana",
+        BarnStringKeys.BREED_JAFFARABADI to "Jaffarabadi",
+        BarnStringKeys.BREED_SURTI to "Surti",
+        BarnStringKeys.BREED_BANNI to "Banni",
+        BarnStringKeys.BREED_NON_DESCRIPT to "Non-Descript",
         BarnStringKeys.SPECIES_COW to "Cow",
         BarnStringKeys.SPECIES_BUFFALO to "Buffalo",
         BarnStringKeys.SEX_FEMALE to "Female",
@@ -396,6 +512,52 @@ object BarnStrings {
             }
         }
         BarnLocale.EN -> ResolvedBarnText(enStrings[key] ?: key, isEnglishFallback = false)
+    }
+
+    fun ageEstimatorModeKey(mode: AgeEstimatorMode): String = when (mode) {
+        AgeEstimatorMode.ACTUAL -> BarnStringKeys.AGE_MODE_ACTUAL
+        AgeEstimatorMode.AGE_GROUP -> BarnStringKeys.AGE_MODE_GROUP
+        AgeEstimatorMode.LACTATION -> BarnStringKeys.AGE_MODE_LACTATION
+    }
+
+    fun ageGroupKey(group: AgeGroup): String = when (group) {
+        AgeGroup.CALF -> BarnStringKeys.AGE_GROUP_CALF
+        AgeGroup.HEIFER -> BarnStringKeys.AGE_GROUP_HEIFER
+        AgeGroup.ADULT -> BarnStringKeys.AGE_GROUP_ADULT
+        AgeGroup.SENIOR -> BarnStringKeys.AGE_GROUP_SENIOR
+    }
+
+    fun acquisitionTypeKey(type: AcquisitionType): String = when (type) {
+        AcquisitionType.BORN -> BarnStringKeys.ACQ_BORN
+        AcquisitionType.PURCHASED -> BarnStringKeys.ACQ_PURCHASED
+    }
+
+    fun reproStatusKey(status: ReproStatus): String = when (status) {
+        ReproStatus.IN_HEAT -> BarnStringKeys.REPRO_STATUS_IN_HEAT
+        ReproStatus.BRED_AI -> BarnStringKeys.REPRO_STATUS_BRED_AI
+        ReproStatus.PREGNANT -> BarnStringKeys.REPRO_STATUS_PREGNANT
+        ReproStatus.DRY -> BarnStringKeys.REPRO_STATUS_DRY
+        ReproStatus.MILKING -> BarnStringKeys.REPRO_STATUS_MILKING
+    }
+
+    private val breedKeyMap = mapOf(
+        "Gir" to BarnStringKeys.BREED_GIR,
+        "Kankrej" to BarnStringKeys.BREED_KANKREJ,
+        "Sahiwal" to BarnStringKeys.BREED_SAHIWAL,
+        "Red Sindhi" to BarnStringKeys.BREED_RED_SINDHI,
+        "Crossbred HF" to BarnStringKeys.BREED_CROSSBRED_HF,
+        "Crossbred Jersey" to BarnStringKeys.BREED_CROSSBRED_JERSEY,
+        "Murrah" to BarnStringKeys.BREED_MURRAH,
+        "Mehsana" to BarnStringKeys.BREED_MEHSANA,
+        "Jaffarabadi" to BarnStringKeys.BREED_JAFFARABADI,
+        "Surti" to BarnStringKeys.BREED_SURTI,
+        "Banni" to BarnStringKeys.BREED_BANNI,
+        "Non-Descript" to BarnStringKeys.BREED_NON_DESCRIPT
+    )
+
+    fun breedLabel(breed: String, locale: BarnLocale): String {
+        val key = breedKeyMap[breed] ?: return breed
+        return resolve(key, locale).text
     }
 }
 

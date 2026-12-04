@@ -3,10 +3,11 @@ package com.vghost.dairysathiapp.ui.animals
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -45,7 +46,9 @@ import com.vghost.dairysathiapp.domain.model.ShedId
 import com.vghost.dairysathiapp.domain.model.Species
 import com.vghost.dairysathiapp.domain.model.TagConflict
 import com.vghost.dairysathiapp.ui.i18n.BarnStringKeys
+import com.vghost.dairysathiapp.ui.i18n.BarnStrings
 import com.vghost.dairysathiapp.ui.i18n.BarnText
+import com.vghost.dairysathiapp.ui.i18n.LocalBarnLocale
 import com.vghost.dairysathiapp.ui.theme.BarnDimens
 import com.vghost.dairysathiapp.ui.theme.BarnTypography
 import com.vghost.dairysathiapp.ui.theme.LocalBarnColors
@@ -109,6 +112,7 @@ fun AnimalFormScreen(
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AnimalFormScreenContent(
     state: AnimalFormState,
@@ -117,6 +121,7 @@ fun AnimalFormScreenContent(
     modifier: Modifier = Modifier
 ) {
     val colors = LocalBarnColors.current
+    val locale = LocalBarnLocale.current
     val scrollState = rememberScrollState()
 
     Column(
@@ -290,11 +295,10 @@ fun AnimalFormScreenContent(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     state.availableBreeds.forEach { breedOption ->
                         BarnOptionButton(
@@ -302,7 +306,7 @@ fun AnimalFormScreenContent(
                             onClick = { onAction(AnimalFormAction.SetBreed(breedOption)) }
                         ) {
                             Text(
-                                text = breedOption,
+                                text = BarnStrings.breedLabel(breedOption, locale),
                                 color = colors.primaryText,
                                 style = BarnTypography.label
                             )
@@ -338,35 +342,39 @@ fun AnimalFormScreenContent(
                 titleKey = BarnStringKeys.FORM_AGE_MODE,
                 tag = AnimalFormTestTags.SECTION_AGE
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     AgeEstimatorMode.entries.forEach { modeOption ->
                         BarnOptionButton(
                             selected = state.ageEstimatorMode == modeOption,
                             onClick = { onAction(AnimalFormAction.SetAgeEstimatorMode(modeOption)) }
                         ) {
-                            Text(modeOption.name, color = colors.primaryText, style = BarnTypography.label)
+                            BarnText(
+                                textKey = BarnStrings.ageEstimatorModeKey(modeOption),
+                                style = BarnTypography.label
+                            )
                         }
                     }
                 }
                 if (state.ageEstimatorMode == AgeEstimatorMode.AGE_GROUP) {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         AgeGroup.entries.forEach { grp ->
                             BarnOptionButton(
                                 selected = state.ageGroup == grp,
                                 onClick = { onAction(AnimalFormAction.SetAgeGroup(grp)) }
                             ) {
-                                Text(grp.name, color = colors.primaryText, style = BarnTypography.label)
+                                BarnText(
+                                    textKey = BarnStrings.ageGroupKey(grp),
+                                    style = BarnTypography.label
+                                )
                             }
                         }
                     }
@@ -384,7 +392,7 @@ fun AnimalFormScreenContent(
                         onValueChange = { raw ->
                             onAction(AnimalFormAction.SetMotherId(raw.trim().takeIf { it.isNotEmpty() }?.let(::AnimalId)))
                         },
-                        label = { Text("Mother ID") },
+                        label = { BarnText(textKey = BarnStringKeys.FORM_MOTHER_ID, style = BarnTypography.label) },
                         modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -393,7 +401,7 @@ fun AnimalFormScreenContent(
                         onValueChange = { raw ->
                             onAction(AnimalFormAction.SetFatherId(raw.trim().takeIf { it.isNotEmpty() }?.let(::AnimalId)))
                         },
-                        label = { Text("Father ID") },
+                        label = { BarnText(textKey = BarnStringKeys.FORM_FATHER_ID, style = BarnTypography.label) },
                         modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
                     )
                 }
@@ -403,11 +411,10 @@ fun AnimalFormScreenContent(
                     titleKey = BarnStringKeys.FORM_SHED,
                     tag = AnimalFormTestTags.SECTION_SHED
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         state.availableSheds.forEach { shed ->
                             BarnOptionButton(
@@ -425,17 +432,20 @@ fun AnimalFormScreenContent(
                     titleKey = BarnStringKeys.FORM_ACQUISITION,
                     tag = AnimalFormTestTags.SECTION_ACQUISITION
                 ) {
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         AcquisitionType.entries.forEach { acq ->
                             BarnOptionButton(
                                 selected = state.acquisitionType == acq,
-                                onClick = { onAction(AnimalFormAction.SetAcquisitionType(acq)) },
-                                modifier = Modifier.weight(1f)
+                                onClick = { onAction(AnimalFormAction.SetAcquisitionType(acq)) }
                             ) {
-                                Text(acq.name, color = colors.primaryText, style = BarnTypography.label)
+                                BarnText(
+                                    textKey = BarnStrings.acquisitionTypeKey(acq),
+                                    style = BarnTypography.label
+                                )
                             }
                         }
                     }
@@ -447,18 +457,20 @@ fun AnimalFormScreenContent(
                         titleKey = BarnStringKeys.FORM_REPRO_STATUS,
                         tag = AnimalFormTestTags.SECTION_REPRO_STATUS
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             ReproStatus.entries.forEach { repro ->
                                 BarnOptionButton(
                                     selected = state.reproStatus == repro,
                                     onClick = { onAction(AnimalFormAction.SetReproStatus(repro)) }
                                 ) {
-                                    Text(repro.name, color = colors.primaryText, style = BarnTypography.label)
+                                    BarnText(
+                                        textKey = BarnStrings.reproStatusKey(repro),
+                                        style = BarnTypography.label
+                                    )
                                 }
                             }
                         }
@@ -505,6 +517,7 @@ fun AnimalFormScreenContent(
         // Bottom thumb-zone primary CTA (>= 72.dp height, 2.dp border, 0.dp shadow)
         Surface(
             color = colors.fabContainer,
+            contentColor = colors.fabContent,
             shape = RoundedCornerShape(8.dp),
             border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
             shadowElevation = BarnDimens.ZeroElevation,
@@ -523,8 +536,8 @@ fun AnimalFormScreenContent(
             ) {
                 BarnText(
                     textKey = BarnStringKeys.FORM_SAVE,
+                    color = colors.fabContent,
                     style = BarnTypography.title.copy(
-                        color = colors.fabContent,
                         fontWeight = FontWeight.Bold
                     )
                 )

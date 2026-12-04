@@ -33,6 +33,7 @@ import com.vghost.dairysathiapp.domain.model.BarnThemeMode
 import com.vghost.dairysathiapp.domain.model.DehorningEligibility
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.domain.model.FarmerId
+import com.vghost.dairysathiapp.domain.model.FormMode
 import com.vghost.dairysathiapp.domain.model.Paise
 import com.vghost.dairysathiapp.domain.model.ReproStatus
 import com.vghost.dairysathiapp.domain.model.Sex
@@ -200,12 +201,16 @@ class BarnVisualProofTest {
 
     @Test
     @Config(qualifiers = "w360dp-h800dp-xhdpi")
-    fun animalFormSaveCta_isAtLeast72dp() {
+    fun animalFormSaveCta_isAtLeast72dp_withVisibleTextAndLocalizedFlowRowChips() {
         composeRule.setContent {
             BarnTheme(BarnThemeMode.SUNLIGHT_FLAT) {
                 BarnLocalizationProvider(BarnLocale.GU) {
                     AnimalFormScreenContent(
-                        state = AnimalFormState(name = "ગંગા"),
+                        state = AnimalFormState(
+                            name = "ગંગા",
+                            mode = FormMode.DETAILED,
+                            ageEstimatorMode = AgeEstimatorMode.AGE_GROUP
+                        ),
                         onAction = {},
                         onBack = {}
                     )
@@ -214,6 +219,29 @@ class BarnVisualProofTest {
         }
         composeRule.waitForIdle()
         composeRule.onNodeWithTag(AnimalFormTestTags.SAVE_BUTTON).assertHeightIsAtLeast(72.dp)
+        val saveTextNode = composeRule.onNodeWithText("સાચવો")
+        saveTextNode.assertIsDisplayed()
+        val saveTextBounds = saveTextNode.getUnclippedBoundsInRoot()
+        assertTrue(
+            "Expected visible non-zero Save text bounds, got $saveTextBounds",
+            saveTextBounds.right > saveTextBounds.left && saveTextBounds.bottom > saveTextBounds.top
+        )
+        assertEquals(Color(0xFFFFFFFF), SunlightFlatColors.fabContent)
+        assertEquals(Color(0xFF000000), NightVisionColors.fabContent)
+
+        listOf("ગીર", "જન્મ તારીખ", "ઉંમર જૂથ", "વેતર મુજબ", "વાછરડું").forEach { guChip ->
+            val chipNode = composeRule.onNodeWithText(guChip)
+            chipNode.performScrollTo().assertIsDisplayed()
+            val chipBounds = chipNode.getUnclippedBoundsInRoot()
+            assertTrue(
+                "Expected $guChip chip within 360dp width, got $chipBounds",
+                chipBounds.left >= 0.dp && chipBounds.right <= 360.dp
+            )
+        }
+        composeRule.onNodeWithText("માતા (ડેમ)").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("પિતા (સાયર)").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("ફાર્મ પર જન્મેલ").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("વેતરમાં").performScrollTo().assertIsDisplayed()
     }
 
     @Test
