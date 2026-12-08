@@ -112,6 +112,10 @@ class MainActivity : FragmentActivity() {
         val biometricAvailable = canUseBiometric()
         appLockViewModel = AppLockViewModel(appLockRepo, biometricAvailable)
         ProcessLifecycleOwner.get().lifecycle.addObserver(processObserver)
+        runCatching {
+            com.vghost.dairysathiapp.services.DailyLifecycleScheduler.scheduleDaily(applicationContext)
+            com.vghost.dairysathiapp.services.DailyLifecycleScheduler.enqueueCatchUpIfStale(applicationContext)
+        }
 
         setContent {
             val prefs by onboardingRepo.observePreferences().collectAsState(initial = null)
