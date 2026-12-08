@@ -118,6 +118,8 @@ object BarnStringKeys {
     const val REPRO_STATUS_PREGNANT = "repro_status_pregnant"
     const val REPRO_STATUS_DRY = "repro_status_dry"
     const val REPRO_STATUS_MILKING = "repro_status_milking"
+    const val REPRO_STATUS_OPEN = "repro_status_open"
+    const val REPRO_STATUS_BARREN = "repro_status_barren"
     const val BREED_GIR = "breed_gir"
     const val BREED_KANKREJ = "breed_kankrej"
     const val BREED_SAHIWAL = "breed_sahiwal"
@@ -246,6 +248,8 @@ object BarnStrings {
         BarnStringKeys.REPRO_STATUS_PREGNANT to "ગાભણ",
         BarnStringKeys.REPRO_STATUS_DRY to "વસૂકેલ",
         BarnStringKeys.REPRO_STATUS_MILKING to "દૂઝણું",
+        BarnStringKeys.REPRO_STATUS_OPEN to "ખાલી",
+        BarnStringKeys.REPRO_STATUS_BARREN to "બાંઝ",
         BarnStringKeys.BREED_GIR to "ગીર",
         BarnStringKeys.BREED_KANKREJ to "કાંકરેજ",
         BarnStringKeys.BREED_SAHIWAL to "સાહીવાલ",
@@ -373,6 +377,8 @@ object BarnStrings {
         BarnStringKeys.REPRO_STATUS_PREGNANT to "गाभिन",
         BarnStringKeys.REPRO_STATUS_DRY to "सूखा",
         BarnStringKeys.REPRO_STATUS_MILKING to "दुधारू",
+        BarnStringKeys.REPRO_STATUS_OPEN to "खुली",
+        BarnStringKeys.REPRO_STATUS_BARREN to "बांझ",
         BarnStringKeys.BREED_GIR to "गीर",
         BarnStringKeys.BREED_KANKREJ to "कांकरेज",
         BarnStringKeys.BREED_SAHIWAL to "साहीवाल",
@@ -501,6 +507,8 @@ object BarnStrings {
         BarnStringKeys.REPRO_STATUS_PREGNANT to "Pregnant",
         BarnStringKeys.REPRO_STATUS_DRY to "Dry",
         BarnStringKeys.REPRO_STATUS_MILKING to "Milking",
+        BarnStringKeys.REPRO_STATUS_OPEN to "Open",
+        BarnStringKeys.REPRO_STATUS_BARREN to "Barren",
         BarnStringKeys.BREED_GIR to "Gir",
         BarnStringKeys.BREED_KANKREJ to "Kankrej",
         BarnStringKeys.BREED_SAHIWAL to "Sahiwal",
@@ -594,6 +602,8 @@ object BarnStrings {
         ReproStatus.PREGNANT -> BarnStringKeys.REPRO_STATUS_PREGNANT
         ReproStatus.DRY -> BarnStringKeys.REPRO_STATUS_DRY
         ReproStatus.MILKING -> BarnStringKeys.REPRO_STATUS_MILKING
+        ReproStatus.OPEN -> BarnStringKeys.REPRO_STATUS_OPEN
+        ReproStatus.BARREN -> BarnStringKeys.REPRO_STATUS_BARREN
     }
 
     private val breedKeyMap = mapOf(

@@ -450,5 +450,15 @@ private fun reproDisplayLabel(status: ReproStatus?, locale: BarnLocale): String 
         BarnLocale.EN -> "Dry"
     }
     ReproStatus.MILKING -> "Milking"
+    ReproStatus.OPEN -> when (locale) {
+        BarnLocale.GU -> "ખાલી (Open)"
+        BarnLocale.HI -> "खुली (Open)"
+        BarnLocale.EN -> "Open"
+    }
+    ReproStatus.BARREN -> when (locale) {
+        BarnLocale.GU -> "બાંઝ (Barren)"
+        BarnLocale.HI -> "बांझ (Barren)"
+        BarnLocale.EN -> "Barren"
+    }
     null -> "Not Set"
 }

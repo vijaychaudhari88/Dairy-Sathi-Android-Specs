@@ -119,7 +119,7 @@ class HomeViewModel(
                 ReproStatus.PREGNANT -> pregnant++
                 ReproStatus.DRY -> dry++
                 ReproStatus.MILKING -> milking++
-                null -> Unit
+                ReproStatus.OPEN, ReproStatus.BARREN, null -> Unit
             }
         }
         return ReproMatrixSummary(

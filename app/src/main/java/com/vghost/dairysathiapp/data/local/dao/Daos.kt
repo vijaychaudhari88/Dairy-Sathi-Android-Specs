@@ -64,6 +64,9 @@ interface AnimalDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(animal: AnimalEntity)
 
+    @androidx.room.Update
+    suspend fun update(animal: AnimalEntity)
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(animals: List<AnimalEntity>)
 
