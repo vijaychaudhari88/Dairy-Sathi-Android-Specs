@@ -16,6 +16,8 @@ object BarnRoutes {
     const val TRASH = "trash"
     const val ANIMAL_FORM = "animal_form"
     const val ANIMAL_DETAIL = "animal_detail"
+    const val HEAT_FORM = "heat_form"
+    const val AI_FORM = "ai_form"
     const val BREEDING_STUB = "breeding_stub"
     const val HEALTH_STUB = "health_stub"
     const val EVP_GUIDE = "evp_guide"
@@ -68,6 +70,8 @@ val DefaultQuickActions: List<QuickActionItem> = listOf(
 
 val FormOrSettingsRoutes: Set<String> = setOf(
     BarnRoutes.ANIMAL_FORM,
+    BarnRoutes.HEAT_FORM,
+    BarnRoutes.AI_FORM,
     BarnRoutes.SETTINGS,
     BarnRoutes.BACKUP_RESTORE
 )

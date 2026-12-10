@@ -96,7 +96,8 @@ data class RecordAiRequest(
     val costPaise: Paise? = null,
     val notes: String? = null,
     val aiTimestampMs: Long? = null,
-    val autoFailConfirmed: Boolean = false
+    val autoFailConfirmed: Boolean = false,
+    val skipProxyHeat: Boolean = false
 )
 
 data class RecordPdRequest(

@@ -207,6 +207,9 @@ class MainActivity : FragmentActivity() {
                             )
                             var selectedAnimalId by remember { mutableStateOf<AnimalId?>(null) }
                             var editingAnimalId by remember { mutableStateOf<AnimalId?>(null) }
+                            val breedingRepo = remember(db) {
+                                com.vghost.dairysathiapp.data.repository.BreedingRepositoryImpl(db)
+                            }
                             val animalRepo = remember(db) {
                                 RoomAnimalRepository(db, DefaultPhoneticSearchMatcher())
                             }
@@ -245,6 +248,8 @@ class MainActivity : FragmentActivity() {
                                 BarnRoutes.BREEDING_HEALTH -> BarnStringKeys.NAV_BREEDING_HEALTH
                                 BarnRoutes.SETTINGS -> BarnStringKeys.NAV_SETTINGS
                                 BarnRoutes.TRASH -> BarnStringKeys.NAV_TRASH
+                                BarnRoutes.HEAT_FORM -> BarnStringKeys.HEAT_FORM_TITLE
+                                BarnRoutes.AI_FORM -> BarnStringKeys.AI_FORM_TITLE
                                 BarnRoutes.BREEDING_STUB -> BarnStringKeys.NAV_BREEDING
                                 BarnRoutes.HEALTH_STUB -> BarnStringKeys.NAV_HEALTH
                                 BarnRoutes.EVP_GUIDE -> BarnStringKeys.NAV_EVP_GUIDE
@@ -275,11 +280,14 @@ class MainActivity : FragmentActivity() {
                                     currentRoute = BarnRoutes.ANIMAL_FORM
                                 },
                                 onQuickActionClick = { actionId ->
-                                    if (actionId == "open_trash") {
-                                        currentRoute = BarnRoutes.TRASH
-                                    } else {
-                                        editingAnimalId = null
-                                        currentRoute = BarnRoutes.ANIMAL_FORM
+                                    when (actionId) {
+                                        "open_trash" -> currentRoute = BarnRoutes.TRASH
+                                        "log_heat" -> currentRoute = BarnRoutes.HEAT_FORM
+                                        "record_ai" -> currentRoute = BarnRoutes.AI_FORM
+                                        else -> {
+                                            editingAnimalId = null
+                                            currentRoute = BarnRoutes.ANIMAL_FORM
+                                        }
                                     }
                                 }
                             ) { innerPadding ->
@@ -330,6 +338,48 @@ class MainActivity : FragmentActivity() {
                                                 onSaved = {
                                                     editingAnimalId = null
                                                     currentRoute = BarnRoutes.ANIMALS
+                                                },
+                                                modifier = Modifier.padding(innerPadding)
+                                            )
+                                        }
+                                        BarnRoutes.HEAT_FORM -> {
+                                            val heatVm = remember(activeFarmerId.value, selectedAnimalId?.value) {
+                                                com.vghost.dairysathiapp.ui.breeding.HeatFormViewModel(
+                                                    farmerId = activeFarmerId,
+                                                    db = db,
+                                                    breedingRepository = breedingRepo,
+                                                    initialAnimalId = selectedAnimalId
+                                                )
+                                            }
+                                            DisposableEffect(heatVm) {
+                                                onDispose { heatVm.close() }
+                                            }
+                                            com.vghost.dairysathiapp.ui.breeding.HeatFormScreen(
+                                                viewModel = heatVm,
+                                                onBack = { currentRoute = BarnRoutes.HOME },
+                                                onSaved = { currentRoute = BarnRoutes.HOME },
+                                                modifier = Modifier.padding(innerPadding)
+                                            )
+                                        }
+                                        BarnRoutes.AI_FORM -> {
+                                            val aiVm = remember(activeFarmerId.value, selectedAnimalId?.value) {
+                                                com.vghost.dairysathiapp.ui.breeding.AiFormViewModel(
+                                                    farmerId = activeFarmerId,
+                                                    db = db,
+                                                    breedingRepository = breedingRepo,
+                                                    initialAnimalId = selectedAnimalId
+                                                )
+                                            }
+                                            DisposableEffect(aiVm) {
+                                                onDispose { aiVm.close() }
+                                            }
+                                            com.vghost.dairysathiapp.ui.breeding.AiFormScreen(
+                                                viewModel = aiVm,
+                                                onBack = { currentRoute = BarnRoutes.HOME },
+                                                onSaved = { currentRoute = BarnRoutes.HOME },
+                                                onOpenManualHeat = { animalId ->
+                                                    selectedAnimalId = animalId
+                                                    currentRoute = BarnRoutes.HEAT_FORM
                                                 },
                                                 modifier = Modifier.padding(innerPadding)
                                             )

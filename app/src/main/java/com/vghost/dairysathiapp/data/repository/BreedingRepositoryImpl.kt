@@ -186,13 +186,17 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
                 current, aiMs, request.aiDateEpochDay, nowMs, force = request.autoFailConfirmed
             )
 
-            // Resolve or create 48h backward proxy heat
-            val resolvedHeatId = request.heatId?.value ?: resolveOrCreateBackwardProxyHeat(
-                current = current,
-                aiEpochDay = request.aiDateEpochDay,
-                aiMs = aiMs,
-                nowMs = nowMs
-            )
+            // Resolve or create 48h backward proxy heat (unless explicitly skipped)
+            val resolvedHeatId = request.heatId?.value ?: if (request.skipProxyHeat) {
+                null
+            } else {
+                resolveOrCreateBackwardProxyHeat(
+                    current = current,
+                    aiEpochDay = request.aiDateEpochDay,
+                    aiMs = aiMs,
+                    nowMs = nowMs
+                )
+            }
 
             aiRecordDao.upsert(
                 AiRecordEntity(
