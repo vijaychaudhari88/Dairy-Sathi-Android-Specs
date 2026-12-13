@@ -47,6 +47,8 @@ import com.vghost.dairysathiapp.ui.animals.AnimalFormScreen
 import com.vghost.dairysathiapp.ui.animals.AnimalFormViewModel
 import com.vghost.dairysathiapp.ui.animals.AnimalListScreenContent
 import com.vghost.dairysathiapp.ui.animals.AnimalListViewModel
+import com.vghost.dairysathiapp.ui.breeding.BreedingHubScreenContent
+import com.vghost.dairysathiapp.ui.breeding.BreedingHubViewModel
 import com.vghost.dairysathiapp.ui.home.HomeScreenContent
 import com.vghost.dairysathiapp.ui.home.HomeViewModel
 import com.vghost.dairysathiapp.ui.search.OfflineSearchAction
@@ -442,7 +444,7 @@ class MainActivity : FragmentActivity() {
                                             val detailId = selectedAnimalId
                                             if (detailId != null) {
                                                 val detailViewModel = remember(activeFarmerId.value, detailId.value) {
-                                                    AnimalDetailViewModel(activeFarmerId, detailId, animalRepo, shedRepo, db)
+                                                    AnimalDetailViewModel(activeFarmerId, detailId, animalRepo, shedRepo, db, breedingRepo)
                                                 }
                                                 DisposableEffect(detailViewModel) {
                                                     onDispose { detailViewModel.close() }
@@ -500,7 +502,19 @@ class MainActivity : FragmentActivity() {
                                             )
                                         }
                                         BarnRoutes.BREEDING_HEALTH, BarnRoutes.BREEDING_STUB, BarnRoutes.HEALTH_STUB -> {
-                                            BreedingHealthStubScreen(modifier = Modifier.padding(innerPadding))
+                                            val hubVm = remember(activeFarmerId.value) {
+                                                BreedingHubViewModel(activeFarmerId, breedingRepo, db)
+                                            }
+                                            DisposableEffect(hubVm) {
+                                                onDispose { hubVm.close() }
+                                            }
+                                            BreedingHubScreenContent(
+                                                state = hubVm.state.value,
+                                                locale = activeLocale,
+                                                onAction = hubVm::onAction,
+                                                onNavigateToRoute = { route -> currentRoute = route },
+                                                modifier = Modifier.padding(innerPadding)
+                                            )
                                         }
                                         BarnRoutes.EVP_GUIDE -> {
                                             EvpGuideStubScreen(modifier = Modifier.padding(innerPadding))
