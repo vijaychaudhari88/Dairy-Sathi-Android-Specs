@@ -250,6 +250,8 @@ class MainActivity : FragmentActivity() {
                                 BarnRoutes.TRASH -> BarnStringKeys.NAV_TRASH
                                 BarnRoutes.HEAT_FORM -> BarnStringKeys.HEAT_FORM_TITLE
                                 BarnRoutes.AI_FORM -> BarnStringKeys.AI_FORM_TITLE
+                                BarnRoutes.PD_FORM -> BarnStringKeys.PD_FORM_TITLE
+                                BarnRoutes.CALVING_FORM -> BarnStringKeys.CALVING_FORM_TITLE
                                 BarnRoutes.BREEDING_STUB -> BarnStringKeys.NAV_BREEDING
                                 BarnRoutes.HEALTH_STUB -> BarnStringKeys.NAV_HEALTH
                                 BarnRoutes.EVP_GUIDE -> BarnStringKeys.NAV_EVP_GUIDE
@@ -381,6 +383,44 @@ class MainActivity : FragmentActivity() {
                                                     selectedAnimalId = animalId
                                                     currentRoute = BarnRoutes.HEAT_FORM
                                                 },
+                                                modifier = Modifier.padding(innerPadding)
+                                            )
+                                        }
+                                        BarnRoutes.PD_FORM -> {
+                                            val pdVm = remember(activeFarmerId.value, selectedAnimalId?.value) {
+                                                com.vghost.dairysathiapp.ui.breeding.PdFormViewModel(
+                                                    farmerId = activeFarmerId,
+                                                    db = db,
+                                                    breedingRepository = breedingRepo,
+                                                    initialAnimalId = selectedAnimalId
+                                                )
+                                            }
+                                            DisposableEffect(pdVm) {
+                                                onDispose { pdVm.close() }
+                                            }
+                                            com.vghost.dairysathiapp.ui.breeding.PdFormScreen(
+                                                viewModel = pdVm,
+                                                onBack = { currentRoute = BarnRoutes.HOME },
+                                                onSaved = { currentRoute = BarnRoutes.HOME },
+                                                modifier = Modifier.padding(innerPadding)
+                                            )
+                                        }
+                                        BarnRoutes.CALVING_FORM -> {
+                                            val calvingVm = remember(activeFarmerId.value, selectedAnimalId?.value) {
+                                                com.vghost.dairysathiapp.ui.breeding.CalvingFormViewModel(
+                                                    farmerId = activeFarmerId,
+                                                    db = db,
+                                                    breedingRepository = breedingRepo,
+                                                    initialAnimalId = selectedAnimalId
+                                                )
+                                            }
+                                            DisposableEffect(calvingVm) {
+                                                onDispose { calvingVm.close() }
+                                            }
+                                            com.vghost.dairysathiapp.ui.breeding.CalvingFormScreen(
+                                                viewModel = calvingVm,
+                                                onBack = { currentRoute = BarnRoutes.HOME },
+                                                onSaved = { currentRoute = BarnRoutes.HOME },
                                                 modifier = Modifier.padding(innerPadding)
                                             )
                                         }

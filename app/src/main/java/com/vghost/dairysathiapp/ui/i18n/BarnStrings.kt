@@ -225,6 +225,44 @@ object BarnStringKeys {
     const val AI_AUTO_FAIL_BODY = "ai_auto_fail_body"
     const val AI_AUTO_FAIL_CONFIRM = "ai_auto_fail_confirm"
     const val BREEDING_CANCEL = "breeding_cancel"
+
+    // Slice 2: PD & Calving Forms
+    const val PD_FORM_TITLE = "pd_form_title"
+    const val PD_CHECKUP_BADGE = "pd_checkup_badge"
+    const val PD_LINKED_AI_LABEL = "pd_linked_ai_label"
+    const val PD_DAYS_POST_AI_LABEL = "pd_days_post_ai_label"
+    const val PD_WINDOW_HARD_BLOCK = "pd_window_hard_block"
+    const val PD_WINDOW_EARLY_WARN = "pd_window_early_warn"
+    const val PD_WINDOW_OPTIMAL = "pd_window_optimal"
+    const val PD_WINDOW_LATE_WARN = "pd_window_late_warn"
+    const val PD_OVERRIDE_REASON_LABEL = "pd_override_reason_label"
+    const val PD_OUTCOME_PREGNANT = "pd_outcome_pregnant"
+    const val PD_OUTCOME_NOT_PREGNANT = "pd_outcome_not_pregnant"
+    const val PD_OUTCOME_INCONCLUSIVE = "pd_outcome_inconclusive"
+    const val PD_ECD_LABEL = "pd_ecd_label"
+    const val PD_DRY_DATE_LABEL = "pd_dry_date_label"
+    const val CALVING_FORM_TITLE = "calving_form_title"
+    const val CALVING_TYPE_LABEL = "calving_type_label"
+    const val CALVING_TYPE_NORMAL = "calving_type_normal"
+    const val CALVING_TYPE_ASSISTED = "calving_type_assisted"
+    const val CALVING_TYPE_C_SECTION = "calving_type_c_section"
+    const val CALVING_EASE_LABEL = "calving_ease_label"
+    const val CALVING_COMPLICATIONS_LABEL = "calving_complications_label"
+    const val CALVING_COMP_PLACENTA = "calving_comp_placenta"
+    const val CALVING_COMP_PROLAPSE = "calving_comp_prolapse"
+    const val CALVING_COUNT_LABEL = "calving_count_label"
+    const val CALVING_COUNT_SINGLE = "calving_count_single"
+    const val CALVING_COUNT_TWIN = "calving_count_twin"
+    const val CALVING_TWIN_TAG_ERROR = "calving_twin_tag_error"
+    const val CALVING_CALF_1 = "calving_calf_1"
+    const val CALVING_CALF_2 = "calving_calf_2"
+    const val CALVING_CALF_ALIVE = "calving_calf_alive"
+    const val CALVING_CALF_STILLBORN = "calving_calf_stillborn"
+    const val CALVING_COLOSTRUM_LABEL = "calving_colostrum_label"
+    const val CALVING_COLOSTRUM_UNDER_2H = "calving_colostrum_under_2h"
+    const val CALVING_COLOSTRUM_NO = "calving_colostrum_no"
+    const val CALVING_PLACENTA_LABEL = "calving_placenta_label"
+    const val CALVING_ABORTION_ROUTE_WARN = "calving_abortion_route_warn"
 }
 
 object BarnStrings {
@@ -415,7 +453,43 @@ object BarnStrings {
         BarnStringKeys.AI_AUTO_FAIL_TITLE to "અગાઉનું બીજદાન નિષ્ફળ ગણવું?",
         BarnStringKeys.AI_AUTO_FAIL_BODY to "અગાઉના બાકી બીજદાનને નિષ્ફળ ગણીને નવું બીજદાન નોંધો.",
         BarnStringKeys.AI_AUTO_FAIL_CONFIRM to "ખાતરી કરો અને સાચવો",
-        BarnStringKeys.BREEDING_CANCEL to "રદ કરો"
+        BarnStringKeys.BREEDING_CANCEL to "રદ કરો",
+        BarnStringKeys.PD_FORM_TITLE to "ગર્ભ પરીક્ષણ (PD)",
+        BarnStringKeys.PD_CHECKUP_BADGE to "ચેકઅપ",
+        BarnStringKeys.PD_LINKED_AI_LABEL to "જોડાયેલ બીજદાન",
+        BarnStringKeys.PD_DAYS_POST_AI_LABEL to "બીજદાન પછીના દિવસો",
+        BarnStringKeys.PD_WINDOW_HARD_BLOCK to "૨૧ દિવસ પહેલાં PD માન્ય નથી",
+        BarnStringKeys.PD_WINDOW_EARLY_WARN to "વહેલું પરીક્ષણ (૨૧–૫૯ દિવસ): કારણ જરૂરી",
+        BarnStringKeys.PD_WINDOW_OPTIMAL to "શ્રેષ્ઠ PD સમય (૬૦–૯૦ દિવસ)",
+        BarnStringKeys.PD_WINDOW_LATE_WARN to "મોડું પરીક્ષણ (>૯૦ દિવસ)",
+        BarnStringKeys.PD_OVERRIDE_REASON_LABEL to "ઓવરરાઇડ કારણ",
+        BarnStringKeys.PD_OUTCOME_PREGNANT to "ગાભણ",
+        BarnStringKeys.PD_OUTCOME_NOT_PREGNANT to "ખાલી",
+        BarnStringKeys.PD_OUTCOME_INCONCLUSIVE to "અસ્પષ્ટ",
+        BarnStringKeys.PD_ECD_LABEL to "અંદાજિત વિયાણ તારીખ",
+        BarnStringKeys.PD_DRY_DATE_LABEL to "વસૂકવાની તારીખ",
+        BarnStringKeys.CALVING_FORM_TITLE to "વિયાણ નોંધો",
+        BarnStringKeys.CALVING_TYPE_LABEL to "વિયાણ પ્રકાર",
+        BarnStringKeys.CALVING_TYPE_NORMAL to "સામાન્ય",
+        BarnStringKeys.CALVING_TYPE_ASSISTED to "મદદથી",
+        BarnStringKeys.CALVING_TYPE_C_SECTION to "સિઝેરિયન",
+        BarnStringKeys.CALVING_EASE_LABEL to "વિયાણ સરળતા (૧–૫)",
+        BarnStringKeys.CALVING_COMPLICATIONS_LABEL to "વિયાણની ગૂંચવણો",
+        BarnStringKeys.CALVING_COMP_PLACENTA to "જેર અટકવી",
+        BarnStringKeys.CALVING_COMP_PROLAPSE to "ગર્ભાશય બહાર આવવું",
+        BarnStringKeys.CALVING_COUNT_LABEL to "બચ્ચાંની સંખ્યા",
+        BarnStringKeys.CALVING_COUNT_SINGLE to "એક",
+        BarnStringKeys.CALVING_COUNT_TWIN to "જોડિયાં",
+        BarnStringKeys.CALVING_TWIN_TAG_ERROR to "જોડિયાં બચ્ચાંના ટેગ અલગ હોવા જરૂરી છે",
+        BarnStringKeys.CALVING_CALF_1 to "બચ્ચું ૧",
+        BarnStringKeys.CALVING_CALF_2 to "બચ્ચું ૨",
+        BarnStringKeys.CALVING_CALF_ALIVE to "જીવંત",
+        BarnStringKeys.CALVING_CALF_STILLBORN to "મરેલું બચ્ચું",
+        BarnStringKeys.CALVING_COLOSTRUM_LABEL to "ખીર",
+        BarnStringKeys.CALVING_COLOSTRUM_UNDER_2H to "<૨ કલાક",
+        BarnStringKeys.CALVING_COLOSTRUM_NO to "નહીં",
+        BarnStringKeys.CALVING_PLACENTA_LABEL to "જેર પડી?",
+        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "ગર્ભપાત તરીકે નોંધાશે"
     )
 
     private val hiStrings = mapOf(
@@ -605,7 +679,43 @@ object BarnStrings {
         BarnStringKeys.AI_AUTO_FAIL_TITLE to "पिछला एआई विफल मानें?",
         BarnStringKeys.AI_AUTO_FAIL_BODY to "पिछले लंबित एआई को विफल चिह्नित कर नया एआई सहेजें।",
         BarnStringKeys.AI_AUTO_FAIL_CONFIRM to "पुष्टि करें और सहेजें",
-        BarnStringKeys.BREEDING_CANCEL to "रद्द करें"
+        BarnStringKeys.BREEDING_CANCEL to "रद्द करें",
+        BarnStringKeys.PD_FORM_TITLE to "गर्भ जांच (PD)",
+        BarnStringKeys.PD_CHECKUP_BADGE to "चेकअप",
+        BarnStringKeys.PD_LINKED_AI_LABEL to "जुड़ा हुआ एआई",
+        BarnStringKeys.PD_DAYS_POST_AI_LABEL to "एआई के बाद के दिन",
+        BarnStringKeys.PD_WINDOW_HARD_BLOCK to "21 दिन से पहले PD मान्य नहीं",
+        BarnStringKeys.PD_WINDOW_EARLY_WARN to "जल्दी जांच (21–59 दिन): कारण आवश्यक",
+        BarnStringKeys.PD_WINDOW_OPTIMAL to "सर्वोत्तम PD समय (60–90 दिन)",
+        BarnStringKeys.PD_WINDOW_LATE_WARN to "देरी से जांच (>90 दिन)",
+        BarnStringKeys.PD_OVERRIDE_REASON_LABEL to "ओवरराइड कारण",
+        BarnStringKeys.PD_OUTCOME_PREGNANT to "गाभिन",
+        BarnStringKeys.PD_OUTCOME_NOT_PREGNANT to "खाली",
+        BarnStringKeys.PD_OUTCOME_INCONCLUSIVE to "अनिश्चित",
+        BarnStringKeys.PD_ECD_LABEL to "अनुमानित ब्याने की तारीख",
+        BarnStringKeys.PD_DRY_DATE_LABEL to "सुखाने की तारीख",
+        BarnStringKeys.CALVING_FORM_TITLE to "ब्याना दर्ज करें",
+        BarnStringKeys.CALVING_TYPE_LABEL to "ब्याना प्रकार",
+        BarnStringKeys.CALVING_TYPE_NORMAL to "सामान्य",
+        BarnStringKeys.CALVING_TYPE_ASSISTED to "सहायता से",
+        BarnStringKeys.CALVING_TYPE_C_SECTION to "सिजेरियन",
+        BarnStringKeys.CALVING_EASE_LABEL to "ब्याना सरलता (1–5)",
+        BarnStringKeys.CALVING_COMPLICATIONS_LABEL to "जटिलताएं",
+        BarnStringKeys.CALVING_COMP_PLACENTA to "जेर रुकना",
+        BarnStringKeys.CALVING_COMP_PROLAPSE to "प्रोलैप्स",
+        BarnStringKeys.CALVING_COUNT_LABEL to "बछड़ों की संख्या",
+        BarnStringKeys.CALVING_COUNT_SINGLE to "एक",
+        BarnStringKeys.CALVING_COUNT_TWIN to "जुड़वां",
+        BarnStringKeys.CALVING_TWIN_TAG_ERROR to "जुड़वां बछड़ों के टैग अलग होने चाहिए",
+        BarnStringKeys.CALVING_CALF_1 to "बछड़ा 1",
+        BarnStringKeys.CALVING_CALF_2 to "बछड़ा 2",
+        BarnStringKeys.CALVING_CALF_ALIVE to "जीवित",
+        BarnStringKeys.CALVING_CALF_STILLBORN to "मृत जन्म",
+        BarnStringKeys.CALVING_COLOSTRUM_LABEL to "खीस",
+        BarnStringKeys.CALVING_COLOSTRUM_UNDER_2H to "<2 घंटे",
+        BarnStringKeys.CALVING_COLOSTRUM_NO to "नहीं",
+        BarnStringKeys.CALVING_PLACENTA_LABEL to "जेर गिरी?",
+        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "गर्भपात के रूप में दर्ज होगा"
     )
 
     private val enStrings = mapOf(
@@ -796,7 +906,43 @@ object BarnStrings {
         BarnStringKeys.AI_AUTO_FAIL_TITLE to "Auto-Fail Pending AI?",
         BarnStringKeys.AI_AUTO_FAIL_BODY to "Mark previous pending AI as Negative and save new AI?",
         BarnStringKeys.AI_AUTO_FAIL_CONFIRM to "Confirm & Save AI",
-        BarnStringKeys.BREEDING_CANCEL to "Cancel"
+        BarnStringKeys.BREEDING_CANCEL to "Cancel",
+        BarnStringKeys.PD_FORM_TITLE to "Pregnancy Diagnosis (PD)",
+        BarnStringKeys.PD_CHECKUP_BADGE to "Checkup",
+        BarnStringKeys.PD_LINKED_AI_LABEL to "Linked AI",
+        BarnStringKeys.PD_DAYS_POST_AI_LABEL to "Days Post-AI",
+        BarnStringKeys.PD_WINDOW_HARD_BLOCK to "PD blocked <21 days post-AI",
+        BarnStringKeys.PD_WINDOW_EARLY_WARN to "Early PD (21–59d): Override reason required",
+        BarnStringKeys.PD_WINDOW_OPTIMAL to "Optimal PD Window (60–90d)",
+        BarnStringKeys.PD_WINDOW_LATE_WARN to "Late PD (>90d)",
+        BarnStringKeys.PD_OVERRIDE_REASON_LABEL to "Override Reason (max 200 chars)",
+        BarnStringKeys.PD_OUTCOME_PREGNANT to "Pregnant",
+        BarnStringKeys.PD_OUTCOME_NOT_PREGNANT to "Not Pregnant",
+        BarnStringKeys.PD_OUTCOME_INCONCLUSIVE to "Inconclusive",
+        BarnStringKeys.PD_ECD_LABEL to "Expected Calving Date",
+        BarnStringKeys.PD_DRY_DATE_LABEL to "Dry-Off Target Date",
+        BarnStringKeys.CALVING_FORM_TITLE to "Record Calving",
+        BarnStringKeys.CALVING_TYPE_LABEL to "Calving Type",
+        BarnStringKeys.CALVING_TYPE_NORMAL to "Normal",
+        BarnStringKeys.CALVING_TYPE_ASSISTED to "Assisted",
+        BarnStringKeys.CALVING_TYPE_C_SECTION to "C-Section",
+        BarnStringKeys.CALVING_EASE_LABEL to "Delivery Ease (1–5)",
+        BarnStringKeys.CALVING_COMPLICATIONS_LABEL to "Obstetric Complications",
+        BarnStringKeys.CALVING_COMP_PLACENTA to "Retained placenta",
+        BarnStringKeys.CALVING_COMP_PROLAPSE to "Uterine prolapse",
+        BarnStringKeys.CALVING_COUNT_LABEL to "Calf Count",
+        BarnStringKeys.CALVING_COUNT_SINGLE to "Single",
+        BarnStringKeys.CALVING_COUNT_TWIN to "Twin",
+        BarnStringKeys.CALVING_TWIN_TAG_ERROR to "Twin calf tags must be distinct",
+        BarnStringKeys.CALVING_CALF_1 to "Calf 1",
+        BarnStringKeys.CALVING_CALF_2 to "Calf 2",
+        BarnStringKeys.CALVING_CALF_ALIVE to "Alive",
+        BarnStringKeys.CALVING_CALF_STILLBORN to "Stillborn",
+        BarnStringKeys.CALVING_COLOSTRUM_LABEL to "Colostrum Fed",
+        BarnStringKeys.CALVING_COLOSTRUM_UNDER_2H to "<2h",
+        BarnStringKeys.CALVING_COLOSTRUM_NO to "No",
+        BarnStringKeys.CALVING_PLACENTA_LABEL to "Placenta Expelled",
+        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "Routes to Abortion / Pregnancy Loss"
     )
 
     fun resolve(key: String, locale: BarnLocale): ResolvedBarnText = when (locale) {
