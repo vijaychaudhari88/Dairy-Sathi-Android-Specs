@@ -1,7 +1,7 @@
 # Slice 2 Tracer-Bullet Tickets (`docs/tickets/slice-02/`)
 
-> **Status:** **READY FOR PHASE 3** (Contracts locked in [slice-02-contracts.md](../../designs/slice-02-contracts.md)).
-> **Baseline:** `master` (`f1db604`).
+> **Status:** **COMPLETED & ARCHIVED** (`T01`–`T08` merged to `master` @ `02d125b`; `139` uncached tests across `20` suites passing, `app-debug.apk` `14.3M`).
+> **Contracts:** [slice-02-contracts.md](../../designs/slice-02-contracts.md).
 
 Ordered for strict Phase 3 TDD (`RED → GREEN → REFACTOR`), ending every ticket with `adev ./gradlew testDebugUnitTest --no-daemon && adev ./gradlew assembleDebug --no-daemon`.
 
