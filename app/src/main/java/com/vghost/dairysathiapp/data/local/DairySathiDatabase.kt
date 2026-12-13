@@ -5,21 +5,42 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.vghost.dairysathiapp.data.local.MIGRATION_3_4
+import com.vghost.dairysathiapp.data.local.dao.AiRecordDao
 import com.vghost.dairysathiapp.data.local.dao.AnimalDao
 import com.vghost.dairysathiapp.data.local.dao.BackupRecordDao
+import com.vghost.dairysathiapp.data.local.dao.CalvingRecordDao
+import com.vghost.dairysathiapp.data.local.dao.CalfDetailDao
+import com.vghost.dairysathiapp.data.local.dao.DataIntegrityLogDao
 import com.vghost.dairysathiapp.data.local.dao.DeletionMetadataDao
+import com.vghost.dairysathiapp.data.local.dao.DismissedAlertArchiveDao
+import com.vghost.dairysathiapp.data.local.dao.EditHistoryDao
 import com.vghost.dairysathiapp.data.local.dao.FarmActivityDao
 import com.vghost.dairysathiapp.data.local.dao.FarmerDao
+import com.vghost.dairysathiapp.data.local.dao.FinancialTransactionDao
 import com.vghost.dairysathiapp.data.local.dao.FormDraftDao
+import com.vghost.dairysathiapp.data.local.dao.HeatRecordDao
+import com.vghost.dairysathiapp.data.local.dao.PregnancyTestDao
+import com.vghost.dairysathiapp.data.local.dao.ProductionStatusDao
 import com.vghost.dairysathiapp.data.local.dao.ShedDao
 import com.vghost.dairysathiapp.data.local.dao.UserPreferencesDao
+import com.vghost.dairysathiapp.data.local.entity.AiRecordEntity
 import com.vghost.dairysathiapp.data.local.entity.AnimalEntity
 import com.vghost.dairysathiapp.data.local.entity.AnimalFtsEntity
 import com.vghost.dairysathiapp.data.local.entity.BackupRecordEntity
+import com.vghost.dairysathiapp.data.local.entity.CalvingRecordEntity
+import com.vghost.dairysathiapp.data.local.entity.CalfDetailEntity
+import com.vghost.dairysathiapp.data.local.entity.DataIntegrityLogEntity
 import com.vghost.dairysathiapp.data.local.entity.DeletionMetadataEntity
+import com.vghost.dairysathiapp.data.local.entity.DismissedAlertArchiveEntity
+import com.vghost.dairysathiapp.data.local.entity.EditHistoryEntity
 import com.vghost.dairysathiapp.data.local.entity.FarmActivityEntity
 import com.vghost.dairysathiapp.data.local.entity.FarmerEntity
+import com.vghost.dairysathiapp.data.local.entity.FinancialTransactionEntity
 import com.vghost.dairysathiapp.data.local.entity.FormDraftEntity
+import com.vghost.dairysathiapp.data.local.entity.HeatRecordEntity
+import com.vghost.dairysathiapp.data.local.entity.PregnancyTestEntity
+import com.vghost.dairysathiapp.data.local.entity.ProductionStatusEntity
 import com.vghost.dairysathiapp.data.local.entity.ShedEntity
 import com.vghost.dairysathiapp.data.local.entity.UserPreferencesEntity
 import java.io.File
@@ -34,9 +55,19 @@ import java.io.File
         DeletionMetadataEntity::class,
         FormDraftEntity::class,
         BackupRecordEntity::class,
-        FarmActivityEntity::class
+        FarmActivityEntity::class,
+        ProductionStatusEntity::class,
+        HeatRecordEntity::class,
+        AiRecordEntity::class,
+        PregnancyTestEntity::class,
+        CalvingRecordEntity::class,
+        CalfDetailEntity::class,
+        DataIntegrityLogEntity::class,
+        DismissedAlertArchiveEntity::class,
+        FinancialTransactionEntity::class,
+        EditHistoryEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = true
 )
 abstract class DairySathiDatabase : RoomDatabase() {
@@ -48,6 +79,16 @@ abstract class DairySathiDatabase : RoomDatabase() {
     abstract fun formDraftDao(): FormDraftDao
     abstract fun backupRecordDao(): BackupRecordDao
     abstract fun farmActivityDao(): FarmActivityDao
+    abstract fun productionStatusDao(): ProductionStatusDao
+    abstract fun heatRecordDao(): HeatRecordDao
+    abstract fun aiRecordDao(): AiRecordDao
+    abstract fun pregnancyTestDao(): PregnancyTestDao
+    abstract fun calvingRecordDao(): CalvingRecordDao
+    abstract fun calfDetailDao(): CalfDetailDao
+    abstract fun dataIntegrityLogDao(): DataIntegrityLogDao
+    abstract fun dismissedAlertArchiveDao(): DismissedAlertArchiveDao
+    abstract fun financialTransactionDao(): FinancialTransactionDao
+    abstract fun editHistoryDao(): EditHistoryDao
 
     companion object {
         const val DB_NAME = "dairy_sathi.db"
@@ -55,6 +96,7 @@ abstract class DairySathiDatabase : RoomDatabase() {
         fun build(context: Context): DairySathiDatabase =
             Room.databaseBuilder(context.applicationContext, DairySathiDatabase::class.java, DB_NAME)
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
+                .addMigrations(MIGRATION_3_4)
                 .addCallback(IntegrityCallback())
                 .build()
 
@@ -90,6 +132,18 @@ abstract class DairySathiDatabase : RoomDatabase() {
             db.execSQL(
                 "CREATE UNIQUE INDEX IF NOT EXISTS idx_animals_active_name_unique " +
                     "ON animals(farmer_id, name) WHERE status = 'ACTIVE'"
+            )
+            db.execSQL(
+                "CREATE UNIQUE INDEX IF NOT EXISTS idx_production_status_active_dim " +
+                    "ON production_status(animal_id, dimension) WHERE is_active = 1 AND is_deleted = 0"
+            )
+            db.execSQL(
+                "CREATE UNIQUE INDEX IF NOT EXISTS idx_heat_records_unique_day " +
+                    "ON heat_records(farmer_id, animal_id, heat_date_epoch_day) WHERE is_deleted = 0"
+            )
+            db.execSQL(
+                "CREATE UNIQUE INDEX IF NOT EXISTS idx_ai_records_unique_day " +
+                    "ON ai_records(farmer_id, animal_id, ai_date_epoch_day) WHERE is_deleted = 0"
             )
         }
     }

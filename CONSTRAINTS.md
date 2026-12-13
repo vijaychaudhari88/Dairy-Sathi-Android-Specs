@@ -59,7 +59,7 @@ Enforced at both `domain/` validation and UI layers:
 - **Change Sizing**: Target `~100` lines per commit/slice where practical; frame deliverables into stacked PRs separating reversible two-way doors from explicitly flagged one-way doors (Room schema migrations, security rules).
 - **16 KB Page-Size Alignment**: Release APKs and AABs MUST pass `zipalign -v -c -P 16 4` (`0x4000` ELF page-size alignment) in CI before distribution.
 - **No Autonomous Merge**: `autopilot-full` and autonomous merging are **disabled**. Room schema migrations and branch merges require explicit human approval.
-- **Verification Gate**: No task is complete until `adev ./gradlew testDebugUnitTest` and `adev ./gradlew assembleDebug` pass after the final edit.
+- **Verification Gate (Non-Negotiable `verification-before-completion` Constraint)**: Completion language (`"Done"`, `"Fixed"`, `"Should pass now"`, `"Tests pass"`) is **strictly prohibited** without current-turn CLI command output and exit code `0` (`adev ./gradlew testDebugUnitTest --no-daemon` and `adev ./gradlew assembleDebug --no-daemon`, or `--rerun-tasks` for Phase 6 merges). Preserve the single-process Gradle rule: run **only one** `adev ./gradlew ... --no-daemon` command at a time (never in parallel).
 
 ---
 

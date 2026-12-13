@@ -118,6 +118,8 @@ object BarnStringKeys {
     const val REPRO_STATUS_PREGNANT = "repro_status_pregnant"
     const val REPRO_STATUS_DRY = "repro_status_dry"
     const val REPRO_STATUS_MILKING = "repro_status_milking"
+    const val REPRO_STATUS_OPEN = "repro_status_open"
+    const val REPRO_STATUS_BARREN = "repro_status_barren"
     const val BREED_GIR = "breed_gir"
     const val BREED_KANKREJ = "breed_kankrej"
     const val BREED_SAHIWAL = "breed_sahiwal"
@@ -160,6 +162,107 @@ object BarnStringKeys {
     const val HOME_ACTIVITIES_TITLE = "home_activities_title"
     const val HOME_ACTIVITIES_EMPTY = "home_activities_empty"
     const val HOME_EMPTY_ADD_FIRST = "home_empty_add_first"
+
+    // Slice 2: Heat & AI Forms
+    const val HEAT_FORM_TITLE = "heat_form_title"
+    const val AI_FORM_TITLE = "ai_form_title"
+    const val HEAT_AI_BRED_LABEL = "heat_ai_bred_label"
+    const val BREEDING_SELECT_FEMALE = "breeding_select_female"
+    const val BREEDING_DATE_TODAY = "breeding_date_today"
+    const val BREEDING_DATE_YESTERDAY = "breeding_date_yesterday"
+    const val BREEDING_DATE_TWO_DAYS_AGO = "breeding_date_two_days_ago"
+    const val BREEDING_FUTURE_DATE_ERROR = "breeding_future_date_error"
+    const val HEAT_INTENSITY_LABEL = "heat_intensity_label"
+    const val HEAT_INTENSITY_NOT_SPECIFIED = "heat_intensity_not_specified"
+    const val HEAT_INTENSITY_VERY_STRONG = "heat_intensity_very_strong"
+    const val HEAT_INTENSITY_STRONG = "heat_intensity_strong"
+    const val HEAT_INTENSITY_MODERATE = "heat_intensity_moderate"
+    const val HEAT_INTENSITY_WEAK = "heat_intensity_weak"
+    const val HEAT_INTENSITY_SILENT = "heat_intensity_silent"
+    const val HEAT_TIME_PERIOD_LABEL = "heat_time_period_label"
+    const val HEAT_PERIOD_MORNING = "heat_period_morning"
+    const val HEAT_PERIOD_AFTERNOON = "heat_period_afternoon"
+    const val HEAT_PERIOD_EVENING = "heat_period_evening"
+    const val HEAT_PERIOD_NIGHT = "heat_period_night"
+    const val HEAT_SYMPTOMS_LABEL = "heat_symptoms_label"
+    const val HEAT_SYMPTOM_STANDING = "heat_symptom_standing"
+    const val HEAT_SYMPTOM_MUCUS = "heat_symptom_mucus"
+    const val HEAT_SYMPTOM_VULVA = "heat_symptom_vulva"
+    const val HEAT_SYMPTOM_RESTLESS = "heat_symptom_restless"
+    const val HEAT_SYMPTOM_REDUCED_MILK = "heat_symptom_reduced_milk"
+    const val HEAT_CYCLE_REGULAR = "heat_cycle_regular"
+    const val HEAT_CYCLE_SLIGHTLY_IRREGULAR = "heat_cycle_slightly_irregular"
+    const val HEAT_CYCLE_IRREGULAR = "heat_cycle_irregular"
+    const val HEAT_WMA_FORECAST_LABEL = "heat_wma_forecast_label"
+    const val HEAT_AI_WINDOW_TITLE = "heat_ai_window_title"
+    const val HEAT_AI_WINDOW_NIGHT_SHIFT = "heat_ai_window_night_shift"
+    const val HEAT_CATEGORY_C_TITLE = "heat_category_c_title"
+    const val HEAT_CATEGORY_C_BODY = "heat_category_c_body"
+    const val HEAT_CATEGORY_C_CONFIRM = "heat_category_c_confirm"
+    const val AI_VWP_WARNING = "ai_vwp_warning"
+    const val AI_HEAT_REF_LABEL = "ai_heat_ref_label"
+    const val AI_DATE_OVER_48H_WARNING = "ai_date_over_48h_warning"
+    const val AI_NIGHT_TIME_WARNING = "ai_night_time_warning"
+    const val AI_SIRE_TYPE_LABEL = "ai_sire_type_label"
+    const val AI_SIRE_REGISTERED = "ai_sire_registered"
+    const val AI_SIRE_LOCAL_BULL = "ai_sire_local_bull"
+    const val AI_SEMEN_COMPANY = "ai_semen_company"
+    const val AI_BULL_NAME = "ai_bull_name"
+    const val AI_BULL_TAG = "ai_bull_tag"
+    const val AI_BULL_BREED = "ai_bull_breed"
+    const val AI_SEMEN_TYPE_LABEL = "ai_semen_type_label"
+    const val AI_SEMEN_CONVENTIONAL = "ai_semen_conventional"
+    const val AI_SEMEN_SEX_SORTED = "ai_semen_sex_sorted"
+    const val AI_TECHNICIAN_LABEL = "ai_technician_label"
+    const val AI_COST_RUPEES_LABEL = "ai_cost_rupees_label"
+    const val AI_INBREEDING_BLOCK = "ai_inbreeding_block"
+    const val AI_PROXY_MODAL_TITLE = "ai_proxy_modal_title"
+    const val AI_PROXY_MODAL_BODY = "ai_proxy_modal_body"
+    const val AI_PROXY_AUTO_BTN = "ai_proxy_auto_btn"
+    const val AI_PROXY_SKIP_BTN = "ai_proxy_skip_btn"
+    const val AI_PROXY_MANUAL_BTN = "ai_proxy_manual_btn"
+    const val AI_AUTO_FAIL_TITLE = "ai_auto_fail_title"
+    const val AI_AUTO_FAIL_BODY = "ai_auto_fail_body"
+    const val AI_AUTO_FAIL_CONFIRM = "ai_auto_fail_confirm"
+    const val BREEDING_CANCEL = "breeding_cancel"
+
+    // Slice 2: PD & Calving Forms
+    const val PD_FORM_TITLE = "pd_form_title"
+    const val PD_CHECKUP_BADGE = "pd_checkup_badge"
+    const val PD_LINKED_AI_LABEL = "pd_linked_ai_label"
+    const val PD_DAYS_POST_AI_LABEL = "pd_days_post_ai_label"
+    const val PD_WINDOW_HARD_BLOCK = "pd_window_hard_block"
+    const val PD_WINDOW_EARLY_WARN = "pd_window_early_warn"
+    const val PD_WINDOW_OPTIMAL = "pd_window_optimal"
+    const val PD_WINDOW_LATE_WARN = "pd_window_late_warn"
+    const val PD_OVERRIDE_REASON_LABEL = "pd_override_reason_label"
+    const val PD_OUTCOME_PREGNANT = "pd_outcome_pregnant"
+    const val PD_OUTCOME_NOT_PREGNANT = "pd_outcome_not_pregnant"
+    const val PD_OUTCOME_INCONCLUSIVE = "pd_outcome_inconclusive"
+    const val PD_ECD_LABEL = "pd_ecd_label"
+    const val PD_DRY_DATE_LABEL = "pd_dry_date_label"
+    const val CALVING_FORM_TITLE = "calving_form_title"
+    const val CALVING_TYPE_LABEL = "calving_type_label"
+    const val CALVING_TYPE_NORMAL = "calving_type_normal"
+    const val CALVING_TYPE_ASSISTED = "calving_type_assisted"
+    const val CALVING_TYPE_C_SECTION = "calving_type_c_section"
+    const val CALVING_EASE_LABEL = "calving_ease_label"
+    const val CALVING_COMPLICATIONS_LABEL = "calving_complications_label"
+    const val CALVING_COMP_PLACENTA = "calving_comp_placenta"
+    const val CALVING_COMP_PROLAPSE = "calving_comp_prolapse"
+    const val CALVING_COUNT_LABEL = "calving_count_label"
+    const val CALVING_COUNT_SINGLE = "calving_count_single"
+    const val CALVING_COUNT_TWIN = "calving_count_twin"
+    const val CALVING_TWIN_TAG_ERROR = "calving_twin_tag_error"
+    const val CALVING_CALF_1 = "calving_calf_1"
+    const val CALVING_CALF_2 = "calving_calf_2"
+    const val CALVING_CALF_ALIVE = "calving_calf_alive"
+    const val CALVING_CALF_STILLBORN = "calving_calf_stillborn"
+    const val CALVING_COLOSTRUM_LABEL = "calving_colostrum_label"
+    const val CALVING_COLOSTRUM_UNDER_2H = "calving_colostrum_under_2h"
+    const val CALVING_COLOSTRUM_NO = "calving_colostrum_no"
+    const val CALVING_PLACENTA_LABEL = "calving_placenta_label"
+    const val CALVING_ABORTION_ROUTE_WARN = "calving_abortion_route_warn"
 }
 
 object BarnStrings {
@@ -246,6 +349,8 @@ object BarnStrings {
         BarnStringKeys.REPRO_STATUS_PREGNANT to "ગાભણ",
         BarnStringKeys.REPRO_STATUS_DRY to "વસૂકેલ",
         BarnStringKeys.REPRO_STATUS_MILKING to "દૂઝણું",
+        BarnStringKeys.REPRO_STATUS_OPEN to "ખાલી",
+        BarnStringKeys.REPRO_STATUS_BARREN to "બાંઝ",
         BarnStringKeys.BREED_GIR to "ગીર",
         BarnStringKeys.BREED_KANKREJ to "કાંકરેજ",
         BarnStringKeys.BREED_SAHIWAL to "સાહીવાલ",
@@ -287,7 +392,104 @@ object BarnStrings {
         BarnStringKeys.HOME_ALERTS_EMPTY to "કોઈ સક્રિય ચેતવણી નથી",
         BarnStringKeys.HOME_ACTIVITIES_TITLE to "તાજેતરની પ્રવૃત્તિઓ",
         BarnStringKeys.HOME_ACTIVITIES_EMPTY to "હજુ કોઈ પ્રવૃત્તિ નથી",
-        BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ પ્રથમ પશુ ઉમેરો"
+        BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ પ્રથમ પશુ ઉમેરો",
+        BarnStringKeys.HEAT_FORM_TITLE to "વેતર નોંધો",
+        BarnStringKeys.AI_FORM_TITLE to "કૃત્રિમ બીજદાન નોંધો",
+        BarnStringKeys.HEAT_AI_BRED_LABEL to "બીજદાન",
+        BarnStringKeys.BREEDING_SELECT_FEMALE to "માદા પશુ પસંદ કરો",
+        BarnStringKeys.BREEDING_DATE_TODAY to "આજે",
+        BarnStringKeys.BREEDING_DATE_YESTERDAY to "ગઈકાલે",
+        BarnStringKeys.BREEDING_DATE_TWO_DAYS_AGO to "૨ દિવસ પહેલા",
+        BarnStringKeys.BREEDING_FUTURE_DATE_ERROR to "ભવિષ્યની તારીખ માન્ય નથી",
+        BarnStringKeys.HEAT_INTENSITY_LABEL to "વેતરની તીવ્રતા",
+        BarnStringKeys.HEAT_INTENSITY_NOT_SPECIFIED to "દર્શાવેલ નથી",
+        BarnStringKeys.HEAT_INTENSITY_VERY_STRONG to "ખૂબ તીવ્ર",
+        BarnStringKeys.HEAT_INTENSITY_STRONG to "તીવ્ર",
+        BarnStringKeys.HEAT_INTENSITY_MODERATE to "મધ્યમ",
+        BarnStringKeys.HEAT_INTENSITY_WEAK to "નબળું",
+        BarnStringKeys.HEAT_INTENSITY_SILENT to "મૌન વેતર",
+        BarnStringKeys.HEAT_TIME_PERIOD_LABEL to "સમયગાળો",
+        BarnStringKeys.HEAT_PERIOD_MORNING to "સવાર",
+        BarnStringKeys.HEAT_PERIOD_AFTERNOON to "બપોર",
+        BarnStringKeys.HEAT_PERIOD_EVENING to "સાંજ",
+        BarnStringKeys.HEAT_PERIOD_NIGHT to "રાત",
+        BarnStringKeys.HEAT_SYMPTOMS_LABEL to "વેતરના લક્ષણો",
+        BarnStringKeys.HEAT_SYMPTOM_STANDING to "સ્થિર ઉભું રહેવું",
+        BarnStringKeys.HEAT_SYMPTOM_MUCUS to "ચીકણો સ્ત્રાવ",
+        BarnStringKeys.HEAT_SYMPTOM_VULVA to "સોજો",
+        BarnStringKeys.HEAT_SYMPTOM_RESTLESS to "બેચેની",
+        BarnStringKeys.HEAT_SYMPTOM_REDUCED_MILK to "દૂધમાં ઘટાડો",
+        BarnStringKeys.HEAT_CYCLE_REGULAR to "નિયમિત ચક્ર",
+        BarnStringKeys.HEAT_CYCLE_SLIGHTLY_IRREGULAR to "થોડું અનિયમિત",
+        BarnStringKeys.HEAT_CYCLE_IRREGULAR to "અનિયમિત ચક્ર",
+        BarnStringKeys.HEAT_WMA_FORECAST_LABEL to "આગામી વેતર અંદાજ",
+        BarnStringKeys.HEAT_AI_WINDOW_TITLE to "શ્રેષ્ઠ બીજદાન સમય",
+        BarnStringKeys.HEAT_AI_WINDOW_NIGHT_SHIFT to "રાત્રિ સમય: સવારે ૦૬:૦૦–૦૭:૦૦ વાગ્યે ખસેડાયેલ",
+        BarnStringKeys.HEAT_CATEGORY_C_TITLE to "પશુ ગાભણ / બાંઝ છે",
+        BarnStringKeys.HEAT_CATEGORY_C_BODY to "શું તમે પશુને ખાલી સ્થિતિમાં બદલીને વેતર નોંધવા માંગો છો?",
+        BarnStringKeys.HEAT_CATEGORY_C_CONFIRM to "હા, વેતર નોંધો",
+        BarnStringKeys.AI_VWP_WARNING to "ચેતવણી: વિયાણને ૪૫ દિવસથી ઓછા થયા છે (VWP)",
+        BarnStringKeys.AI_HEAT_REF_LABEL to "વેતર સંદર્ભ",
+        BarnStringKeys.AI_DATE_OVER_48H_WARNING to "ચેતવણી: વેતર પછી ૪૮ કલાકથી વધુ સમય",
+        BarnStringKeys.AI_NIGHT_TIME_WARNING to "રાત્રિ બીજદાન સમય (૧૯:૦૦–૦૭:૦૦)",
+        BarnStringKeys.AI_SIRE_TYPE_LABEL to "નર / સીમેન પ્રકાર",
+        BarnStringKeys.AI_SIRE_REGISTERED to "નોંધાયેલ સીમેન",
+        BarnStringKeys.AI_SIRE_LOCAL_BULL to "સ્થાનિક આખલો",
+        BarnStringKeys.AI_SEMEN_COMPANY to "સીમેન કંપની",
+        BarnStringKeys.AI_BULL_NAME to "આખલાનું નામ",
+        BarnStringKeys.AI_BULL_TAG to "આખલાનો ટેગ / સ્ટ્રો બેચ",
+        BarnStringKeys.AI_BULL_BREED to "આખલાની ઓલાદ",
+        BarnStringKeys.AI_SEMEN_TYPE_LABEL to "સીમેન પ્રકાર",
+        BarnStringKeys.AI_SEMEN_CONVENTIONAL to "સામાન્ય",
+        BarnStringKeys.AI_SEMEN_SEX_SORTED to "સેક્સ-સોર્ટેડ",
+        BarnStringKeys.AI_TECHNICIAN_LABEL to "ટેકનિશિયન",
+        BarnStringKeys.AI_COST_RUPEES_LABEL to "ખર્ચ (₹)",
+        BarnStringKeys.AI_INBREEDING_BLOCK to "સગોત્ર પ્રજનન પ્રતિબંધ: પસંદ કરેલ નર પશુનો પિતા છે",
+        BarnStringKeys.AI_PROXY_MODAL_TITLE to "છેલ્લા ૪૮ કલાકમાં વેતર નથી",
+        BarnStringKeys.AI_PROXY_MODAL_BODY to "આ બીજદાન માટે પ્રોક્સી વેતર ઉમેરવો છે?",
+        BarnStringKeys.AI_PROXY_AUTO_BTN to "આપોઆપ પ્રોક્સી વેતર બનાવો",
+        BarnStringKeys.AI_PROXY_SKIP_BTN to "છોડો / માત્ર બીજદાન સાચવો",
+        BarnStringKeys.AI_PROXY_MANUAL_BTN to "જાતે વેતર નોંધો",
+        BarnStringKeys.AI_AUTO_FAIL_TITLE to "અગાઉનું બીજદાન નિષ્ફળ ગણવું?",
+        BarnStringKeys.AI_AUTO_FAIL_BODY to "અગાઉના બાકી બીજદાનને નિષ્ફળ ગણીને નવું બીજદાન નોંધો.",
+        BarnStringKeys.AI_AUTO_FAIL_CONFIRM to "ખાતરી કરો અને સાચવો",
+        BarnStringKeys.BREEDING_CANCEL to "રદ કરો",
+        BarnStringKeys.PD_FORM_TITLE to "ગર્ભ પરીક્ષણ (PD)",
+        BarnStringKeys.PD_CHECKUP_BADGE to "ચેકઅપ",
+        BarnStringKeys.PD_LINKED_AI_LABEL to "જોડાયેલ બીજદાન",
+        BarnStringKeys.PD_DAYS_POST_AI_LABEL to "બીજદાન પછીના દિવસો",
+        BarnStringKeys.PD_WINDOW_HARD_BLOCK to "૨૧ દિવસ પહેલાં PD માન્ય નથી",
+        BarnStringKeys.PD_WINDOW_EARLY_WARN to "વહેલું પરીક્ષણ (૨૧–૫૯ દિવસ): કારણ જરૂરી",
+        BarnStringKeys.PD_WINDOW_OPTIMAL to "શ્રેષ્ઠ PD સમય (૬૦–૯૦ દિવસ)",
+        BarnStringKeys.PD_WINDOW_LATE_WARN to "મોડું પરીક્ષણ (>૯૦ દિવસ)",
+        BarnStringKeys.PD_OVERRIDE_REASON_LABEL to "ઓવરરાઇડ કારણ",
+        BarnStringKeys.PD_OUTCOME_PREGNANT to "ગાભણ",
+        BarnStringKeys.PD_OUTCOME_NOT_PREGNANT to "ખાલી",
+        BarnStringKeys.PD_OUTCOME_INCONCLUSIVE to "અસ્પષ્ટ",
+        BarnStringKeys.PD_ECD_LABEL to "અંદાજિત વિયાણ તારીખ",
+        BarnStringKeys.PD_DRY_DATE_LABEL to "વસૂકવાની તારીખ",
+        BarnStringKeys.CALVING_FORM_TITLE to "વિયાણ નોંધો",
+        BarnStringKeys.CALVING_TYPE_LABEL to "વિયાણ પ્રકાર",
+        BarnStringKeys.CALVING_TYPE_NORMAL to "સામાન્ય",
+        BarnStringKeys.CALVING_TYPE_ASSISTED to "મદદથી",
+        BarnStringKeys.CALVING_TYPE_C_SECTION to "સિઝેરિયન",
+        BarnStringKeys.CALVING_EASE_LABEL to "વિયાણ સરળતા (૧–૫)",
+        BarnStringKeys.CALVING_COMPLICATIONS_LABEL to "વિયાણની ગૂંચવણો",
+        BarnStringKeys.CALVING_COMP_PLACENTA to "જેર અટકવી",
+        BarnStringKeys.CALVING_COMP_PROLAPSE to "ગર્ભાશય બહાર આવવું",
+        BarnStringKeys.CALVING_COUNT_LABEL to "બચ્ચાંની સંખ્યા",
+        BarnStringKeys.CALVING_COUNT_SINGLE to "એક",
+        BarnStringKeys.CALVING_COUNT_TWIN to "જોડિયાં",
+        BarnStringKeys.CALVING_TWIN_TAG_ERROR to "જોડિયાં બચ્ચાંના ટેગ અલગ હોવા જરૂરી છે",
+        BarnStringKeys.CALVING_CALF_1 to "બચ્ચું ૧",
+        BarnStringKeys.CALVING_CALF_2 to "બચ્ચું ૨",
+        BarnStringKeys.CALVING_CALF_ALIVE to "જીવંત",
+        BarnStringKeys.CALVING_CALF_STILLBORN to "મરેલું બચ્ચું",
+        BarnStringKeys.CALVING_COLOSTRUM_LABEL to "ખીર",
+        BarnStringKeys.CALVING_COLOSTRUM_UNDER_2H to "<૨ કલાક",
+        BarnStringKeys.CALVING_COLOSTRUM_NO to "નહીં",
+        BarnStringKeys.CALVING_PLACENTA_LABEL to "જેર પડી?",
+        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "ગર્ભપાત તરીકે નોંધાશે"
     )
 
     private val hiStrings = mapOf(
@@ -373,6 +575,8 @@ object BarnStrings {
         BarnStringKeys.REPRO_STATUS_PREGNANT to "गाभिन",
         BarnStringKeys.REPRO_STATUS_DRY to "सूखा",
         BarnStringKeys.REPRO_STATUS_MILKING to "दुधारू",
+        BarnStringKeys.REPRO_STATUS_OPEN to "खुली",
+        BarnStringKeys.REPRO_STATUS_BARREN to "बांझ",
         BarnStringKeys.BREED_GIR to "गीर",
         BarnStringKeys.BREED_KANKREJ to "कांकरेज",
         BarnStringKeys.BREED_SAHIWAL to "साहीवाल",
@@ -414,7 +618,104 @@ object BarnStrings {
         BarnStringKeys.HOME_ALERTS_EMPTY to "कोई सक्रिय अलर्ट नहीं",
         BarnStringKeys.HOME_ACTIVITIES_TITLE to "हाल की गतिविधियां",
         BarnStringKeys.HOME_ACTIVITIES_EMPTY to "अभी कोई गतिविधि नहीं",
-        BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ पहला पशु जोड़ें"
+        BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ पहला पशु जोड़ें",
+        BarnStringKeys.HEAT_FORM_TITLE to "हीट दर्ज करें",
+        BarnStringKeys.AI_FORM_TITLE to "कृत्रिम गर्भाधान दर्ज करें",
+        BarnStringKeys.HEAT_AI_BRED_LABEL to "बीजदान",
+        BarnStringKeys.BREEDING_SELECT_FEMALE to "मादा पशु चुनें",
+        BarnStringKeys.BREEDING_DATE_TODAY to "आज",
+        BarnStringKeys.BREEDING_DATE_YESTERDAY to "कल",
+        BarnStringKeys.BREEDING_DATE_TWO_DAYS_AGO to "2 दिन पहले",
+        BarnStringKeys.BREEDING_FUTURE_DATE_ERROR to "भविष्य की तारीख मान्य नहीं है",
+        BarnStringKeys.HEAT_INTENSITY_LABEL to "हीट की तीव्रता",
+        BarnStringKeys.HEAT_INTENSITY_NOT_SPECIFIED to "निर्दिष्ट नहीं",
+        BarnStringKeys.HEAT_INTENSITY_VERY_STRONG to "बहुत तेज़",
+        BarnStringKeys.HEAT_INTENSITY_STRONG to "तेज़",
+        BarnStringKeys.HEAT_INTENSITY_MODERATE to "मध्यम",
+        BarnStringKeys.HEAT_INTENSITY_WEAK to "कमज़ोर",
+        BarnStringKeys.HEAT_INTENSITY_SILENT to "साइलेंट हीट",
+        BarnStringKeys.HEAT_TIME_PERIOD_LABEL to "समय अवधि",
+        BarnStringKeys.HEAT_PERIOD_MORNING to "सुबह",
+        BarnStringKeys.HEAT_PERIOD_AFTERNOON to "दोपहर",
+        BarnStringKeys.HEAT_PERIOD_EVENING to "शाम",
+        BarnStringKeys.HEAT_PERIOD_NIGHT to "रात",
+        BarnStringKeys.HEAT_SYMPTOMS_LABEL to "हीट के लक्षण",
+        BarnStringKeys.HEAT_SYMPTOM_STANDING to "स्थिर खड़ा रहना",
+        BarnStringKeys.HEAT_SYMPTOM_MUCUS to "चिकना स्राव",
+        BarnStringKeys.HEAT_SYMPTOM_VULVA to "सूजन",
+        BarnStringKeys.HEAT_SYMPTOM_RESTLESS to "बेचैनी",
+        BarnStringKeys.HEAT_SYMPTOM_REDUCED_MILK to "दूध कम होना",
+        BarnStringKeys.HEAT_CYCLE_REGULAR to "नियमित चक्र",
+        BarnStringKeys.HEAT_CYCLE_SLIGHTLY_IRREGULAR to "थोड़ा अनियमित",
+        BarnStringKeys.HEAT_CYCLE_IRREGULAR to "अनियमित चक्र",
+        BarnStringKeys.HEAT_WMA_FORECAST_LABEL to "अगली हीट का अनुमान",
+        BarnStringKeys.HEAT_AI_WINDOW_TITLE to "सर्वोत्तम एआई समय",
+        BarnStringKeys.HEAT_AI_WINDOW_NIGHT_SHIFT to "रात का समय: सुबह 06:00–07:00 पर स्थानांतरित",
+        BarnStringKeys.HEAT_CATEGORY_C_TITLE to "पशु गाभिन / बांझ है",
+        BarnStringKeys.HEAT_CATEGORY_C_BODY to "क्या आप स्थिति को खाली में बदलकर हीट दर्ज करना चाहते हैं?",
+        BarnStringKeys.HEAT_CATEGORY_C_CONFIRM to "हां, हीट दर्ज करें",
+        BarnStringKeys.AI_VWP_WARNING to "चेतावनी: ब्याने के 45 दिन से कम (VWP)",
+        BarnStringKeys.AI_HEAT_REF_LABEL to "हीट संदर्भ",
+        BarnStringKeys.AI_DATE_OVER_48H_WARNING to "चेतावनी: हीट के 48 घंटे से अधिक",
+        BarnStringKeys.AI_NIGHT_TIME_WARNING to "रात का एआई समय (19:00–07:00)",
+        BarnStringKeys.AI_SIRE_TYPE_LABEL to "नर / सीमन प्रकार",
+        BarnStringKeys.AI_SIRE_REGISTERED to "पंजीकृत सीमन",
+        BarnStringKeys.AI_SIRE_LOCAL_BULL to "स्थानीय सांड",
+        BarnStringKeys.AI_SEMEN_COMPANY to "सीमन कंपनी",
+        BarnStringKeys.AI_BULL_NAME to "सांड का नाम",
+        BarnStringKeys.AI_BULL_TAG to "सांड टैग / स्ट्रॉ बैच",
+        BarnStringKeys.AI_BULL_BREED to "सांड की नस्ल",
+        BarnStringKeys.AI_SEMEN_TYPE_LABEL to "सीमन प्रकार",
+        BarnStringKeys.AI_SEMEN_CONVENTIONAL to "सामान्य",
+        BarnStringKeys.AI_SEMEN_SEX_SORTED to "सेक्स-सॉर्टेड",
+        BarnStringKeys.AI_TECHNICIAN_LABEL to "टेक्नीशियन",
+        BarnStringKeys.AI_COST_RUPEES_LABEL to "खर्च (₹)",
+        BarnStringKeys.AI_INBREEDING_BLOCK to "इनब्रीडिंग रोक: चुना गया सांड इस पशु का पिता है",
+        BarnStringKeys.AI_PROXY_MODAL_TITLE to "पिछले 48 घंटों में हीट दर्ज नहीं",
+        BarnStringKeys.AI_PROXY_MODAL_BODY to "क्या इस एआई के लिए प्रॉक्सी हीट जोड़ना चाहते हैं?",
+        BarnStringKeys.AI_PROXY_AUTO_BTN to "ऑटो प्रॉक्सी हीट बनाएं",
+        BarnStringKeys.AI_PROXY_SKIP_BTN to "छोड़ें / केवल एआई सहेजें",
+        BarnStringKeys.AI_PROXY_MANUAL_BTN to "मैन्युअल हीट दर्ज करें",
+        BarnStringKeys.AI_AUTO_FAIL_TITLE to "पिछला एआई विफल मानें?",
+        BarnStringKeys.AI_AUTO_FAIL_BODY to "पिछले लंबित एआई को विफल चिह्नित कर नया एआई सहेजें।",
+        BarnStringKeys.AI_AUTO_FAIL_CONFIRM to "पुष्टि करें और सहेजें",
+        BarnStringKeys.BREEDING_CANCEL to "रद्द करें",
+        BarnStringKeys.PD_FORM_TITLE to "गर्भ जांच (PD)",
+        BarnStringKeys.PD_CHECKUP_BADGE to "चेकअप",
+        BarnStringKeys.PD_LINKED_AI_LABEL to "जुड़ा हुआ एआई",
+        BarnStringKeys.PD_DAYS_POST_AI_LABEL to "एआई के बाद के दिन",
+        BarnStringKeys.PD_WINDOW_HARD_BLOCK to "21 दिन से पहले PD मान्य नहीं",
+        BarnStringKeys.PD_WINDOW_EARLY_WARN to "जल्दी जांच (21–59 दिन): कारण आवश्यक",
+        BarnStringKeys.PD_WINDOW_OPTIMAL to "सर्वोत्तम PD समय (60–90 दिन)",
+        BarnStringKeys.PD_WINDOW_LATE_WARN to "देरी से जांच (>90 दिन)",
+        BarnStringKeys.PD_OVERRIDE_REASON_LABEL to "ओवरराइड कारण",
+        BarnStringKeys.PD_OUTCOME_PREGNANT to "गाभिन",
+        BarnStringKeys.PD_OUTCOME_NOT_PREGNANT to "खाली",
+        BarnStringKeys.PD_OUTCOME_INCONCLUSIVE to "अनिश्चित",
+        BarnStringKeys.PD_ECD_LABEL to "अनुमानित ब्याने की तारीख",
+        BarnStringKeys.PD_DRY_DATE_LABEL to "सुखाने की तारीख",
+        BarnStringKeys.CALVING_FORM_TITLE to "ब्याना दर्ज करें",
+        BarnStringKeys.CALVING_TYPE_LABEL to "ब्याना प्रकार",
+        BarnStringKeys.CALVING_TYPE_NORMAL to "सामान्य",
+        BarnStringKeys.CALVING_TYPE_ASSISTED to "सहायता से",
+        BarnStringKeys.CALVING_TYPE_C_SECTION to "सिजेरियन",
+        BarnStringKeys.CALVING_EASE_LABEL to "ब्याना सरलता (1–5)",
+        BarnStringKeys.CALVING_COMPLICATIONS_LABEL to "जटिलताएं",
+        BarnStringKeys.CALVING_COMP_PLACENTA to "जेर रुकना",
+        BarnStringKeys.CALVING_COMP_PROLAPSE to "प्रोलैप्स",
+        BarnStringKeys.CALVING_COUNT_LABEL to "बछड़ों की संख्या",
+        BarnStringKeys.CALVING_COUNT_SINGLE to "एक",
+        BarnStringKeys.CALVING_COUNT_TWIN to "जुड़वां",
+        BarnStringKeys.CALVING_TWIN_TAG_ERROR to "जुड़वां बछड़ों के टैग अलग होने चाहिए",
+        BarnStringKeys.CALVING_CALF_1 to "बछड़ा 1",
+        BarnStringKeys.CALVING_CALF_2 to "बछड़ा 2",
+        BarnStringKeys.CALVING_CALF_ALIVE to "जीवित",
+        BarnStringKeys.CALVING_CALF_STILLBORN to "मृत जन्म",
+        BarnStringKeys.CALVING_COLOSTRUM_LABEL to "खीस",
+        BarnStringKeys.CALVING_COLOSTRUM_UNDER_2H to "<2 घंटे",
+        BarnStringKeys.CALVING_COLOSTRUM_NO to "नहीं",
+        BarnStringKeys.CALVING_PLACENTA_LABEL to "जेर गिरी?",
+        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "गर्भपात के रूप में दर्ज होगा"
     )
 
     private val enStrings = mapOf(
@@ -501,6 +802,8 @@ object BarnStrings {
         BarnStringKeys.REPRO_STATUS_PREGNANT to "Pregnant",
         BarnStringKeys.REPRO_STATUS_DRY to "Dry",
         BarnStringKeys.REPRO_STATUS_MILKING to "Milking",
+        BarnStringKeys.REPRO_STATUS_OPEN to "Open",
+        BarnStringKeys.REPRO_STATUS_BARREN to "Barren",
         BarnStringKeys.BREED_GIR to "Gir",
         BarnStringKeys.BREED_KANKREJ to "Kankrej",
         BarnStringKeys.BREED_SAHIWAL to "Sahiwal",
@@ -542,7 +845,104 @@ object BarnStrings {
         BarnStringKeys.HOME_ALERTS_EMPTY to "No active alerts",
         BarnStringKeys.HOME_ACTIVITIES_TITLE to "Recent Farm Activities",
         BarnStringKeys.HOME_ACTIVITIES_EMPTY to "No activities yet",
-        BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ Add First Animal"
+        BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ Add First Animal",
+        BarnStringKeys.HEAT_FORM_TITLE to "Log Heat",
+        BarnStringKeys.AI_FORM_TITLE to "Record AI",
+        BarnStringKeys.HEAT_AI_BRED_LABEL to "Bred / AI",
+        BarnStringKeys.BREEDING_SELECT_FEMALE to "Select Female Animal",
+        BarnStringKeys.BREEDING_DATE_TODAY to "Today",
+        BarnStringKeys.BREEDING_DATE_YESTERDAY to "Yesterday",
+        BarnStringKeys.BREEDING_DATE_TWO_DAYS_AGO to "2 Days Ago",
+        BarnStringKeys.BREEDING_FUTURE_DATE_ERROR to "Future date is blocked",
+        BarnStringKeys.HEAT_INTENSITY_LABEL to "Heat Intensity",
+        BarnStringKeys.HEAT_INTENSITY_NOT_SPECIFIED to "Not Specified",
+        BarnStringKeys.HEAT_INTENSITY_VERY_STRONG to "Very Strong",
+        BarnStringKeys.HEAT_INTENSITY_STRONG to "Strong",
+        BarnStringKeys.HEAT_INTENSITY_MODERATE to "Moderate",
+        BarnStringKeys.HEAT_INTENSITY_WEAK to "Weak",
+        BarnStringKeys.HEAT_INTENSITY_SILENT to "Silent",
+        BarnStringKeys.HEAT_TIME_PERIOD_LABEL to "Time Period",
+        BarnStringKeys.HEAT_PERIOD_MORNING to "Morning",
+        BarnStringKeys.HEAT_PERIOD_AFTERNOON to "Afternoon",
+        BarnStringKeys.HEAT_PERIOD_EVENING to "Evening",
+        BarnStringKeys.HEAT_PERIOD_NIGHT to "Night",
+        BarnStringKeys.HEAT_SYMPTOMS_LABEL to "Heat Symptoms",
+        BarnStringKeys.HEAT_SYMPTOM_STANDING to "Standing Heat",
+        BarnStringKeys.HEAT_SYMPTOM_MUCUS to "Mucus Discharge",
+        BarnStringKeys.HEAT_SYMPTOM_VULVA to "Swollen Vulva",
+        BarnStringKeys.HEAT_SYMPTOM_RESTLESS to "Restlessness",
+        BarnStringKeys.HEAT_SYMPTOM_REDUCED_MILK to "Reduced milk",
+        BarnStringKeys.HEAT_CYCLE_REGULAR to "Regular",
+        BarnStringKeys.HEAT_CYCLE_SLIGHTLY_IRREGULAR to "Slightly Irregular",
+        BarnStringKeys.HEAT_CYCLE_IRREGULAR to "Irregular",
+        BarnStringKeys.HEAT_WMA_FORECAST_LABEL to "Next Heat Forecast (WMA)",
+        BarnStringKeys.HEAT_AI_WINDOW_TITLE to "Optimal AI Window",
+        BarnStringKeys.HEAT_AI_WINDOW_NIGHT_SHIFT to "Night shift: 06:00–07:00 AM next morning",
+        BarnStringKeys.HEAT_CATEGORY_C_TITLE to "Animal is Pregnant / Barren",
+        BarnStringKeys.HEAT_CATEGORY_C_BODY to "Switch status to Open and record this Heat?",
+        BarnStringKeys.HEAT_CATEGORY_C_CONFIRM to "Confirm & Log Heat",
+        BarnStringKeys.AI_VWP_WARNING to "Warning: <45d Voluntary Waiting Period",
+        BarnStringKeys.AI_HEAT_REF_LABEL to "Heat Reference",
+        BarnStringKeys.AI_DATE_OVER_48H_WARNING to "Warning: >48h post-heat",
+        BarnStringKeys.AI_NIGHT_TIME_WARNING to "Night AI hour (19:00–07:00)",
+        BarnStringKeys.AI_SIRE_TYPE_LABEL to "Sire / Semen Source",
+        BarnStringKeys.AI_SIRE_REGISTERED to "Registered Semen",
+        BarnStringKeys.AI_SIRE_LOCAL_BULL to "Local Bull",
+        BarnStringKeys.AI_SEMEN_COMPANY to "Semen Company",
+        BarnStringKeys.AI_BULL_NAME to "Bull Name",
+        BarnStringKeys.AI_BULL_TAG to "Bull Tag / Straw Batch",
+        BarnStringKeys.AI_BULL_BREED to "Bull Breed",
+        BarnStringKeys.AI_SEMEN_TYPE_LABEL to "Semen Type",
+        BarnStringKeys.AI_SEMEN_CONVENTIONAL to "Conventional",
+        BarnStringKeys.AI_SEMEN_SEX_SORTED to "Sex-Sorted",
+        BarnStringKeys.AI_TECHNICIAN_LABEL to "AI Technician",
+        BarnStringKeys.AI_COST_RUPEES_LABEL to "Cost (₹)",
+        BarnStringKeys.AI_INBREEDING_BLOCK to "Inbreeding Hard Block: Selected Sire is Animal's Father",
+        BarnStringKeys.AI_PROXY_MODAL_TITLE to "No Heat Recorded in Last 48h",
+        BarnStringKeys.AI_PROXY_MODAL_BODY to "How would you like to handle the heat reference?",
+        BarnStringKeys.AI_PROXY_AUTO_BTN to "Auto-Create Proxy Heat",
+        BarnStringKeys.AI_PROXY_SKIP_BTN to "Skip / Save AI Only",
+        BarnStringKeys.AI_PROXY_MANUAL_BTN to "Manual Heat Entry",
+        BarnStringKeys.AI_AUTO_FAIL_TITLE to "Auto-Fail Pending AI?",
+        BarnStringKeys.AI_AUTO_FAIL_BODY to "Mark previous pending AI as Negative and save new AI?",
+        BarnStringKeys.AI_AUTO_FAIL_CONFIRM to "Confirm & Save AI",
+        BarnStringKeys.BREEDING_CANCEL to "Cancel",
+        BarnStringKeys.PD_FORM_TITLE to "Pregnancy Diagnosis (PD)",
+        BarnStringKeys.PD_CHECKUP_BADGE to "Checkup",
+        BarnStringKeys.PD_LINKED_AI_LABEL to "Linked AI",
+        BarnStringKeys.PD_DAYS_POST_AI_LABEL to "Days Post-AI",
+        BarnStringKeys.PD_WINDOW_HARD_BLOCK to "PD blocked <21 days post-AI",
+        BarnStringKeys.PD_WINDOW_EARLY_WARN to "Early PD (21–59d): Override reason required",
+        BarnStringKeys.PD_WINDOW_OPTIMAL to "Optimal PD Window (60–90d)",
+        BarnStringKeys.PD_WINDOW_LATE_WARN to "Late PD (>90d)",
+        BarnStringKeys.PD_OVERRIDE_REASON_LABEL to "Override Reason (max 200 chars)",
+        BarnStringKeys.PD_OUTCOME_PREGNANT to "Pregnant",
+        BarnStringKeys.PD_OUTCOME_NOT_PREGNANT to "Not Pregnant",
+        BarnStringKeys.PD_OUTCOME_INCONCLUSIVE to "Inconclusive",
+        BarnStringKeys.PD_ECD_LABEL to "Expected Calving Date",
+        BarnStringKeys.PD_DRY_DATE_LABEL to "Dry-Off Target Date",
+        BarnStringKeys.CALVING_FORM_TITLE to "Record Calving",
+        BarnStringKeys.CALVING_TYPE_LABEL to "Calving Type",
+        BarnStringKeys.CALVING_TYPE_NORMAL to "Normal",
+        BarnStringKeys.CALVING_TYPE_ASSISTED to "Assisted",
+        BarnStringKeys.CALVING_TYPE_C_SECTION to "C-Section",
+        BarnStringKeys.CALVING_EASE_LABEL to "Delivery Ease (1–5)",
+        BarnStringKeys.CALVING_COMPLICATIONS_LABEL to "Obstetric Complications",
+        BarnStringKeys.CALVING_COMP_PLACENTA to "Retained placenta",
+        BarnStringKeys.CALVING_COMP_PROLAPSE to "Uterine prolapse",
+        BarnStringKeys.CALVING_COUNT_LABEL to "Calf Count",
+        BarnStringKeys.CALVING_COUNT_SINGLE to "Single",
+        BarnStringKeys.CALVING_COUNT_TWIN to "Twin",
+        BarnStringKeys.CALVING_TWIN_TAG_ERROR to "Twin calf tags must be distinct",
+        BarnStringKeys.CALVING_CALF_1 to "Calf 1",
+        BarnStringKeys.CALVING_CALF_2 to "Calf 2",
+        BarnStringKeys.CALVING_CALF_ALIVE to "Alive",
+        BarnStringKeys.CALVING_CALF_STILLBORN to "Stillborn",
+        BarnStringKeys.CALVING_COLOSTRUM_LABEL to "Colostrum Fed",
+        BarnStringKeys.CALVING_COLOSTRUM_UNDER_2H to "<2h",
+        BarnStringKeys.CALVING_COLOSTRUM_NO to "No",
+        BarnStringKeys.CALVING_PLACENTA_LABEL to "Placenta Expelled",
+        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "Routes to Abortion / Pregnancy Loss"
     )
 
     fun resolve(key: String, locale: BarnLocale): ResolvedBarnText = when (locale) {
@@ -594,6 +994,8 @@ object BarnStrings {
         ReproStatus.PREGNANT -> BarnStringKeys.REPRO_STATUS_PREGNANT
         ReproStatus.DRY -> BarnStringKeys.REPRO_STATUS_DRY
         ReproStatus.MILKING -> BarnStringKeys.REPRO_STATUS_MILKING
+        ReproStatus.OPEN -> BarnStringKeys.REPRO_STATUS_OPEN
+        ReproStatus.BARREN -> BarnStringKeys.REPRO_STATUS_BARREN
     }
 
     private val breedKeyMap = mapOf(

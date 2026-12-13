@@ -21,6 +21,9 @@ interface FarmerDao {
 
     @Query("SELECT * FROM farmers WHERE farmer_id = :farmerId LIMIT 1")
     suspend fun getById(farmerId: String): FarmerEntity?
+
+    @Query("SELECT * FROM farmers")
+    suspend fun getAll(): List<FarmerEntity>
 }
 
 @Dao
@@ -63,6 +66,9 @@ interface AnimalDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(animal: AnimalEntity)
+
+    @androidx.room.Update
+    suspend fun update(animal: AnimalEntity)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(animals: List<AnimalEntity>)
@@ -163,6 +169,9 @@ interface DeletionMetadataDao {
     @Query("SELECT * FROM deletion_metadata WHERE farmer_id = :farmerId AND restored_at IS NULL ORDER BY deleted_at DESC")
     suspend fun getPendingForFarmer(farmerId: String): List<DeletionMetadataEntity>
 
+    @Query("SELECT * FROM deletion_metadata WHERE farmer_id = :farmerId")
+    suspend fun getAllForFarmer(farmerId: String): List<DeletionMetadataEntity>
+
     @Query("UPDATE deletion_metadata SET restored_at = :restoredAt WHERE entity_id = :entityId AND restored_at IS NULL")
     suspend fun markRestored(entityId: String, restoredAt: Long)
 
@@ -213,4 +222,7 @@ interface FarmActivityDao {
 
     @Query("SELECT * FROM farm_activities WHERE farmer_id = :farmerId ORDER BY occurred_at DESC LIMIT :limit")
     fun observeRecent(farmerId: String, limit: Int = 50): Flow<List<FarmActivityEntity>>
+
+    @Query("SELECT * FROM farm_activities WHERE farmer_id = :farmerId ORDER BY occurred_at DESC")
+    suspend fun getForFarmer(farmerId: String): List<FarmActivityEntity>
 }

@@ -15,7 +15,7 @@ enum class AgeEstimatorMode { ACTUAL, AGE_GROUP, LACTATION }
 enum class AgeGroup { CALF, HEIFER, ADULT, SENIOR }
 enum class AcquisitionType { BORN, PURCHASED }
 enum class AnimalStatus { ACTIVE, ARCHIVED, TRASHED }
-enum class ReproStatus { IN_HEAT, BRED_AI, PREGNANT, DRY, MILKING }
+enum class ReproStatus { IN_HEAT, BRED_AI, PREGNANT, DRY, MILKING, BARREN, OPEN }
 
 enum class BarnLocale(val tag: String) { GU("gu-IN"), HI("hi-IN"), EN("en-IN") }
 enum class BarnThemeMode { SUNLIGHT_FLAT, NIGHT_VISION }

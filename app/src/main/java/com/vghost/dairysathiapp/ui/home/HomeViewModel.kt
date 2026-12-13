@@ -15,7 +15,9 @@ import com.vghost.dairysathiapp.domain.model.ReproStatus
 import com.vghost.dairysathiapp.domain.model.Sex
 import com.vghost.dairysathiapp.domain.model.Species
 import com.vghost.dairysathiapp.domain.rules.AlertPrioritySorter
+import com.vghost.dairysathiapp.domain.rules.AnimalBreedingSnapshot
 import com.vghost.dairysathiapp.domain.rules.AnimalDomainRules
+import com.vghost.dairysathiapp.domain.rules.BreedingAlertEvaluator
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -119,7 +121,7 @@ class HomeViewModel(
                 ReproStatus.PREGNANT -> pregnant++
                 ReproStatus.DRY -> dry++
                 ReproStatus.MILKING -> milking++
-                null -> Unit
+                ReproStatus.OPEN, ReproStatus.BARREN, null -> Unit
             }
         }
         return ReproMatrixSummary(
@@ -131,7 +133,7 @@ class HomeViewModel(
         )
     }
 
-    private fun buildAlerts(active: List<Animal>, today: Long): List<BarnAlert> {
+    private suspend fun buildAlerts(active: List<Animal>, today: Long): List<BarnAlert> {
         val list = mutableListOf<BarnAlert>()
         for (a in active) {
             val label = AnimalDomainRules.formatDisplayLabel(a.name, a.tagNumber)
@@ -176,6 +178,25 @@ class HomeViewModel(
                         messageKey = "In Heat (વેતર)"
                     )
                 )
+            }
+            if (a.sex == Sex.FEMALE) {
+                val aiList = db.aiRecordDao().getForAnimal(a.animalId.value)
+                val latestAi = aiList.firstOrNull()
+                val snapshot = AnimalBreedingSnapshot(
+                    animalId = a.animalId,
+                    animalName = label,
+                    species = a.species,
+                    sex = a.sex,
+                    lastCalvingEpochDay = null,
+                    lastHeatEpochDay = null,
+                    lastAiEpochDay = latestAi?.aiDateEpochDay,
+                    consecutiveAiFailures = 0,
+                    lactationNumber = 1,
+                    status = a.status,
+                    expectedCalvingEpochDay = null,
+                    dryTargetEpochDay = null
+                )
+                list.addAll(BreedingAlertEvaluator.evaluateAnimalAlerts(snapshot, today))
             }
         }
         return list.sortedWith(AlertPrioritySorter)

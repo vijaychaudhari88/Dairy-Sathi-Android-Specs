@@ -10,11 +10,14 @@ import com.vghost.dairysathiapp.data.repository.RoomShedRepository
 import com.vghost.dairysathiapp.domain.model.Animal
 import com.vghost.dairysathiapp.domain.model.AnimalId
 import com.vghost.dairysathiapp.domain.model.AnimalStatus
+import com.vghost.dairysathiapp.domain.model.BreedingTimelineEvent
 import com.vghost.dairysathiapp.domain.model.DehorningEligibility
 import com.vghost.dairysathiapp.domain.model.FarmerId
+import com.vghost.dairysathiapp.domain.model.HeatId
 import com.vghost.dairysathiapp.domain.model.ReproStatus
 import com.vghost.dairysathiapp.domain.model.Sex
 import com.vghost.dairysathiapp.domain.model.ShedId
+import com.vghost.dairysathiapp.domain.repository.BreedingRepository
 import com.vghost.dairysathiapp.domain.rules.AnimalDomainRules
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -41,6 +44,7 @@ data class AnimalDetailState(
     val isReadOnlyArchived: Boolean = false,
     val isMaleExcluded: Boolean = false,
     val activities: List<FarmActivityEntity> = emptyList(),
+    val breedingTimeline: List<BreedingTimelineEvent> = emptyList(),
     val showReplaceTagDialog: Boolean = false,
     val replaceTagInput: String = "",
     val replaceTagError: String? = null,
@@ -65,6 +69,7 @@ sealed interface AnimalDetailAction {
     data object OpenShedPicker : AnimalDetailAction
     data object DismissShedPicker : AnimalDetailAction
     data object RestoreArchived : AnimalDetailAction
+    data class VerifyProxyHeat(val heatId: HeatId) : AnimalDetailAction
 }
 
 sealed interface AnimalDetailEvent {
@@ -77,6 +82,7 @@ class AnimalDetailViewModel(
     private val animalRepository: RoomAnimalRepository,
     private val shedRepository: RoomShedRepository,
     private val db: DairySathiDatabase,
+    private val breedingRepository: BreedingRepository? = null,
     private val todayEpochDay: () -> Long = { LocalDate.now().toEpochDay() }
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -106,6 +112,13 @@ class AnimalDetailViewModel(
             db.farmActivityDao().observeRecent(farmerId.value, 50).collectLatest { allActivities ->
                 val filtered = allActivities.filter { it.animalId == animalId.value }
                 _state.value = _state.value.copy(activities = filtered)
+            }
+        }
+        if (breedingRepository != null) {
+            scope.launch {
+                breedingRepository.observeAnimalTimeline(animalId).collectLatest { timeline ->
+                    _state.value = _state.value.copy(breedingTimeline = timeline)
+                }
             }
         }
     }
@@ -262,6 +275,13 @@ class AnimalDetailViewModel(
                     activityType = "ANIMAL_RESTORED",
                     summary = "${AnimalDomainRules.formatDisplayLabel(current.name, current.tagNumber)} restored to Active"
                 )
+            }
+            is AnimalDetailAction.VerifyProxyHeat -> {
+                scope.launch {
+                    breedingRepository?.verifyProxyHeat(action.heatId, farmerId)?.onFailure { err ->
+                        _state.value = _state.value.copy(errorMessage = err.message)
+                    }
+                }
             }
         }
     }
