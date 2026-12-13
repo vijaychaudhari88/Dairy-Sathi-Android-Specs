@@ -6,6 +6,13 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.vghost.dairysathiapp.data.local.MIGRATION_3_4
+import com.vghost.dairysathiapp.data.local.MIGRATION_4_5
+import com.vghost.dairysathiapp.data.local.dao.DehorningDao
+import com.vghost.dairysathiapp.data.local.dao.DewormingDao
+import com.vghost.dairysathiapp.data.local.dao.EvpProtocolLogDao
+import com.vghost.dairysathiapp.data.local.dao.MastitisDao
+import com.vghost.dairysathiapp.data.local.dao.TreatmentDao
+import com.vghost.dairysathiapp.data.local.dao.VaccinationDao
 import com.vghost.dairysathiapp.data.local.dao.AiRecordDao
 import com.vghost.dairysathiapp.data.local.dao.AnimalDao
 import com.vghost.dairysathiapp.data.local.dao.BackupRecordDao
@@ -30,6 +37,12 @@ import com.vghost.dairysathiapp.data.local.entity.AnimalFtsEntity
 import com.vghost.dairysathiapp.data.local.entity.BackupRecordEntity
 import com.vghost.dairysathiapp.data.local.entity.CalvingRecordEntity
 import com.vghost.dairysathiapp.data.local.entity.CalfDetailEntity
+import com.vghost.dairysathiapp.data.local.entity.DehorningRecordEntity
+import com.vghost.dairysathiapp.data.local.entity.DewormingRecordEntity
+import com.vghost.dairysathiapp.data.local.entity.EvpProtocolLogEntity
+import com.vghost.dairysathiapp.data.local.entity.MastitisRecordEntity
+import com.vghost.dairysathiapp.data.local.entity.TreatmentRecordEntity
+import com.vghost.dairysathiapp.data.local.entity.VaccinationRecordEntity
 import com.vghost.dairysathiapp.data.local.entity.DataIntegrityLogEntity
 import com.vghost.dairysathiapp.data.local.entity.DeletionMetadataEntity
 import com.vghost.dairysathiapp.data.local.entity.DismissedAlertArchiveEntity
@@ -65,9 +78,15 @@ import java.io.File
         DataIntegrityLogEntity::class,
         DismissedAlertArchiveEntity::class,
         FinancialTransactionEntity::class,
-        EditHistoryEntity::class
+        EditHistoryEntity::class,
+        VaccinationRecordEntity::class,
+        DewormingRecordEntity::class,
+        DehorningRecordEntity::class,
+        TreatmentRecordEntity::class,
+        EvpProtocolLogEntity::class,
+        MastitisRecordEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = true
 )
 abstract class DairySathiDatabase : RoomDatabase() {
@@ -89,6 +108,12 @@ abstract class DairySathiDatabase : RoomDatabase() {
     abstract fun dismissedAlertArchiveDao(): DismissedAlertArchiveDao
     abstract fun financialTransactionDao(): FinancialTransactionDao
     abstract fun editHistoryDao(): EditHistoryDao
+    abstract fun vaccinationDao(): VaccinationDao
+    abstract fun dewormingDao(): DewormingDao
+    abstract fun dehorningDao(): DehorningDao
+    abstract fun treatmentDao(): TreatmentDao
+    abstract fun mastitisDao(): MastitisDao
+    abstract fun evpProtocolLogDao(): EvpProtocolLogDao
 
     companion object {
         const val DB_NAME = "dairy_sathi.db"
@@ -96,7 +121,7 @@ abstract class DairySathiDatabase : RoomDatabase() {
         fun build(context: Context): DairySathiDatabase =
             Room.databaseBuilder(context.applicationContext, DairySathiDatabase::class.java, DB_NAME)
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
-                .addMigrations(MIGRATION_3_4)
+                .addMigrations(MIGRATION_3_4, MIGRATION_4_5)
                 .addCallback(IntegrityCallback())
                 .build()
 
