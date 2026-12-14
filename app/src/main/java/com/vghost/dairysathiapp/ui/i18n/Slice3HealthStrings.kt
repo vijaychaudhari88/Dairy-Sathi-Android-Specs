@@ -1,0 +1,115 @@
+package com.vghost.dairysathiapp.ui.i18n
+
+import com.vghost.dairysathiapp.domain.health.ChemicalClass
+import com.vghost.dairysathiapp.domain.health.DehorningEligibility
+import com.vghost.dairysathiapp.domain.health.DehorningMethod
+import com.vghost.dairysathiapp.domain.health.DiseaseTarget
+import com.vghost.dairysathiapp.domain.model.BarnLocale
+
+fun BarnStrings.healthHubTitle(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "આરોગ્ય અને સારવાર"
+    BarnLocale.HI -> "स्वास्थ्य और उपचार"
+    BarnLocale.EN -> "Health & Veterinary"
+}
+
+fun BarnStrings.healthAvgScoreLabel(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "સરેરાશ આરોગ્ય"
+    BarnLocale.HI -> "औसत स्वास्थ्य"
+    BarnLocale.EN -> "Avg Health Score"
+}
+
+fun BarnStrings.healthWithdrawalLabel(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "દૂધ બંધ સમય"
+    BarnLocale.HI -> "दूध निकासी रोक"
+    BarnLocale.EN -> "Active Withdrawal"
+}
+
+fun BarnStrings.healthQuarantineLabel(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "ક્વોરેન્ટાઇન"
+    BarnLocale.HI -> "क्वारंटीन"
+    BarnLocale.EN -> "Quarantined"
+}
+
+fun BarnStrings.healthDueCareLabel(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "બાકી રસી/કૃમિ"
+    BarnLocale.HI -> "बकाया टीका/कृमि"
+    BarnLocale.EN -> "Due Care"
+}
+
+fun BarnStrings.healthActionVaccination(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "રસીકરણ"
+    BarnLocale.HI -> "टीकाकरण"
+    BarnLocale.EN -> "Vaccination"
+}
+
+fun BarnStrings.healthActionDeworming(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "કૃમિનાશક"
+    BarnLocale.HI -> "कृमिनाशक"
+    BarnLocale.EN -> "Deworming"
+}
+
+fun BarnStrings.healthActionDehorning(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "શિંગડા કાપવા (<30d)"
+    BarnLocale.HI -> "सींग हटाना (<30d)"
+    BarnLocale.EN -> "Dehorning (<30d)"
+}
+
+fun BarnStrings.healthActionTreatment(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "સારવાર"
+    BarnLocale.HI -> "उपचार"
+    BarnLocale.EN -> "Treatment"
+}
+
+fun BarnStrings.healthActionMastitis(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "ગળાનો સોજો / થનેલા"
+    BarnLocale.HI -> "थनैला मैट्रिक्स"
+    BarnLocale.EN -> "Mastitis Matrix"
+}
+
+fun BarnStrings.healthActionEvp(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "આયુર્વેદિક / EVP"
+    BarnLocale.HI -> "आयुर्वेदिक / EVP"
+    BarnLocale.EN -> "NDDB EVP First-Aid"
+}
+
+fun BarnStrings.healthSave(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "સાચવો"
+    BarnLocale.HI -> "सहेजें"
+    BarnLocale.EN -> "Save"
+}
+
+fun BarnStrings.healthRotationWarning(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "સતત સમાન દવા વર્ગ: પ્રતિકાર ટાળવા દવા બદલો"
+    BarnLocale.HI -> "समान दवा वर्ग: प्रतिरोध से बचने के लिए दवा बदलें"
+    BarnLocale.EN -> "Same chemical class used consecutively — rotate class"
+}
+
+fun BarnStrings.healthDiseaseTargetLabel(target: DiseaseTarget, lang: BarnLocale): String = when (target) {
+    DiseaseTarget.FMD -> if (lang == BarnLocale.EN) "FMD" else "ખરવા-મોવાસા (FMD)"
+    DiseaseTarget.HS -> if (lang == BarnLocale.EN) "HS" else "ગળસૂંઢો (HS)"
+    DiseaseTarget.BQ -> if (lang == BarnLocale.EN) "BQ" else "કાળિયો તાવ (BQ)"
+    DiseaseTarget.BRUCELLOSIS -> if (lang == BarnLocale.EN) "Brucellosis" else "બ્રુસેલોસિસ"
+    DiseaseTarget.PPR -> "PPR"
+    DiseaseTarget.LSD -> if (lang == BarnLocale.EN) "LSD" else "લમ્પી (LSD)"
+    DiseaseTarget.RABIES -> if (lang == BarnLocale.EN) "Rabies" else "હડકવા"
+}
+
+fun BarnStrings.healthChemicalClassLabel(c: ChemicalClass, lang: BarnLocale): String = when (c) {
+    ChemicalClass.BENZIMIDAZOLES -> if (lang == BarnLocale.EN) "Benzimidazoles" else "બેન્ઝિમિડાઝોલ"
+    ChemicalClass.MACROCYCLIC_LACTONES -> if (lang == BarnLocale.EN) "Ivermectin / ML" else "આઇવરમેક્ટિન"
+    ChemicalClass.IMIDAZOTHIAZOLES -> if (lang == BarnLocale.EN) "Levamisole" else "લેવામિસોલ"
+    ChemicalClass.PRAZIQUANTEL -> if (lang == BarnLocale.EN) "Praziquantel" else "પ્રાઝિક્વાન્ટેલ"
+}
+
+fun BarnStrings.healthDehorningMethodLabel(m: DehorningMethod, lang: BarnLocale): String = when (m) {
+    DehorningMethod.HOT_IRON -> if (lang == BarnLocale.EN) "Hot Iron" else "ગરમ દામ"
+    DehorningMethod.CAUSTIC_PASTE -> if (lang == BarnLocale.EN) "Caustic Paste" else "કોસ્ટિક પેસ્ટ"
+    DehorningMethod.SURGICAL -> if (lang == BarnLocale.EN) "Surgical" else "સર્જિકલ"
+}
+
+fun BarnStrings.healthDehorningEligibilityMessage(e: DehorningEligibility, lang: BarnLocale): String = when (e) {
+    DehorningEligibility.ELIGIBLE -> if (lang == BarnLocale.EN) "Eligible (14–29 days)" else "યોગ્ય (14–29 દિવસ)"
+    DehorningEligibility.BLOCKED_BUFFALO -> if (lang == BarnLocale.EN) "Blocked: Cattle calves only" else "ભેંસ માટે બંધ (માત્ર ગાય)"
+    DehorningEligibility.UNKNOWN_REQUIRES_DOB -> if (lang == BarnLocale.EN) "DOB required to verify <30d" else "જન્મ તારીખ જરૂરી છે"
+    else -> if (lang == BarnLocale.EN) "Not eligible" else "યોગ્ય નથી"
+}
