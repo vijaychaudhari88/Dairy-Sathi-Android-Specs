@@ -1,0 +1,154 @@
+package com.vghost.dairysathiapp.services
+
+import android.content.Context
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import androidx.work.ListenableWorker
+import androidx.work.testing.TestListenableWorkerBuilder
+import com.vghost.dairysathiapp.data.local.DairySathiDatabase
+import com.vghost.dairysathiapp.data.local.entity.AnimalEntity
+import com.vghost.dairysathiapp.data.local.entity.EvpProtocolLogEntity
+import com.vghost.dairysathiapp.data.local.entity.FarmerEntity
+import com.vghost.dairysathiapp.data.local.entity.FinancialTransactionEntity
+import com.vghost.dairysathiapp.data.local.entity.TreatmentRecordEntity
+import com.vghost.dairysathiapp.domain.model.AnimalStatus
+import com.vghost.dairysathiapp.domain.model.Sex
+import com.vghost.dairysathiapp.domain.model.Species
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class HealthAndWithdrawalAuditWorkerTest {
+
+    private lateinit var context: Context
+    private lateinit var db: DairySathiDatabase
+    private val farmerId = "farmer-w1"
+    private val today = 20_000L
+    private val nowMs = 1_700_000_000_000L
+
+    @Before
+    fun setup() {
+        context = ApplicationProvider.getApplicationContext()
+        db = Room.inMemoryDatabaseBuilder(context, DairySathiDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        HealthAndWithdrawalAuditWorker.overrideDb = db
+        HealthAndWithdrawalAuditWorker.overrideClockMs = { nowMs }
+        HealthAndWithdrawalAuditWorker.overrideEpochDayClock = { today }
+
+        runBlocking {
+            db.farmerDao().upsert(
+                FarmerEntity(
+                    farmerId = farmerId,
+                    ownerName = "Kiran",
+                    farmName = "Kiran Dairy",
+                    village = "Anand",
+                    coopName = "Amul",
+                    createdAt = nowMs,
+                    updatedAt = nowMs
+                )
+            )
+        }
+    }
+
+    @After
+    fun tearDown() {
+        HealthAndWithdrawalAuditWorker.overrideDb = null
+        db.close()
+    }
+
+    @Test
+    fun `worker processes 120+ animals in 50-row chunks, clears expired withdrawals, and logs integrity issues`() = runBlocking {
+        // Insert 120 animals (>= 3 chunks of 50)
+        for (i in 1..120) {
+            db.animalDao().insert(
+                AnimalEntity(
+                    animalId = "a-$i",
+                    farmerId = farmerId,
+                    tagNumber = "T-$i",
+                    name = "Cow-$i",
+                    species = Species.COW.name,
+                    breed = "Gir",
+                    sex = Sex.FEMALE.name,
+                    dobEpochDay = today - 400,
+                    ageEstimatorMode = "EXACT_DOB",
+                    ageGroup = "ADULT",
+                    lactationNumber = 1,
+                    motherId = null,
+                    fatherId = null,
+                    shedId = null,
+                    acquisitionType = "BORN_ON_FARM",
+                    purchaseDateEpochDay = null,
+                    photoPath = null,
+                    reproStatus = "OPEN",
+                    status = AnimalStatus.ACTIVE.name,
+                    withdrawalEndEpochDay = if (i == 1) today - 1L else null,
+                    meatWithdrawalUntilEpochDay = if (i == 1) today - 1L else null,
+                    createdAt = nowMs,
+                    updatedAt = nowMs
+                )
+            )
+        }
+
+        // Overdue EVP log (>24h)
+        db.evpProtocolLogDao().insert(
+            EvpProtocolLogEntity(
+                id = "evp-overdue",
+                farmerId = farmerId,
+                animalId = "a-2",
+                protocolCode = "NDDB-01",
+                conditionKey = "MASTITIS",
+                ingredientsSummary = "Aloe, Turmeric",
+                appliedEpochDay = today - 2,
+                outcomeStatus = "PENDING",
+                escalatedToVet = false,
+                vetEscalationDueEpochMs = nowMs - 3_600_000L,
+                redFlagTriggered = false,
+                createdAt = nowMs - 90_000_000L,
+                updatedAt = nowMs - 90_000_000L,
+                userRecordedAt = nowMs - 90_000_000L,
+                deviceLastModified = nowMs - 90_000_000L
+            )
+        )
+
+        // Broken auto-generated health expense missing linked_record_id
+        db.financialTransactionDao().insert(
+            FinancialTransactionEntity(
+                transactionId = "txn-broken",
+                farmerId = farmerId,
+                animalId = "a-3",
+                transactionType = "EXPENSE",
+                amountPaise = 5000L,
+                isAutoGenerated = true,
+                transactionDateEpochDay = today,
+                referenceJson = "{}",
+                createdAt = nowMs,
+                updatedAt = nowMs,
+                userRecordedAt = nowMs,
+                deviceLastModified = nowMs
+            )
+        )
+
+        val worker = TestListenableWorkerBuilder<HealthAndWithdrawalAuditWorker>(context).build()
+        val result = worker.doWork()
+
+        assertEquals(ListenableWorker.Result.success(), result)
+        assertTrue(HealthAndWithdrawalAuditWorker.lastProcessedChunkCount >= 3)
+
+        // Expired withdrawal cleared
+        val a1 = db.animalDao().getById("a-1")!!
+        assertNull(a1.withdrawalEndEpochDay)
+        assertNull(a1.meatWithdrawalUntilEpochDay)
+
+        // Integrity log recorded broken auto-generated expense
+        val logs = db.dataIntegrityLogDao().getAllForFarmer(farmerId)
+        assertTrue(logs.isNotEmpty())
+    }
+}
