@@ -113,3 +113,93 @@ fun BarnStrings.healthDehorningEligibilityMessage(e: DehorningEligibility, lang:
     DehorningEligibility.UNKNOWN_REQUIRES_DOB -> if (lang == BarnLocale.EN) "DOB required to verify <30d" else "જન્મ તારીખ જરૂરી છે"
     else -> if (lang == BarnLocale.EN) "Not eligible" else "યોગ્ય નથી"
 }
+
+
+fun BarnStrings.clinicalTreatmentTitle(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "ક્લિનિકલ સારવાર"
+    BarnLocale.HI -> "क्लिनिकल उपचार"
+    BarnLocale.EN -> "Clinical Treatment"
+}
+
+fun BarnStrings.clinicalQuickMode(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "ઝડપી એન્ટ્રી"
+    BarnLocale.HI -> "त्वरित एंट्री"
+    BarnLocale.EN -> "Quick Entry"
+}
+
+fun BarnStrings.clinicalDetailedMode(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "વિગતવાર એન્ટ્રી"
+    BarnLocale.HI -> "विस्तृत एंट्री"
+    BarnLocale.EN -> "Detailed Entry"
+}
+
+fun BarnStrings.clinicalIssueTypeLabel(type: com.vghost.dairysathiapp.domain.health.IssueType, lang: BarnLocale): String = when (type) {
+    com.vghost.dairysathiapp.domain.health.IssueType.ILLNESS_DISEASE -> when (lang) {
+        BarnLocale.GU -> "બીમારી / રોગ"
+        BarnLocale.HI -> "बीमारी / रोग"
+        BarnLocale.EN -> "Illness / Disease"
+    }
+    com.vghost.dairysathiapp.domain.health.IssueType.INJURY -> when (lang) {
+        BarnLocale.GU -> "ઈજા"
+        BarnLocale.HI -> "चोट"
+        BarnLocale.EN -> "Injury"
+    }
+    com.vghost.dairysathiapp.domain.health.IssueType.ROUTINE_CHECK -> when (lang) {
+        BarnLocale.GU -> "નિયમિત તપાસ"
+        BarnLocale.HI -> "नियमित जांच"
+        BarnLocale.EN -> "Routine Check"
+    }
+}
+
+fun BarnStrings.clinicalSeverityLabel(severity: com.vghost.dairysathiapp.domain.health.ClinicalSeverity, lang: BarnLocale): String = when (severity) {
+    com.vghost.dairysathiapp.domain.health.ClinicalSeverity.MILD -> when (lang) {
+        BarnLocale.GU -> "હળવું"
+        BarnLocale.HI -> "हल्का"
+        BarnLocale.EN -> "Mild"
+    }
+    com.vghost.dairysathiapp.domain.health.ClinicalSeverity.MODERATE -> when (lang) {
+        BarnLocale.GU -> "મધ્યમ"
+        BarnLocale.HI -> "मध्यम"
+        BarnLocale.EN -> "Moderate"
+    }
+    com.vghost.dairysathiapp.domain.health.ClinicalSeverity.SEVERE -> when (lang) {
+        BarnLocale.GU -> "ગંભીર"
+        BarnLocale.HI -> "गंभीर"
+        BarnLocale.EN -> "Severe"
+    }
+    com.vghost.dairysathiapp.domain.health.ClinicalSeverity.CRITICAL -> when (lang) {
+        BarnLocale.GU -> "અતિ ગંભીર"
+        BarnLocale.HI -> "अति गंभीर"
+        BarnLocale.EN -> "Critical"
+    }
+}
+
+fun BarnStrings.quarantineBadgeText(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "☣️ QUARANTINE — ક્વોરેન્ટાઇન"
+    BarnLocale.HI -> "☣️ QUARANTINE — क्वारंटीन"
+    BarnLocale.EN -> "☣️ QUARANTINE"
+}
+
+fun BarnStrings.withdrawalBannerTitle(safeDate: String, daysRemaining: Long, lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "MILK WITHDRAWAL ACTIVE — સુરક્ષિત તારીખ: $safeDate ($daysRemaining દિવસ બાકી)"
+    BarnLocale.HI -> "MILK WITHDRAWAL ACTIVE — सुरक्षित तिथि: $safeDate ($daysRemaining दिन शेष)"
+    BarnLocale.EN -> "MILK WITHDRAWAL ACTIVE - Safe after: $safeDate ($daysRemaining days remaining)"
+}
+
+fun BarnStrings.withdrawalWasteDefaultLabel(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "બગાડમાં મોકલો (Withdrawal)"
+    BarnLocale.HI -> "बर्बाद (Withdrawal) में डालें"
+    BarnLocale.EN -> "Route to Waste (Withdrawal)"
+}
+
+fun BarnStrings.withdrawalSoldBlockedLabel(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "વેચાણ બંધ (Sold = 0)"
+    BarnLocale.HI -> "बिक्री बंद (Sold = 0)"
+    BarnLocale.EN -> "Commercial Sale Blocked (Sold = 0)"
+}
+
+fun BarnStrings.withdrawalCalfOverrideLabel(lang: BarnLocale): String = when (lang) {
+    BarnLocale.GU -> "વાછરડાને આપવું (ચેતવણી સાથે)"
+    BarnLocale.HI -> "बछड़े को पिलाएं (चेतावनी)"
+    BarnLocale.EN -> "Feed to Calf (Override)"
+}
