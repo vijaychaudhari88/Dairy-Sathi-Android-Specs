@@ -320,6 +320,28 @@ fun AnimalDetailScreenContent(
             }
         }
 
+        // Card 1 Health Header (Score Pill, Quarantine Badge, Pinned Withdrawal Banner)
+        com.vghost.dairysathiapp.ui.health.AnimalProfileCard1HealthHeader(
+            healthScore = 100,
+            isQuarantined = animal.isQuarantined,
+            withdrawalEndEpochDay = animal.withdrawalEndEpochDay,
+            todayEpochDay = java.time.LocalDate.now().toEpochDay(),
+            locale = locale
+        )
+
+        // Card 5: Unified Health History Timeline
+        com.vghost.dairysathiapp.ui.health.AnimalProfileCard5HealthTimeline(
+            vaccinationCount = 0,
+            dewormingCount = 0,
+            treatmentCount = 0,
+            mastitisCount = 0,
+            evpCount = 0,
+            totalCostPaise = 0L,
+            items = emptyList(),
+            locale = locale,
+            onQuickLogHealth = {}
+        )
+
         // Card 6: Health & Safety Locks
         BarnSectionCard(testTag = AnimalDetailTestTags.CARD_HEALTH_SAFETY) {
             Text("Health & Safety Locks", style = BarnTypography.title, color = colors.primaryText)
