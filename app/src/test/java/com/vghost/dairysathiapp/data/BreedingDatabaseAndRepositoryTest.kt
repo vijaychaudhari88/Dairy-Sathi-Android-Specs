@@ -8,6 +8,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.vghost.dairysathiapp.data.local.DairySathiDatabase
 import com.vghost.dairysathiapp.data.local.DatabaseMigrationGuard
 import com.vghost.dairysathiapp.data.local.MIGRATION_3_4
+import com.vghost.dairysathiapp.data.local.MIGRATION_4_5
 import com.vghost.dairysathiapp.data.local.entity.AiRecordEntity
 import com.vghost.dairysathiapp.data.local.entity.AnimalEntity
 import com.vghost.dairysathiapp.data.local.entity.FarmerEntity
@@ -156,9 +157,9 @@ class BreedingDatabaseAndRepositoryTest {
         assertTrue(backupFile.name.startsWith("pre_migration_v3_v4_"))
         assertEquals(sha256Hex(targetDb), sha256Hex(backupFile))
 
-        // Open with Room MIGRATION_3_4
+        // Open with Room MIGRATION_3_4 + MIGRATION_4_5 (DairySathiDatabase is now v5)
         val migratedDb = Room.databaseBuilder(context, DairySathiDatabase::class.java, DairySathiDatabase.DB_NAME)
-            .addMigrations(MIGRATION_3_4)
+            .addMigrations(MIGRATION_3_4, MIGRATION_4_5)
             .allowMainThreadQueries()
             .build()
         try {

@@ -1,0 +1,47 @@
+[
+  {
+    "code": "NDDB_EVP_MASTITIS",
+    "conditionKey": "MASTITIS",
+    "titleEn": "Mastitis Herbal Paste (ICAR 92.09%)",
+    "titleGu": "ગળાનો સોજો / થનેલા ઉપચાર (ICAR 92.09%)",
+    "titleHi": "थनैला हर्बल लेप (ICAR 92.09%)",
+    "ingredientsSummary": "Aloe Vera (કુંવારપાઠું / Kunwarpatha) 100-250g, Turmeric (હળદર / Haldi) 50g, Lime (ચૂનો / Chuna) 15g, Mustard Oil (સરસવનું તેલ / Sarson ka tel) 50ml",
+    "steps": "Milk out affected quarter; apply topical paste 2-10x daily for 3-7 days; wash with lukewarm water after 30 min."
+  },
+  {
+    "code": "NDDB_EVP_BLOAT",
+    "conditionKey": "BLOAT_MILD",
+    "titleEn": "Mild Digestive Indigestion / Early Bloat",
+    "titleGu": "હળવો અફારો / અપચો",
+    "titleHi": "हल्का अफारा / अपच",
+    "ingredientsSummary": "Betel leaves, Ginger (આદુ / Adrak), Black Pepper (કાળા મરી / Kali Mirch), Asafoetida (હિંગ / Hing)",
+    "steps": "Administer oral paste for mild early indigestion only. Abort immediately if acute bloat."
+  },
+  {
+    "code": "NDDB_EVP_DIARRHEA",
+    "conditionKey": "DIARRHEA",
+    "titleEn": "Bovine Diarrhea (ICAR 97.41%)",
+    "titleGu": "ઝાડા ઉપચાર (ICAR 97.41%)",
+    "titleHi": "दस्त उपचार (ICAR 97.41%)",
+    "ingredientsSummary": "Fenugreek (મેથી / Methi), Cumin (જીરું / Jeera), Jaggery + Oral Rehydration",
+    "steps": "Roast cumin and fenugreek, mix with jaggery, give twice daily with clean water."
+  },
+  {
+    "code": "NDDB_EVP_WOUND",
+    "conditionKey": "WOUND",
+    "titleEn": "Topical Wound & Maggot Care",
+    "titleGu": "ઘા અને જીવાતની સારવાર",
+    "titleHi": "घाव और कीड़ों का उपचार",
+    "ingredientsSummary": "Neem Oil (લીમડો / Neem), Turmeric (હળદર / Haldi), Camphor (કપૂર / Kapur), Garlic (લસણ / Lahsun)",
+    "steps": "Clean wound and apply antiseptic herbal dressing daily."
+  },
+  {
+    "code": "NDDB_EVP_FEVER",
+    "conditionKey": "PYREXIA_MILD",
+    "titleEn": "Mild Fever <= 103.0°F (ICAR 97.79%)",
+    "titleGu": "હળવો તાવ <= 103.0°F (ICAR 97.79%)",
+    "titleHi": "हल्का बुखार <= 103.0°F (ICAR 97.79%)",
+    "ingredientsSummary": "Herbal antipyretic preparation (Ginger / આદુ / Adrak, Black Pepper / કાળા મરી / Kali Mirch)",
+    "steps": "Strictly for <= 103.0°F. Escalate to vet if > 103.0°F."
+  }
+]

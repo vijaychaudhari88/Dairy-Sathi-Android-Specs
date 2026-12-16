@@ -150,6 +150,14 @@ data class AnimalEntity(
     @ColumnInfo(name = "exit_date_epoch_day") val exitDateEpochDay: Long? = null,
     @ColumnInfo(name = "barren_reason") val barrenReason: String? = null,
     @ColumnInfo(name = "barren_marked_epoch_day") val barrenMarkedEpochDay: Long? = null,
+    // ---------- v5 additive health, withdrawal & quarantine columns ----------
+    @ColumnInfo(name = "meat_withdrawal_until_epoch_day") val meatWithdrawalUntilEpochDay: Long? = null,
+    @ColumnInfo(name = "quarantine_reason") val quarantineReason: String? = null,
+    @ColumnInfo(name = "quarantine_start_epoch_day") val quarantineStartEpochDay: Long? = null,
+    @ColumnInfo(name = "quarantine_cleared_epoch_day") val quarantineClearedEpochDay: Long? = null,
+    @ColumnInfo(name = "quarantine_clearance_note") val quarantineClearanceNote: String? = null,
+    @ColumnInfo(name = "health_score") val healthScore: Int = 100,
+    @ColumnInfo(name = "last_health_check_epoch_day") val lastHealthCheckEpochDay: Long? = null,
     @ColumnInfo(name = "created_at") val createdAt: Long,
     @ColumnInfo(name = "updated_at") val updatedAt: Long
 )

@@ -508,13 +508,29 @@ class MainActivity : FragmentActivity() {
                                             DisposableEffect(hubVm) {
                                                 onDispose { hubVm.close() }
                                             }
-                                            BreedingHubScreenContent(
-                                                state = hubVm.state.value,
-                                                locale = activeLocale,
-                                                onAction = hubVm::onAction,
-                                                onNavigateToRoute = { route -> currentRoute = route },
-                                                modifier = Modifier.padding(innerPadding)
-                                            )
+                                            androidx.compose.foundation.layout.Column(
+                                                modifier = Modifier
+                                                    .fillMaxSize()
+                                                    .padding(innerPadding)
+                                            ) {
+                                                BreedingHubScreenContent(
+                                                    state = hubVm.state.value,
+                                                    locale = activeLocale,
+                                                    onAction = hubVm::onAction,
+                                                    onNavigateToRoute = { route -> currentRoute = route },
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                                com.vghost.dairysathiapp.ui.health.HealthHubSectionContent(
+                                                    summary = com.vghost.dairysathiapp.ui.health.HealthHubSummary(),
+                                                    language = activeLocale,
+                                                    onOpenVaccination = { currentRoute = "health_vaccination" },
+                                                    onOpenDeworming = { currentRoute = "health_deworming" },
+                                                    onOpenDehorning = { currentRoute = "health_dehorning" },
+                                                    onOpenTreatment = { currentRoute = "health_treatment" },
+                                                    onOpenMastitis = { currentRoute = "health_mastitis" },
+                                                    onOpenEvp = { currentRoute = BarnRoutes.EVP_GUIDE }
+                                                )
+                                            }
                                         }
                                         BarnRoutes.EVP_GUIDE -> {
                                             EvpGuideStubScreen(modifier = Modifier.padding(innerPadding))
