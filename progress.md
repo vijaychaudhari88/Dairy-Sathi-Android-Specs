@@ -33,3 +33,21 @@
   - `adev ./gradlew assembleDebug --no-daemon`: `BUILD SUCCESSFUL` (`app/build/outputs/apk/debug/app-debug.apk`, `14.3M`).
   - `ZERO_ANDROID_IMPORTS` (`domain/`) & `UI_FLAT_OK` (`ui/`).
 - **Next Target:** **MVP Slice 3: Veterinary Health & EVP Safety**
+
+## Slice 3: Veterinary Health, Preventive Care, Mastitis Matrix, Milk Withdrawal Locks & EVP First-Aid Safety (`master`)
+- **Date:** 2026-12-16
+- **Status:** DONE — Verified & Merged (`feat/slice-03-veterinary-health-and-evp` -> `master`)
+- **Deliverables (`T01`–`T08`):**
+  - `T01`: Pure Kotlin `domain/` (`PreventiveCareValidators`, `ClinicalAndSafetyEngines`, `MastitisAndEvpEngines`, `BatchPaiseAllocator`, `HealthRepository`).
+  - `T02`: Room `v5` (`DairySathiDatabase`), `MIGRATION_4_5` + pre-open WAL-checkpointed `PRE_ACTION` backup/rollback guard, `5.json` schema export, 6 `v5` tables & `farmer_id`-scoped `HealthDaos`.
+  - `T03`: Atomic `@Transaction` `HealthRepositoryImpl` (single & cohort batch paise ledger writes, monotonic milk/meat withdrawal & quarantine propagation, `0–100` `health_score`, 4-quarter mastitis, NDDB EVP logging, Category F soft-delete/edit cascades).
+  - `T04`: Pure Kotlin `HealthAlertEvaluator` (`Alerts 6, 7, 9, 12, 13, 14` + Active Milk Withdrawal & Expiry Release) and `50`-row chunked `02:00 AM` `HealthAndWithdrawalAuditWorker`.
+  - `T05`: Tab 3 `HealthHubSection` (`સંવર્ધન/આરોગ્ય`), Single & Cohort Batch Vaccination/Deworming Forms + History Registers, Cattle-Only `<30d` Calf Dehorning Form + Audit Register.
+  - `T06`: Clinical Treatment Quick/Detailed Form & Register, Biosecurity Quarantine Controls & `SOLD`/`TRANSFERRED` Movement Lock, Pinned Active Milk Withdrawal Safety Banner + Commercial Milk Sale (`Sold = 0`) Lock.
+  - `T07`: 4-Quarter Mastitis Matrix (`LF, RF, LH, RH`), Offline NDDB/ICAR EVP Herbal First-Aid Formulary (`nddb-evp-formulary.json`), Explicit Acknowledgment Modal, Persistent Disclaimer & Red-Flag Emergency Escalation.
+  - `T08`: Animal Profile Card 1 Health Score Pill, `QUARANTINE` Badge & Pinned Withdrawal Banner; Card 5 Unified Health History Timeline; `Slice3HealthStrings` (`gu-IN`/`hi-IN`/`en-IN`); `Slice3BarnVisualProofTest` (`w360dp`/`w412dp`).
+- **Verification Gate:**
+  - `adev ./gradlew testDebugUnitTest --rerun-tasks --no-daemon`: `184` tests across `30` suites (`0` failed, `0` errors, `0` skipped).
+  - `adev ./gradlew assembleDebug --no-daemon`: `BUILD SUCCESSFUL` (`app/build/outputs/apk/debug/app-debug.apk`, `14.5M`).
+  - `ZERO_ANDROID_IMPORTS` (`domain/`) & `UI_FLAT_OK` (`ui/`).
+- **Next Target:** **Phase 7 — Archive & Ratchet (`/egm:egm-drift-report` + `/retro`)**
