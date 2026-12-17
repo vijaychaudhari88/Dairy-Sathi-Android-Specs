@@ -463,9 +463,9 @@ fun ContextAwareFab(
                 }
             ),
         shape = CircleShape,
-        color = colors.fabContainer,
+        color = if (colors.isNightVision) colors.fabContainer else Color(0xFF2563EB),
         contentColor = colors.fabContent,
-        border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
+        border = BorderStroke(BarnDimens.DividerBorder, if (colors.isNightVision) colors.structuralBorder else Color(0xFF1D4ED8)),
         shadowElevation = BarnDimens.ZeroElevation
     ) {
         Box(contentAlignment = Alignment.Center) {
