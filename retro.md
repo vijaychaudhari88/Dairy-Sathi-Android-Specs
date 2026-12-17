@@ -28,3 +28,19 @@
 2. **Preserve KSP Room Processor Wiring on Gradle Edits:** Never leave `ksp(libs.androidx.room.compiler)` disabled in `app/build.gradle.kts`; KSP `MissingType` errors mask underlying Kotlin compilation errors and must be diagnosed without stripping Room codegen.
 3. **Robolectric Reactive `Flow` Executor Alignment:** Room `Flow` UI tests under Robolectric require `.allowMainThreadQueries()`, `.setQueryExecutor(Runnable::run)`, and `.setTransactionExecutor(Runnable::run)` so `ViewModel` collectors receive emissions deterministically.
 4. **Integer `ageDays` & Biological Gates:** Standardized `210d` Weaner, `395d` Heifer/Young Bull, `450d` breeding, `730d` Bull/milking, strict `Heifer -> Adult` `CalvingRecord` gate, `19:00` `D-1` backward proxy heat clamping, and `7:1` `#111827`/`#FFFFFF` + `4:00 AM` zero-blue/green Night Vision tokens.
+
+---
+
+## Slice 3 Retrospective: Veterinary Health, Preventive Care, Mastitis Matrix, Milk Withdrawal Locks & EVP First-Aid Safety (`2026-12-16`, `master` @ `82bd535`)
+
+### What Went Well
+- **Strict TDD (`T01`–`T08`) + Phase 4/5/6 Gates:** Achieved `184` passing tests across `30` suites (`0` failed, `0` errors, `0` skipped), `app-debug.apk` (`14.5M`), `ZERO_ANDROID_IMPORTS` (`domain/`), and `UI_FLAT_OK` (`ui/`).
+- **Room `v4 -> v5` Migration & Tenant Isolation:** `Migration4To5` + `DatabaseMigrationGuard` WAL-checkpointed `PRE_ACTION` backup + SHA-256 verification upgraded `DairySathiDatabase` with `5.json` schema parity and `farmer_id`-scoped `getById` & list queries across all 6 new `v5` tables.
+- **Safety & Accounting Parity:** Enforced `<30d` cattle-only dehorning, `120–240d` female-only Brucellosis, Buffalo-only PPR, monotonic `withdrawal_end_epoch_day`, `Sold = 0` commercial milk block, `is_quarantined` exit-status locks, NDDB EVP acknowledgment + Red-Flag escalation, and remainder-safe `BatchPaiseAllocator` `EXPENSE` ledger writes.
+
+### Key Engineering Lessons & Ratcheted Rules
+1. **Shared `ALL_MIGRATIONS` Constant:** `BreedingDatabaseAndRepositoryTest.kt` opened a `v3` database with only `MIGRATION_3_4` and broke when `DairySathiDatabase` bumped to `version = 5` until `MIGRATION_4_5` was added. Centralize `ALL_MIGRATIONS` and reuse it in `DairySathiDatabase` and every Room migration test.
+2. **Existing Column / Table Checks Before `ALTER TABLE`:** Always inspect `PRAGMA table_info(...)` and existing `v3`/`v4` tables (`withdrawal_end_epoch_day`, `economic_flag`, `data_integrity_log`) before writing migration DDL to avoid duplicate columns or conflicting tables.
+3. **Compose Reactive Test State & Robolectric Conventions:** Observe `vm.state.collectAsState()` instead of static snapshots in UI tests, avoid `@Config(fontScale = ...)` (use `LocalDensity` / `Configuration`), and use block bodies `{ runTest { ... } }` rather than expression bodies `= runTest { ... }` to avoid `InvalidTestClassError`.
+4. **End-to-End Route & Live-Data Wiring Gate:** Phase 3 UI tickets must wire real `NavHost`/`MainActivity` destinations and live `Entity` fields (`AnimalEntity.healthScore`, timeline `Flow`) rather than leaving standalone composables or default placeholders (`healthScore = 100`) for Phase 5.
+5. **`Result<T>` Repository Handling & FK Fixture Ordering:** Unwrap `Result<Unit>` with `.getOrThrow()` inside ViewModel `runCatching` blocks and seed `FarmerEntity` before inserting child health rows in Room tests.

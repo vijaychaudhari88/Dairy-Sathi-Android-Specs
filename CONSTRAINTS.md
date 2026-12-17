@@ -79,3 +79,11 @@ Enforced at both `domain/` validation and UI layers:
 - **No `INSERT OR REPLACE` on FK-Parent Tables**: Never use `OnConflictStrategy.REPLACE` on `animals` or parent breeding/health entities with `ForeignKey` children; use explicit `UPDATE` or `@Upsert`.
 - **KSP Processor Retention**: Keep `ksp(libs.androidx.room.compiler)` active in `app/build.gradle.kts` across all edits and verify `app/schemas/.../<version>.json` export parity on every schema bump.
 - **Slice 3 `v4 -> v5` Migration Readiness**: New Slice 3 tables (`dehorning_records`, `vaccination_records`, `treatment_records`) MUST follow `Migration3To4` + `DatabaseMigrationGuard` pre-open WAL-checkpointed `PRE_ACTION` backup + SHA-256 verification and `farmer_id` FK partitioning.
+
+---
+
+## 8. Ratcheted Slice 4+ Guardrails
+- **Central `ALL_MIGRATIONS` Constant**: `DairySathiDatabase` and every Room migration test MUST reuse a shared `ALL_MIGRATIONS` list for `v5 -> v6` (`production_records`, OCR/SMS tables) and all subsequent migrations.
+- **Additive `PRAGMA table_info(...)` & Schema Parity**: Every additive `ALTER TABLE` migration MUST inspect `PRAGMA table_info(...)` idempotently and be verified against `5.json` (and `6.json`) before Phase 2B lock.
+- **End-to-End Route & Live `StateFlow` Wiring Gate**: Phase 4 audits MUST flag `[MAJOR]` if any new screen is standalone (unwired in `MainActivity.kt` / `NavHost`) or bound to a hardcoded fallback value instead of live `Entity` / `StateFlow` data.
+- **Strict `Result<T>` & Test Fixture Hygiene**: ViewModel `runCatching` blocks MUST unwrap `Result<T>` with `.getOrThrow()`; Compose tests MUST observe `collectAsState()` and use block bodies `{ runTest { ... } }`; Room tests MUST seed `FarmerEntity` before child FK rows.
