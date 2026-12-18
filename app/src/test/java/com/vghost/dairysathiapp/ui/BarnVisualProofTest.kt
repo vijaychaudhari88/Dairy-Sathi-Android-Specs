@@ -247,8 +247,8 @@ class BarnVisualProofTest {
 
     @Test
     fun themeTokensAndTypography_matchSunlightFlatNightVisionAndIndic15xLineHeight() {
-        assertEquals(Color(0xFFFFFFFF), SunlightFlatColors.canvas)
-        assertEquals(Color(0xFFF8FAFC), SunlightFlatColors.cardSurface)
+        assertEquals(Color(0xFFF1F5F9), SunlightFlatColors.canvas)
+        assertEquals(Color(0xFFFFFFFF), SunlightFlatColors.cardSurface)
         assertEquals(Color(0xFF111827), SunlightFlatColors.primaryText)
         assertEquals(Color(0xFF374151), SunlightFlatColors.secondaryText)
         assertNull(SunlightFlatColors.mediaColorFilter)

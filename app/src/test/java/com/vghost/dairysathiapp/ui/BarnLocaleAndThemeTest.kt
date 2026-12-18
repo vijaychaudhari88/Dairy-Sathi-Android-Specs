@@ -86,13 +86,13 @@ class BarnLocaleAndThemeTest {
             }
         }
 
-        assertEquals(Color(0xFFFFFFFF), capturedCanvas)
-        assertEquals(Color(0xFFF8FAFC), capturedSurface)
+        assertEquals(Color(0xFFF1F5F9), capturedCanvas)
+        assertEquals(Color(0xFFFFFFFF), capturedSurface)
         assertEquals(Color(0xFF111827), capturedPrimaryText)
         assertEquals(Color(0xFF374151), capturedSecondaryText)
         assertEquals(Color(0xFF111827), capturedStructuralBorder)
         assertEquals(Color(0xFFCBD5E1), capturedDividerBorder)
-        assertEquals(Color(0xFF111827), capturedFabContainer)
+        assertEquals(Color(0xFF1E40AF), capturedFabContainer)
         assertEquals(false, capturedIsNight)
         assertEquals(false, capturedHasMediaFilter)
         assertEquals(LayoutDirection.Ltr, capturedLayoutDir)
