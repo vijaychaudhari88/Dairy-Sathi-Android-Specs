@@ -117,6 +117,7 @@ abstract class DairySathiDatabase : RoomDatabase() {
 
     companion object {
         const val DB_NAME = "dairy_sathi.db"
+        const val SCHEMA_VERSION = 5
 
         fun build(context: Context): DairySathiDatabase =
             Room.databaseBuilder(context.applicationContext, DairySathiDatabase::class.java, DB_NAME)

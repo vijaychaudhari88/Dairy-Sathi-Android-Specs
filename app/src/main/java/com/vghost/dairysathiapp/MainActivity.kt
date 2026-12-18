@@ -28,6 +28,10 @@ import com.vghost.dairysathiapp.data.backup.LocalBackupManager
 import com.vghost.dairysathiapp.data.local.DairySathiDatabase
 import com.vghost.dairysathiapp.data.local.entity.FarmerEntity
 import com.vghost.dairysathiapp.data.media.LocalPhotoCompressor
+import com.vghost.dairysathiapp.data.preferences.BarnDisplayCacheProvider
+import com.vghost.dairysathiapp.data.preferences.BarnDisplaySnapshot
+import com.vghost.dairysathiapp.data.preferences.DisplayPreferenceStore
+import com.vghost.dairysathiapp.data.preferences.ThemeClockLifecycleObserver
 import com.vghost.dairysathiapp.data.repository.RoomAnimalRepository
 import com.vghost.dairysathiapp.data.repository.RoomAppLockRepository
 import com.vghost.dairysathiapp.data.repository.RoomDraftRepository
@@ -36,10 +40,12 @@ import com.vghost.dairysathiapp.data.repository.RoomShedRepository
 import com.vghost.dairysathiapp.domain.model.AnimalId
 import com.vghost.dairysathiapp.domain.model.BarnLocale
 import com.vghost.dairysathiapp.domain.model.BarnThemeMode
+import com.vghost.dairysathiapp.domain.model.BarnThemePreference
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.domain.model.FarmerId
 import com.vghost.dairysathiapp.domain.model.FormMode
 import com.vghost.dairysathiapp.domain.rules.DefaultPhoneticSearchMatcher
+import com.vghost.dairysathiapp.domain.theme.ThemeScheduleResolver
 import com.vghost.dairysathiapp.ui.animals.AnimalDetailEvent
 import com.vghost.dairysathiapp.ui.animals.AnimalDetailScreenContent
 import com.vghost.dairysathiapp.ui.animals.AnimalDetailViewModel
@@ -80,7 +86,12 @@ import com.vghost.dairysathiapp.ui.onboarding.OnboardingScreen
 import com.vghost.dairysathiapp.ui.onboarding.OnboardingViewModel
 import com.vghost.dairysathiapp.ui.theme.BarnTheme
 import com.vghost.dairysathiapp.ui.theme.BarnTypography
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
+import java.time.Clock
 
 class MainActivity : FragmentActivity() {
 
@@ -88,6 +99,9 @@ class MainActivity : FragmentActivity() {
     private lateinit var onboardingRepo: RoomOnboardingRepository
     private lateinit var appLockRepo: RoomAppLockRepository
     private lateinit var appLockViewModel: AppLockViewModel
+    private lateinit var themeController: DisplayPreferenceStore
+    private lateinit var clockObserver: ThemeClockLifecycleObserver
+    private val systemClock: Clock = Clock.systemDefaultZone()
 
     private val processObserver = object : DefaultLifecycleObserver {
         override fun onStop(owner: LifecycleOwner) {
@@ -106,11 +120,27 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
 
         db = DairySathiDatabase.build(applicationContext)
         onboardingRepo = RoomOnboardingRepository(db)
         appLockRepo = RoomAppLockRepository(db)
+        val displayCache = BarnDisplayCacheProvider.getOrCreate(applicationContext)
+        val initialSnapshot = runBlocking(Dispatchers.IO) {
+            withTimeoutOrNull(150L) { displayCache.readSnapshot() }
+        } ?: BarnDisplaySnapshot()
+        themeController = DisplayPreferenceStore(
+            db = db,
+            displayCache = displayCache,
+            initialSnapshot = initialSnapshot,
+            clock = systemClock
+        )
+        themeController.startObservingRoom(lifecycleScope)
+        clockObserver = ThemeClockLifecycleObserver(applicationContext) {
+            themeController.refreshSchedule(systemClock)
+        }
+        lifecycle.addObserver(clockObserver)
+        applyEdgeToEdgeForTheme(themeController.activeThemeFlow.value)
+
         val biometricAvailable = canUseBiometric()
         appLockViewModel = AppLockViewModel(appLockRepo, biometricAvailable)
         ProcessLifecycleOwner.get().lifecycle.addObserver(processObserver)
@@ -121,6 +151,8 @@ class MainActivity : FragmentActivity() {
 
         setContent {
             val prefs by onboardingRepo.observePreferences().collectAsState(initial = null)
+            val snapshot by themeController.snapshotFlow.collectAsState()
+            val activeTheme by themeController.activeThemeFlow.collectAsState()
             val onboardingViewModel = remember { OnboardingViewModel(onboardingRepo) }
             val onboardingState by onboardingViewModel.state
             val lockState by appLockViewModel.state
@@ -130,34 +162,21 @@ class MainActivity : FragmentActivity() {
 
             val activeLocale = prefs?.let { p ->
                 BarnLocale.entries.firstOrNull { it.tag == p.localeCode } ?: BarnLocale.GU
-            } ?: onboardingState.selectedLocale
-            val activeTheme = prefs?.let {
-                runCatching { BarnThemeMode.valueOf(it.themeMode) }.getOrDefault(BarnThemeMode.SUNLIGHT_FLAT)
-            } ?: BarnThemeMode.SUNLIGHT_FLAT
-            val activeFabSize = prefs?.let {
-                runCatching { FabSize.valueOf(it.fabSize) }.getOrDefault(FabSize.NORMAL)
-            } ?: FabSize.NORMAL
+            } ?: if (snapshot.isCacheHydrated) snapshot.locale else onboardingState.selectedLocale
+            val activeFabSize = prefs?.let { p ->
+                FabSize.entries.firstOrNull { it.name == p.fabSize } ?: FabSize.NORMAL
+            } ?: snapshot.fabSize
+            val effectiveOnboardingCompleted = prefs?.onboardingCompleted ?: snapshot.onboardingCompleted
 
             LaunchedEffect(activeTheme) {
-                val isNight = activeTheme == BarnThemeMode.NIGHT_VISION
-                enableEdgeToEdge(
-                    statusBarStyle = if (isNight) {
-                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
-                    } else {
-                        SystemBarStyle.light(
-                            android.graphics.Color.TRANSPARENT,
-                            android.graphics.Color.TRANSPARENT
-                        )
-                    },
-                    navigationBarStyle = if (isNight) {
-                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
-                    } else {
-                        SystemBarStyle.light(
-                            android.graphics.Color.TRANSPARENT,
-                            android.graphics.Color.TRANSPARENT
-                        )
-                    }
-                )
+                applyEdgeToEdgeForTheme(activeTheme)
+            }
+
+            LaunchedEffect(snapshot.themePreference, activeTheme) {
+                if (snapshot.themePreference == BarnThemePreference.AUTO_SCHEDULE) {
+                    delay(ThemeScheduleResolver.nextBoundaryMillis(systemClock))
+                    themeController.refreshSchedule(systemClock)
+                }
             }
 
             LaunchedEffect(prefs?.pinHash) {
@@ -176,6 +195,7 @@ class MainActivity : FragmentActivity() {
                 onboardingViewModel.events.collect { event ->
                     when (event) {
                         is OnboardingEvent.Completed -> {
+                            themeController.reconcileFromDb()
                             activeFarmer = event.farmer
                             currentRoute = when (event.launchAction) {
                                 OnboardingLaunchAction.ADD_FIRST_ANIMAL -> BarnRoutes.ANIMAL_FORM
@@ -197,7 +217,7 @@ class MainActivity : FragmentActivity() {
                                 onRequestBiometric = { launchBiometricPrompt(activeLocale) }
                             )
                         }
-                        prefs?.onboardingCompleted != true -> {
+                        !effectiveOnboardingCompleted -> {
                             OnboardingScreen(
                                 state = onboardingState,
                                 onAction = onboardingViewModel::onAction
@@ -321,7 +341,7 @@ class MainActivity : FragmentActivity() {
                                         BarnRoutes.ANIMAL_FORM -> {
                                             val initialFormMode = prefs?.let {
                                                 runCatching { FormMode.valueOf(it.formMode) }.getOrDefault(FormMode.QUICK)
-                                            } ?: FormMode.QUICK
+                                            } ?: snapshot.formMode
                                             val formViewModel = remember(activeFarmerId.value, editingAnimalId?.value) {
                                                 AnimalFormViewModel(
                                                     farmerId = activeFarmerId,
@@ -489,7 +509,8 @@ class MainActivity : FragmentActivity() {
                                                     shedRepo = shedRepo,
                                                     appLockRepo = appLockRepo,
                                                     backupManager = backupManager,
-                                                    db = db
+                                                    db = db,
+                                                    displayStore = themeController
                                                 )
                                             }
                                             DisposableEffect(settingsViewModel) {
@@ -572,8 +593,31 @@ class MainActivity : FragmentActivity() {
     }
 
     override fun onDestroy() {
+        lifecycle.removeObserver(clockObserver)
         ProcessLifecycleOwner.get().lifecycle.removeObserver(processObserver)
         super.onDestroy()
+    }
+
+    private fun applyEdgeToEdgeForTheme(themeMode: BarnThemeMode) {
+        val isNight = themeMode == BarnThemeMode.NIGHT_VISION
+        enableEdgeToEdge(
+            statusBarStyle = if (isNight) {
+                SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+            } else {
+                SystemBarStyle.light(
+                    android.graphics.Color.TRANSPARENT,
+                    android.graphics.Color.TRANSPARENT
+                )
+            },
+            navigationBarStyle = if (isNight) {
+                SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+            } else {
+                SystemBarStyle.light(
+                    android.graphics.Color.TRANSPARENT,
+                    android.graphics.Color.TRANSPARENT
+                )
+            }
+        )
     }
 
     private fun canUseBiometric(): Boolean {

@@ -5,6 +5,7 @@ import com.vghost.dairysathiapp.data.local.DairySathiDatabase
 import com.vghost.dairysathiapp.data.local.entity.FarmerEntity
 import com.vghost.dairysathiapp.data.local.entity.UserPreferencesEntity
 import com.vghost.dairysathiapp.domain.model.BarnLocale
+import com.vghost.dairysathiapp.domain.model.BarnThemePreference
 import kotlinx.coroutines.flow.Flow
 import java.security.MessageDigest
 import java.security.SecureRandom
@@ -28,8 +29,7 @@ class RoomOnboardingRepository(
     suspend fun getFarmer(farmerId: String): FarmerEntity? = farmerDao.getById(farmerId)
 
     suspend fun updateLocale(locale: BarnLocale) {
-        val current = prefsDao.get() ?: return
-        prefsDao.upsert(current.copy(localeCode = locale.tag))
+        prefsDao.updateLocaleCode(locale.tag)
     }
 
     suspend fun completeOnboarding(
@@ -59,14 +59,23 @@ class RoomOnboardingRepository(
 
         db.withTransaction {
             farmerDao.upsert(farmer)
-            val existingPrefs = prefsDao.get()
-            val updatedPrefs = (existingPrefs ?: UserPreferencesEntity(activeFarmerId = farmerId)).copy(
-                prefId = 1,
-                activeFarmerId = farmerId,
+            val resolvedTheme = prefsDao.get()?.themeMode ?: BarnThemePreference.AUTO_SCHEDULE.name
+            val updatedRows = prefsDao.updateOnboardingCompleted(
+                farmerId = farmerId,
                 localeCode = locale.tag,
-                onboardingCompleted = true
+                themeMode = resolvedTheme
             )
-            prefsDao.upsert(updatedPrefs)
+            if (updatedRows == 0) {
+                prefsDao.insertIfAbsent(
+                    UserPreferencesEntity(
+                        prefId = 1,
+                        activeFarmerId = farmerId,
+                        localeCode = locale.tag,
+                        themeMode = resolvedTheme,
+                        onboardingCompleted = true
+                    )
+                )
+            }
         }
         farmer
     }
@@ -93,19 +102,10 @@ class RoomAppLockRepository(
         require(pin.length == PIN_LENGTH && pin.all { it.isDigit() }) {
             "PIN must be exactly 4 digits"
         }
-        val prefs = prefsDao.get() ?: error("User preferences not initialized")
+        prefsDao.get() ?: error("User preferences not initialized")
         val salt = generateSaltBase64()
         val hash = hashPin(pin, salt)
-        prefsDao.upsert(
-            prefs.copy(
-                pinHash = hash,
-                pinSalt = salt,
-                failedPinAttempts = 0,
-                lockoutUntilEpochMs = null,
-                isLocked = false,
-                lastBackgroundedEpochMs = null
-            )
-        )
+        prefsDao.updatePinConfigured(pinHash = hash, pinSalt = salt)
     }
 
     suspend fun setBiometricEnabled(enabled: Boolean): Result<Unit> = runCatching {
@@ -115,13 +115,13 @@ class RoomAppLockRepository(
                 "Configure a 4-digit PIN before enabling biometric unlock"
             }
         }
-        prefsDao.upsert(prefs.copy(biometricEnabled = enabled))
+        prefsDao.updateBiometricEnabled(enabled)
     }
 
     suspend fun onAppBackgrounded() {
         val prefs = prefsDao.get() ?: return
         if (prefs.pinHash.isNullOrBlank()) return
-        prefsDao.upsert(prefs.copy(lastBackgroundedEpochMs = clockMs()))
+        prefsDao.updateLastBackgrounded(clockMs())
     }
 
     suspend fun onAppForegrounded() {
@@ -132,7 +132,7 @@ class RoomAppLockRepository(
         val elapsedMs = clockMs() - lastBg
         val timeoutMs = prefs.autoLockMinutes.coerceAtLeast(1) * 60_000L
         if (elapsedMs >= timeoutMs) {
-            prefsDao.upsert(prefs.copy(isLocked = true))
+            prefsDao.updateIsLocked(true)
         }
     }
 
@@ -148,33 +148,21 @@ class RoomAppLockRepository(
 
         val candidateHash = hashPin(pin, salt)
         if (MessageDigest.isEqual(candidateHash.toByteArray(), expectedHash.toByteArray())) {
-            prefsDao.upsert(
-                prefs.copy(
-                    isLocked = false,
-                    failedPinAttempts = 0,
-                    lockoutUntilEpochMs = null,
-                    lastBackgroundedEpochMs = null
-                )
-            )
+            prefsDao.updateUnlocked()
             return AppLockVerifyResult.Unlocked
         }
 
         val nextAttempts = prefs.failedPinAttempts + 1
         return if (nextAttempts >= MAX_FAILED_ATTEMPTS) {
-            prefsDao.upsert(
-                prefs.copy(
-                    isLocked = true,
-                    failedPinAttempts = MAX_FAILED_ATTEMPTS,
-                    lockoutUntilEpochMs = now + LOCKOUT_DURATION_MS
-                )
+            prefsDao.updateFailedPinAttempt(
+                attempts = MAX_FAILED_ATTEMPTS,
+                lockoutUntilEpochMs = now + LOCKOUT_DURATION_MS
             )
             AppLockVerifyResult.LockedOut(LOCKOUT_DURATION_MS / 1000L)
         } else {
-            prefsDao.upsert(
-                prefs.copy(
-                    isLocked = true,
-                    failedPinAttempts = nextAttempts
-                )
+            prefsDao.updateFailedPinAttempt(
+                attempts = nextAttempts,
+                lockoutUntilEpochMs = prefs.lockoutUntilEpochMs
             )
             AppLockVerifyResult.WrongPin(MAX_FAILED_ATTEMPTS - nextAttempts)
         }
@@ -190,14 +178,7 @@ class RoomAppLockRepository(
         if (lockoutRemaining > 0L) {
             return AppLockVerifyResult.LockedOut(lockoutRemaining)
         }
-        prefsDao.upsert(
-            prefs.copy(
-                isLocked = false,
-                failedPinAttempts = 0,
-                lockoutUntilEpochMs = null,
-                lastBackgroundedEpochMs = null
-            )
-        )
+        prefsDao.updateUnlocked()
         return AppLockVerifyResult.Unlocked
     }
 

@@ -10,11 +10,13 @@ import com.vghost.dairysathiapp.data.local.entity.BackupRecordEntity
 import com.vghost.dairysathiapp.data.local.entity.FarmerEntity
 import com.vghost.dairysathiapp.data.local.entity.ShedEntity
 import com.vghost.dairysathiapp.data.local.entity.UserPreferencesEntity
+import com.vghost.dairysathiapp.data.preferences.DisplayPreferenceStore
 import com.vghost.dairysathiapp.data.repository.RoomAppLockRepository
 import com.vghost.dairysathiapp.data.repository.RoomOnboardingRepository
 import com.vghost.dairysathiapp.data.repository.RoomShedRepository
 import com.vghost.dairysathiapp.domain.model.BarnLocale
 import com.vghost.dairysathiapp.domain.model.BarnThemeMode
+import com.vghost.dairysathiapp.domain.model.BarnThemePreference
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.domain.model.FarmerId
 import com.vghost.dairysathiapp.domain.model.FormMode
@@ -78,7 +80,8 @@ class SettingsViewModel(
     private val shedRepo: RoomShedRepository,
     private val appLockRepo: RoomAppLockRepository,
     private val backupManager: LocalBackupManager,
-    private val db: DairySathiDatabase
+    private val db: DairySathiDatabase,
+    private val displayStore: DisplayPreferenceStore? = null
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _state = mutableStateOf(SettingsState())
@@ -123,16 +126,53 @@ class SettingsViewModel(
             is SettingsAction.UpdateNewShedName -> _state.value = _state.value.copy(newShedName = action.value, shedError = null)
             SettingsAction.AddShed -> addShed()
             is SettingsAction.DeleteShed -> deleteShed(action.shedId)
-            is SettingsAction.SetTheme -> updatePrefs { it.copy(themeMode = action.mode.name) }
-            is SettingsAction.SetLocale -> updatePrefs { it.copy(localeCode = action.locale.tag) }
-            is SettingsAction.SetFabSize -> updatePrefs { it.copy(fabSize = action.size.name) }
-            is SettingsAction.SetFormMode -> updatePrefs { it.copy(formMode = action.mode.name) }
+            is SettingsAction.SetTheme -> updateDisplayPreference {
+                val pref = BarnThemePreference.fromPersisted(action.mode.name)
+                if (displayStore != null) {
+                    displayStore.updateThemePreference(pref).onFailure {
+                        _state.value = _state.value.copy(statusMessage = it.message ?: "Failed to save theme")
+                    }
+                } else {
+                    db.preferencesDao().updateThemeMode(action.mode.name)
+                }
+            }
+            is SettingsAction.SetLocale -> updateDisplayPreference {
+                if (displayStore != null) {
+                    displayStore.updateLocale(action.locale).onFailure {
+                        _state.value = _state.value.copy(statusMessage = it.message ?: "Failed to save language")
+                    }
+                } else {
+                    db.preferencesDao().updateLocaleCode(action.locale.tag)
+                }
+            }
+            is SettingsAction.SetFabSize -> updateDisplayPreference {
+                if (displayStore != null) {
+                    displayStore.updateFabSize(action.size).onFailure {
+                        _state.value = _state.value.copy(statusMessage = it.message ?: "Failed to save FAB size")
+                    }
+                } else {
+                    db.preferencesDao().updateFabSize(action.size.name)
+                }
+            }
+            is SettingsAction.SetFormMode -> updateDisplayPreference {
+                if (displayStore != null) {
+                    displayStore.updateFormMode(action.mode).onFailure {
+                        _state.value = _state.value.copy(statusMessage = it.message ?: "Failed to save form mode")
+                    }
+                } else {
+                    db.preferencesDao().updateFormMode(action.mode.name)
+                }
+            }
             is SettingsAction.TogglePinnedQuickAction -> togglePinned(action.actionId)
             is SettingsAction.UpdatePinInput -> _state.value = _state.value.copy(pinInput = action.value.take(4), pinError = null)
             SettingsAction.SavePin -> savePin()
             is SettingsAction.ToggleBiometric -> toggleBiometric(action.enabled)
-            is SettingsAction.SetRetentionCount -> updatePrefs { it.copy(backupRetentionCount = action.count.coerceIn(1, 10)) }
-            is SettingsAction.ToggleDriveBackup -> updatePrefs { it.copy(driveBackupEnabled = action.enabled) }
+            is SettingsAction.SetRetentionCount -> updateDisplayPreference {
+                db.preferencesDao().updateBackupRetentionCount(action.count.coerceIn(1, 10))
+            }
+            is SettingsAction.ToggleDriveBackup -> updateDisplayPreference {
+                db.preferencesDao().updateDriveBackupEnabled(action.enabled)
+            }
             SettingsAction.ExportBackupNow -> exportBackup()
             SettingsAction.RestoreLatestBackup -> restoreLatest()
         }
@@ -199,7 +239,7 @@ class SettingsViewModel(
         }
         _state.value = _state.value.copy(pinnedQuickActions = current)
         val encoded = JSONArray(current).toString()
-        updatePrefs { it.copy(pinnedQuickActionsJson = encoded) }
+        updateDisplayPreference { db.preferencesDao().updatePinnedQuickActions(encoded) }
     }
 
     private fun savePin() {
@@ -234,6 +274,9 @@ class SettingsViewModel(
         val latest = _state.value.backupRecords.firstOrNull() ?: return
         scope.launch {
             val res = backupManager.restoreFromBackup(farmerId.value, File(latest.filePath), latest.checksumSha256)
+            if (res == RestoreBackupResult.Success) {
+                displayStore?.reconcileFromDb()
+            }
             val msg = when (res) {
                 RestoreBackupResult.Success -> "Backup restored"
                 is RestoreBackupResult.SchemaTooNew -> res.message
@@ -250,10 +293,9 @@ class SettingsViewModel(
         _state.value = _state.value.copy(backupRecords = records)
     }
 
-    private fun updatePrefs(transform: (UserPreferencesEntity) -> UserPreferencesEntity) {
+    private fun updateDisplayPreference(block: suspend () -> Unit) {
         scope.launch {
-            val current = db.preferencesDao().get() ?: return@launch
-            db.preferencesDao().upsert(transform(current))
+            block()
         }
     }
 

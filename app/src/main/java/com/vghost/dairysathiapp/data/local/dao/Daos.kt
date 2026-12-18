@@ -28,14 +28,101 @@ interface FarmerDao {
 
 @Dao
 interface UserPreferencesDao {
+    @Deprecated("Use column-scoped update* methods or insertIfAbsent instead of REPLACE upsert")
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(prefs: UserPreferencesEntity)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIfAbsent(prefs: UserPreferencesEntity): Long
 
     @Query("SELECT * FROM user_preferences WHERE pref_id = 1")
     fun observe(): Flow<UserPreferencesEntity?>
 
     @Query("SELECT * FROM user_preferences WHERE pref_id = 1")
     suspend fun get(): UserPreferencesEntity?
+
+    @Query("UPDATE user_preferences SET theme_mode = :themeMode WHERE pref_id = 1")
+    suspend fun updateThemeMode(themeMode: String): Int
+
+    @Query("UPDATE user_preferences SET locale_code = :localeCode WHERE pref_id = 1")
+    suspend fun updateLocaleCode(localeCode: String): Int
+
+    @Query("UPDATE user_preferences SET fab_size = :fabSize WHERE pref_id = 1")
+    suspend fun updateFabSize(fabSize: String): Int
+
+    @Query("UPDATE user_preferences SET form_mode = :formMode WHERE pref_id = 1")
+    suspend fun updateFormMode(formMode: String): Int
+
+    @Query("UPDATE user_preferences SET pinned_quick_actions_json = :pinnedJson WHERE pref_id = 1")
+    suspend fun updatePinnedQuickActions(pinnedJson: String): Int
+
+    @Query("UPDATE user_preferences SET backup_retention_count = :count WHERE pref_id = 1")
+    suspend fun updateBackupRetentionCount(count: Int): Int
+
+    @Query("UPDATE user_preferences SET drive_backup_enabled = :enabled WHERE pref_id = 1")
+    suspend fun updateDriveBackupEnabled(enabled: Boolean): Int
+
+    @Query(
+        """
+        UPDATE user_preferences
+        SET active_farmer_id = :farmerId,
+            locale_code = :localeCode,
+            theme_mode = :themeMode,
+            onboarding_completed = 1
+        WHERE pref_id = 1
+        """
+    )
+    suspend fun updateOnboardingCompleted(
+        farmerId: String,
+        localeCode: String,
+        themeMode: String
+    ): Int
+
+    @Query(
+        """
+        UPDATE user_preferences
+        SET pin_hash = :pinHash,
+            pin_salt = :pinSalt,
+            failed_pin_attempts = 0,
+            lockout_until_epoch_ms = NULL,
+            is_locked = 0,
+            last_backgrounded_epoch_ms = NULL
+        WHERE pref_id = 1
+        """
+    )
+    suspend fun updatePinConfigured(pinHash: String, pinSalt: String): Int
+
+    @Query("UPDATE user_preferences SET biometric_enabled = :enabled WHERE pref_id = 1")
+    suspend fun updateBiometricEnabled(enabled: Boolean): Int
+
+    @Query("UPDATE user_preferences SET last_backgrounded_epoch_ms = :epochMs WHERE pref_id = 1")
+    suspend fun updateLastBackgrounded(epochMs: Long): Int
+
+    @Query("UPDATE user_preferences SET is_locked = :locked WHERE pref_id = 1")
+    suspend fun updateIsLocked(locked: Boolean): Int
+
+    @Query(
+        """
+        UPDATE user_preferences
+        SET is_locked = 0,
+            failed_pin_attempts = 0,
+            lockout_until_epoch_ms = NULL,
+            last_backgrounded_epoch_ms = NULL
+        WHERE pref_id = 1
+        """
+    )
+    suspend fun updateUnlocked(): Int
+
+    @Query(
+        """
+        UPDATE user_preferences
+        SET is_locked = 1,
+            failed_pin_attempts = :attempts,
+            lockout_until_epoch_ms = :lockoutUntilEpochMs
+        WHERE pref_id = 1
+        """
+    )
+    suspend fun updateFailedPinAttempt(attempts: Int, lockoutUntilEpochMs: Long?): Int
 }
 
 @Dao
