@@ -126,7 +126,7 @@ fun BarnTheme(
     content: @Composable () -> Unit
 ) {
     val barnColors = when (themeMode) {
-        BarnThemeMode.SUNLIGHT_FLAT -> SunlightFlatColors
+        BarnThemeMode.SUNLIGHT_FLAT, BarnThemeMode.STANDARD -> SunlightFlatColors
         BarnThemeMode.NIGHT_VISION -> NightVisionColors
     }
 

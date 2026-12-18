@@ -18,7 +18,36 @@ enum class AnimalStatus { ACTIVE, ARCHIVED, TRASHED }
 enum class ReproStatus { IN_HEAT, BRED_AI, PREGNANT, DRY, MILKING, BARREN, OPEN }
 
 enum class BarnLocale(val tag: String) { GU("gu-IN"), HI("hi-IN"), EN("en-IN") }
-enum class BarnThemeMode { SUNLIGHT_FLAT, NIGHT_VISION }
+enum class BarnThemePreference {
+    AUTO_SCHEDULE,
+    SUNLIGHT_FLAT,
+    NIGHT_VISION,
+    STANDARD;
+
+    companion object {
+        fun fromPersisted(raw: String?): BarnThemePreference = when (raw?.trim()?.uppercase()) {
+            "AUTO_SCHEDULE", "AUTO" -> AUTO_SCHEDULE
+            "SUNLIGHT_FLAT" -> SUNLIGHT_FLAT
+            "NIGHT_VISION" -> NIGHT_VISION
+            "STANDARD" -> STANDARD
+            else -> SUNLIGHT_FLAT
+        }
+    }
+}
+
+enum class BarnThemeMode {
+    SUNLIGHT_FLAT,
+    NIGHT_VISION,
+    STANDARD;
+
+    companion object {
+        fun fromPersisted(raw: String?): BarnThemeMode = when (raw?.trim()?.uppercase()) {
+            "NIGHT_VISION" -> NIGHT_VISION
+            "STANDARD" -> STANDARD
+            else -> SUNLIGHT_FLAT
+        }
+    }
+}
 enum class FormMode { QUICK, DETAILED }
 enum class FabSize { NORMAL, LARGE }
 
