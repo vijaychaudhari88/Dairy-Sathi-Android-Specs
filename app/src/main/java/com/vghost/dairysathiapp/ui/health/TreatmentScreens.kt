@@ -66,8 +66,8 @@ fun TreatmentFormScreen(
                     .defaultMinSize(minHeight = 72.dp)
                     .testTag(ClinicalTestTags.TREATMENT_SAVE_CTA),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFF111827),
-                    contentColor = if (colors.isNightVision) Color.Black else Color.White
+                    containerColor = colors.primaryCtaContainer,
+                    contentColor = colors.primaryCtaContent
                 )
             ) {
                 Text(BarnStrings.healthSave(locale), style = BarnTypography.title)

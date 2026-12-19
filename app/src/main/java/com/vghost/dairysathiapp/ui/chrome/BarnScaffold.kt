@@ -1,5 +1,8 @@
 package com.vghost.dairysathiapp.ui.chrome
 
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -11,10 +14,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -41,10 +47,12 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,14 +62,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.vghost.dairysathiapp.data.local.DairySathiDatabase
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.ui.i18n.BarnStringKeys
 import com.vghost.dairysathiapp.ui.i18n.BarnStrings
@@ -71,12 +82,15 @@ import com.vghost.dairysathiapp.ui.navigation.BarnRoutes
 import com.vghost.dairysathiapp.ui.navigation.BottomNavDestination
 import com.vghost.dairysathiapp.ui.navigation.DefaultQuickActions
 import com.vghost.dairysathiapp.ui.navigation.FormOrSettingsRoutes
+import com.vghost.dairysathiapp.ui.navigation.FullScreenFormRoutes
 import com.vghost.dairysathiapp.ui.navigation.MvpBottomNavDestinations
 import com.vghost.dairysathiapp.ui.navigation.QuickActionItem
 import com.vghost.dairysathiapp.ui.theme.BarnDimens
 import com.vghost.dairysathiapp.ui.theme.BarnTypography
 import com.vghost.dairysathiapp.ui.theme.LocalBarnColors
+import com.vghost.dairysathiapp.ui.theme.LocalBarnTypography
 import kotlinx.coroutines.launch
+import kotlin.math.min
 
 object BarnTestTags {
     const val TOP_HEADER = "barn_top_header"
@@ -86,13 +100,30 @@ object BarnTestTags {
     const val HEADER_LANG_TOGGLE = "barn_header_lang_toggle"
     const val BOTTOM_NAV = "barn_bottom_nav"
     const val DRAWER_SHEET = "barn_drawer_sheet"
+    const val DRAWER_FOOTER = "barn_drawer_footer"
+    const val DRAWER_THEME_TOGGLE_ROW = "barn_drawer_theme_toggle_row"
+    const val SNACKBAR_HOST = "barn_snackbar_host"
     const val FAB = "barn_fab"
     const val QUICK_ACTIONS_SHEET = "barn_quick_actions_sheet"
     const val EN_BADGE = "barn_en_fallback_badge"
 
     fun bottomTab(route: String) = "barn_bottom_tab_$route"
     fun drawerItem(route: String) = "barn_drawer_item_$route"
+    fun quickActionCard(id: String) = "barn_quick_action_card_$id"
 }
+
+internal fun resolveAppVersionName(context: Context): String = runCatching {
+    val pkgInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        context.packageManager.getPackageInfo(
+            context.packageName,
+            PackageManager.PackageInfoFlags.of(0L)
+        )
+    } else {
+        @Suppress("DEPRECATION")
+        context.packageManager.getPackageInfo(context.packageName, 0)
+    }
+    pkgInfo.versionName?.takeIf { it.isNotBlank() } ?: "1.0"
+}.getOrDefault("1.0")
 
 @Composable
 fun BarnTopHeader(
@@ -116,7 +147,7 @@ fun BarnTopHeader(
         modifier = modifier
             .fillMaxWidth()
             .testTag(BarnTestTags.TOP_HEADER),
-        color = colors.canvas,
+        color = colors.cardSurface,
         shadowElevation = BarnDimens.ZeroElevation
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -124,7 +155,7 @@ fun BarnTopHeader(
                 modifier = Modifier
                     .fillMaxWidth()
                     .statusBarsPadding()
-                    .defaultMinSize(minHeight = BarnDimens.HeaderHeight)
+                    .heightIn(min = BarnDimens.HeaderHeight)
                     .padding(horizontal = BarnDimens.HeaderHorizontalBuffer),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -150,7 +181,7 @@ fun BarnTopHeader(
                 ) {
                     BarnText(
                         textKey = titleKey,
-                        style = BarnTypography.title,
+                        style = LocalBarnTypography.current.title,
                         color = colors.primaryText,
                         maxLines = 2
                     )
@@ -198,19 +229,30 @@ fun BarnBottomNavBar(
     destinations: List<BottomNavDestination>,
     currentRoute: String,
     onNavigate: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    hiddenRoutes: Set<String> = FullScreenFormRoutes,
+    isMediaViewerOpen: Boolean = false
 ) {
+    val density = LocalDensity.current
+    val isImeVisible = WindowInsets.ime.getBottom(density) > 0
+    if (isImeVisible || currentRoute in hiddenRoutes || isMediaViewerOpen) return
+
     val colors = LocalBarnColors.current
+    val typography = LocalBarnTypography.current
+    val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
     val locale = LocalBarnLocale.current
-    val activeTabColor = if (colors.isNightVision) colors.fabContainer else colors.primaryText
+    val activeTabColor = colors.selectedPillContent
     val inactiveTabColor = colors.secondaryText
+    val clampedLabelDensity = remember(density.density, density.fontScale) {
+        Density(density = density.density, fontScale = min(density.fontScale, 1.5f))
+    }
 
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .testTag(BarnTestTags.BOTTOM_NAV),
-        color = colors.canvas,
+        color = colors.cardSurface,
         shadowElevation = BarnDimens.ZeroElevation
     ) {
         Column(
@@ -225,7 +267,7 @@ fun BarnBottomNavBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .defaultMinSize(minHeight = BarnDimens.BottomNavHeight),
+                    .heightIn(min = BarnDimens.BottomNavHeight),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 destinations.forEach { dest ->
@@ -235,47 +277,43 @@ fun BarnBottomNavBar(
                     Column(
                         modifier = Modifier
                             .weight(1f)
-                            .defaultMinSize(minHeight = BarnDimens.BottomNavHeight)
+                            .heightIn(min = BarnDimens.BottomNavHeight)
                             .testTag(BarnTestTags.bottomTab(dest.route))
                             .clickable {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                BarnHaptics.perform(context, haptic, BarnHapticPattern.TAP)
                                 onNavigate(dest.route)
                             }
-                            .padding(horizontal = 4.dp, vertical = 4.dp),
+                            .padding(horizontal = BarnDimens.Space4, vertical = BarnDimens.Space4),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        val pillColor = when {
-                            selected && colors.isNightVision -> colors.cardSurface
-                            selected -> Color(0xFFDBEAFE)
-                            else -> Color.Transparent
-                        }
+                        val pillColor = if (selected) colors.selectedPillContainer else Color.Transparent
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(RoundedCornerShape(BarnDimens.NavPillRadius))
                                 .background(pillColor)
-                                .padding(horizontal = 12.dp, vertical = 2.dp),
+                                .padding(horizontal = BarnDimens.Space12, vertical = 2.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = dest.icon,
+                                imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
                                 contentDescription = label,
                                 tint = itemColor
                             )
                         }
-                        Text(
-                            text = label,
-                            style = BarnTypography.label.copy(
-                                fontSize = 11.sp,
-                                lineHeight = 16.sp,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-                            ),
-                            color = itemColor,
-                            maxLines = 2,
-                            softWrap = true,
-                            overflow = TextOverflow.Ellipsis,
-                            textAlign = TextAlign.Center
-                        )
+                        CompositionLocalProvider(LocalDensity provides clampedLabelDensity) {
+                            Text(
+                                text = label,
+                                style = typography.badgeLabel.copy(
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                                ),
+                                color = itemColor,
+                                maxLines = 2,
+                                softWrap = true,
+                                overflow = TextOverflow.Clip,
+                                textAlign = TextAlign.Center
+                            )
+                        }
                     }
                 }
             }
@@ -295,6 +333,10 @@ fun BarnNavigationDrawerContent(
     modifier: Modifier = Modifier
 ) {
     val colors = LocalBarnColors.current
+    val context = LocalContext.current
+    val screenWidthDp = LocalConfiguration.current.screenWidthDp
+    val drawerWidth = if (screenWidthDp >= 600) BarnDimens.DrawerTabletWidth else BarnDimens.DrawerWidth
+    val appVersion = remember(context) { resolveAppVersionName(context) }
     val drawerRoutes = listOf(
         BarnRoutes.HOME to BarnStringKeys.NAV_HOME,
         BarnRoutes.ANIMALS to BarnStringKeys.NAV_ANIMALS,
@@ -309,7 +351,7 @@ fun BarnNavigationDrawerContent(
 
     ModalDrawerSheet(
         modifier = modifier
-            .width(BarnDimens.DrawerWidth)
+            .width(drawerWidth)
             .testTag(BarnTestTags.DRAWER_SHEET),
         drawerContainerColor = colors.cardSurface,
         drawerContentColor = colors.primaryText
@@ -414,17 +456,18 @@ fun BarnNavigationDrawerContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(colors.canvas)
-                    .padding(16.dp),
+                    .padding(BarnDimens.Space16)
+                    .testTag(BarnTestTags.DRAWER_FOOTER),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "schema_v3.2.0",
+                    text = "Room v${DairySathiDatabase.SCHEMA_VERSION}",
                     style = BarnTypography.mono,
                     color = colors.secondaryText
                 )
                 Text(
-                    text = "v1.0",
+                    text = "v$appVersion",
                     style = BarnTypography.mono,
                     color = colors.secondaryText
                 )
@@ -445,6 +488,7 @@ fun ContextAwareFab(
     if (currentRoute in FormOrSettingsRoutes) return
 
     val colors = LocalBarnColors.current
+    val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
     val locale = LocalBarnLocale.current
     val diameter = if (fabSize == FabSize.LARGE) BarnDimens.FabLarge else BarnDimens.FabNormal
@@ -452,20 +496,23 @@ fun ContextAwareFab(
 
     Surface(
         modifier = modifier
-            .padding(bottom = BarnDimens.FabBottomClearance)
+            .padding(bottom = BarnDimens.FabBarClearance)
             .size(diameter)
             .testTag(BarnTestTags.FAB)
             .combinedClickable(
                 onClick = onPrimaryClick,
                 onLongClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    BarnHaptics.perform(context, haptic, BarnHapticPattern.FAB_LONG_PRESS)
                     onLongPressQuickActions()
                 }
             ),
         shape = CircleShape,
-        color = if (colors.isNightVision) colors.fabContainer else Color(0xFF2563EB),
+        color = colors.fabContainer,
         contentColor = colors.fabContent,
-        border = BorderStroke(BarnDimens.DividerBorder, if (colors.isNightVision) colors.structuralBorder else Color(0xFF1D4ED8)),
+        border = BorderStroke(
+            BarnDimens.DividerBorder,
+            if (colors.isNightVision) colors.structuralBorder else colors.pressedAccent
+        ),
         shadowElevation = BarnDimens.ZeroElevation
     ) {
         Box(contentAlignment = Alignment.Center) {
@@ -490,6 +537,7 @@ fun QuickActionsSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        scrimColor = colors.modalScrim,
         containerColor = colors.cardSurface,
         contentColor = colors.primaryText,
         modifier = Modifier.testTag(BarnTestTags.QUICK_ACTIONS_SHEET)
@@ -497,29 +545,30 @@ fun QuickActionsSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(BarnDimens.Space16),
+            verticalArrangement = Arrangement.spacedBy(BarnDimens.Space12)
         ) {
             BarnText(
                 textKey = BarnStringKeys.QUICK_ACTIONS_TITLE,
-                style = BarnTypography.title,
+                style = LocalBarnTypography.current.title,
                 color = colors.primaryText
             )
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(BarnDimens.Space12),
+                verticalArrangement = Arrangement.spacedBy(BarnDimens.Space12),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 items(effectiveActions, key = { it.id }) { action ->
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = colors.canvas,
+                        shape = RoundedCornerShape(BarnDimens.CardRadius),
+                        color = colors.tileSurface,
                         border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
                         shadowElevation = BarnDimens.ZeroElevation,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
+                            .heightIn(min = BarnDimens.QuickActionCardMinHeight)
+                            .testTag(BarnTestTags.quickActionCard(action.id))
                             .clickable {
                                 onDismiss()
                                 onActionClick(action.id)
@@ -562,11 +611,14 @@ fun BarnScaffold(
     onFabPrimaryClick: () -> Unit,
     onQuickActionClick: (String) -> Unit,
     destinations: List<BottomNavDestination> = MvpBottomNavDestinations,
+    isMediaViewerOpen: Boolean = false,
+    snackbarHostState: SnackbarHostState? = null,
     content: @Composable (PaddingValues) -> Unit
 ) {
     val colors = LocalBarnColors.current
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
+    val resolvedSnackbarHostState = snackbarHostState ?: remember { SnackbarHostState() }
     var showQuickActions by remember { mutableStateOf(false) }
 
     val resolvedQuickActions = remember(pinnedQuickActionIds) {
@@ -611,8 +663,12 @@ fun BarnScaffold(
                 BarnBottomNavBar(
                     destinations = destinations,
                     currentRoute = currentRoute,
-                    onNavigate = onNavigate
+                    onNavigate = onNavigate,
+                    isMediaViewerOpen = isMediaViewerOpen
                 )
+            },
+            snackbarHost = {
+                BarnSnackbarHost(hostState = resolvedSnackbarHostState)
             },
             floatingActionButton = {
                 ContextAwareFab(

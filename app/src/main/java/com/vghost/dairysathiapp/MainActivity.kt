@@ -207,7 +207,7 @@ class MainActivity : FragmentActivity() {
                 }
             }
 
-            BarnTheme(themeMode = activeTheme) {
+            BarnTheme(themeMode = activeTheme, locale = activeLocale) {
                 BarnLocalizationProvider(locale = activeLocale) {
                     when {
                         lockState.isLocked -> {

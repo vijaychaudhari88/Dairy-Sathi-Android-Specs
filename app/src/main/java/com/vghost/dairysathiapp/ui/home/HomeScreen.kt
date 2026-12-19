@@ -67,11 +67,6 @@ object HomeTestTags {
     const val ACTIVITIES_EMPTY_CTA = "home_activities_empty_cta"
 }
 
-private val AccentCobalt = Color(0xFF2563EB)
-private val AccentGreen = Color(0xFF16A34A)
-private val AccentAmber = Color(0xFFCA8A04)
-private val AccentRed = Color(0xFFDC2626)
-
 @Composable
 fun HomeScreenContent(
     state: HomeState,
@@ -84,18 +79,23 @@ fun HomeScreenContent(
 ) {
     val colors = LocalBarnColors.current
     val locale = LocalBarnLocale.current
-    val homeCanvas = if (colors.isNightVision) colors.canvas else Color(0xFFF1F5F9)
-    val homeCardSurface = if (colors.isNightVision) colors.cardSurface else Color(0xFFFFFFFF)
-    val homeCardBorder = if (colors.isNightVision) colors.structuralBorder else Color(0xFFCBD5E1)
-    val ctaContainer = if (colors.isNightVision) colors.fabContainer else AccentCobalt
+    val accentCobalt = colors.brandAccent
+    val accentGreen = colors.healthyAccent
+    val accentAmber = colors.cautionAccent
+    val accentRed = colors.dangerAccent
+    val homeCanvas = colors.canvas
+    val homeCardSurface = colors.cardSurface
+    val homeCardBorder = colors.cardBorder
+    val ctaContainer = colors.fabContainer
     val ctaContent = colors.fabContent
+    val fabBottomClearance = BarnDimens.FabLarge + BarnDimens.FabBarClearance
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(homeCanvas)
             .verticalScroll(rememberScrollState())
-            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = fabBottomClearance),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         // Quick Actions Strip (3 equal >=60.dp pills)
@@ -108,7 +108,7 @@ fun HomeScreenContent(
             QuickActionPill(
                 labelKey = BarnStringKeys.QA_ADD_ANIMAL,
                 icon = Icons.Rounded.Add,
-                accentColor = AccentCobalt,
+                accentColor = accentCobalt,
                 onClick = onAddAnimal,
                 testTag = HomeTestTags.QUICK_ACTION_ADD_ANIMAL,
                 modifier = Modifier.weight(1f)
@@ -116,7 +116,7 @@ fun HomeScreenContent(
             QuickActionPill(
                 labelKey = BarnStringKeys.REPRO_IN_HEAT,
                 icon = Icons.Rounded.Favorite,
-                accentColor = AccentAmber,
+                accentColor = accentAmber,
                 onClick = onOpenBreeding,
                 testTag = HomeTestTags.QUICK_ACTION_HEAT,
                 modifier = Modifier.weight(1f)
@@ -124,7 +124,7 @@ fun HomeScreenContent(
             QuickActionPill(
                 labelKey = BarnStringKeys.NAV_HEALTH,
                 icon = Icons.Rounded.Info,
-                accentColor = AccentGreen,
+                accentColor = accentGreen,
                 onClick = onOpenHealth,
                 testTag = HomeTestTags.QUICK_ACTION_HEALTH,
                 modifier = Modifier.weight(1f)
@@ -136,7 +136,10 @@ fun HomeScreenContent(
                 shape = RoundedCornerShape(16.dp),
                 color = ctaContainer,
                 contentColor = ctaContent,
-                border = BorderStroke(BarnDimens.DividerBorder, if (colors.isNightVision) colors.structuralBorder else Color(0xFF1D4ED8)),
+                border = BorderStroke(
+                    BarnDimens.DividerBorder,
+                    if (colors.isNightVision) colors.structuralBorder else colors.pressedAccent
+                ),
                 shadowElevation = BarnDimens.ZeroElevation,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -170,7 +173,7 @@ fun HomeScreenContent(
             SectionHeader(
                 titleKey = BarnStringKeys.HOME_CENSUS_TITLE,
                 icon = Icons.Rounded.Star,
-                accentColor = AccentCobalt
+                accentColor = accentCobalt
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -179,21 +182,21 @@ fun HomeScreenContent(
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_TOTAL_ACTIVE,
                     count = state.census.totalActive,
-                    accentColor = AccentCobalt,
+                    accentColor = accentCobalt,
                     icon = Icons.Rounded.Star,
                     modifier = Modifier.weight(1f)
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_COWS,
                     count = state.census.cows,
-                    accentColor = AccentGreen,
+                    accentColor = accentGreen,
                     icon = Icons.Rounded.Star,
                     modifier = Modifier.weight(1f)
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_BUFFALOES,
                     count = state.census.buffaloes,
-                    accentColor = AccentCobalt,
+                    accentColor = accentCobalt,
                     icon = Icons.Rounded.Star,
                     modifier = Modifier.weight(1f)
                 )
@@ -205,21 +208,21 @@ fun HomeScreenContent(
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_FEMALES,
                     count = state.census.females,
-                    accentColor = AccentGreen,
+                    accentColor = accentGreen,
                     icon = Icons.Rounded.Star,
                     modifier = Modifier.weight(1f)
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_MALES,
                     count = state.census.males,
-                    accentColor = AccentAmber,
+                    accentColor = accentAmber,
                     icon = Icons.Rounded.Star,
                     modifier = Modifier.weight(1f)
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_DEHORNING,
                     count = state.census.dehorningEligibleCalves,
-                    accentColor = if (state.census.dehorningEligibleCalves > 0) AccentRed else AccentAmber,
+                    accentColor = if (state.census.dehorningEligibleCalves > 0) accentRed else accentAmber,
                     icon = Icons.Rounded.Info,
                     modifier = Modifier.weight(1f)
                 )
@@ -236,7 +239,7 @@ fun HomeScreenContent(
             SectionHeader(
                 titleKey = BarnStringKeys.HOME_REPRO_TITLE,
                 icon = Icons.Rounded.Favorite,
-                accentColor = AccentGreen
+                accentColor = accentGreen
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -245,21 +248,21 @@ fun HomeScreenContent(
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_IN_HEAT,
                     count = state.reproMatrix.inHeat,
-                    accentColor = AccentAmber,
+                    accentColor = accentAmber,
                     icon = Icons.Rounded.Favorite,
                     modifier = Modifier.weight(1f)
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_BRED_AI,
                     count = state.reproMatrix.bredAi,
-                    accentColor = AccentCobalt,
+                    accentColor = accentCobalt,
                     icon = Icons.Rounded.Favorite,
                     modifier = Modifier.weight(1f)
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_PREGNANT,
                     count = state.reproMatrix.pregnant,
-                    accentColor = AccentGreen,
+                    accentColor = accentGreen,
                     icon = Icons.Rounded.CheckCircle,
                     modifier = Modifier.weight(1f)
                 )
@@ -271,14 +274,14 @@ fun HomeScreenContent(
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_MILKING,
                     count = state.reproMatrix.milking,
-                    accentColor = AccentGreen,
+                    accentColor = accentGreen,
                     icon = Icons.Rounded.Star,
                     modifier = Modifier.weight(1f)
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_DRY,
                     count = state.reproMatrix.dry,
-                    accentColor = AccentAmber,
+                    accentColor = accentAmber,
                     icon = Icons.Rounded.Star,
                     modifier = Modifier.weight(1f)
                 )
@@ -289,13 +292,13 @@ fun HomeScreenContent(
         val hasAlerts = state.alerts.isNotEmpty()
         val alertsSurface = when {
             colors.isNightVision -> homeCardSurface
-            hasAlerts -> Color(0xFFFEF2F2)
-            else -> Color(0xFFF0FDF4)
+            hasAlerts -> colors.dangerContainer
+            else -> colors.healthyContainer
         }
         val alertsBorder = when {
             colors.isNightVision -> homeCardBorder
-            hasAlerts -> AccentRed
-            else -> AccentGreen
+            hasAlerts -> accentRed
+            else -> accentGreen
         }
         Surface(
             shape = RoundedCornerShape(16.dp),
@@ -315,7 +318,7 @@ fun HomeScreenContent(
                     Icon(
                         imageVector = if (hasAlerts) Icons.Rounded.Notifications else Icons.Rounded.CheckCircle,
                         contentDescription = null,
-                        tint = if (colors.isNightVision) colors.fabContainer else if (hasAlerts) AccentRed else AccentGreen,
+                        tint = if (colors.isNightVision) colors.fabContainer else if (hasAlerts) accentRed else accentGreen,
                         modifier = Modifier.size(20.dp)
                     )
                     Text(alertsTitle, style = BarnTypography.title, color = colors.primaryText)
@@ -372,7 +375,7 @@ fun HomeScreenContent(
                 SectionHeader(
                     titleKey = BarnStringKeys.HOME_ACTIVITIES_TITLE,
                     icon = Icons.Rounded.Info,
-                    accentColor = AccentCobalt
+                    accentColor = accentCobalt
                 )
                 if (state.activities.isEmpty()) {
                     BarnText(
@@ -382,8 +385,8 @@ fun HomeScreenContent(
                     )
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = if (colors.isNightVision) Color(0xFF260909) else Color(0xFFEFF6FF),
-                        border = BorderStroke(BarnDimens.DividerBorder, if (colors.isNightVision) colors.fabContainer else AccentCobalt),
+                        color = colors.infoContainer,
+                        border = BorderStroke(BarnDimens.DividerBorder, if (colors.isNightVision) colors.fabContainer else accentCobalt),
                         shadowElevation = BarnDimens.ZeroElevation,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -401,14 +404,14 @@ fun HomeScreenContent(
                             Icon(
                                 imageVector = Icons.Rounded.Add,
                                 contentDescription = null,
-                                tint = if (colors.isNightVision) colors.fabContainer else AccentCobalt,
+                                tint = if (colors.isNightVision) colors.fabContainer else accentCobalt,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(Modifier.width(8.dp))
                             BarnText(
                                 textKey = BarnStringKeys.ACTION_ADD_ANIMAL,
                                 style = BarnTypography.label.copy(fontWeight = FontWeight.Bold),
-                                color = if (colors.isNightVision) colors.fabContainer else AccentCobalt
+                                color = if (colors.isNightVision) colors.fabContainer else accentCobalt
                             )
                         }
                     }
@@ -449,8 +452,8 @@ private fun QuickActionPill(
 ) {
     val colors = LocalBarnColors.current
     val resolvedAccent = if (colors.isNightVision) colors.fabContainer else accentColor
-    val bg = if (colors.isNightVision) Color(0xFF1A0505) else Color(0xFFFFFFFF)
-    val border = if (colors.isNightVision) colors.structuralBorder else Color(0xFFCBD5E1)
+    val bg = colors.cardSurface
+    val border = colors.cardBorder
     Surface(
         shape = RoundedCornerShape(12.dp),
         color = bg,
@@ -524,18 +527,16 @@ private fun KpiMetricTile(
     val isActive = count > 0
     val resolvedAccent = if (colors.isNightVision) colors.fabContainer else accentColor
     val tileFill = when {
-        colors.isNightVision && isActive -> Color(0xFF260909)
-        colors.isNightVision -> Color(0xFF120303)
-        !isActive -> Color(0xFFF8FAFC)
-        accentColor == AccentCobalt -> Color(0xFFEFF6FF)
-        accentColor == AccentGreen -> Color(0xFFF0FDF4)
-        accentColor == AccentAmber -> Color(0xFFFEFCE8)
-        else -> Color(0xFFFEF2F2)
+        !isActive -> colors.tileMutedSurface
+        accentColor == colors.brandAccent -> colors.infoContainer
+        accentColor == colors.healthyAccent -> colors.healthyContainer
+        accentColor == colors.cautionAccent -> colors.cautionContainer
+        else -> colors.dangerContainer
     }
     val tileBorder = when {
         colors.isNightVision -> colors.structuralBorder
         isActive -> resolvedAccent
-        else -> Color(0xFFCBD5E1)
+        else -> colors.cardBorder
     }
     Surface(
         shape = RoundedCornerShape(12.dp),

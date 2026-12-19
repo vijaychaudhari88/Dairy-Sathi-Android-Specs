@@ -97,9 +97,9 @@ fun BreedingHubScreenContent(
                 title = "Conception Rate",
                 value = cr?.let { String.format(Locale.US, "%.0f%%", it) } ?: "--",
                 accent = when {
-                    isNight -> Color(0xFFF59E0B)
-                    cr != null && cr < 40.0 -> Color(0xFFDC2626)
-                    else -> Color(0xFF16A34A)
+                    isNight -> colors.brandAccent
+                    cr != null && cr < 40.0 -> colors.dangerAccent
+                    else -> colors.healthyAccent
                 },
                 tag = BreedingHubTestTags.KPI_CR,
                 modifier = Modifier.weight(1f)
@@ -108,9 +108,9 @@ fun BreedingHubScreenContent(
                 title = "Services / Conc.",
                 value = spc?.let { String.format(Locale.US, "%.1f", it) } ?: "--",
                 accent = when {
-                    isNight -> Color(0xFFF59E0B)
-                    spc != null && spc > 2.5 -> Color(0xFFDC2626)
-                    else -> Color(0xFF16A34A)
+                    isNight -> colors.brandAccent
+                    spc != null && spc > 2.5 -> colors.dangerAccent
+                    else -> colors.healthyAccent
                 },
                 tag = BreedingHubTestTags.KPI_SPC,
                 modifier = Modifier.weight(1f)
@@ -121,9 +121,9 @@ fun BreedingHubScreenContent(
                 title = "Inter-Calving",
                 value = icp?.let { "${it}d" } ?: "--",
                 accent = when {
-                    isNight -> Color(0xFFF59E0B)
-                    icp != null && icp > 450 -> Color(0xFFDC2626)
-                    else -> Color(0xFF16A34A)
+                    isNight -> colors.brandAccent
+                    icp != null && icp > 450 -> colors.dangerAccent
+                    else -> colors.healthyAccent
                 },
                 tag = BreedingHubTestTags.KPI_ICP,
                 modifier = Modifier.weight(1f)
@@ -131,7 +131,7 @@ fun BreedingHubScreenContent(
             KpiTile(
                 title = "Heat Detection",
                 value = hdr?.let { String.format(Locale.US, "%.0f%%", it) } ?: "--",
-                accent = if (isNight) Color(0xFFF59E0B) else Color(0xFFCA8A04),
+                accent = if (isNight) colors.brandAccent else colors.cautionAccent,
                 tag = BreedingHubTestTags.KPI_HDR,
                 modifier = Modifier.weight(1f)
             )
@@ -162,10 +162,10 @@ fun BreedingHubScreenContent(
             BreedingFormSectionCard(titleKey = "Breeding Alerts (${state.alerts.size})") {
                 state.alerts.take(5).forEach { alert ->
                     val badgeColor = when {
-                        isNight -> Color(0xFFF59E0B)
-                        alert.severity == AlertSeverity.RED -> Color(0xFFDC2626)
-                        alert.severity == AlertSeverity.ORANGE -> Color(0xFFEA580C)
-                        else -> Color(0xFFCA8A04)
+                        isNight -> colors.brandAccent
+                        alert.severity == AlertSeverity.RED -> colors.dangerAccent
+                        alert.severity == AlertSeverity.ORANGE -> colors.warningBorder
+                        else -> colors.cautionAccent
                     }
                     Surface(
                         shape = RoundedCornerShape(8.dp),
@@ -233,8 +233,8 @@ fun BreedingHubScreenContent(
 
     // [Mark as Barren] Modal
     if (state.barrenModalAnimalId != null) {
-        val ctaBg = if (isNight) Color(0xFFF59E0B) else Color(0xFF111827)
-        val ctaFg = if (isNight) Color(0xFF000000) else Color(0xFFFFFFFF)
+        val ctaBg = colors.primaryCtaContainer
+        val ctaFg = colors.primaryCtaContent
         AlertDialog(
             onDismissRequest = { onAction(BreedingHubAction.DismissBarrenModal) },
             containerColor = colors.cardSurface,

@@ -225,7 +225,8 @@ fun EligibleFemalePickerSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = colors.canvas
+        scrimColor = colors.modalScrim,
+        containerColor = colors.cardSurface
     ) {
         Column(
             modifier = Modifier
@@ -272,8 +273,8 @@ fun EligibleFemalePickerSheet(
                                 color = colors.primaryText
                             )
                             val badgeColor = when {
-                                colors.isNightVision -> Color(0xFFF59E0B)
-                                animal.daysOpen >= 121L -> Color(0xFFDC2626)
+                                colors.isNightVision -> colors.brandAccent
+                                animal.daysOpen >= 121L -> colors.dangerAccent
                                 else -> colors.secondaryText
                             }
                             Text(

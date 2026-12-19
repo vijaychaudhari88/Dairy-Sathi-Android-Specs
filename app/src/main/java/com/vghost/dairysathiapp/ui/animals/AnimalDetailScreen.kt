@@ -296,7 +296,7 @@ fun AnimalDetailScreenContent(
                                     val heatMissing = ev.payloadJson.contains("\"heatRecordMissing\":true")
                                     if (isAuto && !isConfirmed && ev.eventType == "HEAT") {
                                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            Text("🤖 Auto", style = BarnTypography.label, color = Color(0xFFF59E0B))
+                                            Text("🤖 Auto", style = BarnTypography.label, color = colors.cautionText)
                                             OutlinedButton(
                                                 onClick = { onAction(AnimalDetailAction.VerifyProxyHeat(HeatId(ev.eventId))) },
                                                 enabled = !state.isReadOnlyArchived,
@@ -310,7 +310,7 @@ fun AnimalDetailScreenContent(
                                         }
                                     }
                                     if (heatMissing) {
-                                        Text("⚠️ No heat recorded", style = BarnTypography.label, color = Color(0xFFF59E0B))
+                                        Text("⚠️ No heat recorded", style = BarnTypography.label, color = colors.cautionText)
                                     }
                                 }
                             }

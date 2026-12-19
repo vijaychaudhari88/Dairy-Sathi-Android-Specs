@@ -2,9 +2,13 @@ package com.vghost.dairysathiapp.ui.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.automirrored.outlined.List
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.vghost.dairysathiapp.ui.i18n.BarnStringKeys
 
@@ -30,31 +34,38 @@ object BarnRoutes {
 data class BottomNavDestination(
     val route: String,
     val labelResKey: String,
-    val icon: ImageVector,
+    val selectedIcon: ImageVector,
+    val unselectedIcon: ImageVector = selectedIcon,
     val isReadOnlyStub: Boolean = false
-)
+) {
+    val icon: ImageVector get() = selectedIcon
+}
 
 val MvpBottomNavDestinations: List<BottomNavDestination> = listOf(
     BottomNavDestination(
         route = BarnRoutes.HOME,
         labelResKey = BarnStringKeys.NAV_HOME,
-        icon = Icons.Default.Home
+        selectedIcon = Icons.Default.Home,
+        unselectedIcon = Icons.Outlined.Home
     ),
     BottomNavDestination(
         route = BarnRoutes.ANIMALS,
         labelResKey = BarnStringKeys.NAV_ANIMALS,
-        icon = Icons.AutoMirrored.Filled.List
+        selectedIcon = Icons.AutoMirrored.Filled.List,
+        unselectedIcon = Icons.AutoMirrored.Outlined.List
     ),
     BottomNavDestination(
         route = BarnRoutes.BREEDING_HEALTH,
         labelResKey = BarnStringKeys.NAV_BREEDING_HEALTH,
-        icon = Icons.Default.Favorite,
+        selectedIcon = Icons.Default.Favorite,
+        unselectedIcon = Icons.Outlined.FavoriteBorder,
         isReadOnlyStub = true
     ),
     BottomNavDestination(
         route = BarnRoutes.SETTINGS,
         labelResKey = BarnStringKeys.NAV_SETTINGS,
-        icon = Icons.Default.Settings
+        selectedIcon = Icons.Default.Settings,
+        unselectedIcon = Icons.Outlined.Settings
     )
 )
 
@@ -70,12 +81,15 @@ val DefaultQuickActions: List<QuickActionItem> = listOf(
     QuickActionItem(id = "open_trash", labelResKey = BarnStringKeys.QA_OPEN_TRASH)
 )
 
-val FormOrSettingsRoutes: Set<String> = setOf(
+val FullScreenFormRoutes: Set<String> = setOf(
     BarnRoutes.ANIMAL_FORM,
     BarnRoutes.HEAT_FORM,
     BarnRoutes.AI_FORM,
     BarnRoutes.PD_FORM,
-    BarnRoutes.CALVING_FORM,
+    BarnRoutes.CALVING_FORM
+)
+
+val FormOrSettingsRoutes: Set<String> = FullScreenFormRoutes + setOf(
     BarnRoutes.SETTINGS,
     BarnRoutes.BACKUP_RESTORE
 )

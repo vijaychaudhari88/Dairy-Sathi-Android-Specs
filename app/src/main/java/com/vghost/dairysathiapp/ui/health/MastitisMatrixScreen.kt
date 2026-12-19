@@ -72,8 +72,8 @@ fun MastitisMatrixScreen(
                     .defaultMinSize(minHeight = 72.dp)
                     .testTag(MastitisEvpTestTags.MASTITIS_SAVE_CTA),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFF111827),
-                    contentColor = if (colors.isNightVision) Color.Black else Color.White
+                    containerColor = colors.primaryCtaContainer,
+                    contentColor = colors.primaryCtaContent
                 )
             ) {
                 Text(BarnStrings.healthSave(locale), style = BarnTypography.title)
@@ -109,7 +109,7 @@ fun MastitisMatrixScreen(
                             .defaultMinSize(minHeight = BarnDimens.MinTouchTarget),
                         border = BorderStroke(
                             BarnDimens.StructuralBorder,
-                            if (state.activeQuarter == q) Color(0xFF111827) else colors.structuralBorder
+                            if (state.activeQuarter == q) colors.primaryCtaContainer else colors.structuralBorder
                         )
                     ) {
                         Text("${q.name}: ${state.quarterCmts[q]?.name ?: "NEGATIVE"}", color = colors.primaryText)
@@ -125,7 +125,7 @@ fun MastitisMatrixScreen(
                             .defaultMinSize(minHeight = BarnDimens.MinTouchTarget),
                         border = BorderStroke(
                             BarnDimens.StructuralBorder,
-                            if (state.activeQuarter == q) Color(0xFF111827) else colors.structuralBorder
+                            if (state.activeQuarter == q) colors.primaryCtaContainer else colors.structuralBorder
                         )
                     ) {
                         Text("${q.name}: ${state.quarterCmts[q]?.name ?: "NEGATIVE"}", color = colors.primaryText)

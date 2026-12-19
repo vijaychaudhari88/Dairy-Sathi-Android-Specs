@@ -61,19 +61,20 @@ fun ActiveMilkWithdrawalBanner(
     val daysRemaining = (endDay - todayEpochDay).coerceAtLeast(0L) + 1L
     val safeDate = LocalDate.ofEpochDay(endDay + 1L).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
 
+    val colors = LocalBarnColors.current
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .testTag(ClinicalTestTags.WITHDRAWAL_BANNER),
         shape = RoundedCornerShape(8.dp),
-        color = Color(0xFF991B1B),
-        border = BorderStroke(BarnDimens.StructuralBorder, Color(0xFF7F1D1D)),
+        color = if (colors.isNightVision) colors.dangerContainer else colors.dangerText,
+        border = BorderStroke(BarnDimens.StructuralBorder, colors.dangerBorder),
         shadowElevation = BarnDimens.ZeroElevation
     ) {
         Text(
             text = BarnStrings.withdrawalBannerTitle(safeDate, daysRemaining, locale),
             style = BarnTypography.label,
-            color = Color.White,
+            color = if (colors.isNightVision) colors.dangerText else colors.primaryCtaContent,
             modifier = Modifier.padding(14.dp)
         )
     }
@@ -92,12 +93,14 @@ fun QuarantineStatusCard(
     modifier: Modifier = Modifier
 ) {
     val colors = LocalBarnColors.current
+    val quarantinedBg = if (colors.isNightVision) colors.dangerContainer else colors.dangerText
+    val quarantinedFg = if (colors.isNightVision) colors.dangerText else colors.primaryCtaContent
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .testTag(ClinicalTestTags.QUARANTINE_CARD),
         shape = RoundedCornerShape(8.dp),
-        color = if (isQuarantined) Color(0xFF7F1D1D) else colors.cardSurface,
+        color = if (isQuarantined) quarantinedBg else colors.cardSurface,
         border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
         shadowElevation = BarnDimens.ZeroElevation
     ) {
@@ -109,7 +112,7 @@ fun QuarantineStatusCard(
                 Text(
                     text = BarnStrings.quarantineBadgeText(locale) + (reason?.let { " ($it)" } ?: ""),
                     style = BarnTypography.title,
-                    color = Color.White
+                    color = quarantinedFg
                 )
             }
             Row(
@@ -122,8 +125,8 @@ fun QuarantineStatusCard(
                         .weight(1f)
                         .defaultMinSize(minHeight = BarnDimens.MinTouchTarget),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFF111827),
-                        contentColor = if (colors.isNightVision) Color.Black else Color.White
+                        containerColor = colors.primaryCtaContainer,
+                        contentColor = colors.primaryCtaContent
                     )
                 ) {
                     Text(if (isQuarantined) "Clear Quarantine" else "Enable Quarantine")
@@ -138,7 +141,7 @@ fun QuarantineStatusCard(
                             .testTag(ClinicalTestTags.BRUCELLOSIS_DISMISS_BTN),
                         border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder)
                     ) {
-                        Text("Dismiss Brucellosis", color = if (isQuarantined) Color.White else colors.primaryText)
+                        Text("Dismiss Brucellosis", color = if (isQuarantined) quarantinedFg else colors.primaryText)
                     }
                 }
             }
@@ -150,7 +153,7 @@ fun QuarantineStatusCard(
                         .defaultMinSize(minHeight = BarnDimens.MinTouchTarget),
                     border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder)
                 ) {
-                    Text("Confirm Statutory Govt Reporting", color = if (isQuarantined) Color.White else colors.primaryText)
+                    Text("Confirm Statutory Govt Reporting", color = if (isQuarantined) quarantinedFg else colors.primaryText)
                 }
             }
         }
@@ -185,8 +188,8 @@ fun WithdrawalMilkRoutingGuard(
                 .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
                 .testTag(ClinicalTestTags.MILK_WASTE_ROUTE_BTN),
             colors = ButtonDefaults.buttonColors(
-                containerColor = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFF111827),
-                contentColor = if (colors.isNightVision) Color.Black else Color.White
+                containerColor = colors.primaryCtaContainer,
+                contentColor = colors.primaryCtaContent
             )
         ) {
             Text(BarnStrings.withdrawalWasteDefaultLabel(locale))
@@ -201,7 +204,7 @@ fun WithdrawalMilkRoutingGuard(
                     .weight(1f)
                     .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
                     .testTag(ClinicalTestTags.MILK_SOLD_LOCKED_BTN),
-                border = BorderStroke(BarnDimens.StructuralBorder, Color(0xFF991B1B))
+                border = BorderStroke(BarnDimens.StructuralBorder, colors.dangerBorder)
             ) {
                 Text(BarnStrings.withdrawalSoldBlockedLabel(locale), color = colors.primaryText)
             }

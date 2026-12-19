@@ -64,10 +64,16 @@ fun AnimalProfileCard1HealthHeader(
 ) {
     val colors = LocalBarnColors.current
     val scoreBg = when {
-        healthScore >= 90 -> Color(0xFF166534)
-        healthScore >= 75 -> Color(0xFFD97706)
-        else -> Color(0xFF991B1B)
+        colors.isNightVision && healthScore >= 90 -> colors.healthyContainer
+        colors.isNightVision && healthScore >= 75 -> colors.cautionContainer
+        colors.isNightVision -> colors.dangerContainer
+        healthScore >= 90 -> colors.healthyText
+        healthScore >= 75 -> colors.cautionText
+        else -> colors.dangerText
     }
+    val scoreFg = if (colors.isNightVision) colors.primaryText else colors.primaryCtaContent
+    val quarantineBg = if (colors.isNightVision) colors.dangerContainer else colors.dangerText
+    val quarantineFg = if (colors.isNightVision) colors.dangerText else colors.primaryCtaContent
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -80,7 +86,7 @@ fun AnimalProfileCard1HealthHeader(
             Surface(
                 modifier = Modifier.testTag(ProfileHealthTestTags.HEALTH_SCORE_PILL),
                 shape = RoundedCornerShape(8.dp),
-                color = if (colors.isNightVision) Color(0xFF1A0505) else scoreBg,
+                color = scoreBg,
                 border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
                 shadowElevation = BarnDimens.ZeroElevation
             ) {
@@ -88,7 +94,7 @@ fun AnimalProfileCard1HealthHeader(
                 Text(
                     text = "$healthScore/100$suffix",
                     style = BarnTypography.label,
-                    color = Color.White,
+                    color = scoreFg,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                 )
             }
@@ -96,14 +102,14 @@ fun AnimalProfileCard1HealthHeader(
             if (isQuarantined) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = Color(0xFF7F1D1D),
-                    border = BorderStroke(BarnDimens.StructuralBorder, Color(0xFF991B1B)),
+                    color = quarantineBg,
+                    border = BorderStroke(BarnDimens.StructuralBorder, colors.dangerBorder),
                     shadowElevation = BarnDimens.ZeroElevation
                 ) {
                     Text(
                         text = BarnStrings.quarantineBadgeText(locale),
                         style = BarnTypography.label,
-                        color = Color.White,
+                        color = quarantineFg,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                     )
                 }
@@ -189,8 +195,8 @@ fun AnimalProfileCard5HealthTimeline(
                     .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
                     .testTag(ProfileHealthTestTags.CARD5_QUICK_LOG_BTN),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFF111827),
-                    contentColor = if (colors.isNightVision) Color.Black else Color.White
+                    containerColor = colors.primaryCtaContainer,
+                    contentColor = colors.primaryCtaContent
                 )
             ) {
                 Text(BarnStrings.healthHubTitle(locale))
