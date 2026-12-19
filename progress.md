@@ -51,3 +51,38 @@
   - `adev ./gradlew assembleDebug --no-daemon`: `BUILD SUCCESSFUL` (`app/build/outputs/apk/debug/app-debug.apk`, `14.5M`).
   - `ZERO_ANDROID_IMPORTS` (`domain/`) & `UI_FLAT_OK` (`ui/`).
 - **Next Target:** **Phase 7 — Archive & Ratchet (`/egm:egm-drift-report` + `/retro`)**
+
+## Home Layered Flat Design & Field-First Design System v2 (`master` @ `aefa5dd`)
+- **Date:** 2026-12-20
+- **Status:** DONE — Verified & Merged (`feat/design-system-field-first-v2` + `feat/home-dashboard-visual-polish` -> `master` via `--no-ff` merge `aefa5dd`; both local branches deleted with `-d`; `git diff 63770c6 HEAD` empty)
+- **Commit Chain (`10` commits above `643b7ad`):**
+  - `c814ed8`: Home dashboard layered barn flat design (`#F1F5F9` canvas, `#FFFFFF` cards, semantic KPI tiles, `HomeDashboardVisualCraftTest`).
+  - `c0c6fec`: `T01` — `BarnThemePreference`, `BarnThemeMode.STANDARD`, clock-injectable `ThemeScheduleResolver`.
+  - `1c0e82c`: `T02` — `datastore-preferences:1.3.0` launch cache (`BarnDisplayCache`), column-scoped `UserPreferencesDao` updates + `insertIfAbsent`, `DisplayPreferenceStore` (`writeMutex` + `mutationVersion`), `ThemeClockLifecycleObserver`, zero-flicker `MainActivity` boot, `DairySathiDatabase.SCHEMA_VERSION = 5` (no schema bump).
+  - `21416e1`: `T03` — Gate 5 `#1E40AF` Cobalt (`CONSTRAINTS.md:73`, `.interface-design/system.md:14`), Gate 3 `10` bundled static `.ttf` fonts + `SIL OFL 1.1` licenses, modular `ui/theme/{Color,Typography,Dimens,Theme}.kt`, `TypographyAndTintTest`.
+  - `d219ffa`: Warmed `n=11, warmup=3` median latency probe in `DairySathiDatabaseContractTest`.
+  - `cd72766`: `T04` — Gate 4 `VIBRATE`, `BarnHaptics`, `BarnSnackbarHost`, `BarnBottomNavBar` icon pairs + IME/route/media hide + `<= 1.5x` label clamp, dynamic `Room v5` footer, `0.80f` `modalScrim`, zero inline color literals outside `Color.kt`, `HapticsAndChromeTest`.
+  - `7e4f58b`: `T05` — Localized `Settings > Language & Display`, live preview card, quick theme toggle in Drawer & `QuickActionsSheet`, ASCII `0–9` digits in `BarnStrings`, `SettingsDisplayAndDigitsTest`.
+  - `11aba5e`: Robolectric draft-write probe bounds (`min<10ms`, `median<20ms`, `max<250ms`; quiet-CI / device `androidTest` enforces median `< 10.0ms`).
+  - `34b99ed`: `T06` — Visual proof matrix (`FieldFirstV2MatrixTest`) & `HomeScreen` compact single-column reflow.
+  - `63770c6`: Phase 4 fixes — `@Composable @ReadOnlyComposable` `BarnTypography` getters, `MainActivity` `snapshotFlow` reads (`resolveEffectiveLocale`), `1.8f` `HomeScreen` reflow threshold, `7` `AlertDialog` `containerColor`/`contentColor` tokens, `SettingsViewModel` store/injected `Clock`, removed unused `FabBottomClearance`, `Phase4FixTest`.
+- **Verification Gate (Uncached Phase 6):**
+  - `adev ./gradlew testDebugUnitTest --rerun-tasks --no-daemon`: `exit 0`, `32/32` executed, `BUILD SUCCESSFUL in 5m 28s` (`suites=38 tests=230 skipped=0 failures=0 errors=0`).
+  - `DairySathiDatabaseContractTest` draft write latency (`n=11, warmup=3`): `min=4.884ms median=8.632ms max=22.915ms`.
+  - `adev ./gradlew assembleDebug --no-daemon`: `exit 0`, `BUILD SUCCESSFUL in 1m 18s` (`app/build/outputs/apk/debug/app-debug.apk`, `17,614,022` bytes).
+  - Static gates (`c814ed8..HEAD`): `ZERO_ANDROID_IMPORTS` (`0` hits), `UI_FLAT_OK` (`0` hits), `COLOR_DRIFT` (`0` hits), `ASCII_DIGITS` (`0` hits), `FabBottomClearance` (`0` hits), `app/schemas/` diff empty (`5.json` unchanged), `0` new `OnConflictStrategy.REPLACE` or missing `farmer_id` queries, `#1E40AF` Cobalt confirmed in `CONSTRAINTS.md:73` and `.interface-design/system.md:14`.
+- **Waived Post-Merge `PENDING_DEVICE` Checks (`6` items, handset smoke pass):**
+  1. Real `Inter` / `Noto Sans Gujarati` / `Noto Sans Devanagari` / `Roboto Mono` + `₹` shaping & Indic matra clearance across `1.0x–2.0x`.
+  2. `AlertDialog` `containerColor` rendering (`#FFFFFF` / `#1A0505`, zero M3 gray/white leak) in `SUNLIGHT_FLAT` and `NIGHT_VISION`.
+  3. `NIGHT_VISION` photo red-tint matrix (`G=0, B=0`) & OLED glare check.
+  4. Cold-start `am start -W` `TotalTime`/`WaitTime` vs. `150L` ms DataStore read cap on low-RAM storage.
+  5. Runtime `adb logcat -d *:E` (`datastore-preferences:1.3.0`, `CustomFallbackBuilder`, `Vibrator`, `BroadcastReceiver`, `WindowInsets`, `AndroidRuntime`).
+  6. Live soft-keyboard (`IME`) dismissal & `BarnBottomNavBar` hide animation.
+- **Phase 7 Backlog:**
+  - Sync `Roboto Mono v3.001` license (`SIL OFL 1.1` in `docs/licenses/FONTS_ATTRIBUTION.md:8` vs. `Apache-2.0` in `docs/designs/design-system-field-first-v2.md:57,387,391,541`).
+  - Update stale `compact 2.0x displays` comment at `HomeScreen.kt:104` to `1.8x`.
+  - Migrate `4` deprecated `UserPreferencesDao.upsert` test callers (`ProfileHomeAndSettingsTest.kt:116`, `BackupAndWorkManagerTest.kt:82,329`, `DailyLifecycleAndIntegrityWorkerTest.kt:85`).
+  - Slice 1/2 `getById` `farmer_id` scoping (`Daos.kt`, `BreedingDaos.kt`) and pre-existing `OnConflictStrategy.REPLACE` cleanup.
+  - Quiet-CI / on-device `androidTest` `< 10.0ms` median draft-write certification (`11aba5e`).
+  - Minor breeding compile warnings surfaced by `--rerun-tasks`: `PdAndBreedingKpiCalculator.kt:58`, `BreedingHubViewModel.kt:107`, `BreedingCalculatorsAndValidatorsTest.kt:417`.
+- **Next Target:** **Phase 7 — Archive & Ratchet (`/egm:egm-drift-report`, `/openspec-archive-change`, `/retro`)**
