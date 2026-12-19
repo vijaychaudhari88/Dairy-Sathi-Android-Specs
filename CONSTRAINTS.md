@@ -79,6 +79,12 @@ Enforced at both `domain/` validation and UI layers:
 - **No `INSERT OR REPLACE` on FK-Parent Tables**: Never use `OnConflictStrategy.REPLACE` on `animals` or parent breeding/health entities with `ForeignKey` children; use explicit `UPDATE` or `@Upsert`.
 - **KSP Processor Retention**: Keep `ksp(libs.androidx.room.compiler)` active in `app/build.gradle.kts` across all edits and verify `app/schemas/.../<version>.json` export parity on every schema bump.
 - **Slice 3 `v4 -> v5` Migration Readiness**: New Slice 3 tables (`dehorning_records`, `vaccination_records`, `treatment_records`) MUST follow `Migration3To4` + `DatabaseMigrationGuard` pre-open WAL-checkpointed `PRE_ACTION` backup + SHA-256 verification and `farmer_id` FK partitioning.
+- **Dynamic UI Typography Getters (`LocalBarnTypography`)**: UI typography objects (`BarnTypography`) MUST expose `@Composable @ReadOnlyComposable` getters reading `LocalBarnTypography.current.<slot>` (keeping `defaultTokens` only for non-composable callers/tests) so bundled offline fonts apply across every screen.
+- **Column-Scoped Single-Row Config Writes & Guarded Reads**: Shared single-row config tables (`user_preferences`) MUST use column-scoped `@Query UPDATE` + `INSERT OR IGNORE` row bootstrap — not full-row `REPLACE` upserts — and Activities MUST read mutable display prefs from the `writeMutex`/`mutationVersion`-guarded `snapshotFlow`.
+- **Static `ui/` Color-Drift Gate**: Verify `rg -n "Color\(0x|Color\.White|Color\.Black" app/src/main/java/com/vghost/dairysathiapp/ui/ --glob '!**/theme/Color.kt'` returns `0` hits across Phase 4/6 checks.
+- **Bundled `res/font/` Pre-Flight Gate**: Static offline `.ttf` additions MUST verify magic bytes, critical glyph coverage (including `₹` `U+20B9`, chaining fallback where absent), exact APK byte delta, and current upstream license text.
+- **Draft-Write SLA Probe Split**: Wall-clock `< 10.0ms` median SLA certification runs on quiet CI or on-device `androidTest`; Termux ARM64 Robolectric enforces warmed `n=11, warmup=3` bounds (`min < 10.0ms`, `median < 20.0ms`, `max < 250.0ms`) against real on-disk SQLite.
+- **Phase 6 Merge-Base Check**: Before merging a feature branch into `master`, run `git merge-base master <base>` so extra unmerged base-branch commits are surfaced explicitly for human approval.
 
 ---
 

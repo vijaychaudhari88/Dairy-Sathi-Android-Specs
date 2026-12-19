@@ -44,3 +44,36 @@
 3. **Compose Reactive Test State & Robolectric Conventions:** Observe `vm.state.collectAsState()` instead of static snapshots in UI tests, avoid `@Config(fontScale = ...)` (use `LocalDensity` / `Configuration`), and use block bodies `{ runTest { ... } }` rather than expression bodies `= runTest { ... }` to avoid `InvalidTestClassError`.
 4. **End-to-End Route & Live-Data Wiring Gate:** Phase 3 UI tickets must wire real `NavHost`/`MainActivity` destinations and live `Entity` fields (`AnimalEntity.healthScore`, timeline `Flow`) rather than leaving standalone composables or default placeholders (`healthScore = 100`) for Phase 5.
 5. **`Result<T>` Repository Handling & FK Fixture Ordering:** Unwrap `Result<Unit>` with `.getOrThrow()` inside ViewModel `runCatching` blocks and seed `FarmerEntity` before inserting child health rows in Room tests.
+
+---
+
+## Field-First Design System v2 & Home Layered Flat Design Retrospective (`2026-12-20`, `master` @ `aefa5dd`)
+
+### What Went Well
+- **Stateless Goldfish Review Caught `4` Blockers Pre-Code:** Phase 2A flagged non-existent `updated_at` SQL, competing full-row `UserPreferencesDao` `REPLACE` writes, `buildConfig = true` assumption, and double-stacked bottom padding before a single `.kt` line was written.
+- **Phase 4 Audit Caught Real Silent Regressions:** Five-lens review surfaced the 21-file static `BarnTypography.*` bypass (falling back to OEM fonts instead of `2.24 MB` bundled `.ttf` assets) and `MainActivity`'s unguarded `prefs?.` reads bypassing `DisplayPreferenceStore`'s `writeMutex` + `mutationVersion` guard, fixed cleanly in `63770c6`.
+- **Clean Atomic Commits & Uncached Phase 6 Gate:** `10` scoped commits (`c814ed8`, `c0c6fec..63770c6`) merged via `--no-ff` (`aefa5dd`, `git diff 63770c6 aefa5dd` empty). Uncached `testDebugUnitTest --rerun-tasks --no-daemon` passed (`38` suites, `230` tests, `0` skipped/failed/errors, `min=4.884ms median=8.632ms max=22.915ms`), `app-debug.apk` `17,614,022` bytes.
+
+### Friction & Root Causes
+1. **Assumed Column Names in Spec SQL:** Drafting `updated_at = :now` before checking `UserPreferencesEntity` caused Phase 2A `[BLOCKER] #1`.
+2. **Static `object BarnTypography` Bypassed `CompositionLocal`:** Assigning `defaultTokens.<slot>` as eager `val` fields silently dropped bundled `Inter` / `Noto` / `Roboto Mono` font families across ~21 screens until converted to `@Composable @ReadOnlyComposable` getters.
+3. **Termux ARM64 Robolectric Wall-Clock Jitter:** Single-shot `< 10.0ms` local-write check swung `7.992–10.738ms` under ARM64 worker load, resolved via warmed `n=11, warmup=3` (`min < 10.0ms`, `median < 20.0ms`, `max < 250.0ms`) while keeping quiet CI / device `androidTest` median `< 10.0ms` certification.
+4. **`Roboto Mono v3.001` Glyph & License Drift:** Upstream v3+ relicensed from `Apache-2.0` to `SIL OFL 1.1` and omitted `₹` (`U+20B9`), requiring `Inter` `500/700` chaining in `BarnFontResolver.buildRobotoMono` and Phase 7 doc sync.
+5. **Base Branch Divergence (`c814ed8`):** `feat/design-system-field-first-v2` branched off unmerged `feat/home-dashboard-visual-polish` (`c814ed8`), caught by Phase 6 `git merge-base master c814ed8` before merging to `master`.
+
+### Waived Post-Merge `PENDING_DEVICE` Handset Checks (`6` Items)
+1. Real `Inter` / `Noto Sans Gujarati` / `Noto Sans Devanagari` / `Roboto Mono` + `₹` shaping & Indic matra clearance across `1.0x`, `1.5x`, `1.8x`, `2.0x`.
+2. `AlertDialog` `containerColor` visual rendering (`#FFFFFF` / `#1A0505`, zero M3 gray/white leak) in `SUNLIGHT_FLAT` and `NIGHT_VISION`.
+3. `NIGHT_VISION` photo red-tint matrix (`G=0, B=0`) & OLED glare check.
+4. Cold-start `am start -W` `TotalTime` / `WaitTime` vs. `150L` ms DataStore read cap on low-RAM storage.
+5. Runtime `adb logcat -d *:E` (`datastore-preferences:1.3.0`, `CustomFallbackBuilder`, `Vibrator`, `BroadcastReceiver`, `WindowInsets`, `AndroidRuntime`).
+6. Live soft-keyboard (`IME`) dismissal & `BarnBottomNavBar` hide animation.
+
+### Deferred Technical Debt Backlog (Slice 4 / Cleanup PRs)
+- `HomeScreen.kt:104`: stale `compact 2.0x displays` comment (threshold lowered to `1.8f` in `63770c6`).
+- `4` deprecated `UserPreferencesDao.upsert` test callers (`ProfileHomeAndSettingsTest.kt:116`, `BackupAndWorkManagerTest.kt:82,329`, `DailyLifecycleAndIntegrityWorkerTest.kt:85`).
+- Pre-existing Slice 1/2 `Daos.kt` & `BreedingDaos.kt` single-row `getById` `farmer_id` scoping and `OnConflictStrategy.REPLACE` cleanup.
+- Quiet-CI / on-device `androidTest` `< 10.0ms` median draft-write certification (`11aba5e`).
+- `QuarantineAndWithdrawalComponents.kt:227` raw `"WITHDRAWAL_CALF_FEED_OVERRIDE"` title, `BreedingHubScreen.kt:238` explicit `titleContentColor`/`textContentColor`, unused `DisplayCacheSynchronizer` wrapper (`DisplayPreferenceStore.kt:186-192`), and `Phase4FixTest.kt` asserting `5/16` `BarnTypography` getters.
+- `3` minor breeding compile warnings surfaced by `--rerun-tasks`: `PdAndBreedingKpiCalculator.kt:58`, `BreedingHubViewModel.kt:107`, `BreedingCalculatorsAndValidatorsTest.kt:417`.
+- Suggested `GLOSSARY.md` additions (deferred because file holds dirty Slice 3 §8 edits): `BarnThemePreference` (`AUTO_SCHEDULE`), `BarnDisplayCache`, `UI_FLAT_OK` (`#F1F5F9` / `#1E40AF` Cobalt / `#FCA5A5` Night Vision), and ASCII `0–9` numeral rule.
