@@ -65,6 +65,7 @@ class BarnLocaleAndThemeTest {
         var capturedStructuralBorder: Color? = null
         var capturedDividerBorder: Color? = null
         var capturedFabContainer: Color? = null
+        var capturedPrimaryCta: Color? = null
         var capturedIsNight: Boolean? = null
         var capturedHasMediaFilter: Boolean? = null
         var capturedLayoutDir: LayoutDirection? = null
@@ -79,6 +80,7 @@ class BarnLocaleAndThemeTest {
                 capturedStructuralBorder = colors.structuralBorder
                 capturedDividerBorder = colors.dividerBorder
                 capturedFabContainer = colors.fabContainer
+                capturedPrimaryCta = colors.primaryCtaContainer
                 capturedIsNight = colors.isNightVision
                 capturedHasMediaFilter = colors.mediaColorFilter != null
                 capturedLayoutDir = LocalLayoutDirection.current
@@ -93,10 +95,28 @@ class BarnLocaleAndThemeTest {
         assertEquals(Color(0xFF111827), capturedStructuralBorder)
         assertEquals(Color(0xFFCBD5E1), capturedDividerBorder)
         assertEquals(Color(0xFF1E40AF), capturedFabContainer)
+        assertEquals(Color(0xFF111827), capturedPrimaryCta)
         assertEquals(false, capturedIsNight)
         assertEquals(false, capturedHasMediaFilter)
         assertEquals(LayoutDirection.Ltr, capturedLayoutDir)
         assertEquals(0.dp, BarnDimens.ZeroElevation)
+
+        val swapToStdMs = measureTimeMillis {
+            composeTestRule.runOnUiThread {
+                mode = BarnThemeMode.STANDARD
+            }
+            composeTestRule.waitForIdle()
+        }
+        assertTrue("Theme hot-swap to STANDARD took ${swapToStdMs}ms (>= 100ms)", swapToStdMs < 100L)
+        assertEquals(Color(0xFFF9FAFB), capturedCanvas)
+        assertEquals(Color(0xFFFFFFFF), capturedSurface)
+        assertEquals(Color(0xFF111827), capturedPrimaryText)
+        assertEquals(Color(0xFF6B7280), capturedSecondaryText)
+        assertEquals(Color(0xFF1E40AF), capturedFabContainer)
+        assertEquals(Color(0xFF1E40AF), capturedPrimaryCta)
+        assertEquals(false, capturedIsNight)
+        assertEquals(false, capturedHasMediaFilter)
+        assertEquals(LayoutDirection.Ltr, capturedLayoutDir)
 
         val swapMs = measureTimeMillis {
             composeTestRule.runOnUiThread {
@@ -234,7 +254,8 @@ class BarnLocaleAndThemeTest {
         composeTestRule.onNodeWithTag(BarnTestTags.DRAWER_SHEET).assertIsDisplayed()
         composeTestRule.onNodeWithText("guest_12345678").assertIsDisplayed()
         composeTestRule.onNodeWithTag(BarnTestTags.DRAWER_FOOTER).assertIsDisplayed()
-        composeTestRule.onNodeWithText("Room v", substring = true).assertIsDisplayed()
+        composeTestRule.onNodeWithText("Room v${com.vghost.dairysathiapp.data.local.DairySathiDatabase.SCHEMA_VERSION}", substring = true).assertIsDisplayed()
+        composeTestRule.onNodeWithText("schema_v3.2.0", substring = true).assertDoesNotExist()
         composeTestRule.onNodeWithTag(BarnTestTags.drawerItem(BarnRoutes.TRASH))
             .performScrollTo()
             .assertIsDisplayed()

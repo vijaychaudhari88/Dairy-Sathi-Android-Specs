@@ -37,6 +37,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -89,6 +91,7 @@ fun HomeScreenContent(
     val ctaContainer = colors.fabContainer
     val ctaContent = colors.fabContent
     val fabBottomClearance = BarnDimens.FabLarge + BarnDimens.FabBarClearance
+    val stackSingleColumn = LocalDensity.current.fontScale >= 2.0f && LocalConfiguration.current.screenWidthDp < 400
 
     Column(
         modifier = modifier
@@ -98,37 +101,74 @@ fun HomeScreenContent(
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = fabBottomClearance),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Quick Actions Strip (3 equal >=60.dp pills)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(HomeTestTags.QUICK_ACTIONS_STRIP),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            QuickActionPill(
-                labelKey = BarnStringKeys.QA_ADD_ANIMAL,
-                icon = Icons.Rounded.Add,
-                accentColor = accentCobalt,
-                onClick = onAddAnimal,
-                testTag = HomeTestTags.QUICK_ACTION_ADD_ANIMAL,
-                modifier = Modifier.weight(1f)
-            )
-            QuickActionPill(
-                labelKey = BarnStringKeys.REPRO_IN_HEAT,
-                icon = Icons.Rounded.Favorite,
-                accentColor = accentAmber,
-                onClick = onOpenBreeding,
-                testTag = HomeTestTags.QUICK_ACTION_HEAT,
-                modifier = Modifier.weight(1f)
-            )
-            QuickActionPill(
-                labelKey = BarnStringKeys.NAV_HEALTH,
-                icon = Icons.Rounded.Info,
-                accentColor = accentGreen,
-                onClick = onOpenHealth,
-                testTag = HomeTestTags.QUICK_ACTION_HEALTH,
-                modifier = Modifier.weight(1f)
-            )
+        // Quick Actions Strip (3 equal >=60.dp pills; stacks vertically on compact 2.0x displays)
+        if (stackSingleColumn) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(HomeTestTags.QUICK_ACTIONS_STRIP),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                QuickActionPill(
+                    labelKey = BarnStringKeys.QA_ADD_ANIMAL,
+                    icon = Icons.Rounded.Add,
+                    accentColor = accentCobalt,
+                    onClick = onAddAnimal,
+                    testTag = HomeTestTags.QUICK_ACTION_ADD_ANIMAL,
+                    stackSingleColumn = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                QuickActionPill(
+                    labelKey = BarnStringKeys.REPRO_IN_HEAT,
+                    icon = Icons.Rounded.Favorite,
+                    accentColor = accentAmber,
+                    onClick = onOpenBreeding,
+                    testTag = HomeTestTags.QUICK_ACTION_HEAT,
+                    stackSingleColumn = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                QuickActionPill(
+                    labelKey = BarnStringKeys.NAV_HEALTH,
+                    icon = Icons.Rounded.Info,
+                    accentColor = accentGreen,
+                    onClick = onOpenHealth,
+                    testTag = HomeTestTags.QUICK_ACTION_HEALTH,
+                    stackSingleColumn = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        } else {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(HomeTestTags.QUICK_ACTIONS_STRIP),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                QuickActionPill(
+                    labelKey = BarnStringKeys.QA_ADD_ANIMAL,
+                    icon = Icons.Rounded.Add,
+                    accentColor = accentCobalt,
+                    onClick = onAddAnimal,
+                    testTag = HomeTestTags.QUICK_ACTION_ADD_ANIMAL,
+                    modifier = Modifier.weight(1f)
+                )
+                QuickActionPill(
+                    labelKey = BarnStringKeys.REPRO_IN_HEAT,
+                    icon = Icons.Rounded.Favorite,
+                    accentColor = accentAmber,
+                    onClick = onOpenBreeding,
+                    testTag = HomeTestTags.QUICK_ACTION_HEAT,
+                    modifier = Modifier.weight(1f)
+                )
+                QuickActionPill(
+                    labelKey = BarnStringKeys.NAV_HEALTH,
+                    icon = Icons.Rounded.Info,
+                    accentColor = accentGreen,
+                    onClick = onOpenHealth,
+                    testTag = HomeTestTags.QUICK_ACTION_HEALTH,
+                    modifier = Modifier.weight(1f)
+                )
+            }
         }
 
         if (state.census.totalActive == 0) {
@@ -175,56 +215,56 @@ fun HomeScreenContent(
                 icon = Icons.Rounded.Star,
                 accentColor = accentCobalt
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            KpiTileGroup(stackSingleColumn = stackSingleColumn) { itemModifier ->
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_TOTAL_ACTIVE,
                     count = state.census.totalActive,
                     accentColor = accentCobalt,
                     icon = Icons.Rounded.Star,
-                    modifier = Modifier.weight(1f)
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_COWS,
                     count = state.census.cows,
                     accentColor = accentGreen,
                     icon = Icons.Rounded.Star,
-                    modifier = Modifier.weight(1f)
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_BUFFALOES,
                     count = state.census.buffaloes,
                     accentColor = accentCobalt,
                     icon = Icons.Rounded.Star,
-                    modifier = Modifier.weight(1f)
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            KpiTileGroup(stackSingleColumn = stackSingleColumn) { itemModifier ->
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_FEMALES,
                     count = state.census.females,
                     accentColor = accentGreen,
                     icon = Icons.Rounded.Star,
-                    modifier = Modifier.weight(1f)
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_MALES,
                     count = state.census.males,
                     accentColor = accentAmber,
                     icon = Icons.Rounded.Star,
-                    modifier = Modifier.weight(1f)
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_DEHORNING,
                     count = state.census.dehorningEligibleCalves,
                     accentColor = if (state.census.dehorningEligibleCalves > 0) accentRed else accentAmber,
                     icon = Icons.Rounded.Info,
-                    modifier = Modifier.weight(1f)
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
             }
         }
@@ -241,49 +281,48 @@ fun HomeScreenContent(
                 icon = Icons.Rounded.Favorite,
                 accentColor = accentGreen
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            KpiTileGroup(stackSingleColumn = stackSingleColumn) { itemModifier ->
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_IN_HEAT,
                     count = state.reproMatrix.inHeat,
                     accentColor = accentAmber,
                     icon = Icons.Rounded.Favorite,
-                    modifier = Modifier.weight(1f)
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_BRED_AI,
                     count = state.reproMatrix.bredAi,
                     accentColor = accentCobalt,
                     icon = Icons.Rounded.Favorite,
-                    modifier = Modifier.weight(1f)
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_PREGNANT,
                     count = state.reproMatrix.pregnant,
                     accentColor = accentGreen,
                     icon = Icons.Rounded.CheckCircle,
-                    modifier = Modifier.weight(1f)
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            KpiTileGroup(stackSingleColumn = stackSingleColumn) { itemModifier ->
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_MILKING,
                     count = state.reproMatrix.milking,
                     accentColor = accentGreen,
                     icon = Icons.Rounded.Star,
-                    modifier = Modifier.weight(1f)
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_DRY,
                     count = state.reproMatrix.dry,
                     accentColor = accentAmber,
                     icon = Icons.Rounded.Star,
-                    modifier = Modifier.weight(1f)
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
             }
         }
@@ -448,7 +487,8 @@ private fun QuickActionPill(
     accentColor: Color,
     onClick: () -> Unit,
     testTag: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    stackSingleColumn: Boolean = false
 ) {
     val colors = LocalBarnColors.current
     val resolvedAccent = if (colors.isNightVision) colors.fabContainer else accentColor
@@ -482,8 +522,8 @@ private fun QuickActionPill(
                 textKey = labelKey,
                 style = BarnTypography.label.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold),
                 color = colors.primaryText,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                maxLines = if (stackSingleColumn) Int.MAX_VALUE else 2,
+                overflow = TextOverflow.Clip
             )
         }
     }
@@ -516,12 +556,35 @@ private fun SectionHeader(
 }
 
 @Composable
+private fun KpiTileGroup(
+    stackSingleColumn: Boolean,
+    content: @Composable (itemModifier: Modifier) -> Unit
+) {
+    if (stackSingleColumn) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            content(Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            content(Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
 private fun KpiMetricTile(
     labelKey: String,
     count: Int,
     accentColor: Color,
     icon: ImageVector,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    stackSingleColumn: Boolean = false
 ) {
     val colors = LocalBarnColors.current
     val isActive = count > 0
@@ -586,8 +649,8 @@ private fun KpiMetricTile(
                         fontWeight = FontWeight.SemiBold
                     ),
                     color = colors.secondaryText,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    maxLines = if (stackSingleColumn) Int.MAX_VALUE else 2,
+                    overflow = TextOverflow.Clip
                 )
             }
         }

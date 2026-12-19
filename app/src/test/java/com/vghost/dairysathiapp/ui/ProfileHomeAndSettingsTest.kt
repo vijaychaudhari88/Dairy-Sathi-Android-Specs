@@ -380,7 +380,15 @@ class ProfileHomeAndSettingsTest {
             assertTrue(db.shedDao().getById("shed_empty")!!.isDeleted)
         }
 
-        // Theme & Locale hot-swap
+        // Theme & Locale hot-swap (including AUTO_SCHEDULE & STANDARD persistence)
+        settingsVm.onAction(SettingsAction.SetTheme(BarnThemePreference.AUTO_SCHEDULE))
+        runBlocking {
+            assertEquals("AUTO_SCHEDULE", db.preferencesDao().get()!!.themeMode)
+        }
+        settingsVm.onAction(SettingsAction.SetTheme(BarnThemePreference.STANDARD))
+        runBlocking {
+            assertEquals("STANDARD", db.preferencesDao().get()!!.themeMode)
+        }
         settingsVm.onAction(SettingsAction.SetTheme(BarnThemePreference.NIGHT_VISION))
         settingsVm.onAction(SettingsAction.SetLocale(BarnLocale.GU))
         settingsVm.onAction(SettingsAction.SetFabSize(FabSize.LARGE))
@@ -390,6 +398,7 @@ class ProfileHomeAndSettingsTest {
             assertEquals("gu-IN", prefs.localeCode)
             assertEquals("LARGE", prefs.fabSize)
         }
+        composeRule.onNodeWithTag(SettingsTestTags.PREVIEW_CARD).performScrollTo().assertIsDisplayed()
 
         // Enforce >= 3 pinned quick actions
         val initialPinned = settingsVm.state.value.pinnedQuickActions
