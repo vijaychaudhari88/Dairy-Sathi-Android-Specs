@@ -300,13 +300,58 @@ class DairySathiDatabaseContractTest {
         assertNotNull(fetched)
         assertEquals("{\"name\":\"B\"}", fetched!!.payloadJson)
 
-        // Warm up, then measure single-record local insert latency (< 10ms budget)
-        val startNs = System.nanoTime()
-        draftRepo.upsertDraftNonCancellable(
-            FormDraftEntity("d3", farmerA.value, "SHED", "NEW", "{\"name\":\"S\"}", nowMs, nowMs + 7 * 86_400_000L)
+        // Warm up JIT/Robolectric/SQLite page cache before measuring local write latency
+        repeat(3) { i ->
+            draftRepo.upsertDraftNonCancellable(
+                FormDraftEntity(
+                    "w_$i",
+                    farmerA.value,
+                    "SHED",
+                    "WARMUP_$i",
+                    "{\"name\":\"W$i\"}",
+                    nowMs,
+                    nowMs + 7 * 86_400_000L
+                )
+            )
+        }
+
+        // Measure 11 local draft writes and enforce strict median < 10.0ms SLA + 250ms stall ceiling
+        val latenciesMs = List(11) { i ->
+            val draft = FormDraftEntity(
+                "b_$i",
+                farmerA.value,
+                "SHED",
+                "BENCH_$i",
+                "{\"name\":\"S$i\"}",
+                nowMs,
+                nowMs + 7 * 86_400_000L
+            )
+            val startNs = System.nanoTime()
+            draftRepo.upsertDraftNonCancellable(draft)
+            (System.nanoTime() - startNs) / 1_000_000.0
+        }.sorted()
+        val minMs = latenciesMs.first()
+        val medianMs = latenciesMs[latenciesMs.size / 2]
+        val maxMs = latenciesMs.last()
+        println(
+            String.format(
+                java.util.Locale.US,
+                "DairySathiDatabaseContractTest draft write latency (n=11, warmup=3): min=%.3fms median=%.3fms max=%.3fms",
+                minMs,
+                medianMs,
+                maxMs
+            )
         )
-        val writeMs = (System.nanoTime() - startNs) / 1_000_000.0
-        assertTrue("Expected single local write < 10ms, took ${writeMs}ms", writeMs < 10.0)
+        assertNotNull(draftRepo.getDraft(farmerA, "SHED", "BENCH_10"))
+        assertEquals("{\"name\":\"S10\"}", draftRepo.getDraft(farmerA, "SHED", "BENCH_10")!!.payloadJson)
+        assertTrue(
+            "Expected median local write < 10.0ms (min=${minMs}ms, median=${medianMs}ms, max=${maxMs}ms)",
+            medianMs < 10.0
+        )
+        assertTrue(
+            "Expected max local write < 250.0ms sanity ceiling (max=${maxMs}ms)",
+            maxMs < 250.0
+        )
 
         // Prune expired drafts after 7 days
         draftRepo.pruneExpired(nowMs + 8L * 86_400_000L)
