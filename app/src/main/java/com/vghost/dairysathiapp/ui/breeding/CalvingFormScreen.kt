@@ -105,7 +105,7 @@ fun CalvingFormScreenContent(
         ) {
             if (state.isAbortionRoute) {
                 Surface(
-                    color = if (colors.isNightVision) Color(0xFF1A0505) else colors.cardSurface,
+                    color = colors.cardSurface,
                     shape = RoundedCornerShape(8.dp),
                     border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
                     shadowElevation = BarnDimens.ZeroElevation,
@@ -113,7 +113,7 @@ fun CalvingFormScreenContent(
                 ) {
                     BarnText(
                         textKey = BarnStringKeys.CALVING_ABORTION_ROUTE_WARN,
-                        color = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFFCA8A04),
+                        color = colors.cautionText,
                         modifier = Modifier.padding(12.dp)
                     )
                 }
@@ -256,7 +256,7 @@ fun CalvingFormScreenContent(
                     Spacer(modifier = Modifier.height(6.dp))
                     BarnText(
                         textKey = errKey,
-                        color = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFFDC2626),
+                        color = if (colors.isNightVision) colors.brandAccent else colors.dangerAccent,
                         style = BarnTypography.label.copy(fontWeight = FontWeight.Bold)
                     )
                 }

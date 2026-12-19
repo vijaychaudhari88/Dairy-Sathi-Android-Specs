@@ -10,16 +10,20 @@ import com.vghost.dairysathiapp.data.local.entity.BackupRecordEntity
 import com.vghost.dairysathiapp.data.local.entity.FarmerEntity
 import com.vghost.dairysathiapp.data.local.entity.ShedEntity
 import com.vghost.dairysathiapp.data.local.entity.UserPreferencesEntity
+import com.vghost.dairysathiapp.data.preferences.DisplayPreferenceStore
 import com.vghost.dairysathiapp.data.repository.RoomAppLockRepository
 import com.vghost.dairysathiapp.data.repository.RoomOnboardingRepository
 import com.vghost.dairysathiapp.data.repository.RoomShedRepository
 import com.vghost.dairysathiapp.domain.model.BarnLocale
 import com.vghost.dairysathiapp.domain.model.BarnThemeMode
+import com.vghost.dairysathiapp.domain.model.BarnThemePreference
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.domain.model.FarmerId
 import com.vghost.dairysathiapp.domain.model.FormMode
 import com.vghost.dairysathiapp.domain.model.ShedId
 import com.vghost.dairysathiapp.domain.rules.AnimalDomainRules
+import com.vghost.dairysathiapp.domain.theme.ThemeScheduleResolver
+import com.vghost.dairysathiapp.ui.i18n.BarnStringKeys
 import com.vghost.dairysathiapp.ui.navigation.DefaultQuickActions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +33,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import java.io.File
+import java.time.Clock
 import java.util.UUID
 
 data class SettingsState(
@@ -46,7 +51,10 @@ data class SettingsState(
     val pinnedQuickActions: List<String> = DefaultQuickActions.map { it.id },
     val pinInput: String = "",
     val pinError: String? = null,
-    val statusMessage: String? = null
+    val statusMessage: String? = null,
+    val statusKey: String? = null,
+    val activeThemePreference: BarnThemePreference = BarnThemePreference.AUTO_SCHEDULE,
+    val activeResolvedTheme: BarnThemeMode? = null
 )
 
 sealed interface SettingsAction {
@@ -58,7 +66,7 @@ sealed interface SettingsAction {
     data class UpdateNewShedName(val value: String) : SettingsAction
     data object AddShed : SettingsAction
     data class DeleteShed(val shedId: ShedId) : SettingsAction
-    data class SetTheme(val mode: BarnThemeMode) : SettingsAction
+    data class SetTheme(val preference: BarnThemePreference) : SettingsAction
     data class SetLocale(val locale: BarnLocale) : SettingsAction
     data class SetFabSize(val size: FabSize) : SettingsAction
     data class SetFormMode(val mode: FormMode) : SettingsAction
@@ -78,7 +86,9 @@ class SettingsViewModel(
     private val shedRepo: RoomShedRepository,
     private val appLockRepo: RoomAppLockRepository,
     private val backupManager: LocalBackupManager,
-    private val db: DairySathiDatabase
+    private val db: DairySathiDatabase,
+    private val displayStore: DisplayPreferenceStore? = null,
+    private val clock: Clock = Clock.systemDefaultZone()
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _state = mutableStateOf(SettingsState())
@@ -102,7 +112,30 @@ class SettingsViewModel(
             onboardingRepo.observePreferences().collectLatest { prefs ->
                 if (prefs != null) {
                     val pinned = decodePinnedActions(prefs.pinnedQuickActionsJson)
-                    _state.value = _state.value.copy(prefs = prefs, pinnedQuickActions = pinned)
+                    val pref = if (displayStore != null) {
+                        displayStore.snapshotFlow.value.themePreference
+                    } else {
+                        BarnThemePreference.fromPersisted(prefs.themeMode)
+                    }
+                    val resolved = displayStore?.activeThemeFlow?.value ?: ThemeScheduleResolver.resolve(pref, clock)
+                    _state.value = _state.value.copy(
+                        prefs = prefs,
+                        pinnedQuickActions = pinned,
+                        activeThemePreference = pref,
+                        activeResolvedTheme = resolved
+                    )
+                }
+            }
+        }
+        if (displayStore != null) {
+            scope.launch {
+                displayStore.snapshotFlow.collectLatest { snap ->
+                    _state.value = _state.value.copy(activeThemePreference = snap.themePreference)
+                }
+            }
+            scope.launch {
+                displayStore.activeThemeFlow.collectLatest { resolved ->
+                    _state.value = _state.value.copy(activeResolvedTheme = resolved)
                 }
             }
         }
@@ -123,16 +156,84 @@ class SettingsViewModel(
             is SettingsAction.UpdateNewShedName -> _state.value = _state.value.copy(newShedName = action.value, shedError = null)
             SettingsAction.AddShed -> addShed()
             is SettingsAction.DeleteShed -> deleteShed(action.shedId)
-            is SettingsAction.SetTheme -> updatePrefs { it.copy(themeMode = action.mode.name) }
-            is SettingsAction.SetLocale -> updatePrefs { it.copy(localeCode = action.locale.tag) }
-            is SettingsAction.SetFabSize -> updatePrefs { it.copy(fabSize = action.size.name) }
-            is SettingsAction.SetFormMode -> updatePrefs { it.copy(formMode = action.mode.name) }
+            is SettingsAction.SetTheme -> updateDisplayPreference {
+                val pref = action.preference
+                val resolved = displayStore?.resolveTheme(pref) ?: ThemeScheduleResolver.resolve(pref, clock)
+                _state.value = _state.value.copy(
+                    activeThemePreference = pref,
+                    activeResolvedTheme = resolved,
+                    statusKey = BarnStringKeys.SETTINGS_SAVED_DISPLAY,
+                    statusMessage = null
+                )
+                if (displayStore != null) {
+                    displayStore.updateThemePreference(pref).onFailure {
+                        _state.value = _state.value.copy(
+                            statusKey = null,
+                            statusMessage = it.message ?: "Failed to save theme"
+                        )
+                    }
+                } else {
+                    db.preferencesDao().updateThemeMode(pref.name)
+                }
+            }
+            is SettingsAction.SetLocale -> updateDisplayPreference {
+                _state.value = _state.value.copy(
+                    statusKey = BarnStringKeys.SETTINGS_SAVED_DISPLAY,
+                    statusMessage = null
+                )
+                if (displayStore != null) {
+                    displayStore.updateLocale(action.locale).onFailure {
+                        _state.value = _state.value.copy(
+                            statusKey = null,
+                            statusMessage = it.message ?: "Failed to save language"
+                        )
+                    }
+                } else {
+                    db.preferencesDao().updateLocaleCode(action.locale.tag)
+                }
+            }
+            is SettingsAction.SetFabSize -> updateDisplayPreference {
+                _state.value = _state.value.copy(
+                    statusKey = BarnStringKeys.SETTINGS_SAVED_DISPLAY,
+                    statusMessage = null
+                )
+                if (displayStore != null) {
+                    displayStore.updateFabSize(action.size).onFailure {
+                        _state.value = _state.value.copy(
+                            statusKey = null,
+                            statusMessage = it.message ?: "Failed to save FAB size"
+                        )
+                    }
+                } else {
+                    db.preferencesDao().updateFabSize(action.size.name)
+                }
+            }
+            is SettingsAction.SetFormMode -> updateDisplayPreference {
+                _state.value = _state.value.copy(
+                    statusKey = BarnStringKeys.SETTINGS_SAVED_DISPLAY,
+                    statusMessage = null
+                )
+                if (displayStore != null) {
+                    displayStore.updateFormMode(action.mode).onFailure {
+                        _state.value = _state.value.copy(
+                            statusKey = null,
+                            statusMessage = it.message ?: "Failed to save form mode"
+                        )
+                    }
+                } else {
+                    db.preferencesDao().updateFormMode(action.mode.name)
+                }
+            }
             is SettingsAction.TogglePinnedQuickAction -> togglePinned(action.actionId)
             is SettingsAction.UpdatePinInput -> _state.value = _state.value.copy(pinInput = action.value.take(4), pinError = null)
             SettingsAction.SavePin -> savePin()
             is SettingsAction.ToggleBiometric -> toggleBiometric(action.enabled)
-            is SettingsAction.SetRetentionCount -> updatePrefs { it.copy(backupRetentionCount = action.count.coerceIn(1, 10)) }
-            is SettingsAction.ToggleDriveBackup -> updatePrefs { it.copy(driveBackupEnabled = action.enabled) }
+            is SettingsAction.SetRetentionCount -> updateDisplayPreference {
+                db.preferencesDao().updateBackupRetentionCount(action.count.coerceIn(1, 10))
+            }
+            is SettingsAction.ToggleDriveBackup -> updateDisplayPreference {
+                db.preferencesDao().updateDriveBackupEnabled(action.enabled)
+            }
             SettingsAction.ExportBackupNow -> exportBackup()
             SettingsAction.RestoreLatestBackup -> restoreLatest()
         }
@@ -190,7 +291,10 @@ class SettingsViewModel(
         val current = _state.value.pinnedQuickActions.toMutableList()
         if (current.contains(actionId)) {
             if (current.size <= 3) {
-                _state.value = _state.value.copy(statusMessage = "At least 3 quick actions must stay pinned")
+                _state.value = _state.value.copy(
+                    statusKey = BarnStringKeys.SETTINGS_MIN_PINNED_ERROR,
+                    statusMessage = "At least 3 quick actions must stay pinned"
+                )
                 return
             }
             current.remove(actionId)
@@ -199,7 +303,7 @@ class SettingsViewModel(
         }
         _state.value = _state.value.copy(pinnedQuickActions = current)
         val encoded = JSONArray(current).toString()
-        updatePrefs { it.copy(pinnedQuickActionsJson = encoded) }
+        updateDisplayPreference { db.preferencesDao().updatePinnedQuickActions(encoded) }
     }
 
     private fun savePin() {
@@ -234,6 +338,9 @@ class SettingsViewModel(
         val latest = _state.value.backupRecords.firstOrNull() ?: return
         scope.launch {
             val res = backupManager.restoreFromBackup(farmerId.value, File(latest.filePath), latest.checksumSha256)
+            if (res == RestoreBackupResult.Success) {
+                displayStore?.reconcileFromDb()
+            }
             val msg = when (res) {
                 RestoreBackupResult.Success -> "Backup restored"
                 is RestoreBackupResult.SchemaTooNew -> res.message
@@ -250,10 +357,9 @@ class SettingsViewModel(
         _state.value = _state.value.copy(backupRecords = records)
     }
 
-    private fun updatePrefs(transform: (UserPreferencesEntity) -> UserPreferencesEntity) {
+    private fun updateDisplayPreference(block: suspend () -> Unit) {
         scope.launch {
-            val current = db.preferencesDao().get() ?: return@launch
-            db.preferencesDao().upsert(transform(current))
+            block()
         }
     }
 

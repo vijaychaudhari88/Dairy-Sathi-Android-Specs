@@ -526,7 +526,7 @@ fun AnimalFormScreenContent(
         Spacer(modifier = Modifier.height(12.dp))
 
         // Bottom thumb-zone primary CTA (>= 72.dp height, 2.dp border, 0.dp shadow)
-        val saveContainerColor = if (colors.isNightVision) colors.fabContainer else Color(0xFF2563EB)
+        val saveContainerColor = colors.fabContainer
         Surface(
             color = saveContainerColor,
             contentColor = colors.fabContent,

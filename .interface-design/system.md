@@ -11,7 +11,7 @@
 ## 2. Theme Tokens
 ### Sunlight Flat Theme (Daytime Barn)
 - **Contrast**: `>= 7:1` (WCAG AAA) between foreground text/icons and surface backgrounds.
-- **No Wireframe Monotony**: Use `#F8FAFC` / `#F9FAFB` card fills on `#FFFFFF` canvas, distinct `2.dp` `#111827` structural card borders, semantic color accents (`#2563EB` Cobalt primary, `#16A34A` Green healthy, `#CA8A04` Amber warning, `#DC2626` Red critical), and **solid inverted active chips** (`#111827` or `#2563EB` fill + `#FFFFFF` bold text + `✓` icon) so selected choices stand out in 100,000-lux sunlight.
+- **No Wireframe Monotony**: Use layered flat surfaces (`#F1F5F9` app canvas, `#FFFFFF` outer section cards with `1.dp` `#CBD5E1` border and `16.dp` radius, soft semantic-tinted inner KPI tiles with `4.dp` solid accent bar `#1E40AF` Cobalt / `#16A34A` Green / `#CA8A04` Amber / `#DC2626` Red, and `#F8FAFC` muted fill for `0`-count tiles) instead of double-nested `2.dp` `#111827` black cages. Use **solid inverted active chips** (`#111827` or `#1E40AF` fill + `#FFFFFF` bold text + `✓` icon) so selected choices stand out in 100,000-lux sunlight, and `#1E40AF` Cobalt (`#FFFFFF` `+` icon) for the primary FAB.
 - **Elevation & Borders**: `0.dp` shadow/elevation everywhere; use solid `2.dp` borders (`BorderStroke(2.dp, outlineColor)`) to separate cards, buttons, and status badges.
 - **Safety Lock Badges**: High-contrast solid fill + `2.dp` border for Male Exclusion, Drug Withdrawal (`દવા પ્રતિબંધ અવધિ`), and Quarantine (`ક્વોરેન્ટાઇન`) locks.
 

@@ -29,6 +29,7 @@ import com.vghost.dairysathiapp.domain.model.AnimalId
 import com.vghost.dairysathiapp.domain.model.AnimalStatus
 import com.vghost.dairysathiapp.domain.model.BarnLocale
 import com.vghost.dairysathiapp.domain.model.BarnThemeMode
+import com.vghost.dairysathiapp.domain.model.BarnThemePreference
 import com.vghost.dairysathiapp.domain.model.DehorningEligibility
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.domain.model.FarmerId
@@ -379,8 +380,16 @@ class ProfileHomeAndSettingsTest {
             assertTrue(db.shedDao().getById("shed_empty")!!.isDeleted)
         }
 
-        // Theme & Locale hot-swap
-        settingsVm.onAction(SettingsAction.SetTheme(BarnThemeMode.NIGHT_VISION))
+        // Theme & Locale hot-swap (including AUTO_SCHEDULE & STANDARD persistence)
+        settingsVm.onAction(SettingsAction.SetTheme(BarnThemePreference.AUTO_SCHEDULE))
+        runBlocking {
+            assertEquals("AUTO_SCHEDULE", db.preferencesDao().get()!!.themeMode)
+        }
+        settingsVm.onAction(SettingsAction.SetTheme(BarnThemePreference.STANDARD))
+        runBlocking {
+            assertEquals("STANDARD", db.preferencesDao().get()!!.themeMode)
+        }
+        settingsVm.onAction(SettingsAction.SetTheme(BarnThemePreference.NIGHT_VISION))
         settingsVm.onAction(SettingsAction.SetLocale(BarnLocale.GU))
         settingsVm.onAction(SettingsAction.SetFabSize(FabSize.LARGE))
         runBlocking {
@@ -389,6 +398,7 @@ class ProfileHomeAndSettingsTest {
             assertEquals("gu-IN", prefs.localeCode)
             assertEquals("LARGE", prefs.fabSize)
         }
+        composeRule.onNodeWithTag(SettingsTestTags.PREVIEW_CARD).performScrollTo().assertIsDisplayed()
 
         // Enforce >= 3 pinned quick actions
         val initialPinned = settingsVm.state.value.pinnedQuickActions

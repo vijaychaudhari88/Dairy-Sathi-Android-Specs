@@ -75,6 +75,7 @@ import com.vghost.dairysathiapp.ui.theme.BarnDimens
 import com.vghost.dairysathiapp.ui.theme.BarnTheme
 import com.vghost.dairysathiapp.ui.theme.BarnTypography
 import com.vghost.dairysathiapp.ui.theme.NightVisionColors
+import com.vghost.dairysathiapp.ui.theme.StandardColors
 import com.vghost.dairysathiapp.ui.theme.SunlightFlatColors
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -247,11 +248,20 @@ class BarnVisualProofTest {
 
     @Test
     fun themeTokensAndTypography_matchSunlightFlatNightVisionAndIndic15xLineHeight() {
-        assertEquals(Color(0xFFFFFFFF), SunlightFlatColors.canvas)
-        assertEquals(Color(0xFFF8FAFC), SunlightFlatColors.cardSurface)
+        assertEquals(Color(0xFFF1F5F9), SunlightFlatColors.canvas)
+        assertEquals(Color(0xFFFFFFFF), SunlightFlatColors.cardSurface)
         assertEquals(Color(0xFF111827), SunlightFlatColors.primaryText)
         assertEquals(Color(0xFF374151), SunlightFlatColors.secondaryText)
+        assertEquals(Color(0xFF1E40AF), SunlightFlatColors.fabContainer)
+        assertEquals(Color(0xFF111827), SunlightFlatColors.primaryCtaContainer)
         assertNull(SunlightFlatColors.mediaColorFilter)
+
+        assertEquals(Color(0xFFF9FAFB), StandardColors.canvas)
+        assertEquals(Color(0xFFFFFFFF), StandardColors.cardSurface)
+        assertEquals(Color(0xFF6B7280), StandardColors.secondaryText)
+        assertEquals(Color(0xFF1E40AF), StandardColors.fabContainer)
+        assertEquals(Color(0xFF1E40AF), StandardColors.primaryCtaContainer)
+        assertNull(StandardColors.mediaColorFilter)
 
         assertEquals(Color(0xFF000000), NightVisionColors.canvas)
         assertEquals(Color(0xFF1A0505), NightVisionColors.cardSurface)
@@ -260,11 +270,20 @@ class BarnVisualProofTest {
         assertEquals(Color(0xFFF59E0B), NightVisionColors.fabContainer)
         assertNotNull(NightVisionColors.mediaColorFilter)
 
-        val styles = listOf(BarnTypography.headline, BarnTypography.title, BarnTypography.body, BarnTypography.label, BarnTypography.mono)
+        val defaults = BarnTypography.defaultTokens
+        val styles = listOf(defaults.headline, defaults.title, defaults.body, defaults.label, defaults.mono)
         styles.forEach { style ->
             val ratio = style.lineHeight.value / style.fontSize.value
             assertTrue("Line height ratio $ratio must be in 1.45..1.60", ratio in 1.45f..1.60f)
         }
+
+        // Numeric-only tnum slots (ASCII digits / ₹ only; localized words stay in 1.50x body/label)
+        assertEquals(1.25f, defaults.heroKpi.lineHeight.value / defaults.heroKpi.fontSize.value, 0.001f)
+        assertEquals(1.25f, defaults.kpiTileDigit.lineHeight.value / defaults.kpiTileDigit.fontSize.value, 0.001f)
+        assertEquals(1.40f, defaults.currencyMono.lineHeight.value / defaults.currencyMono.fontSize.value, 0.001f)
+        assertEquals("tnum", defaults.heroKpi.fontFeatureSettings)
+        assertEquals("tnum", defaults.kpiTileDigit.fontFeatureSettings)
+        assertEquals("tnum", defaults.currencyMono.fontFeatureSettings)
 
         assertEquals("₹1,50,000", IndianLocaleFormatter.formatPaise(Paise(15_000_000L)))
         assertEquals("01/01/1970", IndianLocaleFormatter.formatEpochDay(0L))
@@ -452,5 +471,35 @@ class BarnVisualProofTest {
         composeRule.onNodeWithText("+ પ્રથમ પશુ ઉમેરો").assertIsDisplayed()
         composeRule.onNodeWithText("પશુ ગણતરી").assertIsDisplayed()
         composeRule.onNodeWithText("પ્રજનન સ્થિતિ (માદા)").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w412dp-h915dp-xxhdpi")
+    fun standardMode_rendersHomeWidgetsAndSurfaceTokensCleanly() {
+        var observedCanvas: Color? = null
+        var observedFab: Color? = null
+        composeRule.setContent {
+            BarnTheme(BarnThemeMode.STANDARD) {
+                BarnLocalizationProvider(BarnLocale.EN) {
+                    val colors = com.vghost.dairysathiapp.ui.theme.LocalBarnColors.current
+                    observedCanvas = colors.canvas
+                    observedFab = colors.fabContainer
+                    HomeScreenContent(
+                        state = HomeState(
+                            census = HerdCensusSummary(totalActive = 3, cows = 2, buffaloes = 1, females = 3),
+                            reproMatrix = ReproMatrixSummary(milking = 2, pregnant = 1),
+                            isLoading = false
+                        ),
+                        onOpenAnimals = {},
+                        onOpenAnimalDetail = {}
+                    )
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        assertEquals(Color(0xFFF9FAFB), observedCanvas)
+        assertEquals(Color(0xFF1E40AF), observedFab)
+        composeRule.onNodeWithTag(HomeTestTags.WIDGET_CENSUS).assertIsDisplayed()
+        composeRule.onNodeWithTag(HomeTestTags.WIDGET_REPRO_MATRIX).assertIsDisplayed()
     }
 }

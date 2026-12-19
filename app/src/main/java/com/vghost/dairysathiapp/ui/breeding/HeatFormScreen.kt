@@ -195,8 +195,8 @@ fun HeatFormScreenContent(
                         )
                         if (animal != null) {
                             val badgeColor = when {
-                                colors.isNightVision -> Color(0xFFF59E0B)
-                                animal.daysOpen >= 121L -> Color(0xFFDC2626)
+                                colors.isNightVision -> colors.brandAccent
+                                animal.daysOpen >= 121L -> colors.dangerAccent
                                 else -> colors.secondaryText
                             }
                             Text(
@@ -247,7 +247,7 @@ fun HeatFormScreenContent(
                     Spacer(modifier = Modifier.height(6.dp))
                     BarnText(
                         textKey = errKey,
-                        color = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFFDC2626),
+                        color = if (colors.isNightVision) colors.brandAccent else colors.dangerAccent,
                         style = BarnTypography.label.copy(fontWeight = FontWeight.Bold)
                     )
                 }
@@ -358,12 +358,12 @@ fun HeatFormScreenContent(
 
             // Live Cycle Regularity, WMA Forecast & Night-Aware Optimal AI Window Card
             // Night Vision rule: zero #E3F2FD blue or #22C55E green -> use #1A0505 + #7F1D1D + #F59E0B/#FCA5A5
-            val windowBg = if (colors.isNightVision) Color(0xFF1A0505) else Color(0xFFE3F2FD)
+            val windowBg = if (colors.isNightVision) colors.cardSurface else colors.infoContainer
             val windowAccent = when {
-                colors.isNightVision -> Color(0xFFF59E0B)
-                state.aiWindowZone == AiWindowZone.GREEN -> Color(0xFF16A34A)
-                state.aiWindowZone == AiWindowZone.YELLOW -> Color(0xFFCA8A04)
-                else -> Color(0xFFDC2626)
+                colors.isNightVision -> colors.brandAccent
+                state.aiWindowZone == AiWindowZone.GREEN -> colors.healthyAccent
+                state.aiWindowZone == AiWindowZone.YELLOW -> colors.cautionAccent
+                else -> colors.dangerAccent
             }
             Surface(
                 color = windowBg,
@@ -437,6 +437,9 @@ fun HeatFormScreenContent(
         AlertDialog(
             onDismissRequest = { onAction(HeatFormAction.DismissCategoryCPrompt) },
             modifier = Modifier.testTag(HeatFormTestTags.CATEGORY_C_DIALOG),
+            containerColor = colors.cardSurface,
+            titleContentColor = colors.primaryText,
+            textContentColor = colors.primaryText,
             title = { BarnText(textKey = BarnStringKeys.HEAT_CATEGORY_C_TITLE, style = BarnTypography.title) },
             text = { BarnText(textKey = BarnStringKeys.HEAT_CATEGORY_C_BODY) },
             confirmButton = {

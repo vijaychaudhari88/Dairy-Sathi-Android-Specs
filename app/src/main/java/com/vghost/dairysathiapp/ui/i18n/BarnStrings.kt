@@ -2,7 +2,8 @@ package com.vghost.dairysathiapp.ui.i18n
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
@@ -23,11 +24,14 @@ import com.vghost.dairysathiapp.domain.model.AcquisitionType
 import com.vghost.dairysathiapp.domain.model.AgeEstimatorMode
 import com.vghost.dairysathiapp.domain.model.AgeGroup
 import com.vghost.dairysathiapp.domain.model.BarnLocale
+import com.vghost.dairysathiapp.domain.model.BarnThemePreference
+import com.vghost.dairysathiapp.domain.model.FabSize
+import com.vghost.dairysathiapp.domain.model.FormMode
 import com.vghost.dairysathiapp.domain.model.ReproStatus
 import com.vghost.dairysathiapp.ui.chrome.BarnTestTags
 import com.vghost.dairysathiapp.ui.theme.BarnDimens
-import com.vghost.dairysathiapp.ui.theme.BarnTypography
 import com.vghost.dairysathiapp.ui.theme.LocalBarnColors
+import com.vghost.dairysathiapp.ui.theme.LocalBarnTypography
 
 data class ResolvedBarnText(
     val text: String,
@@ -258,6 +262,32 @@ object BarnStringKeys {
     const val CALVING_CALF_2 = "calving_calf_2"
     const val CALVING_CALF_ALIVE = "calving_calf_alive"
     const val CALVING_CALF_STILLBORN = "calving_calf_stillborn"
+
+    // Design System v2: Settings > Language & Display, Theme Switch & Live Preview
+    const val SETTINGS_LANGUAGE_DISPLAY_TITLE = "settings_language_display_title"
+    const val SETTINGS_THEME_LABEL = "settings_theme_label"
+    const val SETTINGS_THEME_SCHEDULE_HINT = "settings_theme_schedule_hint"
+    const val THEME_AUTO_SCHEDULE = "theme_auto_schedule"
+    const val THEME_SUNLIGHT_FLAT = "theme_sunlight_flat"
+    const val THEME_NIGHT_VISION = "theme_night_vision"
+    const val THEME_STANDARD = "theme_standard"
+    const val THEME_SHORT_AUTO = "theme_short_auto"
+    const val THEME_SHORT_SUN = "theme_short_sun"
+    const val THEME_SHORT_NIGHT = "theme_short_night"
+    const val THEME_SHORT_STD = "theme_short_std"
+    const val SETTINGS_LANGUAGE_LABEL = "settings_language_label"
+    const val LOCALE_GU = "locale_gu"
+    const val LOCALE_HI = "locale_hi"
+    const val LOCALE_EN = "locale_en"
+    const val SETTINGS_FAB_SIZE_LABEL = "settings_fab_size_label"
+    const val FAB_SIZE_NORMAL = "fab_size_normal"
+    const val FAB_SIZE_LARGE = "fab_size_large"
+    const val SETTINGS_FORM_MODE_LABEL = "settings_form_mode_label"
+    const val SETTINGS_PINNED_QUICK_ACTIONS_LABEL = "settings_pinned_quick_actions_label"
+    const val SETTINGS_MIN_PINNED_ERROR = "settings_min_pinned_error"
+    const val SETTINGS_PREVIEW_TITLE = "settings_preview_title"
+    const val SETTINGS_PREVIEW_BADGE_ACTIVE = "settings_preview_badge_active"
+    const val SETTINGS_SAVED_DISPLAY = "settings_saved_display"
     const val CALVING_COLOSTRUM_LABEL = "calving_colostrum_label"
     const val CALVING_COLOSTRUM_UNDER_2H = "calving_colostrum_under_2h"
     const val CALVING_COLOSTRUM_NO = "calving_colostrum_no"
@@ -272,7 +302,7 @@ object BarnStrings {
         BarnStringKeys.NAV_ANIMALS to "પશુઓ",
         BarnStringKeys.NAV_BREEDING_HEALTH to "સંવર્ધન/આરોગ્ય",
         BarnStringKeys.NAV_SETTINGS to "સેટિંગ્સ",
-        BarnStringKeys.NAV_TRASH to "આર્કાઇવ / ૩૦-દિવસ કચરાપેટી",
+        BarnStringKeys.NAV_TRASH to "આર્કાઇવ / 30-દિવસ કચરાપેટી",
         BarnStringKeys.NAV_BREEDING to "સંવર્ધન (વાંચવા માટે)",
         BarnStringKeys.NAV_HEALTH to "આરોગ્ય (વાંચવા માટે)",
         BarnStringKeys.NAV_EVP_GUIDE to "EVP માર્ગદર્શિકા",
@@ -289,7 +319,7 @@ object BarnStrings {
         BarnStringKeys.QA_ADD_ANIMAL to "પશુ ઉમેરો",
         BarnStringKeys.QA_LOG_HEAT to "વેતર નોંધો",
         BarnStringKeys.QA_RECORD_AI to "બીજદાન નોંધો",
-        BarnStringKeys.QA_OPEN_TRASH to "૩૦-દિવસ કચરાપેટી",
+        BarnStringKeys.QA_OPEN_TRASH to "30-દિવસ કચરાપેટી",
         BarnStringKeys.REPRO_IN_HEAT to "વેતર",
         BarnStringKeys.REPRO_CALVING to "વિયાણ",
         BarnStringKeys.REPRO_PREGNANT to "ગાભણ",
@@ -306,16 +336,16 @@ object BarnStrings {
         BarnStringKeys.ONBOARDING_COOP_NAME to "ડેરી / મંડળી (વૈકલ્પિક)",
         BarnStringKeys.ONBOARDING_ADD_FIRST_ANIMAL to "પ્રથમ પશુ ઉમેરો",
         BarnStringKeys.ONBOARDING_RESTORE_BACKUP to "બેકઅપ રિસ્ટોર કરો",
-        BarnStringKeys.ONBOARDING_SPOTLIGHT to "૪-પગલાની માર્ગદર્શિકા",
+        BarnStringKeys.ONBOARDING_SPOTLIGHT to "4-પગલાની માર્ગદર્શિકા",
         BarnStringKeys.SPOTLIGHT_NEXT to "આગળ",
         BarnStringKeys.SPOTLIGHT_DONE to "પૂર્ણ",
         BarnStringKeys.APPLOCK_TITLE to "પિન દાખલ કરો",
         BarnStringKeys.APPLOCK_BIOMETRIC to "બાયોમેટ્રિક વડે ખોલો",
         BarnStringKeys.APPLOCK_CLEAR to "સાફ કરો",
         BarnStringKeys.APPLOCK_WRONG_PIN to "ખોટો પિન",
-        BarnStringKeys.APPLOCK_LOCKED_OUT to "૩૦ સેકન્ડ રાહ જુઓ",
-        BarnStringKeys.FORM_MODE_QUICK to "ઝડપી (૬ ખાના)",
-        BarnStringKeys.FORM_MODE_DETAILED to "વિગતવાર (૯ વિભાગ)",
+        BarnStringKeys.APPLOCK_LOCKED_OUT to "30 સેકન્ડ રાહ જુઓ",
+        BarnStringKeys.FORM_MODE_QUICK to "ઝડપી (6 ખાના)",
+        BarnStringKeys.FORM_MODE_DETAILED to "વિગતવાર (9 વિભાગ)",
         BarnStringKeys.FORM_RESUME_DRAFT to "ડ્રાફ્ટ ફરી શરૂ કરો",
         BarnStringKeys.FORM_DISCARD_DRAFT to "રદ કરો",
         BarnStringKeys.FORM_NAME to "પશુનું નામ *",
@@ -367,7 +397,7 @@ object BarnStrings {
         BarnStringKeys.SPECIES_BUFFALO to "ભેંસ",
         BarnStringKeys.SEX_FEMALE to "માદા",
         BarnStringKeys.SEX_MALE to "નર",
-        BarnStringKeys.SEARCH_HINT to "નામ, ટેગ અથવા ઓલાદ શોધો (૨+ અક્ષરો)",
+        BarnStringKeys.SEARCH_HINT to "નામ, ટેગ અથવા ઓલાદ શોધો (2+ અક્ષરો)",
         BarnStringKeys.SEARCH_NO_RESULTS to "કોઈ પશુ મળ્યું નથી",
         BarnStringKeys.LIST_TAB_ALL to "બધા સક્રિય",
         BarnStringKeys.LIST_TAB_MILKING to "દૂઝણાં",
@@ -375,7 +405,7 @@ object BarnStrings {
         BarnStringKeys.LIST_TAB_CALVES to "વાછરડાં",
         BarnStringKeys.LIST_TAB_ARCHIVED to "આર્કાઇવ",
         BarnStringKeys.LIST_EMPTY to "કોઈ પશુ નથી",
-        BarnStringKeys.TRASH_EMPTY to "૩૦-દિવસ કચરાપેટી ખાલી છે",
+        BarnStringKeys.TRASH_EMPTY to "30-દિવસ કચરાપેટી ખાલી છે",
         BarnStringKeys.TRASH_RESTORE to "પાછું લાવો",
         BarnStringKeys.TRASH_DELETE_FOREVER to "હંમેશા માટે કાઢી નાખો",
         BarnStringKeys.TRASH_CONFIRM_DELETE to "DELETE અથવા ટેગ લખો",
@@ -385,7 +415,7 @@ object BarnStrings {
         BarnStringKeys.HOME_KPI_BUFFALOES to "ભેંસો",
         BarnStringKeys.HOME_KPI_FEMALES to "માદા",
         BarnStringKeys.HOME_KPI_MALES to "નર",
-        BarnStringKeys.HOME_KPI_DEHORNING to "<૩૦દિ શિંગડા",
+        BarnStringKeys.HOME_KPI_DEHORNING to "<30દિ શિંગડા",
         BarnStringKeys.HOME_REPRO_TITLE to "પ્રજનન સ્થિતિ (માદા)",
         BarnStringKeys.HOME_KPI_MILKING to "દૂધ આપતી",
         BarnStringKeys.HOME_ALERTS_TITLE to "મુખ્ય ચેતવણીઓ",
@@ -399,7 +429,7 @@ object BarnStrings {
         BarnStringKeys.BREEDING_SELECT_FEMALE to "માદા પશુ પસંદ કરો",
         BarnStringKeys.BREEDING_DATE_TODAY to "આજે",
         BarnStringKeys.BREEDING_DATE_YESTERDAY to "ગઈકાલે",
-        BarnStringKeys.BREEDING_DATE_TWO_DAYS_AGO to "૨ દિવસ પહેલા",
+        BarnStringKeys.BREEDING_DATE_TWO_DAYS_AGO to "2 દિવસ પહેલા",
         BarnStringKeys.BREEDING_FUTURE_DATE_ERROR to "ભવિષ્યની તારીખ માન્ય નથી",
         BarnStringKeys.HEAT_INTENSITY_LABEL to "વેતરની તીવ્રતા",
         BarnStringKeys.HEAT_INTENSITY_NOT_SPECIFIED to "દર્શાવેલ નથી",
@@ -424,14 +454,14 @@ object BarnStrings {
         BarnStringKeys.HEAT_CYCLE_IRREGULAR to "અનિયમિત ચક્ર",
         BarnStringKeys.HEAT_WMA_FORECAST_LABEL to "આગામી વેતર અંદાજ",
         BarnStringKeys.HEAT_AI_WINDOW_TITLE to "શ્રેષ્ઠ બીજદાન સમય",
-        BarnStringKeys.HEAT_AI_WINDOW_NIGHT_SHIFT to "રાત્રિ સમય: સવારે ૦૬:૦૦–૦૭:૦૦ વાગ્યે ખસેડાયેલ",
+        BarnStringKeys.HEAT_AI_WINDOW_NIGHT_SHIFT to "રાત્રિ સમય: સવારે 06:00–07:00 વાગ્યે ખસેડાયેલ",
         BarnStringKeys.HEAT_CATEGORY_C_TITLE to "પશુ ગાભણ / બાંઝ છે",
         BarnStringKeys.HEAT_CATEGORY_C_BODY to "શું તમે પશુને ખાલી સ્થિતિમાં બદલીને વેતર નોંધવા માંગો છો?",
         BarnStringKeys.HEAT_CATEGORY_C_CONFIRM to "હા, વેતર નોંધો",
-        BarnStringKeys.AI_VWP_WARNING to "ચેતવણી: વિયાણને ૪૫ દિવસથી ઓછા થયા છે (VWP)",
+        BarnStringKeys.AI_VWP_WARNING to "ચેતવણી: વિયાણને 45 દિવસથી ઓછા થયા છે (VWP)",
         BarnStringKeys.AI_HEAT_REF_LABEL to "વેતર સંદર્ભ",
-        BarnStringKeys.AI_DATE_OVER_48H_WARNING to "ચેતવણી: વેતર પછી ૪૮ કલાકથી વધુ સમય",
-        BarnStringKeys.AI_NIGHT_TIME_WARNING to "રાત્રિ બીજદાન સમય (૧૯:૦૦–૦૭:૦૦)",
+        BarnStringKeys.AI_DATE_OVER_48H_WARNING to "ચેતવણી: વેતર પછી 48 કલાકથી વધુ સમય",
+        BarnStringKeys.AI_NIGHT_TIME_WARNING to "રાત્રિ બીજદાન સમય (19:00–07:00)",
         BarnStringKeys.AI_SIRE_TYPE_LABEL to "નર / સીમેન પ્રકાર",
         BarnStringKeys.AI_SIRE_REGISTERED to "નોંધાયેલ સીમેન",
         BarnStringKeys.AI_SIRE_LOCAL_BULL to "સ્થાનિક આખલો",
@@ -445,7 +475,7 @@ object BarnStrings {
         BarnStringKeys.AI_TECHNICIAN_LABEL to "ટેકનિશિયન",
         BarnStringKeys.AI_COST_RUPEES_LABEL to "ખર્ચ (₹)",
         BarnStringKeys.AI_INBREEDING_BLOCK to "સગોત્ર પ્રજનન પ્રતિબંધ: પસંદ કરેલ નર પશુનો પિતા છે",
-        BarnStringKeys.AI_PROXY_MODAL_TITLE to "છેલ્લા ૪૮ કલાકમાં વેતર નથી",
+        BarnStringKeys.AI_PROXY_MODAL_TITLE to "છેલ્લા 48 કલાકમાં વેતર નથી",
         BarnStringKeys.AI_PROXY_MODAL_BODY to "આ બીજદાન માટે પ્રોક્સી વેતર ઉમેરવો છે?",
         BarnStringKeys.AI_PROXY_AUTO_BTN to "આપોઆપ પ્રોક્સી વેતર બનાવો",
         BarnStringKeys.AI_PROXY_SKIP_BTN to "છોડો / માત્ર બીજદાન સાચવો",
@@ -458,10 +488,10 @@ object BarnStrings {
         BarnStringKeys.PD_CHECKUP_BADGE to "ચેકઅપ",
         BarnStringKeys.PD_LINKED_AI_LABEL to "જોડાયેલ બીજદાન",
         BarnStringKeys.PD_DAYS_POST_AI_LABEL to "બીજદાન પછીના દિવસો",
-        BarnStringKeys.PD_WINDOW_HARD_BLOCK to "૨૧ દિવસ પહેલાં PD માન્ય નથી",
-        BarnStringKeys.PD_WINDOW_EARLY_WARN to "વહેલું પરીક્ષણ (૨૧–૫૯ દિવસ): કારણ જરૂરી",
-        BarnStringKeys.PD_WINDOW_OPTIMAL to "શ્રેષ્ઠ PD સમય (૬૦–૯૦ દિવસ)",
-        BarnStringKeys.PD_WINDOW_LATE_WARN to "મોડું પરીક્ષણ (>૯૦ દિવસ)",
+        BarnStringKeys.PD_WINDOW_HARD_BLOCK to "21 દિવસ પહેલાં PD માન્ય નથી",
+        BarnStringKeys.PD_WINDOW_EARLY_WARN to "વહેલું પરીક્ષણ (21–59 દિવસ): કારણ જરૂરી",
+        BarnStringKeys.PD_WINDOW_OPTIMAL to "શ્રેષ્ઠ PD સમય (60–90 દિવસ)",
+        BarnStringKeys.PD_WINDOW_LATE_WARN to "મોડું પરીક્ષણ (>90 દિવસ)",
         BarnStringKeys.PD_OVERRIDE_REASON_LABEL to "ઓવરરાઇડ કારણ",
         BarnStringKeys.PD_OUTCOME_PREGNANT to "ગાભણ",
         BarnStringKeys.PD_OUTCOME_NOT_PREGNANT to "ખાલી",
@@ -473,7 +503,7 @@ object BarnStrings {
         BarnStringKeys.CALVING_TYPE_NORMAL to "સામાન્ય",
         BarnStringKeys.CALVING_TYPE_ASSISTED to "મદદથી",
         BarnStringKeys.CALVING_TYPE_C_SECTION to "સિઝેરિયન",
-        BarnStringKeys.CALVING_EASE_LABEL to "વિયાણ સરળતા (૧–૫)",
+        BarnStringKeys.CALVING_EASE_LABEL to "વિયાણ સરળતા (1–5)",
         BarnStringKeys.CALVING_COMPLICATIONS_LABEL to "વિયાણની ગૂંચવણો",
         BarnStringKeys.CALVING_COMP_PLACENTA to "જેર અટકવી",
         BarnStringKeys.CALVING_COMP_PROLAPSE to "ગર્ભાશય બહાર આવવું",
@@ -481,15 +511,39 @@ object BarnStrings {
         BarnStringKeys.CALVING_COUNT_SINGLE to "એક",
         BarnStringKeys.CALVING_COUNT_TWIN to "જોડિયાં",
         BarnStringKeys.CALVING_TWIN_TAG_ERROR to "જોડિયાં બચ્ચાંના ટેગ અલગ હોવા જરૂરી છે",
-        BarnStringKeys.CALVING_CALF_1 to "બચ્ચું ૧",
-        BarnStringKeys.CALVING_CALF_2 to "બચ્ચું ૨",
+        BarnStringKeys.CALVING_CALF_1 to "બચ્ચું 1",
+        BarnStringKeys.CALVING_CALF_2 to "બચ્ચું 2",
         BarnStringKeys.CALVING_CALF_ALIVE to "જીવંત",
         BarnStringKeys.CALVING_CALF_STILLBORN to "મરેલું બચ્ચું",
         BarnStringKeys.CALVING_COLOSTRUM_LABEL to "ખીર",
-        BarnStringKeys.CALVING_COLOSTRUM_UNDER_2H to "<૨ કલાક",
+        BarnStringKeys.CALVING_COLOSTRUM_UNDER_2H to "<2 કલાક",
         BarnStringKeys.CALVING_COLOSTRUM_NO to "નહીં",
         BarnStringKeys.CALVING_PLACENTA_LABEL to "જેર પડી?",
-        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "ગર્ભપાત તરીકે નોંધાશે"
+        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "ગર્ભપાત તરીકે નોંધાશે",
+        BarnStringKeys.SETTINGS_LANGUAGE_DISPLAY_TITLE to "ભાષા અને દેખાવ",
+        BarnStringKeys.SETTINGS_THEME_LABEL to "થીમ",
+        BarnStringKeys.SETTINGS_THEME_SCHEDULE_HINT to "ઓટો: 04:00–05:59 રાત્રિ · 06:00–19:59 તડકો · 20:00–03:59 સામાન્ય",
+        BarnStringKeys.THEME_AUTO_SCHEDULE to "ઓટો (સમય)",
+        BarnStringKeys.THEME_SUNLIGHT_FLAT to "તડકો",
+        BarnStringKeys.THEME_NIGHT_VISION to "રાત્રિ દૃષ્ટિ",
+        BarnStringKeys.THEME_STANDARD to "સામાન્ય",
+        BarnStringKeys.THEME_SHORT_AUTO to "ઓટો",
+        BarnStringKeys.THEME_SHORT_SUN to "તડકો",
+        BarnStringKeys.THEME_SHORT_NIGHT to "રાત્રિ",
+        BarnStringKeys.THEME_SHORT_STD to "સામાન્ય",
+        BarnStringKeys.SETTINGS_LANGUAGE_LABEL to "ભાષા",
+        BarnStringKeys.LOCALE_GU to "ગુજરાતી",
+        BarnStringKeys.LOCALE_HI to "हिन्दी",
+        BarnStringKeys.LOCALE_EN to "English",
+        BarnStringKeys.SETTINGS_FAB_SIZE_LABEL to "+ બટનનું માપ",
+        BarnStringKeys.FAB_SIZE_NORMAL to "સામાન્ય (56.dp)",
+        BarnStringKeys.FAB_SIZE_LARGE to "મોટું (64.dp)",
+        BarnStringKeys.SETTINGS_FORM_MODE_LABEL to "ફોર્મ પ્રકાર",
+        BarnStringKeys.SETTINGS_PINNED_QUICK_ACTIONS_LABEL to "પિન કરેલ ઝડપી ક્રિયાઓ (ઓછામાં ઓછી 3)",
+        BarnStringKeys.SETTINGS_MIN_PINNED_ERROR to "ઓછામાં ઓછી 3 ઝડપી ક્રિયાઓ પિન રહેવી જરૂરી છે",
+        BarnStringKeys.SETTINGS_PREVIEW_TITLE to "લાઇવ પ્રીવ્યૂ",
+        BarnStringKeys.SETTINGS_PREVIEW_BADGE_ACTIVE to "સક્રિય",
+        BarnStringKeys.SETTINGS_SAVED_DISPLAY to "સેટિંગ સાચવાયું"
     )
 
     private val hiStrings = mapOf(
@@ -715,7 +769,31 @@ object BarnStrings {
         BarnStringKeys.CALVING_COLOSTRUM_UNDER_2H to "<2 घंटे",
         BarnStringKeys.CALVING_COLOSTRUM_NO to "नहीं",
         BarnStringKeys.CALVING_PLACENTA_LABEL to "जेर गिरी?",
-        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "गर्भपात के रूप में दर्ज होगा"
+        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "गर्भपात के रूप में दर्ज होगा",
+        BarnStringKeys.SETTINGS_LANGUAGE_DISPLAY_TITLE to "भाषा और दिखावट",
+        BarnStringKeys.SETTINGS_THEME_LABEL to "थीम",
+        BarnStringKeys.SETTINGS_THEME_SCHEDULE_HINT to "ऑटो: 04:00–05:59 रात्रि · 06:00–19:59 धूप · 20:00–03:59 सामान्य",
+        BarnStringKeys.THEME_AUTO_SCHEDULE to "ऑटो (समय)",
+        BarnStringKeys.THEME_SUNLIGHT_FLAT to "धूप",
+        BarnStringKeys.THEME_NIGHT_VISION to "रात्रि दृष्टि",
+        BarnStringKeys.THEME_STANDARD to "सामान्य",
+        BarnStringKeys.THEME_SHORT_AUTO to "ऑटो",
+        BarnStringKeys.THEME_SHORT_SUN to "धूप",
+        BarnStringKeys.THEME_SHORT_NIGHT to "रात्रि",
+        BarnStringKeys.THEME_SHORT_STD to "सामान्य",
+        BarnStringKeys.SETTINGS_LANGUAGE_LABEL to "भाषा",
+        BarnStringKeys.LOCALE_GU to "ગુજરાતી",
+        BarnStringKeys.LOCALE_HI to "हिन्दी",
+        BarnStringKeys.LOCALE_EN to "English",
+        BarnStringKeys.SETTINGS_FAB_SIZE_LABEL to "+ बटन आकार",
+        BarnStringKeys.FAB_SIZE_NORMAL to "सामान्य (56.dp)",
+        BarnStringKeys.FAB_SIZE_LARGE to "बड़ा (64.dp)",
+        BarnStringKeys.SETTINGS_FORM_MODE_LABEL to "फ़ॉर्म मोड",
+        BarnStringKeys.SETTINGS_PINNED_QUICK_ACTIONS_LABEL to "पिन की गई त्वरित क्रियाएं (कम से कम 3)",
+        BarnStringKeys.SETTINGS_MIN_PINNED_ERROR to "कम से कम 3 त्वरित क्रियाएं पिन रहनी चाहिए",
+        BarnStringKeys.SETTINGS_PREVIEW_TITLE to "लाइव प्रीव्यू",
+        BarnStringKeys.SETTINGS_PREVIEW_BADGE_ACTIVE to "सक्रिय",
+        BarnStringKeys.SETTINGS_SAVED_DISPLAY to "सेटिंग सहेजी गई"
     )
 
     private val enStrings = mapOf(
@@ -942,7 +1020,31 @@ object BarnStrings {
         BarnStringKeys.CALVING_COLOSTRUM_UNDER_2H to "<2h",
         BarnStringKeys.CALVING_COLOSTRUM_NO to "No",
         BarnStringKeys.CALVING_PLACENTA_LABEL to "Placenta Expelled",
-        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "Routes to Abortion / Pregnancy Loss"
+        BarnStringKeys.CALVING_ABORTION_ROUTE_WARN to "Routes to Abortion / Pregnancy Loss",
+        BarnStringKeys.SETTINGS_LANGUAGE_DISPLAY_TITLE to "Language & Display",
+        BarnStringKeys.SETTINGS_THEME_LABEL to "Theme",
+        BarnStringKeys.SETTINGS_THEME_SCHEDULE_HINT to "Auto: 04:00–05:59 Night · 06:00–19:59 Sun · 20:00–03:59 Std",
+        BarnStringKeys.THEME_AUTO_SCHEDULE to "Auto (Clock)",
+        BarnStringKeys.THEME_SUNLIGHT_FLAT to "Sunlight",
+        BarnStringKeys.THEME_NIGHT_VISION to "Night Vision",
+        BarnStringKeys.THEME_STANDARD to "Standard",
+        BarnStringKeys.THEME_SHORT_AUTO to "Auto",
+        BarnStringKeys.THEME_SHORT_SUN to "Sun",
+        BarnStringKeys.THEME_SHORT_NIGHT to "Night",
+        BarnStringKeys.THEME_SHORT_STD to "Std",
+        BarnStringKeys.SETTINGS_LANGUAGE_LABEL to "Language",
+        BarnStringKeys.LOCALE_GU to "ગુજરાતી",
+        BarnStringKeys.LOCALE_HI to "हिन्दी",
+        BarnStringKeys.LOCALE_EN to "English",
+        BarnStringKeys.SETTINGS_FAB_SIZE_LABEL to "FAB Size",
+        BarnStringKeys.FAB_SIZE_NORMAL to "Normal (56.dp)",
+        BarnStringKeys.FAB_SIZE_LARGE to "Large (64.dp)",
+        BarnStringKeys.SETTINGS_FORM_MODE_LABEL to "Form Mode",
+        BarnStringKeys.SETTINGS_PINNED_QUICK_ACTIONS_LABEL to "Pinned Quick Actions (min 3)",
+        BarnStringKeys.SETTINGS_MIN_PINNED_ERROR to "At least 3 quick actions must stay pinned",
+        BarnStringKeys.SETTINGS_PREVIEW_TITLE to "Live Preview",
+        BarnStringKeys.SETTINGS_PREVIEW_BADGE_ACTIVE to "Active",
+        BarnStringKeys.SETTINGS_SAVED_DISPLAY to "Setting saved"
     )
 
     fun resolve(key: String, locale: BarnLocale): ResolvedBarnText = when (locale) {
@@ -1017,6 +1119,44 @@ object BarnStrings {
         val key = breedKeyMap[breed] ?: return breed
         return resolve(key, locale).text
     }
+
+    fun themePreferenceKey(preference: BarnThemePreference): String = when (preference) {
+        BarnThemePreference.AUTO_SCHEDULE -> BarnStringKeys.THEME_AUTO_SCHEDULE
+        BarnThemePreference.SUNLIGHT_FLAT -> BarnStringKeys.THEME_SUNLIGHT_FLAT
+        BarnThemePreference.NIGHT_VISION -> BarnStringKeys.THEME_NIGHT_VISION
+        BarnThemePreference.STANDARD -> BarnStringKeys.THEME_STANDARD
+    }
+
+    fun themeShortKey(preference: BarnThemePreference): String = when (preference) {
+        BarnThemePreference.AUTO_SCHEDULE -> BarnStringKeys.THEME_SHORT_AUTO
+        BarnThemePreference.SUNLIGHT_FLAT -> BarnStringKeys.THEME_SHORT_SUN
+        BarnThemePreference.NIGHT_VISION -> BarnStringKeys.THEME_SHORT_NIGHT
+        BarnThemePreference.STANDARD -> BarnStringKeys.THEME_SHORT_STD
+    }
+
+    fun localeKey(locale: BarnLocale): String = when (locale) {
+        BarnLocale.GU -> BarnStringKeys.LOCALE_GU
+        BarnLocale.HI -> BarnStringKeys.LOCALE_HI
+        BarnLocale.EN -> BarnStringKeys.LOCALE_EN
+    }
+
+    fun fabSizeKey(size: FabSize): String = when (size) {
+        FabSize.NORMAL -> BarnStringKeys.FAB_SIZE_NORMAL
+        FabSize.LARGE -> BarnStringKeys.FAB_SIZE_LARGE
+    }
+
+    fun formModeKey(mode: FormMode): String = when (mode) {
+        FormMode.QUICK -> BarnStringKeys.FORM_MODE_QUICK
+        FormMode.DETAILED -> BarnStringKeys.FORM_MODE_DETAILED
+    }
+
+    fun quickActionLabelKey(actionId: String): String = when (actionId) {
+        "add_animal" -> BarnStringKeys.QA_ADD_ANIMAL
+        "log_heat" -> BarnStringKeys.QA_LOG_HEAT
+        "record_ai" -> BarnStringKeys.QA_RECORD_AI
+        "open_trash" -> BarnStringKeys.QA_OPEN_TRASH
+        else -> actionId
+    }
 }
 
 val LocalBarnLocale = staticCompositionLocalOf { BarnLocale.GU }
@@ -1031,11 +1171,12 @@ fun BarnLocalizationProvider(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BarnText(
     textKey: String,
     modifier: Modifier = Modifier,
-    style: TextStyle = BarnTypography.body,
+    style: TextStyle = LocalBarnTypography.current.body,
     color: Color = LocalBarnColors.current.primaryText,
     maxLines: Int = 2,
     overflow: TextOverflow = TextOverflow.Ellipsis
@@ -1043,6 +1184,7 @@ fun BarnText(
     val locale = LocalBarnLocale.current
     val resolved = BarnStrings.resolve(textKey, locale)
     val colors = LocalBarnColors.current
+    val typography = LocalBarnTypography.current
 
     if (!resolved.isEnglishFallback) {
         Text(
@@ -1054,18 +1196,18 @@ fun BarnText(
             overflow = overflow
         )
     } else {
-        Row(
+        FlowRow(
             modifier = modifier,
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            itemVerticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = resolved.text,
                 style = style,
                 color = color,
                 maxLines = maxLines,
-                overflow = overflow,
-                modifier = Modifier.weight(1f, fill = false)
+                overflow = overflow
             )
             Surface(
                 shape = RoundedCornerShape(4.dp),
@@ -1076,7 +1218,7 @@ fun BarnText(
             ) {
                 Text(
                     text = "EN",
-                    style = BarnTypography.label.copy(
+                    style = typography.badgeLabel.copy(
                         fontSize = 11.sp,
                         lineHeight = 16.sp,
                         fontWeight = FontWeight.Bold

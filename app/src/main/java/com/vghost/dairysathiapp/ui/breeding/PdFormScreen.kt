@@ -174,12 +174,12 @@ fun PdFormScreenContent(
                 PdWindowStatus.OPTIMAL -> BarnStringKeys.PD_WINDOW_OPTIMAL
                 PdWindowStatus.LATE_WARN -> BarnStringKeys.PD_WINDOW_LATE_WARN
             }
-            val bannerBg = if (colors.isNightVision) Color(0xFF1A0505) else colors.cardSurface
+            val bannerBg = colors.cardSurface
             val bannerAccent = when {
-                colors.isNightVision -> Color(0xFFF59E0B)
-                state.windowStatus == PdWindowStatus.HARD_BLOCK -> Color(0xFFDC2626)
-                state.windowStatus == PdWindowStatus.OPTIMAL -> Color(0xFF16A34A)
-                else -> Color(0xFFCA8A04)
+                colors.isNightVision -> colors.brandAccent
+                state.windowStatus == PdWindowStatus.HARD_BLOCK -> colors.dangerAccent
+                state.windowStatus == PdWindowStatus.OPTIMAL -> colors.healthyAccent
+                else -> colors.cautionAccent
             }
             Surface(
                 color = bannerBg,

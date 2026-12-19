@@ -73,33 +73,35 @@ fun EvpFormularyScreen(
                     .fillMaxWidth()
                     .testTag(MastitisEvpTestTags.EVP_DISCLAIMER_BANNER),
                 shape = RoundedCornerShape(8.dp),
-                color = Color(0xFFFEF3C7),
-                border = BorderStroke(BarnDimens.StructuralBorder, Color(0xFFD97706)),
+                color = colors.cautionContainer,
+                border = BorderStroke(BarnDimens.StructuralBorder, colors.cautionBorder),
                 shadowElevation = BarnDimens.ZeroElevation
             ) {
                 Text(
                     text = "Educational Information Only. This is NOT medical advice. Always consult a qualified veterinarian for diagnosis and treatment. Consult a vet if condition worsens or doesn't improve in 24–48 hours.",
                     style = BarnTypography.label,
-                    color = Color(0xFF78350F),
+                    color = colors.cautionText,
                     modifier = Modifier.padding(12.dp)
                 )
             }
 
             if (state.hasRedFlag) {
+                val redBannerBg = if (colors.isNightVision) colors.dangerContainer else colors.dangerText
+                val redBannerFg = if (colors.isNightVision) colors.dangerText else colors.primaryCtaContent
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag(MastitisEvpTestTags.EVP_RED_FLAG_BANNER),
                     shape = RoundedCornerShape(8.dp),
-                    color = Color(0xFF991B1B),
-                    border = BorderStroke(BarnDimens.StructuralBorder, Color(0xFF7F1D1D)),
+                    color = redBannerBg,
+                    border = BorderStroke(BarnDimens.StructuralBorder, colors.dangerBorder),
                     shadowElevation = BarnDimens.ZeroElevation
                 ) {
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
                             text = "URGENT: Contact veterinarian immediately. These symptoms require professional care.",
                             style = BarnTypography.title,
-                            color = Color.White
+                            color = redBannerFg
                         )
                         Button(
                             onClick = { onDialVet(vetPhone ?: "") },
@@ -107,7 +109,10 @@ fun EvpFormularyScreen(
                                 .fillMaxWidth()
                                 .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
                                 .testTag(MastitisEvpTestTags.EVP_VET_DIAL_BTN),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFF991B1B))
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (colors.isNightVision) colors.primaryCtaContainer else colors.cardSurface,
+                                contentColor = if (colors.isNightVision) colors.primaryCtaContent else colors.dangerText
+                            )
                         ) {
                             Text("Call Veterinarian")
                         }
@@ -136,8 +141,8 @@ fun EvpFormularyScreen(
                                 .defaultMinSize(minHeight = 72.dp)
                                 .testTag(MastitisEvpTestTags.EVP_ACK_CONFIRM_BTN),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFF111827),
-                                contentColor = if (colors.isNightVision) Color.Black else Color.White
+                                containerColor = colors.primaryCtaContainer,
+                                contentColor = colors.primaryCtaContent
                             )
                         ) {
                             Text("I Acknowledge & Continue")
@@ -148,7 +153,7 @@ fun EvpFormularyScreen(
                 Text(
                     text = "EVP protocols are strictly blocked for this condition or severity. Contact a veterinarian.",
                     style = BarnTypography.body,
-                    color = Color(0xFF991B1B)
+                    color = colors.dangerText
                 )
             } else {
                 state.protocols.forEach { protocol ->

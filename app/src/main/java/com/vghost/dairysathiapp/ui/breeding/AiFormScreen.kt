@@ -133,9 +133,9 @@ fun AiFormScreenContent(
         ) {
             if (state.inbreedingBlocked) {
                 Surface(
-                    color = if (colors.isNightVision) Color(0xFF1A0505) else Color(0xFFFEE2E2),
+                    color = colors.dangerContainer,
                     shape = RoundedCornerShape(8.dp),
-                    border = BorderStroke(BarnDimens.StructuralBorder, Color(0xFFDC2626)),
+                    border = BorderStroke(BarnDimens.StructuralBorder, colors.dangerBorder),
                     shadowElevation = BarnDimens.ZeroElevation,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -143,7 +143,7 @@ fun AiFormScreenContent(
                 ) {
                     BarnText(
                         textKey = BarnStringKeys.AI_INBREEDING_BLOCK,
-                        color = if (colors.isNightVision) Color(0xFFFCA5A5) else Color(0xFF991B1B),
+                        color = colors.dangerText,
                         style = BarnTypography.body.copy(fontWeight = FontWeight.Bold),
                         modifier = Modifier.padding(12.dp)
                     )
@@ -189,7 +189,7 @@ fun AiFormScreenContent(
                     Spacer(modifier = Modifier.height(6.dp))
                     BarnText(
                         textKey = BarnStringKeys.AI_VWP_WARNING,
-                        color = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFFCA8A04),
+                        color = colors.cautionText,
                         modifier = Modifier.testTag(AiFormTestTags.VWP_WARNING)
                     )
                 }
@@ -240,7 +240,7 @@ fun AiFormScreenContent(
                     Spacer(modifier = Modifier.height(6.dp))
                     BarnText(
                         textKey = BarnStringKeys.AI_DATE_OVER_48H_WARNING,
-                        color = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFFCA8A04)
+                        color = colors.cautionText
                     )
                 }
             }
@@ -249,7 +249,7 @@ fun AiFormScreenContent(
                 if (state.showNightWarning) {
                     BarnText(
                         textKey = BarnStringKeys.AI_NIGHT_TIME_WARNING,
-                        color = if (colors.isNightVision) Color(0xFFF59E0B) else Color(0xFFCA8A04),
+                        color = colors.cautionText,
                         modifier = Modifier.testTag(AiFormTestTags.NIGHT_WARNING)
                     )
                 }
@@ -339,6 +339,9 @@ fun AiFormScreenContent(
         AlertDialog(
             onDismissRequest = { onAction(AiFormAction.DismissProxyModal) },
             modifier = Modifier.testTag(AiFormTestTags.PROXY_HEAT_MODAL),
+            containerColor = colors.cardSurface,
+            titleContentColor = colors.primaryText,
+            textContentColor = colors.primaryText,
             title = { BarnText(textKey = BarnStringKeys.AI_PROXY_MODAL_TITLE, style = BarnTypography.title) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -380,6 +383,9 @@ fun AiFormScreenContent(
         AlertDialog(
             onDismissRequest = { onAction(AiFormAction.DismissAutoFailDialog) },
             modifier = Modifier.testTag(AiFormTestTags.AUTO_FAIL_DIALOG),
+            containerColor = colors.cardSurface,
+            titleContentColor = colors.primaryText,
+            textContentColor = colors.primaryText,
             title = { BarnText(textKey = BarnStringKeys.AI_AUTO_FAIL_TITLE, style = BarnTypography.title) },
             text = { BarnText(textKey = BarnStringKeys.AI_AUTO_FAIL_BODY) },
             confirmButton = {

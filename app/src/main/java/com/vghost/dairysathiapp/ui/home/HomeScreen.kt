@@ -15,18 +15,30 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -50,12 +62,12 @@ object HomeTestTags {
     const val WIDGET_ALERTS = "home_widget_alerts"
     const val WIDGET_ACTIVITIES = "home_widget_activities"
     const val EMPTY_ADD_FIRST_CTA = "home_empty_add_first_cta"
+    const val QUICK_ACTIONS_STRIP = "home_quick_actions_strip"
+    const val QUICK_ACTION_ADD_ANIMAL = "home_quick_action_add_animal"
+    const val QUICK_ACTION_HEAT = "home_quick_action_heat"
+    const val QUICK_ACTION_HEALTH = "home_quick_action_health"
+    const val ACTIVITIES_EMPTY_CTA = "home_activities_empty_cta"
 }
-
-private val AccentCobalt = Color(0xFF2563EB)
-private val AccentGreen = Color(0xFF16A34A)
-private val AccentAmber = Color(0xFFCA8A04)
-private val AccentRed = Color(0xFFDC2626)
 
 @Composable
 fun HomeScreenContent(
@@ -63,26 +75,111 @@ fun HomeScreenContent(
     onOpenAnimals: () -> Unit,
     onOpenAnimalDetail: (AnimalId) -> Unit,
     modifier: Modifier = Modifier,
-    onAddAnimal: () -> Unit = {}
+    onAddAnimal: () -> Unit = {},
+    onOpenBreeding: () -> Unit = onOpenAnimals,
+    onOpenHealth: () -> Unit = onOpenAnimals
 ) {
     val colors = LocalBarnColors.current
     val locale = LocalBarnLocale.current
-    val ctaContainer = if (colors.isNightVision) colors.fabContainer else AccentCobalt
+    val accentCobalt = colors.brandAccent
+    val accentGreen = colors.healthyAccent
+    val accentAmber = colors.cautionAccent
+    val accentRed = colors.dangerAccent
+    val homeCanvas = colors.canvas
+    val homeCardSurface = colors.cardSurface
+    val homeCardBorder = colors.cardBorder
+    val ctaContainer = colors.fabContainer
     val ctaContent = colors.fabContent
+    val fabBottomClearance = BarnDimens.FabLarge + BarnDimens.FabBarClearance
+    val stackSingleColumn = LocalDensity.current.fontScale >= 1.8f && LocalConfiguration.current.screenWidthDp < 400
 
     Column(
         modifier = modifier
             .fillMaxSize()
+            .background(homeCanvas)
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = fabBottomClearance),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        // Quick Actions Strip (3 equal >=60.dp pills; stacks vertically on compact 2.0x displays)
+        if (stackSingleColumn) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(HomeTestTags.QUICK_ACTIONS_STRIP),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                QuickActionPill(
+                    labelKey = BarnStringKeys.QA_ADD_ANIMAL,
+                    icon = Icons.Rounded.Add,
+                    accentColor = accentCobalt,
+                    onClick = onAddAnimal,
+                    testTag = HomeTestTags.QUICK_ACTION_ADD_ANIMAL,
+                    stackSingleColumn = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                QuickActionPill(
+                    labelKey = BarnStringKeys.REPRO_IN_HEAT,
+                    icon = Icons.Rounded.Favorite,
+                    accentColor = accentAmber,
+                    onClick = onOpenBreeding,
+                    testTag = HomeTestTags.QUICK_ACTION_HEAT,
+                    stackSingleColumn = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                QuickActionPill(
+                    labelKey = BarnStringKeys.NAV_HEALTH,
+                    icon = Icons.Rounded.Info,
+                    accentColor = accentGreen,
+                    onClick = onOpenHealth,
+                    testTag = HomeTestTags.QUICK_ACTION_HEALTH,
+                    stackSingleColumn = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        } else {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(HomeTestTags.QUICK_ACTIONS_STRIP),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                QuickActionPill(
+                    labelKey = BarnStringKeys.QA_ADD_ANIMAL,
+                    icon = Icons.Rounded.Add,
+                    accentColor = accentCobalt,
+                    onClick = onAddAnimal,
+                    testTag = HomeTestTags.QUICK_ACTION_ADD_ANIMAL,
+                    modifier = Modifier.weight(1f)
+                )
+                QuickActionPill(
+                    labelKey = BarnStringKeys.REPRO_IN_HEAT,
+                    icon = Icons.Rounded.Favorite,
+                    accentColor = accentAmber,
+                    onClick = onOpenBreeding,
+                    testTag = HomeTestTags.QUICK_ACTION_HEAT,
+                    modifier = Modifier.weight(1f)
+                )
+                QuickActionPill(
+                    labelKey = BarnStringKeys.NAV_HEALTH,
+                    icon = Icons.Rounded.Info,
+                    accentColor = accentGreen,
+                    onClick = onOpenHealth,
+                    testTag = HomeTestTags.QUICK_ACTION_HEALTH,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+
         if (state.census.totalActive == 0) {
             Surface(
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = ctaContainer,
                 contentColor = ctaContent,
-                border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
+                border = BorderStroke(
+                    BarnDimens.DividerBorder,
+                    if (colors.isNightVision) colors.structuralBorder else colors.pressedAccent
+                ),
                 shadowElevation = BarnDimens.ZeroElevation,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -109,57 +206,65 @@ fun HomeScreenContent(
         // Widget 1: Herd Demographic Census (2x3 KPI Metric Tiles)
         HomeWidgetCard(
             testTag = HomeTestTags.WIDGET_CENSUS,
+            surfaceColor = homeCardSurface,
+            borderColor = homeCardBorder,
             onClick = onOpenAnimals
         ) {
-            BarnText(
-                textKey = BarnStringKeys.HOME_CENSUS_TITLE,
-                style = BarnTypography.title,
-                color = colors.primaryText
+            SectionHeader(
+                titleKey = BarnStringKeys.HOME_CENSUS_TITLE,
+                icon = Icons.Rounded.Star,
+                accentColor = accentCobalt
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            KpiTileGroup(stackSingleColumn = stackSingleColumn) { itemModifier ->
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_TOTAL_ACTIVE,
                     count = state.census.totalActive,
-                    accentColor = AccentCobalt,
-                    modifier = Modifier.weight(1f)
+                    accentColor = accentCobalt,
+                    icon = Icons.Rounded.Star,
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_COWS,
                     count = state.census.cows,
-                    accentColor = AccentGreen,
-                    modifier = Modifier.weight(1f)
+                    accentColor = accentGreen,
+                    icon = Icons.Rounded.Star,
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_BUFFALOES,
                     count = state.census.buffaloes,
-                    accentColor = AccentCobalt,
-                    modifier = Modifier.weight(1f)
+                    accentColor = accentCobalt,
+                    icon = Icons.Rounded.Star,
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            KpiTileGroup(stackSingleColumn = stackSingleColumn) { itemModifier ->
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_FEMALES,
                     count = state.census.females,
-                    accentColor = AccentGreen,
-                    modifier = Modifier.weight(1f)
+                    accentColor = accentGreen,
+                    icon = Icons.Rounded.Star,
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_MALES,
                     count = state.census.males,
-                    accentColor = AccentAmber,
-                    modifier = Modifier.weight(1f)
+                    accentColor = accentAmber,
+                    icon = Icons.Rounded.Star,
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_DEHORNING,
                     count = state.census.dehorningEligibleCalves,
-                    accentColor = if (state.census.dehorningEligibleCalves > 0) AccentRed else AccentAmber,
-                    modifier = Modifier.weight(1f)
+                    accentColor = if (state.census.dehorningEligibleCalves > 0) accentRed else accentAmber,
+                    icon = Icons.Rounded.Info,
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
             }
         }
@@ -167,67 +272,97 @@ fun HomeScreenContent(
         // Widget 2: Reproductive & Fertility Matrix (Female-only KPI Tiles)
         HomeWidgetCard(
             testTag = HomeTestTags.WIDGET_REPRO_MATRIX,
-            onClick = onOpenAnimals
+            surfaceColor = homeCardSurface,
+            borderColor = homeCardBorder,
+            onClick = onOpenBreeding
         ) {
-            BarnText(
-                textKey = BarnStringKeys.HOME_REPRO_TITLE,
-                style = BarnTypography.title,
-                color = colors.primaryText
+            SectionHeader(
+                titleKey = BarnStringKeys.HOME_REPRO_TITLE,
+                icon = Icons.Rounded.Favorite,
+                accentColor = accentGreen
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            KpiTileGroup(stackSingleColumn = stackSingleColumn) { itemModifier ->
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_IN_HEAT,
                     count = state.reproMatrix.inHeat,
-                    accentColor = AccentAmber,
-                    modifier = Modifier.weight(1f)
+                    accentColor = accentAmber,
+                    icon = Icons.Rounded.Favorite,
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_BRED_AI,
                     count = state.reproMatrix.bredAi,
-                    accentColor = AccentCobalt,
-                    modifier = Modifier.weight(1f)
+                    accentColor = accentCobalt,
+                    icon = Icons.Rounded.Favorite,
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_PREGNANT,
                     count = state.reproMatrix.pregnant,
-                    accentColor = AccentGreen,
-                    modifier = Modifier.weight(1f)
+                    accentColor = accentGreen,
+                    icon = Icons.Rounded.CheckCircle,
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            KpiTileGroup(stackSingleColumn = stackSingleColumn) { itemModifier ->
                 KpiMetricTile(
                     labelKey = BarnStringKeys.HOME_KPI_MILKING,
                     count = state.reproMatrix.milking,
-                    accentColor = AccentGreen,
-                    modifier = Modifier.weight(1f)
+                    accentColor = accentGreen,
+                    icon = Icons.Rounded.Star,
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
                 KpiMetricTile(
                     labelKey = BarnStringKeys.REPRO_DRY,
                     count = state.reproMatrix.dry,
-                    accentColor = AccentAmber,
-                    modifier = Modifier.weight(1f)
+                    accentColor = accentAmber,
+                    icon = Icons.Rounded.Star,
+                    stackSingleColumn = stackSingleColumn,
+                    modifier = itemModifier
                 )
             }
         }
 
         // Widget 3: Top-Priority Ranked Alerts Carousel
+        val hasAlerts = state.alerts.isNotEmpty()
+        val alertsSurface = when {
+            colors.isNightVision -> homeCardSurface
+            hasAlerts -> colors.dangerContainer
+            else -> colors.healthyContainer
+        }
+        val alertsBorder = when {
+            colors.isNightVision -> homeCardBorder
+            hasAlerts -> accentRed
+            else -> accentGreen
+        }
         Surface(
-            shape = RoundedCornerShape(8.dp),
-            color = colors.cardSurface,
-            border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
+            shape = RoundedCornerShape(16.dp),
+            color = alertsSurface,
+            border = BorderStroke(BarnDimens.DividerBorder, alertsBorder),
             shadowElevation = BarnDimens.ZeroElevation,
-            modifier = Modifier.fillMaxWidth().testTag(HomeTestTags.WIDGET_ALERTS)
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag(HomeTestTags.WIDGET_ALERTS)
         ) {
-            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val alertsTitle = "${BarnStrings.resolve(BarnStringKeys.HOME_ALERTS_TITLE, locale).text} (${state.alerts.size})"
-                Text(alertsTitle, style = BarnTypography.title, color = colors.primaryText)
-                if (state.alerts.isEmpty()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = if (hasAlerts) Icons.Rounded.Notifications else Icons.Rounded.CheckCircle,
+                        contentDescription = null,
+                        tint = if (colors.isNightVision) colors.fabContainer else if (hasAlerts) accentRed else accentGreen,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Text(alertsTitle, style = BarnTypography.title, color = colors.primaryText)
+                }
+                if (!hasAlerts) {
                     BarnText(
                         textKey = BarnStringKeys.HOME_ALERTS_EMPTY,
                         style = BarnTypography.body,
@@ -240,9 +375,9 @@ fun HomeScreenContent(
                     ) {
                         items(state.alerts, key = { it.alertId }) { alert ->
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = colors.canvas,
-                                border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
+                                shape = RoundedCornerShape(12.dp),
+                                color = homeCardSurface,
+                                border = BorderStroke(BarnDimens.DividerBorder, alertsBorder),
                                 shadowElevation = BarnDimens.ZeroElevation,
                                 modifier = Modifier
                                     .width(240.dp)
@@ -267,17 +402,19 @@ fun HomeScreenContent(
 
         // Widget 4: Chronological Recent Farm Activities Feed
         Surface(
-            shape = RoundedCornerShape(8.dp),
-            color = colors.cardSurface,
-            border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
+            shape = RoundedCornerShape(16.dp),
+            color = homeCardSurface,
+            border = BorderStroke(BarnDimens.DividerBorder, homeCardBorder),
             shadowElevation = BarnDimens.ZeroElevation,
-            modifier = Modifier.fillMaxWidth().testTag(HomeTestTags.WIDGET_ACTIVITIES)
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag(HomeTestTags.WIDGET_ACTIVITIES)
         ) {
-            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                BarnText(
-                    textKey = BarnStringKeys.HOME_ACTIVITIES_TITLE,
-                    style = BarnTypography.title,
-                    color = colors.primaryText
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SectionHeader(
+                    titleKey = BarnStringKeys.HOME_ACTIVITIES_TITLE,
+                    icon = Icons.Rounded.Info,
+                    accentColor = accentCobalt
                 )
                 if (state.activities.isEmpty()) {
                     BarnText(
@@ -285,6 +422,38 @@ fun HomeScreenContent(
                         style = BarnTypography.body,
                         color = colors.secondaryText
                     )
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = colors.infoContainer,
+                        border = BorderStroke(BarnDimens.DividerBorder, if (colors.isNightVision) colors.fabContainer else accentCobalt),
+                        shadowElevation = BarnDimens.ZeroElevation,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = BarnDimens.MinTouchTarget)
+                            .clickable(onClick = onAddAnimal)
+                            .testTag(HomeTestTags.ACTIVITIES_EMPTY_CTA)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Add,
+                                contentDescription = null,
+                                tint = if (colors.isNightVision) colors.fabContainer else accentCobalt,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            BarnText(
+                                textKey = BarnStringKeys.ACTION_ADD_ANIMAL,
+                                style = BarnTypography.label.copy(fontWeight = FontWeight.Bold),
+                                color = if (colors.isNightVision) colors.fabContainer else accentCobalt
+                            )
+                        }
+                    }
                 } else {
                     state.activities.take(10).forEach { act ->
                         val date = Instant.ofEpochMilli(act.occurredAt).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()
@@ -295,7 +464,8 @@ fun HomeScreenContent(
                                 .clickable(enabled = act.animalId != null) {
                                     act.animalId?.let { onOpenAnimalDetail(AnimalId(it)) }
                                 },
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
                                 text = "${IndianLocaleFormatter.formatEpochDay(date)} · ${act.summaryKey}",
@@ -307,7 +477,103 @@ fun HomeScreenContent(
                 }
             }
         }
-        Spacer(Modifier.height(72.dp))
+    }
+}
+
+@Composable
+private fun QuickActionPill(
+    labelKey: String,
+    icon: ImageVector,
+    accentColor: Color,
+    onClick: () -> Unit,
+    testTag: String,
+    modifier: Modifier = Modifier,
+    stackSingleColumn: Boolean = false
+) {
+    val colors = LocalBarnColors.current
+    val resolvedAccent = if (colors.isNightVision) colors.fabContainer else accentColor
+    val bg = colors.cardSurface
+    val border = colors.cardBorder
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = bg,
+        border = BorderStroke(BarnDimens.DividerBorder, border),
+        shadowElevation = BarnDimens.ZeroElevation,
+        modifier = modifier
+            .heightIn(min = BarnDimens.MinTouchTarget)
+            .clickable(onClick = onClick)
+            .testTag(testTag)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = resolvedAccent,
+                modifier = Modifier.size(18.dp)
+            )
+            Spacer(Modifier.width(6.dp))
+            BarnText(
+                textKey = labelKey,
+                style = BarnTypography.label.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold),
+                color = colors.primaryText,
+                maxLines = if (stackSingleColumn) Int.MAX_VALUE else 2,
+                overflow = TextOverflow.Clip
+            )
+        }
+    }
+}
+
+@Composable
+private fun SectionHeader(
+    titleKey: String,
+    icon: ImageVector,
+    accentColor: Color
+) {
+    val colors = LocalBarnColors.current
+    val resolvedAccent = if (colors.isNightVision) colors.fabContainer else accentColor
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = resolvedAccent,
+            modifier = Modifier.size(20.dp)
+        )
+        BarnText(
+            textKey = titleKey,
+            style = BarnTypography.title,
+            color = colors.primaryText
+        )
+    }
+}
+
+@Composable
+private fun KpiTileGroup(
+    stackSingleColumn: Boolean,
+    content: @Composable (itemModifier: Modifier) -> Unit
+) {
+    if (stackSingleColumn) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            content(Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            content(Modifier.weight(1f))
+        }
     }
 }
 
@@ -316,48 +582,75 @@ private fun KpiMetricTile(
     labelKey: String,
     count: Int,
     accentColor: Color,
-    modifier: Modifier = Modifier
+    icon: ImageVector,
+    modifier: Modifier = Modifier,
+    stackSingleColumn: Boolean = false
 ) {
     val colors = LocalBarnColors.current
+    val isActive = count > 0
     val resolvedAccent = if (colors.isNightVision) colors.fabContainer else accentColor
+    val tileFill = when {
+        !isActive -> colors.tileMutedSurface
+        accentColor == colors.brandAccent -> colors.infoContainer
+        accentColor == colors.healthyAccent -> colors.healthyContainer
+        accentColor == colors.cautionAccent -> colors.cautionContainer
+        else -> colors.dangerContainer
+    }
+    val tileBorder = when {
+        colors.isNightVision -> colors.structuralBorder
+        isActive -> resolvedAccent
+        else -> colors.cardBorder
+    }
     Surface(
-        shape = RoundedCornerShape(8.dp),
-        color = colors.canvas,
-        border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
+        shape = RoundedCornerShape(12.dp),
+        color = tileFill,
+        border = BorderStroke(BarnDimens.DividerBorder, tileBorder),
         shadowElevation = BarnDimens.ZeroElevation,
-        modifier = modifier
+        modifier = modifier.defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(4.dp)
-                    .background(resolvedAccent)
+                    .background(if (isActive) resolvedAccent else tileBorder)
             )
             Column(
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text(
-                    text = count.toString(),
-                    style = BarnTypography.mono.copy(
-                        fontSize = 28.sp,
-                        lineHeight = 42.sp,
-                        fontWeight = FontWeight.Bold
-                    ),
-                    color = colors.primaryText,
-                    maxLines = 1
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = count.toString(),
+                        style = BarnTypography.mono.copy(
+                            fontSize = 28.sp,
+                            lineHeight = 34.sp,
+                            fontWeight = FontWeight.Bold
+                        ),
+                        color = if (isActive) colors.primaryText else colors.secondaryText,
+                        maxLines = 1
+                    )
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = if (isActive) resolvedAccent else colors.secondaryText,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
                 BarnText(
                     textKey = labelKey,
                     style = BarnTypography.label.copy(
                         fontSize = 13.sp,
                         lineHeight = 20.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold
                     ),
                     color = colors.secondaryText,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    maxLines = if (stackSingleColumn) Int.MAX_VALUE else 2,
+                    overflow = TextOverflow.Clip
                 )
             }
         }
@@ -367,14 +660,15 @@ private fun KpiMetricTile(
 @Composable
 private fun HomeWidgetCard(
     testTag: String,
+    surfaceColor: Color,
+    borderColor: Color,
     onClick: () -> Unit,
     content: @Composable () -> Unit
 ) {
-    val colors = LocalBarnColors.current
     Surface(
-        shape = RoundedCornerShape(8.dp),
-        color = colors.cardSurface,
-        border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
+        shape = RoundedCornerShape(16.dp),
+        color = surfaceColor,
+        border = BorderStroke(BarnDimens.DividerBorder, borderColor),
         shadowElevation = BarnDimens.ZeroElevation,
         modifier = Modifier
             .fillMaxWidth()
@@ -382,7 +676,7 @@ private fun HomeWidgetCard(
             .clickable(onClick = onClick)
             .testTag(testTag)
     ) {
-        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             content()
         }
     }
