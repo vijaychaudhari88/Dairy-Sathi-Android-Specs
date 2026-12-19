@@ -11,6 +11,8 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -73,6 +75,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.vghost.dairysathiapp.data.local.DairySathiDatabase
+import com.vghost.dairysathiapp.domain.model.BarnThemePreference
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.ui.i18n.BarnStringKeys
 import com.vghost.dairysathiapp.ui.i18n.BarnStrings
@@ -102,6 +105,7 @@ object BarnTestTags {
     const val DRAWER_SHEET = "barn_drawer_sheet"
     const val DRAWER_FOOTER = "barn_drawer_footer"
     const val DRAWER_THEME_TOGGLE_ROW = "barn_drawer_theme_toggle_row"
+    const val QUICK_ACTIONS_THEME_TOGGLE_ROW = "barn_quick_actions_theme_toggle_row"
     const val SNACKBAR_HOST = "barn_snackbar_host"
     const val FAB = "barn_fab"
     const val QUICK_ACTIONS_SHEET = "barn_quick_actions_sheet"
@@ -110,6 +114,66 @@ object BarnTestTags {
     fun bottomTab(route: String) = "barn_bottom_tab_$route"
     fun drawerItem(route: String) = "barn_drawer_item_$route"
     fun quickActionCard(id: String) = "barn_quick_action_card_$id"
+    fun drawerThemeChip(pref: BarnThemePreference) = "barn_drawer_theme_chip_${pref.name}"
+    fun sheetThemeChip(pref: BarnThemePreference) = "barn_sheet_theme_chip_${pref.name}"
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun QuickThemeToggleRow(
+    selectedPreference: BarnThemePreference,
+    onSelect: (BarnThemePreference) -> Unit,
+    chipTag: (BarnThemePreference) -> String,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalBarnColors.current
+    val typography = LocalBarnTypography.current
+    val context = LocalContext.current
+    val haptic = LocalHapticFeedback.current
+    val locale = LocalBarnLocale.current
+
+    FlowRow(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(BarnDimens.Space8),
+        verticalArrangement = Arrangement.spacedBy(BarnDimens.Space8)
+    ) {
+        BarnThemePreference.entries.forEach { pref ->
+            val selected = pref == selectedPreference
+            val labelText = BarnStrings.resolve(BarnStrings.themeShortKey(pref), locale).text
+            Surface(
+                shape = RoundedCornerShape(BarnDimens.ChipRadius),
+                color = if (selected) colors.primaryCtaContainer else colors.cardSurface,
+                contentColor = if (selected) colors.primaryCtaContent else colors.primaryText,
+                border = BorderStroke(
+                    width = if (selected || colors.isNightVision) BarnDimens.StructuralBorder else BarnDimens.CardBorder,
+                    color = if (selected || colors.isNightVision) colors.structuralBorder else colors.cardBorder
+                ),
+                shadowElevation = BarnDimens.ZeroElevation,
+                modifier = Modifier
+                    .heightIn(min = BarnDimens.MinTouchTarget)
+                    .testTag(chipTag(pref))
+                    .clickable {
+                        BarnHaptics.perform(context, haptic, BarnHapticPattern.TAP)
+                        onSelect(pref)
+                    }
+            ) {
+                Box(
+                    modifier = Modifier.padding(horizontal = BarnDimens.Space12, vertical = BarnDimens.Space8),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (selected) "✓ $labelText" else labelText,
+                        style = typography.chipLabel.copy(
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold
+                        ),
+                        color = if (selected) colors.primaryCtaContent else colors.primaryText,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                }
+            }
+        }
+    }
 }
 
 internal fun resolveAppVersionName(context: Context): String = runCatching {
@@ -330,7 +394,9 @@ fun BarnNavigationDrawerContent(
     currentRoute: String,
     onNavigate: (String) -> Unit,
     onClose: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    activeThemePreference: BarnThemePreference = BarnThemePreference.AUTO_SCHEDULE,
+    onThemePreferenceSelect: ((BarnThemePreference) -> Unit)? = null
 ) {
     val colors = LocalBarnColors.current
     val context = LocalContext.current
@@ -410,6 +476,15 @@ fun BarnNavigationDrawerContent(
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                         )
                     }
+                }
+                if (onThemePreferenceSelect != null) {
+                    Spacer(modifier = Modifier.height(BarnDimens.Space4))
+                    QuickThemeToggleRow(
+                        selectedPreference = activeThemePreference,
+                        onSelect = onThemePreferenceSelect,
+                        chipTag = BarnTestTags::drawerThemeChip,
+                        modifier = Modifier.testTag(BarnTestTags.DRAWER_THEME_TOGGLE_ROW)
+                    )
                 }
             }
 
@@ -530,7 +605,9 @@ fun ContextAwareFab(
 fun QuickActionsSheet(
     actions: List<QuickActionItem>,
     onActionClick: (String) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    activeThemePreference: BarnThemePreference = BarnThemePreference.AUTO_SCHEDULE,
+    onThemePreferenceSelect: ((BarnThemePreference) -> Unit)? = null
 ) {
     val colors = LocalBarnColors.current
     val effectiveActions = if (actions.size >= 3) actions else DefaultQuickActions
@@ -553,6 +630,14 @@ fun QuickActionsSheet(
                 style = LocalBarnTypography.current.title,
                 color = colors.primaryText
             )
+            if (onThemePreferenceSelect != null) {
+                QuickThemeToggleRow(
+                    selectedPreference = activeThemePreference,
+                    onSelect = onThemePreferenceSelect,
+                    chipTag = BarnTestTags::sheetThemeChip,
+                    modifier = Modifier.testTag(BarnTestTags.QUICK_ACTIONS_THEME_TOGGLE_ROW)
+                )
+            }
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 horizontalArrangement = Arrangement.spacedBy(BarnDimens.Space12),
@@ -613,6 +698,8 @@ fun BarnScaffold(
     destinations: List<BottomNavDestination> = MvpBottomNavDestinations,
     isMediaViewerOpen: Boolean = false,
     snackbarHostState: SnackbarHostState? = null,
+    activeThemePreference: BarnThemePreference = BarnThemePreference.AUTO_SCHEDULE,
+    onThemePreferenceSelect: ((BarnThemePreference) -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit
 ) {
     val colors = LocalBarnColors.current
@@ -638,7 +725,9 @@ fun BarnScaffold(
                 isOffline = isOffline,
                 currentRoute = currentRoute,
                 onNavigate = onNavigate,
-                onClose = { scope.launch { drawerState.close() } }
+                onClose = { scope.launch { drawerState.close() } },
+                activeThemePreference = activeThemePreference,
+                onThemePreferenceSelect = onThemePreferenceSelect
             )
         }
     ) {
@@ -686,7 +775,9 @@ fun BarnScaffold(
         QuickActionsSheet(
             actions = resolvedQuickActions,
             onActionClick = onQuickActionClick,
-            onDismiss = { showQuickActions = false }
+            onDismiss = { showQuickActions = false },
+            activeThemePreference = activeThemePreference,
+            onThemePreferenceSelect = onThemePreferenceSelect
         )
     }
 }

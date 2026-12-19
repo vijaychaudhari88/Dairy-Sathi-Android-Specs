@@ -22,6 +22,8 @@ import com.vghost.dairysathiapp.domain.model.FarmerId
 import com.vghost.dairysathiapp.domain.model.FormMode
 import com.vghost.dairysathiapp.domain.model.ShedId
 import com.vghost.dairysathiapp.domain.rules.AnimalDomainRules
+import com.vghost.dairysathiapp.domain.theme.ThemeScheduleResolver
+import com.vghost.dairysathiapp.ui.i18n.BarnStringKeys
 import com.vghost.dairysathiapp.ui.navigation.DefaultQuickActions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -48,7 +50,10 @@ data class SettingsState(
     val pinnedQuickActions: List<String> = DefaultQuickActions.map { it.id },
     val pinInput: String = "",
     val pinError: String? = null,
-    val statusMessage: String? = null
+    val statusMessage: String? = null,
+    val statusKey: String? = null,
+    val activeThemePreference: BarnThemePreference = BarnThemePreference.AUTO_SCHEDULE,
+    val activeResolvedTheme: BarnThemeMode? = null
 )
 
 sealed interface SettingsAction {
@@ -60,7 +65,7 @@ sealed interface SettingsAction {
     data class UpdateNewShedName(val value: String) : SettingsAction
     data object AddShed : SettingsAction
     data class DeleteShed(val shedId: ShedId) : SettingsAction
-    data class SetTheme(val mode: BarnThemeMode) : SettingsAction
+    data class SetTheme(val preference: BarnThemePreference) : SettingsAction
     data class SetLocale(val locale: BarnLocale) : SettingsAction
     data class SetFabSize(val size: FabSize) : SettingsAction
     data class SetFormMode(val mode: FormMode) : SettingsAction
@@ -105,7 +110,30 @@ class SettingsViewModel(
             onboardingRepo.observePreferences().collectLatest { prefs ->
                 if (prefs != null) {
                     val pinned = decodePinnedActions(prefs.pinnedQuickActionsJson)
-                    _state.value = _state.value.copy(prefs = prefs, pinnedQuickActions = pinned)
+                    val pref = if (displayStore != null) {
+                        displayStore.snapshotFlow.value.themePreference
+                    } else {
+                        BarnThemePreference.fromPersisted(prefs.themeMode)
+                    }
+                    val resolved = displayStore?.activeThemeFlow?.value ?: ThemeScheduleResolver.resolve(pref)
+                    _state.value = _state.value.copy(
+                        prefs = prefs,
+                        pinnedQuickActions = pinned,
+                        activeThemePreference = pref,
+                        activeResolvedTheme = resolved
+                    )
+                }
+            }
+        }
+        if (displayStore != null) {
+            scope.launch {
+                displayStore.snapshotFlow.collectLatest { snap ->
+                    _state.value = _state.value.copy(activeThemePreference = snap.themePreference)
+                }
+            }
+            scope.launch {
+                displayStore.activeThemeFlow.collectLatest { resolved ->
+                    _state.value = _state.value.copy(activeResolvedTheme = resolved)
                 }
             }
         }
@@ -127,37 +155,68 @@ class SettingsViewModel(
             SettingsAction.AddShed -> addShed()
             is SettingsAction.DeleteShed -> deleteShed(action.shedId)
             is SettingsAction.SetTheme -> updateDisplayPreference {
-                val pref = BarnThemePreference.fromPersisted(action.mode.name)
+                val pref = action.preference
+                val resolved = ThemeScheduleResolver.resolve(pref)
+                _state.value = _state.value.copy(
+                    activeThemePreference = pref,
+                    activeResolvedTheme = resolved,
+                    statusKey = BarnStringKeys.SETTINGS_SAVED_DISPLAY,
+                    statusMessage = null
+                )
                 if (displayStore != null) {
                     displayStore.updateThemePreference(pref).onFailure {
-                        _state.value = _state.value.copy(statusMessage = it.message ?: "Failed to save theme")
+                        _state.value = _state.value.copy(
+                            statusKey = null,
+                            statusMessage = it.message ?: "Failed to save theme"
+                        )
                     }
                 } else {
-                    db.preferencesDao().updateThemeMode(action.mode.name)
+                    db.preferencesDao().updateThemeMode(pref.name)
                 }
             }
             is SettingsAction.SetLocale -> updateDisplayPreference {
+                _state.value = _state.value.copy(
+                    statusKey = BarnStringKeys.SETTINGS_SAVED_DISPLAY,
+                    statusMessage = null
+                )
                 if (displayStore != null) {
                     displayStore.updateLocale(action.locale).onFailure {
-                        _state.value = _state.value.copy(statusMessage = it.message ?: "Failed to save language")
+                        _state.value = _state.value.copy(
+                            statusKey = null,
+                            statusMessage = it.message ?: "Failed to save language"
+                        )
                     }
                 } else {
                     db.preferencesDao().updateLocaleCode(action.locale.tag)
                 }
             }
             is SettingsAction.SetFabSize -> updateDisplayPreference {
+                _state.value = _state.value.copy(
+                    statusKey = BarnStringKeys.SETTINGS_SAVED_DISPLAY,
+                    statusMessage = null
+                )
                 if (displayStore != null) {
                     displayStore.updateFabSize(action.size).onFailure {
-                        _state.value = _state.value.copy(statusMessage = it.message ?: "Failed to save FAB size")
+                        _state.value = _state.value.copy(
+                            statusKey = null,
+                            statusMessage = it.message ?: "Failed to save FAB size"
+                        )
                     }
                 } else {
                     db.preferencesDao().updateFabSize(action.size.name)
                 }
             }
             is SettingsAction.SetFormMode -> updateDisplayPreference {
+                _state.value = _state.value.copy(
+                    statusKey = BarnStringKeys.SETTINGS_SAVED_DISPLAY,
+                    statusMessage = null
+                )
                 if (displayStore != null) {
                     displayStore.updateFormMode(action.mode).onFailure {
-                        _state.value = _state.value.copy(statusMessage = it.message ?: "Failed to save form mode")
+                        _state.value = _state.value.copy(
+                            statusKey = null,
+                            statusMessage = it.message ?: "Failed to save form mode"
+                        )
                     }
                 } else {
                     db.preferencesDao().updateFormMode(action.mode.name)
@@ -230,7 +289,10 @@ class SettingsViewModel(
         val current = _state.value.pinnedQuickActions.toMutableList()
         if (current.contains(actionId)) {
             if (current.size <= 3) {
-                _state.value = _state.value.copy(statusMessage = "At least 3 quick actions must stay pinned")
+                _state.value = _state.value.copy(
+                    statusKey = BarnStringKeys.SETTINGS_MIN_PINNED_ERROR,
+                    statusMessage = "At least 3 quick actions must stay pinned"
+                )
                 return
             }
             current.remove(actionId)

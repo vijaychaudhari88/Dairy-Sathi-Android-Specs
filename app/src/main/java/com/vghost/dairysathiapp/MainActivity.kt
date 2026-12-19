@@ -9,12 +9,14 @@ import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -282,6 +284,9 @@ class MainActivity : FragmentActivity() {
                                 else -> BarnStringKeys.APP_TITLE
                             }
 
+                            val snackbarHostState = remember { SnackbarHostState() }
+                            val uiScope = rememberCoroutineScope()
+
                             BarnScaffold(
                                 currentRoute = currentRoute,
                                 titleKey = titleKey,
@@ -295,6 +300,15 @@ class MainActivity : FragmentActivity() {
                                 isOffline = true,
                                 fabSize = activeFabSize,
                                 pinnedQuickActionIds = pinnedQuickActions,
+                                snackbarHostState = snackbarHostState,
+                                activeThemePreference = snapshot.themePreference,
+                                onThemePreferenceSelect = { pref ->
+                                    uiScope.launch {
+                                        themeController.updateThemePreference(pref).onFailure { err ->
+                                            snackbarHostState.showSnackbar(err.message ?: "Failed to save theme")
+                                        }
+                                    }
+                                },
                                 onNavigate = { currentRoute = it },
                                 onBack = { currentRoute = BarnRoutes.HOME },
                                 onSearchClick = { searchViewModel.onAction(OfflineSearchAction.Open) },
@@ -516,8 +530,17 @@ class MainActivity : FragmentActivity() {
                                             DisposableEffect(settingsViewModel) {
                                                 onDispose { settingsViewModel.close() }
                                             }
+                                            val settingsState = settingsViewModel.state.value
+                                            LaunchedEffect(settingsState.statusKey, settingsState.statusMessage) {
+                                                val msg = settingsState.statusKey?.let {
+                                                    BarnStrings.resolve(it, activeLocale).text
+                                                } ?: settingsState.statusMessage
+                                                if (!msg.isNullOrBlank()) {
+                                                    snackbarHostState.showSnackbar(msg)
+                                                }
+                                            }
                                             SettingsScreenContent(
-                                                state = settingsViewModel.state.value,
+                                                state = settingsState,
                                                 onAction = settingsViewModel::onAction,
                                                 modifier = Modifier.padding(innerPadding)
                                             )

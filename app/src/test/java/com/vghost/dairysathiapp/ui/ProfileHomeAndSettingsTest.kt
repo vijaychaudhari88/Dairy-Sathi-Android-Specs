@@ -29,6 +29,7 @@ import com.vghost.dairysathiapp.domain.model.AnimalId
 import com.vghost.dairysathiapp.domain.model.AnimalStatus
 import com.vghost.dairysathiapp.domain.model.BarnLocale
 import com.vghost.dairysathiapp.domain.model.BarnThemeMode
+import com.vghost.dairysathiapp.domain.model.BarnThemePreference
 import com.vghost.dairysathiapp.domain.model.DehorningEligibility
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.domain.model.FarmerId
@@ -380,7 +381,7 @@ class ProfileHomeAndSettingsTest {
         }
 
         // Theme & Locale hot-swap
-        settingsVm.onAction(SettingsAction.SetTheme(BarnThemeMode.NIGHT_VISION))
+        settingsVm.onAction(SettingsAction.SetTheme(BarnThemePreference.NIGHT_VISION))
         settingsVm.onAction(SettingsAction.SetLocale(BarnLocale.GU))
         settingsVm.onAction(SettingsAction.SetFabSize(FabSize.LARGE))
         runBlocking {
