@@ -425,6 +425,9 @@ fun AnimalDetailScreenContent(
     if (state.showReplaceTagDialog) {
         AlertDialog(
             onDismissRequest = { onAction(AnimalDetailAction.DismissReplaceTag) },
+            containerColor = colors.cardSurface,
+            titleContentColor = colors.primaryText,
+            textContentColor = colors.primaryText,
             title = { Text("Replace Tag") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -455,6 +458,9 @@ fun AnimalDetailScreenContent(
     if (state.showShedPicker) {
         AlertDialog(
             onDismissRequest = { onAction(AnimalDetailAction.DismissShedPicker) },
+            containerColor = colors.cardSurface,
+            titleContentColor = colors.primaryText,
+            textContentColor = colors.primaryText,
             title = { Text("Assign Shed") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -477,6 +483,9 @@ fun AnimalDetailScreenContent(
     if (state.showDeleteConfirm) {
         AlertDialog(
             onDismissRequest = { onAction(AnimalDetailAction.DismissSoftDelete) },
+            containerColor = colors.cardSurface,
+            titleContentColor = colors.primaryText,
+            textContentColor = colors.primaryText,
             title = { Text("Move to Trash?") },
             text = { Text("Recoverable for 30 days before permanent purge.") },
             confirmButton = {

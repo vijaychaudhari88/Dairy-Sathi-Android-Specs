@@ -65,6 +65,9 @@ class DisplayPreferenceStore(
 
     fun currentMutationVersion(): Long = mutationVersion
 
+    internal fun resolveTheme(preference: BarnThemePreference): BarnThemeMode =
+        ThemeScheduleResolver.resolve(preference, clock)
+
     fun refreshSchedule(nowClock: Clock = clock) {
         val currentPref = _snapshotFlow.value.themePreference
         _activeThemeFlow.value = ThemeScheduleResolver.resolve(currentPref, nowClock)

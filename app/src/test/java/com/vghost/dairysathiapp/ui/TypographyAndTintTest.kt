@@ -184,30 +184,31 @@ class TypographyAndTintTest {
 
     @Test
     fun typographyRatiosDimensAndFontResolverHonorIndicAndNumericContracts() {
+        val defaults = BarnTypography.defaultTokens
         val indicSlots = listOf(
-            BarnTypography.headline,
-            BarnTypography.title,
-            BarnTypography.body,
-            BarnTypography.label,
-            BarnTypography.mono,
-            BarnTypography.pageTitle,
-            BarnTypography.sectionHeader,
-            BarnTypography.bodyMedium,
-            BarnTypography.buttonLabel,
-            BarnTypography.badgeLabel
+            defaults.headline,
+            defaults.title,
+            defaults.body,
+            defaults.label,
+            defaults.mono,
+            defaults.pageTitle,
+            defaults.sectionHeader,
+            defaults.bodyMedium,
+            defaults.buttonLabel,
+            defaults.badgeLabel
         )
         indicSlots.forEach { style ->
             val ratio = style.lineHeight.value / style.fontSize.value
             assertEquals("Indic slot ratio must be 1.50x", 1.50f, ratio, 0.001f)
         }
 
-        assertEquals(1.25f, BarnTypography.heroKpi.lineHeight.value / BarnTypography.heroKpi.fontSize.value, 0.001f)
-        assertEquals(1.25f, BarnTypography.kpiTileDigit.lineHeight.value / BarnTypography.kpiTileDigit.fontSize.value, 0.001f)
-        assertEquals(1.40f, BarnTypography.currencyMono.lineHeight.value / BarnTypography.currencyMono.fontSize.value, 0.001f)
-        assertEquals("tnum", BarnTypography.mono.fontFeatureSettings)
-        assertEquals("tnum", BarnTypography.heroKpi.fontFeatureSettings)
-        assertEquals("tnum", BarnTypography.kpiTileDigit.fontFeatureSettings)
-        assertEquals("tnum", BarnTypography.currencyMono.fontFeatureSettings)
+        assertEquals(1.25f, defaults.heroKpi.lineHeight.value / defaults.heroKpi.fontSize.value, 0.001f)
+        assertEquals(1.25f, defaults.kpiTileDigit.lineHeight.value / defaults.kpiTileDigit.fontSize.value, 0.001f)
+        assertEquals(1.40f, defaults.currencyMono.lineHeight.value / defaults.currencyMono.fontSize.value, 0.001f)
+        assertEquals("tnum", defaults.mono.fontFeatureSettings)
+        assertEquals("tnum", defaults.heroKpi.fontFeatureSettings)
+        assertEquals("tnum", defaults.kpiTileDigit.fontFeatureSettings)
+        assertEquals("tnum", defaults.currencyMono.fontFeatureSettings)
 
         val context: Context = ApplicationProvider.getApplicationContext()
         BarnLocale.entries.forEach { locale ->

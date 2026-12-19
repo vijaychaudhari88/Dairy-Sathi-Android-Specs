@@ -91,7 +91,7 @@ fun HomeScreenContent(
     val ctaContainer = colors.fabContainer
     val ctaContent = colors.fabContent
     val fabBottomClearance = BarnDimens.FabLarge + BarnDimens.FabBarClearance
-    val stackSingleColumn = LocalDensity.current.fontScale >= 2.0f && LocalConfiguration.current.screenWidthDp < 400
+    val stackSingleColumn = LocalDensity.current.fontScale >= 1.8f && LocalConfiguration.current.screenWidthDp < 400
 
     Column(
         modifier = modifier

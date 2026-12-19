@@ -140,11 +140,12 @@ class BarnLocaleAndThemeTest {
 
     @Test
     fun indicTypographyUses145To160LineHeight() {
+        val defaults = BarnTypography.defaultTokens
         val styles = listOf(
-            BarnTypography.headline,
-            BarnTypography.title,
-            BarnTypography.body,
-            BarnTypography.label
+            defaults.headline,
+            defaults.title,
+            defaults.body,
+            defaults.label
         )
         styles.forEach { style ->
             val ratio = style.lineHeight.value / style.fontSize.value

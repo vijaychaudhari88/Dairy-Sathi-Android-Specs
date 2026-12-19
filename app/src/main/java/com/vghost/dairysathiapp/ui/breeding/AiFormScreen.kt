@@ -339,6 +339,9 @@ fun AiFormScreenContent(
         AlertDialog(
             onDismissRequest = { onAction(AiFormAction.DismissProxyModal) },
             modifier = Modifier.testTag(AiFormTestTags.PROXY_HEAT_MODAL),
+            containerColor = colors.cardSurface,
+            titleContentColor = colors.primaryText,
+            textContentColor = colors.primaryText,
             title = { BarnText(textKey = BarnStringKeys.AI_PROXY_MODAL_TITLE, style = BarnTypography.title) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -380,6 +383,9 @@ fun AiFormScreenContent(
         AlertDialog(
             onDismissRequest = { onAction(AiFormAction.DismissAutoFailDialog) },
             modifier = Modifier.testTag(AiFormTestTags.AUTO_FAIL_DIALOG),
+            containerColor = colors.cardSurface,
+            titleContentColor = colors.primaryText,
+            textContentColor = colors.primaryText,
             title = { BarnText(textKey = BarnStringKeys.AI_AUTO_FAIL_TITLE, style = BarnTypography.title) },
             text = { BarnText(textKey = BarnStringKeys.AI_AUTO_FAIL_BODY) },
             confirmButton = {

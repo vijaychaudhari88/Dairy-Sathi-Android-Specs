@@ -30,7 +30,6 @@ object BarnDimens {
     val DrawerTabletWidth = 320.dp
     val FabNormal = 56.dp
     val FabLarge = 64.dp
-    val FabBottomClearance = 16.dp
     val FabBarClearance = 16.dp
 
     // Borders, corners & flat elevation invariant

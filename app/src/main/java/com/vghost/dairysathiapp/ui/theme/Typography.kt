@@ -6,7 +6,9 @@ import android.graphics.fonts.Font
 import android.graphics.fonts.FontFamily as PlatformFontFamily
 import android.os.Build
 import androidx.compose.material3.Typography
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -220,22 +222,38 @@ fun toMaterialTypography(tokens: BarnTypographyTokens): Typography = Typography(
 object BarnTypography {
     val defaultTokens: BarnTypographyTokens = barnTypographyTokens()
 
-    val heroKpi: TextStyle = defaultTokens.heroKpi
-    val kpiTileDigit: TextStyle = defaultTokens.kpiTileDigit
-    val pageTitle: TextStyle = defaultTokens.pageTitle
-    val headline: TextStyle = defaultTokens.headline
-    val sectionHeader: TextStyle = defaultTokens.sectionHeader
-    val title: TextStyle = defaultTokens.title
-    val body: TextStyle = defaultTokens.body
-    val bodyLarge: TextStyle = defaultTokens.bodyLarge
-    val bodyMedium: TextStyle = defaultTokens.bodyMedium
-    val buttonLabel: TextStyle = defaultTokens.buttonLabel
-    val label: TextStyle = defaultTokens.label
-    val chipLabel: TextStyle = defaultTokens.chipLabel
-    val badgeLabel: TextStyle = defaultTokens.badgeLabel
-    val mono: TextStyle = defaultTokens.mono
-    val tagMono: TextStyle = defaultTokens.tagMono
-    val currencyMono: TextStyle = defaultTokens.currencyMono
+    val heroKpi: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.heroKpi
+    val kpiTileDigit: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.kpiTileDigit
+    val pageTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.pageTitle
+    val headline: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.headline
+    val sectionHeader: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.sectionHeader
+    val title: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.title
+    val body: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.body
+    val bodyLarge: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.bodyLarge
+    val bodyMedium: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.bodyMedium
+    val buttonLabel: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.buttonLabel
+    val label: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.label
+    val chipLabel: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.chipLabel
+    val badgeLabel: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.badgeLabel
+    val mono: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.mono
+    val tagMono: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.tagMono
+    val currencyMono: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalBarnTypography.current.currencyMono
 }
 
 val LocalBarnTypography = staticCompositionLocalOf { BarnTypography.defaultTokens }

@@ -162,12 +162,12 @@ class MainActivity : FragmentActivity() {
             var currentRoute by remember { mutableStateOf(BarnRoutes.HOME) }
             var activeFarmer by remember { mutableStateOf<FarmerEntity?>(null) }
 
-            val activeLocale = prefs?.let { p ->
-                BarnLocale.entries.firstOrNull { it.tag == p.localeCode } ?: BarnLocale.GU
-            } ?: if (snapshot.isCacheHydrated) snapshot.locale else onboardingState.selectedLocale
-            val activeFabSize = prefs?.let { p ->
-                FabSize.entries.firstOrNull { it.name == p.fabSize } ?: FabSize.NORMAL
-            } ?: snapshot.fabSize
+            val activeLocale = resolveEffectiveLocale(
+                snapshot = snapshot,
+                hasDbPreferences = prefs != null,
+                onboardingSelectedLocale = onboardingState.selectedLocale
+            )
+            val activeFabSize = snapshot.fabSize
             val effectiveOnboardingCompleted = prefs?.onboardingCompleted ?: snapshot.onboardingCompleted
 
             LaunchedEffect(activeTheme) {
@@ -353,9 +353,7 @@ class MainActivity : FragmentActivity() {
                                             )
                                         }
                                         BarnRoutes.ANIMAL_FORM -> {
-                                            val initialFormMode = prefs?.let {
-                                                runCatching { FormMode.valueOf(it.formMode) }.getOrDefault(FormMode.QUICK)
-                                            } ?: snapshot.formMode
+                                            val initialFormMode = snapshot.formMode
                                             val formViewModel = remember(activeFarmerId.value, editingAnimalId?.value) {
                                                 AnimalFormViewModel(
                                                     farmerId = activeFarmerId,
@@ -675,3 +673,9 @@ class MainActivity : FragmentActivity() {
         prompt.authenticate(info)
     }
 }
+
+internal fun resolveEffectiveLocale(
+    snapshot: BarnDisplaySnapshot,
+    hasDbPreferences: Boolean,
+    onboardingSelectedLocale: BarnLocale
+): BarnLocale = if (snapshot.isCacheHydrated || hasDbPreferences) snapshot.locale else onboardingSelectedLocale

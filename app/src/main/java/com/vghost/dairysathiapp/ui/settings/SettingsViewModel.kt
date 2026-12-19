@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import java.io.File
+import java.time.Clock
 import java.util.UUID
 
 data class SettingsState(
@@ -86,7 +87,8 @@ class SettingsViewModel(
     private val appLockRepo: RoomAppLockRepository,
     private val backupManager: LocalBackupManager,
     private val db: DairySathiDatabase,
-    private val displayStore: DisplayPreferenceStore? = null
+    private val displayStore: DisplayPreferenceStore? = null,
+    private val clock: Clock = Clock.systemDefaultZone()
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _state = mutableStateOf(SettingsState())
@@ -115,7 +117,7 @@ class SettingsViewModel(
                     } else {
                         BarnThemePreference.fromPersisted(prefs.themeMode)
                     }
-                    val resolved = displayStore?.activeThemeFlow?.value ?: ThemeScheduleResolver.resolve(pref)
+                    val resolved = displayStore?.activeThemeFlow?.value ?: ThemeScheduleResolver.resolve(pref, clock)
                     _state.value = _state.value.copy(
                         prefs = prefs,
                         pinnedQuickActions = pinned,
@@ -156,7 +158,7 @@ class SettingsViewModel(
             is SettingsAction.DeleteShed -> deleteShed(action.shedId)
             is SettingsAction.SetTheme -> updateDisplayPreference {
                 val pref = action.preference
-                val resolved = ThemeScheduleResolver.resolve(pref)
+                val resolved = displayStore?.resolveTheme(pref) ?: ThemeScheduleResolver.resolve(pref, clock)
                 _state.value = _state.value.copy(
                     activeThemePreference = pref,
                     activeResolvedTheme = resolved,

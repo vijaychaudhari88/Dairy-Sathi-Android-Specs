@@ -270,19 +270,20 @@ class BarnVisualProofTest {
         assertEquals(Color(0xFFF59E0B), NightVisionColors.fabContainer)
         assertNotNull(NightVisionColors.mediaColorFilter)
 
-        val styles = listOf(BarnTypography.headline, BarnTypography.title, BarnTypography.body, BarnTypography.label, BarnTypography.mono)
+        val defaults = BarnTypography.defaultTokens
+        val styles = listOf(defaults.headline, defaults.title, defaults.body, defaults.label, defaults.mono)
         styles.forEach { style ->
             val ratio = style.lineHeight.value / style.fontSize.value
             assertTrue("Line height ratio $ratio must be in 1.45..1.60", ratio in 1.45f..1.60f)
         }
 
         // Numeric-only tnum slots (ASCII digits / ₹ only; localized words stay in 1.50x body/label)
-        assertEquals(1.25f, BarnTypography.heroKpi.lineHeight.value / BarnTypography.heroKpi.fontSize.value, 0.001f)
-        assertEquals(1.25f, BarnTypography.kpiTileDigit.lineHeight.value / BarnTypography.kpiTileDigit.fontSize.value, 0.001f)
-        assertEquals(1.40f, BarnTypography.currencyMono.lineHeight.value / BarnTypography.currencyMono.fontSize.value, 0.001f)
-        assertEquals("tnum", BarnTypography.heroKpi.fontFeatureSettings)
-        assertEquals("tnum", BarnTypography.kpiTileDigit.fontFeatureSettings)
-        assertEquals("tnum", BarnTypography.currencyMono.fontFeatureSettings)
+        assertEquals(1.25f, defaults.heroKpi.lineHeight.value / defaults.heroKpi.fontSize.value, 0.001f)
+        assertEquals(1.25f, defaults.kpiTileDigit.lineHeight.value / defaults.kpiTileDigit.fontSize.value, 0.001f)
+        assertEquals(1.40f, defaults.currencyMono.lineHeight.value / defaults.currencyMono.fontSize.value, 0.001f)
+        assertEquals("tnum", defaults.heroKpi.fontFeatureSettings)
+        assertEquals("tnum", defaults.kpiTileDigit.fontFeatureSettings)
+        assertEquals("tnum", defaults.currencyMono.fontFeatureSettings)
 
         assertEquals("₹1,50,000", IndianLocaleFormatter.formatPaise(Paise(15_000_000L)))
         assertEquals("01/01/1970", IndianLocaleFormatter.formatEpochDay(0L))

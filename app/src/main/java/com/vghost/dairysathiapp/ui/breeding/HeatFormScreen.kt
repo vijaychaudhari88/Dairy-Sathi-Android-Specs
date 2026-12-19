@@ -437,6 +437,9 @@ fun HeatFormScreenContent(
         AlertDialog(
             onDismissRequest = { onAction(HeatFormAction.DismissCategoryCPrompt) },
             modifier = Modifier.testTag(HeatFormTestTags.CATEGORY_C_DIALOG),
+            containerColor = colors.cardSurface,
+            titleContentColor = colors.primaryText,
+            textContentColor = colors.primaryText,
             title = { BarnText(textKey = BarnStringKeys.HEAT_CATEGORY_C_TITLE, style = BarnTypography.title) },
             text = { BarnText(textKey = BarnStringKeys.HEAT_CATEGORY_C_BODY) },
             confirmButton = {

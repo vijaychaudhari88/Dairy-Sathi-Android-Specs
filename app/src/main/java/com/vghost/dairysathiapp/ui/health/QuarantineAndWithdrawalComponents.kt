@@ -224,6 +224,9 @@ fun WithdrawalMilkRoutingGuard(
     if (showCalfOverrideDialog) {
         AlertDialog(
             onDismissRequest = { showCalfOverrideDialog = false },
+            containerColor = colors.cardSurface,
+            titleContentColor = colors.primaryText,
+            textContentColor = colors.primaryText,
             title = { Text("WITHDRAWAL_CALF_FEED_OVERRIDE") },
             text = { Text("Confirm feeding withdrawal milk to calf per veterinary guidance. Commercial sale remains locked (Sold = 0).") },
             confirmButton = {
