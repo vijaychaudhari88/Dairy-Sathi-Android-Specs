@@ -9,6 +9,9 @@ import com.vghost.dairysathiapp.domain.model.AlertSeverity
 import com.vghost.dairysathiapp.domain.model.Animal
 import com.vghost.dairysathiapp.domain.model.AnimalStatus
 import com.vghost.dairysathiapp.domain.model.BarnAlert
+import com.vghost.dairysathiapp.domain.model.DashboardLayoutCodec
+import com.vghost.dairysathiapp.domain.model.DashboardSectionConfig
+import com.vghost.dairysathiapp.domain.model.DashboardViewMode
 import com.vghost.dairysathiapp.domain.model.DehorningEligibility
 import com.vghost.dairysathiapp.domain.model.FarmerId
 import com.vghost.dairysathiapp.domain.model.ReproStatus
@@ -48,7 +51,14 @@ data class HomeState(
     val reproMatrix: ReproMatrixSummary = ReproMatrixSummary(),
     val alerts: List<BarnAlert> = emptyList(),
     val activities: List<FarmActivityEntity> = emptyList(),
-    val isLoading: Boolean = true
+    val isLoading: Boolean = true,
+    val alert19Active: Boolean = false,
+    val dashboardViewMode: DashboardViewMode = DashboardViewMode.STANDARD,
+    val dashboardLayout: List<DashboardSectionConfig> = DashboardLayoutCodec.defaultLayout(),
+    val showFertilityPct: Boolean = true,
+    val showSpeciesIcons: Boolean = true,
+    val dashboardAlertCount: Int = 6,
+    val selectedEventEpochDay: Long? = null
 )
 
 class HomeViewModel(
@@ -82,6 +92,29 @@ class HomeViewModel(
                 _state.value = _state.value.copy(activities = acts)
             }
         }
+        scope.launch {
+            db.preferencesDao().observe().collectLatest { prefs ->
+                if (prefs != null) {
+                    _state.value = _state.value.copy(
+                        dashboardLayout = DashboardLayoutCodec.decode(prefs.dashboardLayoutJson),
+                        dashboardViewMode = DashboardViewMode.fromPersisted(prefs.dashboardViewMode),
+                        showFertilityPct = prefs.showFertilityPct,
+                        showSpeciesIcons = prefs.showSpeciesIcons,
+                        dashboardAlertCount = prefs.dashboardAlertCount.coerceIn(3, 10)
+                    )
+                }
+            }
+        }
+    }
+
+    fun selectEventDay(epochDay: Long) {
+        _state.value = _state.value.copy(
+            selectedEventEpochDay = if (_state.value.selectedEventEpochDay == epochDay) null else epochDay
+        )
+    }
+
+    fun clearEventDayFilter() {
+        _state.value = _state.value.copy(selectedEventEpochDay = null)
     }
 
     private fun buildCensus(active: List<Animal>, today: Long): HerdCensusSummary {

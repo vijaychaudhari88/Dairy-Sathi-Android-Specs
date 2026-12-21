@@ -37,6 +37,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.vghost.dairysathiapp.domain.model.BarnLocale
 import com.vghost.dairysathiapp.domain.model.BarnThemePreference
+import com.vghost.dairysathiapp.domain.model.DashboardSectionId
+import com.vghost.dairysathiapp.domain.model.DashboardViewMode
+import com.vghost.dairysathiapp.domain.model.FabPosition
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.domain.model.FormMode
 import com.vghost.dairysathiapp.domain.model.Paise
@@ -59,8 +62,13 @@ object SettingsTestTags {
     const val SECTION_PROFILE = "settings_section_profile"
     const val SECTION_SHEDS = "settings_section_sheds"
     const val SECTION_APPEARANCE = "settings_section_appearance"
+    const val SECTION_DASHBOARD_PREFS = "SETTINGS_DASHBOARD_PREFS"
+    const val DASHBOARD_RESET_DEFAULT = "DASHBOARD_RESET_DEFAULT"
     const val SECTION_SECURITY = "settings_section_security"
     const val SECTION_BACKUP = "settings_section_backup"
+
+    fun dashboardReorderUpTag(id: DashboardSectionId) = "DASHBOARD_REORDER_UP_${id.name}"
+    fun dashboardReorderDownTag(id: DashboardSectionId) = "DASHBOARD_REORDER_DOWN_${id.name}"
     const val PREVIEW_CARD = "settings_appearance_preview_card"
     const val PREVIEW_TAG = "settings_appearance_preview_tag"
     const val PREVIEW_CURRENCY = "settings_appearance_preview_currency"
@@ -338,6 +346,126 @@ fun SettingsScreenContent(
                         }
                     )
                 }
+            }
+        }
+
+        // 3b. Dashboard Preferences (Distinct from Language & Display)
+        SettingsCard(testTag = SettingsTestTags.SECTION_DASHBOARD_PREFS) {
+            Text("Dashboard Preferences", style = BarnTypography.title, color = colors.primaryText)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(BarnDimens.Space8),
+                verticalArrangement = Arrangement.spacedBy(BarnDimens.Space8)
+            ) {
+                DashboardViewMode.entries.forEach { mode ->
+                    val modeLabel = when (mode) {
+                        DashboardViewMode.STANDARD -> "Std"
+                        DashboardViewMode.COMPACT -> "Tight"
+                        DashboardViewMode.ANALYTICS_FOCUS -> "Focus"
+                    }
+                    SelectableDisplayChip(
+                        label = modeLabel,
+                        selected = state.dashboardViewMode == mode,
+                        testTag = "dashboard_view_mode_${mode.name}",
+                        onClick = { onAction(SettingsAction.SetDashboardViewMode(mode)) }
+                    )
+                }
+            }
+            state.dashboardLayoutError?.let { err ->
+                Text(err, style = BarnTypography.label, color = colors.dangerText)
+            }
+            state.dashboardLayout.forEachIndexed { index, section ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = BarnDimens.MinTouchTarget),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = section.id.name.replace('_', ' '),
+                        style = typography.label,
+                        color = if (section.visible) colors.primaryText else colors.secondaryText,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        OutlinedButton(
+                            onClick = { onAction(SettingsAction.MoveDashboardSectionUp(section.id)) },
+                            enabled = index > 0,
+                            modifier = Modifier
+                                .defaultMinSize(minWidth = BarnDimens.MinTouchTarget, minHeight = BarnDimens.MinTouchTarget)
+                                .testTag(SettingsTestTags.dashboardReorderUpTag(section.id)),
+                            border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder)
+                        ) { Text("↑", color = colors.primaryText) }
+                        OutlinedButton(
+                            onClick = { onAction(SettingsAction.MoveDashboardSectionDown(section.id)) },
+                            enabled = index < state.dashboardLayout.lastIndex,
+                            modifier = Modifier
+                                .defaultMinSize(minWidth = BarnDimens.MinTouchTarget, minHeight = BarnDimens.MinTouchTarget)
+                                .testTag(SettingsTestTags.dashboardReorderDownTag(section.id)),
+                            border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder)
+                        ) { Text("↓", color = colors.primaryText) }
+                        Switch(
+                            checked = section.visible,
+                            onCheckedChange = { onAction(SettingsAction.ToggleDashboardSection(section.id)) }
+                        )
+                    }
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = BarnDimens.MinTouchTarget),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Show Fertility %", style = BarnTypography.body, color = colors.primaryText)
+                Switch(
+                    checked = state.showFertilityPct,
+                    onCheckedChange = { onAction(SettingsAction.SetShowFertilityPct(it)) }
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = BarnDimens.MinTouchTarget),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Show Species Icons", style = BarnTypography.body, color = colors.primaryText)
+                Switch(
+                    checked = state.showSpeciesIcons,
+                    onCheckedChange = { onAction(SettingsAction.SetShowSpeciesIcons(it)) }
+                )
+            }
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(BarnDimens.Space8),
+                verticalArrangement = Arrangement.spacedBy(BarnDimens.Space8)
+            ) {
+                FabPosition.entries.forEach { pos ->
+                    SelectableDisplayChip(
+                        label = "FAB ${pos.name}",
+                        selected = state.fabPosition == pos,
+                        testTag = "settings_fab_pos_${pos.name}",
+                        onClick = { onAction(SettingsAction.SetFabPosition(pos)) }
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = BarnDimens.MinTouchTarget),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("FAB Context-Awareness", style = BarnTypography.body, color = colors.primaryText)
+                Switch(
+                    checked = state.fabContextAwareness,
+                    onCheckedChange = { onAction(SettingsAction.SetFabContextAwareness(it)) }
+                )
+            }
+            OutlinedButton(
+                onClick = { onAction(SettingsAction.ResetDashboardLayout) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
+                    .testTag(SettingsTestTags.DASHBOARD_RESET_DEFAULT),
+                border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder)
+            ) {
+                Text("Reset to Default Layout", color = colors.primaryText)
             }
         }
 

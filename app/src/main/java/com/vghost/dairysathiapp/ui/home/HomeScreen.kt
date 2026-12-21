@@ -45,6 +45,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vghost.dairysathiapp.domain.model.AnimalId
+import com.vghost.dairysathiapp.domain.model.DashboardSectionId
+import com.vghost.dairysathiapp.domain.model.DashboardViewMode
 import com.vghost.dairysathiapp.domain.rules.IndianLocaleFormatter
 import com.vghost.dairysathiapp.ui.i18n.BarnStringKeys
 import com.vghost.dairysathiapp.ui.i18n.BarnStrings
@@ -57,6 +59,9 @@ import java.time.Instant
 import java.time.ZoneId
 
 object HomeTestTags {
+    const val ALERT_19_BANNER = "DASHBOARD_ALERT_19_BANNER"
+    const val VIEW_ALL_ALERTS = "DASHBOARD_VIEW_ALL_ALERTS"
+    const val VIEW_ALL_ACTIVITIES = "DASHBOARD_VIEW_ALL_ACTIVITIES"
     const val WIDGET_CENSUS = "home_widget_census"
     const val WIDGET_REPRO_MATRIX = "home_widget_repro_matrix"
     const val WIDGET_ALERTS = "home_widget_alerts"
@@ -67,6 +72,9 @@ object HomeTestTags {
     const val QUICK_ACTION_HEAT = "home_quick_action_heat"
     const val QUICK_ACTION_HEALTH = "home_quick_action_health"
     const val ACTIVITIES_EMPTY_CTA = "home_activities_empty_cta"
+
+    fun sectionTag(id: DashboardSectionId): String = "DASHBOARD_SECTION_${id.name}"
+    fun eventDayTag(epochDay: Long): String = "DASHBOARD_EVENT_DAY_$epochDay"
 }
 
 @Composable
@@ -93,14 +101,47 @@ fun HomeScreenContent(
     val fabBottomClearance = BarnDimens.FabLarge + BarnDimens.FabBarClearance
     val stackSingleColumn = LocalDensity.current.fontScale >= 1.8f && LocalConfiguration.current.screenWidthDp < 400
 
+    val isCompact = state.dashboardViewMode == DashboardViewMode.COMPACT
+    val sectionSpacing = if (isCompact) 8.dp else 12.dp
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(homeCanvas)
             .verticalScroll(rememberScrollState())
-            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = fabBottomClearance),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .padding(start = 16.dp, end = 16.dp, top = sectionSpacing, bottom = fabBottomClearance),
+        verticalArrangement = Arrangement.spacedBy(sectionSpacing)
     ) {
+        if (state.alert19Active) {
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = colors.dangerContainer,
+                border = BorderStroke(BarnDimens.StructuralBorder, colors.dangerBorder),
+                shadowElevation = BarnDimens.ZeroElevation,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(HomeTestTags.ALERT_19_BANNER)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Notifications,
+                        contentDescription = null,
+                        tint = colors.dangerText,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Text(
+                        text = "Alert 19: >=3 pregnancy losses in last 30 days — veterinary review recommended",
+                        style = BarnTypography.label.copy(fontWeight = FontWeight.Bold),
+                        color = colors.dangerText
+                    )
+                }
+            }
+        }
         // Quick Actions Strip (3 equal >=60.dp pills; stacks vertically on compact 2.0x displays)
         if (stackSingleColumn) {
             Column(
@@ -204,6 +245,7 @@ fun HomeScreenContent(
         }
 
         // Widget 1: Herd Demographic Census (2x3 KPI Metric Tiles)
+        Box(modifier = Modifier.fillMaxWidth().testTag(HomeTestTags.sectionTag(DashboardSectionId.HERD_SUMMARY))) {
         HomeWidgetCard(
             testTag = HomeTestTags.WIDGET_CENSUS,
             surfaceColor = homeCardSurface,
@@ -267,6 +309,7 @@ fun HomeScreenContent(
                     modifier = itemModifier
                 )
             }
+        }
         }
 
         // Widget 2: Reproductive & Fertility Matrix (Female-only KPI Tiles)
@@ -476,6 +519,44 @@ fun HomeScreenContent(
                     }
                 }
             }
+        }
+
+        // Section 4: Quick Insights (Gated Slice 6 AI Placeholder)
+        HomeWidgetCard(
+            testTag = HomeTestTags.sectionTag(DashboardSectionId.QUICK_INSIGHTS),
+            surfaceColor = homeCardSurface,
+            borderColor = homeCardBorder,
+            onClick = {}
+        ) {
+            Text(
+                text = "Quick Insights (AI)",
+                style = BarnTypography.title,
+                color = colors.primaryText
+            )
+            Text(
+                text = "Coming in Slice 6",
+                style = BarnTypography.body,
+                color = colors.secondaryText
+            )
+        }
+
+        // Section 8: Quick Stats (Gated Slice 4/5 Placeholder)
+        HomeWidgetCard(
+            testTag = HomeTestTags.sectionTag(DashboardSectionId.QUICK_STATS),
+            surfaceColor = homeCardSurface,
+            borderColor = homeCardBorder,
+            onClick = {}
+        ) {
+            Text(
+                text = "Quick Stats",
+                style = BarnTypography.title,
+                color = colors.primaryText
+            )
+            Text(
+                text = "Coming in Slice 4/5 (Milk & Finance)",
+                style = BarnTypography.body,
+                color = colors.secondaryText
+            )
         }
     }
 }

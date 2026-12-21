@@ -17,6 +17,11 @@ import com.vghost.dairysathiapp.data.repository.RoomShedRepository
 import com.vghost.dairysathiapp.domain.model.BarnLocale
 import com.vghost.dairysathiapp.domain.model.BarnThemeMode
 import com.vghost.dairysathiapp.domain.model.BarnThemePreference
+import com.vghost.dairysathiapp.domain.model.DashboardLayoutCodec
+import com.vghost.dairysathiapp.domain.model.DashboardSectionConfig
+import com.vghost.dairysathiapp.domain.model.DashboardSectionId
+import com.vghost.dairysathiapp.domain.model.DashboardViewMode
+import com.vghost.dairysathiapp.domain.model.FabPosition
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.domain.model.FarmerId
 import com.vghost.dairysathiapp.domain.model.FormMode
@@ -54,7 +59,15 @@ data class SettingsState(
     val statusMessage: String? = null,
     val statusKey: String? = null,
     val activeThemePreference: BarnThemePreference = BarnThemePreference.AUTO_SCHEDULE,
-    val activeResolvedTheme: BarnThemeMode? = null
+    val activeResolvedTheme: BarnThemeMode? = null,
+    val dashboardViewMode: DashboardViewMode = DashboardViewMode.STANDARD,
+    val dashboardLayout: List<DashboardSectionConfig> = DashboardLayoutCodec.defaultLayout(),
+    val showFertilityPct: Boolean = true,
+    val showSpeciesIcons: Boolean = true,
+    val dashboardAlertCount: Int = 6,
+    val fabPosition: FabPosition = FabPosition.RIGHT,
+    val fabContextAwareness: Boolean = true,
+    val dashboardLayoutError: String? = null
 )
 
 sealed interface SettingsAction {
@@ -78,6 +91,16 @@ sealed interface SettingsAction {
     data class ToggleDriveBackup(val enabled: Boolean) : SettingsAction
     data object ExportBackupNow : SettingsAction
     data object RestoreLatestBackup : SettingsAction
+    data class SetDashboardViewMode(val mode: DashboardViewMode) : SettingsAction
+    data class ToggleDashboardSection(val id: DashboardSectionId) : SettingsAction
+    data class MoveDashboardSectionUp(val id: DashboardSectionId) : SettingsAction
+    data class MoveDashboardSectionDown(val id: DashboardSectionId) : SettingsAction
+    data class SetShowFertilityPct(val show: Boolean) : SettingsAction
+    data class SetShowSpeciesIcons(val show: Boolean) : SettingsAction
+    data class SetDashboardAlertCount(val count: Int) : SettingsAction
+    data class SetFabPosition(val position: FabPosition) : SettingsAction
+    data class SetFabContextAwareness(val enabled: Boolean) : SettingsAction
+    data object ResetDashboardLayout : SettingsAction
 }
 
 class SettingsViewModel(
@@ -122,7 +145,14 @@ class SettingsViewModel(
                         prefs = prefs,
                         pinnedQuickActions = pinned,
                         activeThemePreference = pref,
-                        activeResolvedTheme = resolved
+                        activeResolvedTheme = resolved,
+                        dashboardViewMode = DashboardViewMode.fromPersisted(prefs.dashboardViewMode),
+                        dashboardLayout = DashboardLayoutCodec.decode(prefs.dashboardLayoutJson),
+                        showFertilityPct = prefs.showFertilityPct,
+                        showSpeciesIcons = prefs.showSpeciesIcons,
+                        dashboardAlertCount = prefs.dashboardAlertCount.coerceIn(3, 10),
+                        fabPosition = FabPosition.fromPersisted(prefs.fabPosition),
+                        fabContextAwareness = prefs.fabContextAwareness
                     )
                 }
             }
@@ -236,6 +266,90 @@ class SettingsViewModel(
             }
             SettingsAction.ExportBackupNow -> exportBackup()
             SettingsAction.RestoreLatestBackup -> restoreLatest()
+            is SettingsAction.SetDashboardViewMode -> updateDisplayPreference {
+                _state.value = _state.value.copy(dashboardViewMode = action.mode, dashboardLayoutError = null)
+                if (displayStore != null) {
+                    displayStore.updateDashboardViewMode(action.mode)
+                } else {
+                    db.preferencesDao().updateDashboardViewMode(action.mode.name)
+                }
+            }
+            is SettingsAction.ToggleDashboardSection -> updateDisplayPreference {
+                val updated = DashboardLayoutCodec.toggleVisibility(_state.value.dashboardLayout, action.id)
+                if (updated == null) {
+                    _state.value = _state.value.copy(dashboardLayoutError = "Minimum 2 sections must remain visible")
+                } else {
+                    _state.value = _state.value.copy(dashboardLayout = updated, dashboardLayoutError = null)
+                    val encoded = DashboardLayoutCodec.encode(updated)
+                    if (displayStore != null) displayStore.updateDashboardLayoutJson(encoded)
+                    else db.preferencesDao().updateDashboardLayoutJson(encoded)
+                }
+            }
+            is SettingsAction.MoveDashboardSectionUp -> updateDisplayPreference {
+                val updated = DashboardLayoutCodec.moveUp(_state.value.dashboardLayout, action.id)
+                _state.value = _state.value.copy(dashboardLayout = updated, dashboardLayoutError = null)
+                val encoded = DashboardLayoutCodec.encode(updated)
+                if (displayStore != null) displayStore.updateDashboardLayoutJson(encoded)
+                else db.preferencesDao().updateDashboardLayoutJson(encoded)
+            }
+            is SettingsAction.MoveDashboardSectionDown -> updateDisplayPreference {
+                val updated = DashboardLayoutCodec.moveDown(_state.value.dashboardLayout, action.id)
+                _state.value = _state.value.copy(dashboardLayout = updated, dashboardLayoutError = null)
+                val encoded = DashboardLayoutCodec.encode(updated)
+                if (displayStore != null) displayStore.updateDashboardLayoutJson(encoded)
+                else db.preferencesDao().updateDashboardLayoutJson(encoded)
+            }
+            is SettingsAction.SetShowFertilityPct -> updateDisplayPreference {
+                _state.value = _state.value.copy(showFertilityPct = action.show)
+                if (displayStore != null) displayStore.updateShowFertilityPct(action.show)
+                else db.preferencesDao().updateShowFertilityPct(action.show)
+            }
+            is SettingsAction.SetShowSpeciesIcons -> updateDisplayPreference {
+                _state.value = _state.value.copy(showSpeciesIcons = action.show)
+                if (displayStore != null) displayStore.updateShowSpeciesIcons(action.show)
+                else db.preferencesDao().updateShowSpeciesIcons(action.show)
+            }
+            is SettingsAction.SetDashboardAlertCount -> updateDisplayPreference {
+                val clamped = action.count.coerceIn(3, 10)
+                _state.value = _state.value.copy(dashboardAlertCount = clamped)
+                if (displayStore != null) displayStore.updateDashboardAlertCount(clamped)
+                else db.preferencesDao().updateDashboardAlertCount(clamped)
+            }
+            is SettingsAction.SetFabPosition -> updateDisplayPreference {
+                _state.value = _state.value.copy(fabPosition = action.position)
+                if (displayStore != null) displayStore.updateFabPosition(action.position)
+                else db.preferencesDao().updateFabPosition(action.position.name)
+            }
+            is SettingsAction.SetFabContextAwareness -> updateDisplayPreference {
+                _state.value = _state.value.copy(fabContextAwareness = action.enabled)
+                if (displayStore != null) displayStore.updateFabContextAwareness(action.enabled)
+                else db.preferencesDao().updateFabContextAwareness(action.enabled)
+            }
+            SettingsAction.ResetDashboardLayout -> updateDisplayPreference {
+                val defaults = DashboardLayoutCodec.defaultLayout()
+                _state.value = _state.value.copy(
+                    dashboardLayout = defaults,
+                    dashboardViewMode = DashboardViewMode.STANDARD,
+                    showFertilityPct = true,
+                    showSpeciesIcons = true,
+                    dashboardAlertCount = 6,
+                    dashboardLayoutError = null
+                )
+                val encoded = DashboardLayoutCodec.encode(defaults)
+                if (displayStore != null) {
+                    displayStore.updateDashboardLayoutJson(encoded)
+                    displayStore.updateDashboardViewMode(DashboardViewMode.STANDARD)
+                    displayStore.updateShowFertilityPct(true)
+                    displayStore.updateShowSpeciesIcons(true)
+                    displayStore.updateDashboardAlertCount(6)
+                } else {
+                    db.preferencesDao().updateDashboardLayoutJson(encoded)
+                    db.preferencesDao().updateDashboardViewMode(DashboardViewMode.STANDARD.name)
+                    db.preferencesDao().updateShowFertilityPct(true)
+                    db.preferencesDao().updateShowSpeciesIcons(true)
+                    db.preferencesDao().updateDashboardAlertCount(6)
+                }
+            }
         }
     }
 
