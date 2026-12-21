@@ -38,7 +38,14 @@ data class UserPreferencesEntity(
     @ColumnInfo(name = "lockout_until_epoch_ms") val lockoutUntilEpochMs: Long? = null,
     @ColumnInfo(name = "backup_retention_count") val backupRetentionCount: Int = 5,
     @ColumnInfo(name = "drive_backup_enabled") val driveBackupEnabled: Boolean = false,
-    @ColumnInfo(name = "onboarding_completed") val onboardingCompleted: Boolean = false
+    @ColumnInfo(name = "onboarding_completed") val onboardingCompleted: Boolean = false,
+    @ColumnInfo(name = "dashboard_layout_json") val dashboardLayoutJson: String = "[]",
+    @ColumnInfo(name = "dashboard_view_mode") val dashboardViewMode: String = "STANDARD",
+    @ColumnInfo(name = "show_fertility_pct") val showFertilityPct: Boolean = true,
+    @ColumnInfo(name = "show_species_icons") val showSpeciesIcons: Boolean = true,
+    @ColumnInfo(name = "dashboard_alert_count") val dashboardAlertCount: Int = 6,
+    @ColumnInfo(name = "fab_position") val fabPosition: String = "RIGHT",
+    @ColumnInfo(name = "fab_context_awareness") val fabContextAwareness: Boolean = true
 )
 
 @Entity(

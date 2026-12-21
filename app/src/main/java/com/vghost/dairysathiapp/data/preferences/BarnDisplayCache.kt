@@ -13,6 +13,8 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.vghost.dairysathiapp.domain.model.BarnLocale
 import com.vghost.dairysathiapp.domain.model.BarnThemePreference
+import com.vghost.dairysathiapp.domain.model.DashboardViewMode
+import com.vghost.dairysathiapp.domain.model.FabPosition
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.domain.model.FormMode
 import kotlinx.coroutines.flow.catch
@@ -25,7 +27,14 @@ data class BarnDisplaySnapshot(
     val fabSize: FabSize = FabSize.NORMAL,
     val formMode: FormMode = FormMode.QUICK,
     val onboardingCompleted: Boolean = false,
-    val isCacheHydrated: Boolean = false
+    val isCacheHydrated: Boolean = false,
+    val dashboardLayoutJson: String = "[]",
+    val dashboardViewMode: DashboardViewMode = DashboardViewMode.STANDARD,
+    val showFertilityPct: Boolean = true,
+    val showSpeciesIcons: Boolean = true,
+    val dashboardAlertCount: Int = 6,
+    val fabPosition: FabPosition = FabPosition.RIGHT,
+    val fabContextAwareness: Boolean = true
 )
 
 interface BarnDisplayCache {

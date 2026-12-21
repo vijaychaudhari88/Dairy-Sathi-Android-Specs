@@ -4,9 +4,11 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.vghost.dairysathiapp.data.local.MIGRATION_3_4
 import com.vghost.dairysathiapp.data.local.MIGRATION_4_5
+import com.vghost.dairysathiapp.data.local.MIGRATION_5_6
 import com.vghost.dairysathiapp.data.local.dao.DehorningDao
 import com.vghost.dairysathiapp.data.local.dao.DewormingDao
 import com.vghost.dairysathiapp.data.local.dao.EvpProtocolLogDao
@@ -86,7 +88,7 @@ import java.io.File
         EvpProtocolLogEntity::class,
         MastitisRecordEntity::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = true
 )
 abstract class DairySathiDatabase : RoomDatabase() {
@@ -117,12 +119,18 @@ abstract class DairySathiDatabase : RoomDatabase() {
 
     companion object {
         const val DB_NAME = "dairy_sathi.db"
-        const val SCHEMA_VERSION = 5
+        const val SCHEMA_VERSION = 6
+
+        val ALL_MIGRATIONS: Array<Migration> = arrayOf(
+            MIGRATION_3_4,
+            MIGRATION_4_5,
+            MIGRATION_5_6
+        )
 
         fun build(context: Context): DairySathiDatabase =
             Room.databaseBuilder(context.applicationContext, DairySathiDatabase::class.java, DB_NAME)
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
-                .addMigrations(MIGRATION_3_4, MIGRATION_4_5)
+                .addMigrations(*ALL_MIGRATIONS)
                 .addCallback(IntegrityCallback())
                 .build()
 

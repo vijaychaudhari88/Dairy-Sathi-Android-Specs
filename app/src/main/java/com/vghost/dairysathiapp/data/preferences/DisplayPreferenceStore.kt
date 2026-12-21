@@ -12,6 +12,8 @@ import com.vghost.dairysathiapp.data.local.entity.UserPreferencesEntity
 import com.vghost.dairysathiapp.domain.model.BarnLocale
 import com.vghost.dairysathiapp.domain.model.BarnThemeMode
 import com.vghost.dairysathiapp.domain.model.BarnThemePreference
+import com.vghost.dairysathiapp.domain.model.DashboardViewMode
+import com.vghost.dairysathiapp.domain.model.FabPosition
 import com.vghost.dairysathiapp.domain.model.FabSize
 import com.vghost.dairysathiapp.domain.model.FormMode
 import com.vghost.dairysathiapp.domain.theme.ThemeScheduleResolver
@@ -110,6 +112,57 @@ class DisplayPreferenceStore(
             cacheWrite = { displayCache.writeFormMode(formMode) }
         )
 
+    suspend fun updateDashboardLayoutJson(layoutJson: String): Result<Unit> =
+        updateDisplayField(
+            transform = { it.copy(dashboardLayoutJson = layoutJson) },
+            roomWrite = { db.preferencesDao().updateDashboardLayoutJson(layoutJson) },
+            cacheWrite = { displayCache.writeSnapshot(_snapshotFlow.value) }
+        )
+
+    suspend fun updateDashboardViewMode(viewMode: DashboardViewMode): Result<Unit> =
+        updateDisplayField(
+            transform = { it.copy(dashboardViewMode = viewMode) },
+            roomWrite = { db.preferencesDao().updateDashboardViewMode(viewMode.name) },
+            cacheWrite = { displayCache.writeSnapshot(_snapshotFlow.value) }
+        )
+
+    suspend fun updateShowFertilityPct(show: Boolean): Result<Unit> =
+        updateDisplayField(
+            transform = { it.copy(showFertilityPct = show) },
+            roomWrite = { db.preferencesDao().updateShowFertilityPct(show) },
+            cacheWrite = { displayCache.writeSnapshot(_snapshotFlow.value) }
+        )
+
+    suspend fun updateShowSpeciesIcons(show: Boolean): Result<Unit> =
+        updateDisplayField(
+            transform = { it.copy(showSpeciesIcons = show) },
+            roomWrite = { db.preferencesDao().updateShowSpeciesIcons(show) },
+            cacheWrite = { displayCache.writeSnapshot(_snapshotFlow.value) }
+        )
+
+    suspend fun updateDashboardAlertCount(count: Int): Result<Unit> {
+        val clamped = count.coerceIn(3, 10)
+        return updateDisplayField(
+            transform = { it.copy(dashboardAlertCount = clamped) },
+            roomWrite = { db.preferencesDao().updateDashboardAlertCount(clamped) },
+            cacheWrite = { displayCache.writeSnapshot(_snapshotFlow.value) }
+        )
+    }
+
+    suspend fun updateFabPosition(position: FabPosition): Result<Unit> =
+        updateDisplayField(
+            transform = { it.copy(fabPosition = position) },
+            roomWrite = { db.preferencesDao().updateFabPosition(position.name) },
+            cacheWrite = { displayCache.writeSnapshot(_snapshotFlow.value) }
+        )
+
+    suspend fun updateFabContextAwareness(enabled: Boolean): Result<Unit> =
+        updateDisplayField(
+            transform = { it.copy(fabContextAwareness = enabled) },
+            roomWrite = { db.preferencesDao().updateFabContextAwareness(enabled) },
+            cacheWrite = { displayCache.writeSnapshot(_snapshotFlow.value) }
+        )
+
     suspend fun reconcileFromDb(): BarnDisplaySnapshot = writeMutex.withLock {
         val entity = withContext(ioDispatcher) { db.preferencesDao().get() } ?: return@withLock _snapshotFlow.value
         val synced = entityToSnapshot(entity)
@@ -179,7 +232,14 @@ class DisplayPreferenceStore(
             fabSize = DataStoreBarnDisplayCache.parseFabSize(entity.fabSize),
             formMode = DataStoreBarnDisplayCache.parseFormMode(entity.formMode),
             onboardingCompleted = entity.onboardingCompleted,
-            isCacheHydrated = true
+            isCacheHydrated = true,
+            dashboardLayoutJson = entity.dashboardLayoutJson,
+            dashboardViewMode = DashboardViewMode.fromPersisted(entity.dashboardViewMode),
+            showFertilityPct = entity.showFertilityPct,
+            showSpeciesIcons = entity.showSpeciesIcons,
+            dashboardAlertCount = entity.dashboardAlertCount.coerceIn(3, 10),
+            fabPosition = FabPosition.fromPersisted(entity.fabPosition),
+            fabContextAwareness = entity.fabContextAwareness
         )
 }
 

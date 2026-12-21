@@ -56,6 +56,50 @@ interface UserPreferencesDao {
     @Query("UPDATE user_preferences SET pinned_quick_actions_json = :pinnedJson WHERE pref_id = 1")
     suspend fun updatePinnedQuickActions(pinnedJson: String): Int
 
+    @Query("UPDATE user_preferences SET dashboard_layout_json = :layoutJson WHERE pref_id = 1")
+    suspend fun updateDashboardLayoutJson(layoutJson: String): Int
+
+    @Query("UPDATE user_preferences SET dashboard_view_mode = :viewMode WHERE pref_id = 1")
+    suspend fun updateDashboardViewMode(viewMode: String): Int
+
+    @Query("UPDATE user_preferences SET show_fertility_pct = :show WHERE pref_id = 1")
+    suspend fun updateShowFertilityPct(show: Boolean): Int
+
+    @Query("UPDATE user_preferences SET show_species_icons = :show WHERE pref_id = 1")
+    suspend fun updateShowSpeciesIcons(show: Boolean): Int
+
+    @Query("UPDATE user_preferences SET dashboard_alert_count = :count WHERE pref_id = 1")
+    suspend fun updateDashboardAlertCount(count: Int): Int
+
+    @Query("UPDATE user_preferences SET fab_position = :position WHERE pref_id = 1")
+    suspend fun updateFabPosition(position: String): Int
+
+    @Query("UPDATE user_preferences SET fab_context_awareness = :enabled WHERE pref_id = 1")
+    suspend fun updateFabContextAwareness(enabled: Boolean): Int
+
+    @Query(
+        """
+        UPDATE user_preferences
+        SET dashboard_layout_json = :layoutJson,
+            dashboard_view_mode = :viewMode,
+            show_fertility_pct = :showFertilityPct,
+            show_species_icons = :showSpeciesIcons,
+            dashboard_alert_count = :alertCount,
+            fab_position = :fabPosition,
+            fab_context_awareness = :fabContextAwareness
+        WHERE pref_id = 1
+        """
+    )
+    suspend fun updateDashboardAndFabPreferences(
+        layoutJson: String,
+        viewMode: String,
+        showFertilityPct: Boolean,
+        showSpeciesIcons: Boolean,
+        alertCount: Int,
+        fabPosition: String,
+        fabContextAwareness: Boolean
+    ): Int
+
     @Query("UPDATE user_preferences SET backup_retention_count = :count WHERE pref_id = 1")
     suspend fun updateBackupRetentionCount(count: Int): Int
 

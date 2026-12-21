@@ -157,9 +157,9 @@ class BreedingDatabaseAndRepositoryTest {
         assertTrue(backupFile.name.startsWith("pre_migration_v3_v4_"))
         assertEquals(sha256Hex(targetDb), sha256Hex(backupFile))
 
-        // Open with Room MIGRATION_3_4 + MIGRATION_4_5 (DairySathiDatabase is now v5)
+        // Open with central ALL_MIGRATIONS (DairySathiDatabase is now v6)
         val migratedDb = Room.databaseBuilder(context, DairySathiDatabase::class.java, DairySathiDatabase.DB_NAME)
-            .addMigrations(MIGRATION_3_4, MIGRATION_4_5)
+            .addMigrations(*DairySathiDatabase.ALL_MIGRATIONS)
             .allowMainThreadQueries()
             .build()
         try {

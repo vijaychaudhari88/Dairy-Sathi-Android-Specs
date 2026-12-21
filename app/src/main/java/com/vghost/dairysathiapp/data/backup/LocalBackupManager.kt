@@ -6,6 +6,7 @@ import com.vghost.dairysathiapp.data.local.DairySathiDatabase
 import com.vghost.dairysathiapp.data.local.entity.AnimalEntity
 import com.vghost.dairysathiapp.data.local.entity.BackupRecordEntity
 import com.vghost.dairysathiapp.data.local.entity.ShedEntity
+import com.vghost.dairysathiapp.data.local.entity.UserPreferencesEntity
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -59,7 +60,8 @@ class LocalBackupManager(
         val backupId = UUID.randomUUID().toString()
         val sheds = db.shedDao().getAllForFarmer(farmerId)
         val animals = db.animalDao().getAllForFarmer(farmerId)
-        val jsonPayload = buildJsonPayload(farmerId, now, sheds, animals)
+        val prefs = db.preferencesDao().get()
+        val jsonPayload = buildJsonPayload(farmerId, now, sheds, animals, prefs)
         val csvPayload = buildAnimalsCsv(animals)
 
         val outFile = File(backupsRootDir, "dairy_sathi_${backupType.lowercase()}_$now.${format.extension}")
@@ -146,6 +148,7 @@ class LocalBackupManager(
     ) {
         val sheds = parseSheds(farmerId, rootJson.optJSONArray("sheds") ?: JSONArray())
         val animals = parseAnimals(farmerId, rootJson.optJSONArray("animals") ?: JSONArray())
+        val prefsJson = rootJson.optJSONObject("user_preferences")
 
         db.withTransaction {
             db.animalDao().deleteAllForFarmer(farmerId)
@@ -158,7 +161,29 @@ class LocalBackupManager(
             if (animals.isNotEmpty()) {
                 db.animalDao().insertAll(animals)
             }
+            restoreUserPreferences(farmerId, prefsJson)
         }
+    }
+
+    private suspend fun restoreUserPreferences(farmerId: String, prefsJson: JSONObject?) {
+        db.preferencesDao().insertIfAbsent(UserPreferencesEntity(activeFarmerId = farmerId))
+        val layoutJson = prefsJson?.optString("dashboard_layout_json", "[]").takeUnless { it.isNullOrBlank() } ?: "[]"
+        val viewMode = prefsJson?.optString("dashboard_view_mode", "STANDARD").takeUnless { it.isNullOrBlank() } ?: "STANDARD"
+        val showFertilityPct = prefsJson?.optBoolean("show_fertility_pct", true) ?: true
+        val showSpeciesIcons = prefsJson?.optBoolean("show_species_icons", true) ?: true
+        val alertCount = (prefsJson?.optInt("dashboard_alert_count", 6) ?: 6).coerceIn(3, 10)
+        val fabPosition = prefsJson?.optString("fab_position", "RIGHT").takeUnless { it.isNullOrBlank() } ?: "RIGHT"
+        val fabContextAwareness = prefsJson?.optBoolean("fab_context_awareness", true) ?: true
+
+        db.preferencesDao().updateDashboardAndFabPreferences(
+            layoutJson = layoutJson,
+            viewMode = viewMode,
+            showFertilityPct = showFertilityPct,
+            showSpeciesIcons = showSpeciesIcons,
+            alertCount = alertCount,
+            fabPosition = fabPosition,
+            fabContextAwareness = fabContextAwareness
+        )
     }
 
     private fun readJsonFromBackupFile(file: File): JSONObject {
@@ -195,7 +220,8 @@ class LocalBackupManager(
         farmerId: String,
         exportedAtMs: Long,
         sheds: List<ShedEntity>,
-        animals: List<AnimalEntity>
+        animals: List<AnimalEntity>,
+        prefs: UserPreferencesEntity?
     ): String {
         val shedsArray = JSONArray().apply {
             sheds.forEach { s ->
@@ -250,6 +276,20 @@ class LocalBackupManager(
             put("exported_at", exportedAtMs)
             put("sheds", shedsArray)
             put("animals", animalsArray)
+            if (prefs != null) {
+                put(
+                    "user_preferences",
+                    JSONObject().apply {
+                        put("dashboard_layout_json", prefs.dashboardLayoutJson)
+                        put("dashboard_view_mode", prefs.dashboardViewMode)
+                        put("show_fertility_pct", prefs.showFertilityPct)
+                        put("show_species_icons", prefs.showSpeciesIcons)
+                        put("dashboard_alert_count", prefs.dashboardAlertCount)
+                        put("fab_position", prefs.fabPosition)
+                        put("fab_context_awareness", prefs.fabContextAwareness)
+                    }
+                )
+            }
         }.toString()
     }
 
@@ -333,7 +373,7 @@ class LocalBackupManager(
     }
 
     companion object {
-        const val CURRENT_SCHEMA_VERSION = "3.2.0"
+        const val CURRENT_SCHEMA_VERSION = "3.3.0"
         const val TYPE_MANUAL = "MANUAL"
         const val TYPE_SCHEDULED = "SCHEDULED"
         const val TYPE_PRE_ACTION = "PRE_ACTION"

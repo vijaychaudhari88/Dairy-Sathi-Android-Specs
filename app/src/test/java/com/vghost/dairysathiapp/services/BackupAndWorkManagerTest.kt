@@ -131,7 +131,7 @@ class BackupAndWorkManagerTest {
         ).getOrThrow()
         assertTrue(backupManager.lastWalCheckpointExecuted)
         val jsonObj = JSONObject(File(jsonExport.filePath).readText())
-        assertEquals("3.2.0", jsonObj.getString("schema_version"))
+        assertEquals("3.3.0", jsonObj.getString("schema_version"))
         assertEquals(farmerId, jsonObj.getString("farmer_id"))
         assertEquals(3, jsonObj.getJSONArray("animals").length())
 
