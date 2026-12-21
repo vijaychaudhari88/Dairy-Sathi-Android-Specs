@@ -180,6 +180,19 @@ object BarnStringKeys {
     const val HOME_ACTIVITIES_TITLE = "home_activities_title"
     const val HOME_ACTIVITIES_EMPTY = "home_activities_empty"
     const val HOME_EMPTY_ADD_FIRST = "home_empty_add_first"
+    const val ALERT_MODAL_CLOSE = "alert_modal_close"
+    const val ALERT_MODAL_QUICK_ACTION = "alert_modal_quick_action"
+    const val ALERT_MODAL_SNOOZE_1D = "alert_modal_snooze_1d"
+    const val ALERT_MODAL_SNOOZE_3D = "alert_modal_snooze_3d"
+    const val ALERT_MODAL_SNOOZE_7D = "alert_modal_snooze_7d"
+    const val ALERT_MODAL_DISMISS = "alert_modal_dismiss"
+    const val ALERT_MODAL_LOCKED_REASON = "alert_modal_locked_reason"
+    const val SNACKBAR_UNDO = "snackbar_undo"
+    const val SNACKBAR_INFO_SAVED = "snackbar_info_saved"
+    const val DRAWER_CLOSE = "drawer_close"
+    const val DRAWER_LOCK_APP = "drawer_lock_app"
+    const val SETTINGS_DASHBOARD_TITLE = "settings_dashboard_title"
+    const val PROFILE_QUICK_LOG_HEALTH = "profile_quick_log_health"
 
     // Slice 2: Heat & AI Forms
     const val HEAT_FORM_TITLE = "heat_form_title"
@@ -451,6 +464,19 @@ object BarnStrings {
         BarnStringKeys.HOME_ACTIVITIES_TITLE to "તાજેતરની પ્રવૃત્તિઓ",
         BarnStringKeys.HOME_ACTIVITIES_EMPTY to "હજુ કોઈ પ્રવૃત્તિ નથી",
         BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ પ્રથમ પશુ ઉમેરો",
+        BarnStringKeys.ALERT_MODAL_CLOSE to "બંધ કરો",
+        BarnStringKeys.ALERT_MODAL_QUICK_ACTION to "તાત્કાલિક પગલું લો",
+        BarnStringKeys.ALERT_MODAL_SNOOZE_1D to "1 દિવસ સ્થગિત",
+        BarnStringKeys.ALERT_MODAL_SNOOZE_3D to "3 દિવસ સ્થગિત",
+        BarnStringKeys.ALERT_MODAL_SNOOZE_7D to "7 દિવસ સ્થગિત",
+        BarnStringKeys.ALERT_MODAL_DISMISS to "ચેતવણી દૂર કરો",
+        BarnStringKeys.ALERT_MODAL_LOCKED_REASON to "આ ચેતવણી સુરક્ષા માટે ફરજિયાત છે અને કાયમી દૂર કરી શકાતી નથી.",
+        BarnStringKeys.SNACKBAR_UNDO to "પાછું લાવો",
+        BarnStringKeys.SNACKBAR_INFO_SAVED to "માહિતી સચવાઈ ગઈ",
+        BarnStringKeys.DRAWER_CLOSE to "મેનૂ બંધ કરો",
+        BarnStringKeys.DRAWER_LOCK_APP to "એપ લોક કરો",
+        BarnStringKeys.SETTINGS_DASHBOARD_TITLE to "ડેશબોર્ડ ગોઠવણી",
+        BarnStringKeys.PROFILE_QUICK_LOG_HEALTH to "ઝડપી આરોગ્ય નોંધ",
         BarnStringKeys.HEAT_FORM_TITLE to "વેતર નોંધો",
         BarnStringKeys.AI_FORM_TITLE to "કૃત્રિમ બીજદાન નોંધો",
         BarnStringKeys.HEAT_AI_BRED_LABEL to "બીજદાન",
@@ -715,6 +741,19 @@ object BarnStrings {
         BarnStringKeys.HOME_ACTIVITIES_TITLE to "हाल की गतिविधियां",
         BarnStringKeys.HOME_ACTIVITIES_EMPTY to "अभी कोई गतिविधि नहीं",
         BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ पहला पशु जोड़ें",
+        BarnStringKeys.ALERT_MODAL_CLOSE to "बंद करें",
+        BarnStringKeys.ALERT_MODAL_QUICK_ACTION to "त्वरित कार्रवाई",
+        BarnStringKeys.ALERT_MODAL_SNOOZE_1D to "1 दिन टालें",
+        BarnStringKeys.ALERT_MODAL_SNOOZE_3D to "3 दिन टालें",
+        BarnStringKeys.ALERT_MODAL_SNOOZE_7D to "7 दिन टालें",
+        BarnStringKeys.ALERT_MODAL_DISMISS to "अलर्ट हटाएं",
+        BarnStringKeys.ALERT_MODAL_LOCKED_REASON to "यह अलर्ट सुरक्षा के लिए अनिवार्य है और स्थायी रूप से नहीं हटाया जा सकता।",
+        BarnStringKeys.SNACKBAR_UNDO to "पूर्ववत करें",
+        BarnStringKeys.SNACKBAR_INFO_SAVED to "जानकारी सहेजी गई",
+        BarnStringKeys.DRAWER_CLOSE to "मेनू बंद करें",
+        BarnStringKeys.DRAWER_LOCK_APP to "ऐप लॉक करें",
+        BarnStringKeys.SETTINGS_DASHBOARD_TITLE to "डैशबोर्ड प्राथमिकताएँ",
+        BarnStringKeys.PROFILE_QUICK_LOG_HEALTH to "त्वरित स्वास्थ्य लॉग",
         BarnStringKeys.HEAT_FORM_TITLE to "हीट दर्ज करें",
         BarnStringKeys.AI_FORM_TITLE to "कृत्रिम गर्भाधान दर्ज करें",
         BarnStringKeys.HEAT_AI_BRED_LABEL to "बीजदान",
@@ -980,6 +1019,19 @@ object BarnStrings {
         BarnStringKeys.HOME_ACTIVITIES_TITLE to "Recent Farm Activities",
         BarnStringKeys.HOME_ACTIVITIES_EMPTY to "No activities yet",
         BarnStringKeys.HOME_EMPTY_ADD_FIRST to "+ Add First Animal",
+        BarnStringKeys.ALERT_MODAL_CLOSE to "Close",
+        BarnStringKeys.ALERT_MODAL_QUICK_ACTION to "Take Quick Action",
+        BarnStringKeys.ALERT_MODAL_SNOOZE_1D to "Snooze 1d",
+        BarnStringKeys.ALERT_MODAL_SNOOZE_3D to "Snooze 3d",
+        BarnStringKeys.ALERT_MODAL_SNOOZE_7D to "Snooze 7d",
+        BarnStringKeys.ALERT_MODAL_DISMISS to "Dismiss Alert",
+        BarnStringKeys.ALERT_MODAL_LOCKED_REASON to "This safety alert is locked and cannot be permanently dismissed.",
+        BarnStringKeys.SNACKBAR_UNDO to "Undo",
+        BarnStringKeys.SNACKBAR_INFO_SAVED to "Saved",
+        BarnStringKeys.DRAWER_CLOSE to "Close Menu",
+        BarnStringKeys.DRAWER_LOCK_APP to "Lock App",
+        BarnStringKeys.SETTINGS_DASHBOARD_TITLE to "Dashboard Preferences",
+        BarnStringKeys.PROFILE_QUICK_LOG_HEALTH to "Quick Log Health",
         BarnStringKeys.HEAT_FORM_TITLE to "Log Heat",
         BarnStringKeys.AI_FORM_TITLE to "Record AI",
         BarnStringKeys.HEAT_AI_BRED_LABEL to "Bred / AI",

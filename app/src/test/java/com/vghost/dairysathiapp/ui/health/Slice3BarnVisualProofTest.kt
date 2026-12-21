@@ -39,7 +39,7 @@ class Slice3BarnVisualProofTest {
         composeRule.onNodeWithTag(ProfileHealthTestTags.HEALTH_SCORE_PILL).assertIsDisplayed()
         composeRule.onNodeWithText("45/100", substring = true).assertIsDisplayed()
         composeRule.onNodeWithText("Culling", substring = true).assertIsDisplayed()
-        composeRule.onNodeWithText("☣️ QUARANTINE", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("QUARANTINE", substring = true).assertIsDisplayed()
         composeRule.onNodeWithTag(ClinicalTestTags.WITHDRAWAL_BANNER).assertIsDisplayed()
     }
 

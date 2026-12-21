@@ -76,6 +76,9 @@ import com.vghost.dairysathiapp.ui.applock.AppLockCurtainScreen
 import com.vghost.dairysathiapp.ui.applock.AppLockViewModel
 import com.vghost.dairysathiapp.ui.applock.AppLockWindowPolicy
 import com.vghost.dairysathiapp.ui.chrome.BarnScaffold
+import com.vghost.dairysathiapp.ui.chrome.BarnSnackbarController
+import com.vghost.dairysathiapp.ui.chrome.BarnSnackbarPriority
+import com.vghost.dairysathiapp.domain.health.LineageLoopGuard
 import com.vghost.dairysathiapp.ui.i18n.BarnLocalizationProvider
 import com.vghost.dairysathiapp.ui.i18n.BarnStringKeys
 import com.vghost.dairysathiapp.ui.i18n.BarnStrings
@@ -231,6 +234,7 @@ class MainActivity : FragmentActivity() {
                             )
                             var selectedAnimalId by remember { mutableStateOf<AnimalId?>(null) }
                             var editingAnimalId by remember { mutableStateOf<AnimalId?>(null) }
+                            var lineageBackStack by remember { mutableStateOf<List<String>>(emptyList()) }
                             val breedingRepo = remember(db) {
                                 com.vghost.dairysathiapp.data.repository.BreedingRepositoryImpl(db)
                             }
@@ -285,7 +289,9 @@ class MainActivity : FragmentActivity() {
                             }
 
                             val snackbarHostState = remember { SnackbarHostState() }
+                            val snackbarController = remember { BarnSnackbarController() }
                             val uiScope = rememberCoroutineScope()
+                            val isAppLockEnabled = !prefs?.pinHash.isNullOrBlank()
 
                             BarnScaffold(
                                 currentRoute = currentRoute,
@@ -301,11 +307,23 @@ class MainActivity : FragmentActivity() {
                                 fabSize = activeFabSize,
                                 pinnedQuickActionIds = pinnedQuickActions,
                                 snackbarHostState = snackbarHostState,
+                                snackbarController = snackbarController,
+                                isAppLockEnabled = isAppLockEnabled,
+                                onLockAppClick = {
+                                    uiScope.launch {
+                                        appLockRepo.onAppBackgrounded()
+                                        appLockViewModel.onAction(AppLockAction.RefreshLockState)
+                                    }
+                                },
                                 activeThemePreference = snapshot.themePreference,
                                 onThemePreferenceSelect = { pref ->
                                     uiScope.launch {
                                         themeController.updateThemePreference(pref).onFailure { err ->
-                                            snackbarHostState.showSnackbar(err.message ?: "Failed to save theme")
+                                            if (snackbarController.canShow(BarnSnackbarPriority.INFO)) {
+                                                snackbarController.onShowStarted(BarnSnackbarPriority.INFO)
+                                                snackbarHostState.showSnackbar(err.message ?: "Failed to save theme")
+                                                snackbarController.onDismissed()
+                                            }
                                         }
                                     }
                                 },
@@ -493,11 +511,33 @@ class MainActivity : FragmentActivity() {
                                                     state = detailViewModel.state.value,
                                                     onAction = detailViewModel::onAction,
                                                     onNavigateToAnimal = { targetId ->
-                                                        selectedAnimalId = targetId
+                                                        when (val nav = LineageLoopGuard.resolve(lineageBackStack + detailId.value, targetId.value)) {
+                                                            is LineageLoopGuard.LineageNavigationAction.PopToExisting -> {
+                                                                val idx = lineageBackStack.indexOf(nav.targetAnimalId)
+                                                                lineageBackStack = if (idx >= 0) lineageBackStack.take(idx) else emptyList()
+                                                                selectedAnimalId = AnimalId(nav.targetAnimalId)
+                                                            }
+                                                            is LineageLoopGuard.LineageNavigationAction.Push -> {
+                                                                lineageBackStack = lineageBackStack + detailId.value
+                                                                selectedAnimalId = AnimalId(nav.targetAnimalId)
+                                                            }
+                                                            LineageLoopGuard.LineageNavigationAction.HopLimitReached -> {
+                                                                if (snackbarController.canShow(BarnSnackbarPriority.INFO)) {
+                                                                    uiScope.launch {
+                                                                        snackbarController.onShowStarted(BarnSnackbarPriority.INFO)
+                                                                        snackbarHostState.showSnackbar("Max lineage depth (5) reached")
+                                                                        snackbarController.onDismissed()
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
                                                     },
                                                     onEditAnimal = { editId ->
                                                         editingAnimalId = editId
                                                         currentRoute = BarnRoutes.ANIMAL_FORM
+                                                    },
+                                                    onQuickLogHealth = {
+                                                        currentRoute = BarnRoutes.BREEDING_HEALTH
                                                     },
                                                     modifier = Modifier.padding(innerPadding)
                                                 )

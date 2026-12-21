@@ -38,6 +38,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Search
@@ -103,6 +104,8 @@ object BarnTestTags {
     const val HEADER_LANG_TOGGLE = "barn_header_lang_toggle"
     const val BOTTOM_NAV = "barn_bottom_nav"
     const val DRAWER_SHEET = "barn_drawer_sheet"
+    const val DRAWER_CLOSE_BUTTON = "DRAWER_CLOSE_BUTTON"
+    const val DRAWER_LOCK_APP_ITEM = "DRAWER_LOCK_APP_ITEM"
     const val DRAWER_FOOTER = "barn_drawer_footer"
     const val DRAWER_THEME_TOGGLE_ROW = "barn_drawer_theme_toggle_row"
     const val QUICK_ACTIONS_THEME_TOGGLE_ROW = "barn_quick_actions_theme_toggle_row"
@@ -396,7 +399,9 @@ fun BarnNavigationDrawerContent(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     activeThemePreference: BarnThemePreference = BarnThemePreference.AUTO_SCHEDULE,
-    onThemePreferenceSelect: ((BarnThemePreference) -> Unit)? = null
+    onThemePreferenceSelect: ((BarnThemePreference) -> Unit)? = null,
+    isAppLockEnabled: Boolean = false,
+    onLockAppClick: (() -> Unit)? = null
 ) {
     val colors = LocalBarnColors.current
     val context = LocalContext.current
@@ -431,12 +436,32 @@ fun BarnNavigationDrawerContent(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Text(
-                    text = ownerName.ifBlank { "Dairy Sathi" },
-                    style = BarnTypography.title,
-                    color = colors.primaryText,
-                    maxLines = 2
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = ownerName.ifBlank { "Dairy Sathi" },
+                        style = BarnTypography.title,
+                        color = colors.primaryText,
+                        maxLines = 2,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(BarnDimens.MinTouchTarget)
+                            .testTag(BarnTestTags.DRAWER_CLOSE_BUTTON)
+                            .clickable(onClick = onClose),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = BarnStrings.resolve(BarnStringKeys.DRAWER_CLOSE, LocalBarnLocale.current).text,
+                            tint = colors.primaryText
+                        )
+                    }
+                }
                 if (!farmSubtitle.isNullOrBlank()) {
                     Text(
                         text = farmSubtitle,
@@ -517,6 +542,28 @@ fun BarnNavigationDrawerContent(
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
                             ),
                             color = colors.primaryText,
+                            maxLines = 2
+                        )
+                    }
+                }
+                if (isAppLockEnabled && onLockAppClick != null) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
+                            .testTag(BarnTestTags.DRAWER_LOCK_APP_ITEM)
+                            .background(colors.cardSurface)
+                            .clickable {
+                                onClose()
+                                onLockAppClick()
+                            }
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        contentAlignment = Alignment.CenterStart
+                    ) {
+                        BarnText(
+                            textKey = BarnStringKeys.DRAWER_LOCK_APP,
+                            style = BarnTypography.body.copy(fontWeight = FontWeight.Bold),
+                            color = colors.dangerAccent,
                             maxLines = 2
                         )
                     }
@@ -612,7 +659,9 @@ fun QuickActionsSheet(
     onActionClick: (String) -> Unit,
     onDismiss: () -> Unit,
     activeThemePreference: BarnThemePreference = BarnThemePreference.AUTO_SCHEDULE,
-    onThemePreferenceSelect: ((BarnThemePreference) -> Unit)? = null
+    onThemePreferenceSelect: ((BarnThemePreference) -> Unit)? = null,
+    isAppLockEnabled: Boolean = false,
+    onLockAppClick: (() -> Unit)? = null
 ) {
     val colors = LocalBarnColors.current
     val configuration = LocalConfiguration.current
@@ -705,6 +754,9 @@ fun BarnScaffold(
     destinations: List<BottomNavDestination> = MvpBottomNavDestinations,
     isMediaViewerOpen: Boolean = false,
     snackbarHostState: SnackbarHostState? = null,
+    snackbarController: BarnSnackbarController? = null,
+    isAppLockEnabled: Boolean = false,
+    onLockAppClick: (() -> Unit)? = null,
     activeThemePreference: BarnThemePreference = BarnThemePreference.AUTO_SCHEDULE,
     onThemePreferenceSelect: ((BarnThemePreference) -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit
@@ -713,6 +765,8 @@ fun BarnScaffold(
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val resolvedSnackbarHostState = snackbarHostState ?: remember { SnackbarHostState() }
+    @Suppress("UNUSED_VARIABLE")
+    val resolvedSnackbarController = snackbarController ?: remember { BarnSnackbarController() }
     var showQuickActions by remember { mutableStateOf(false) }
 
     val resolvedQuickActions = remember(pinnedQuickActionIds) {
@@ -734,7 +788,9 @@ fun BarnScaffold(
                 onNavigate = onNavigate,
                 onClose = { scope.launch { drawerState.close() } },
                 activeThemePreference = activeThemePreference,
-                onThemePreferenceSelect = onThemePreferenceSelect
+                onThemePreferenceSelect = onThemePreferenceSelect,
+                isAppLockEnabled = isAppLockEnabled,
+                onLockAppClick = onLockAppClick
             )
         }
     ) {

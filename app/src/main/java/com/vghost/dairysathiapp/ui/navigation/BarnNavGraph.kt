@@ -31,6 +31,18 @@ object BarnRoutes {
     const val HELP_ABOUT = "help_about"
 }
 
+enum class BreedingHealthSection {
+    HEAT,
+    AI,
+    PD,
+    CALVING,
+    VACCINATION,
+    DEWORMING,
+    DEHORNING,
+    CLINICAL_TREATMENT,
+    MASTITIS_MATRIX
+}
+
 data class BottomNavDestination(
     val route: String,
     val labelResKey: String,

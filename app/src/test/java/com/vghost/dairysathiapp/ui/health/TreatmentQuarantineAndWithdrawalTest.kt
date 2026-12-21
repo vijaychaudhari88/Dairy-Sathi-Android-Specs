@@ -141,7 +141,7 @@ class TreatmentQuarantineAndWithdrawalTest {
             }
         }
 
-        composeRule.onNodeWithText("☣️ QUARANTINE", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("QUARANTINE", substring = true).assertIsDisplayed()
         composeRule.onNodeWithTag(ClinicalTestTags.BRUCELLOSIS_DISMISS_BTN).assertIsNotEnabled()
         }
     }

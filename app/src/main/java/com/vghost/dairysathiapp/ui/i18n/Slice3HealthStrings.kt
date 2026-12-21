@@ -175,9 +175,9 @@ fun BarnStrings.clinicalSeverityLabel(severity: com.vghost.dairysathiapp.domain.
 }
 
 fun BarnStrings.quarantineBadgeText(lang: BarnLocale): String = when (lang) {
-    BarnLocale.GU -> "☣️ QUARANTINE — ક્વોરેન્ટાઇન"
-    BarnLocale.HI -> "☣️ QUARANTINE — क्वारंटीन"
-    BarnLocale.EN -> "☣️ QUARANTINE"
+    BarnLocale.GU -> "QUARANTINE — ક્વોરેન્ટાઇન"
+    BarnLocale.HI -> "QUARANTINE — क्वारंटीन"
+    BarnLocale.EN -> "QUARANTINE"
 }
 
 fun BarnStrings.withdrawalBannerTitle(safeDate: String, daysRemaining: Long, lang: BarnLocale): String = when (lang) {
