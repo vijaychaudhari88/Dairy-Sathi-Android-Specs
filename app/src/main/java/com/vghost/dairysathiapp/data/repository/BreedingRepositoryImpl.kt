@@ -102,7 +102,7 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
             EstrusAndAiCalculator.normalizeSymptomsAndIntensity(request.symptoms, request.intensity)
 
         db.withTransaction {
-            val current = animalDao.getById(request.animalId.value) ?: error("Animal not found: ${request.animalId.value}")
+            val current = animalDao.getById(request.farmerId.value, request.animalId.value) ?: error("Animal not found: ${request.animalId.value}")
             requireActiveFemale(current)
 
             if (current.reproStatus == ReproStatus.PREGNANT.name || current.reproStatus == ReproStatus.BARREN.name) {
@@ -171,7 +171,7 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
         val nowMs = System.currentTimeMillis()
 
         db.withTransaction {
-            val current = animalDao.getById(request.animalId.value) ?: error("Animal not found: ${request.animalId.value}")
+            val current = animalDao.getById(request.farmerId.value, request.animalId.value) ?: error("Animal not found: ${request.animalId.value}")
             requireActiveFemale(current)
 
             // Inbreeding hard block
@@ -282,7 +282,7 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
         val nowMs = System.currentTimeMillis()
 
         db.withTransaction {
-            val current = animalDao.getById(request.animalId.value) ?: error("Animal not found: ${request.animalId.value}")
+            val current = animalDao.getById(request.farmerId.value, request.animalId.value) ?: error("Animal not found: ${request.animalId.value}")
             requireActiveFemale(current)
 
             val linkedAi = request.linkedAiId?.let { aiRecordDao.getById(it.value) }
@@ -371,7 +371,7 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
         val nowMs = System.currentTimeMillis()
 
         db.withTransaction {
-            val current = animalDao.getById(request.animalId.value) ?: error("Animal not found: ${request.animalId.value}")
+            val current = animalDao.getById(request.farmerId.value, request.animalId.value) ?: error("Animal not found: ${request.animalId.value}")
             requireActiveFemale(current)
 
             val species = Species.valueOf(current.species)
@@ -602,6 +602,7 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
     }
 
     override suspend fun recordPregnancyLoss(
+        farmerId: FarmerId,
         animalId: AnimalId,
         lossDateEpochDay: Long,
         phase: String,
@@ -609,7 +610,7 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
     ): Result<Unit> = runCatching {
         val nowMs = System.currentTimeMillis()
         db.withTransaction {
-            val current = animalDao.getById(animalId.value) ?: error("Animal not found: ${animalId.value}")
+            val current = animalDao.getById(farmerId.value, animalId.value) ?: error("Animal not found: ${animalId.value}")
             requireActiveFemale(current)
             applyPregnancyLossInternal(current, lossDateEpochDay, phase, nowMs)
         }
@@ -644,11 +645,11 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
         setProductionStage(current.farmerId, current.animalId, ProductionDimension.REPRODUCTION, ProductionStage.OPEN, nowMs)
     }
 
-    override suspend fun markAsBarren(animalId: AnimalId, reason: String, todayEpochDay: Long): Result<Unit> = runCatching {
+    override suspend fun markAsBarren(farmerId: FarmerId, animalId: AnimalId, reason: String, todayEpochDay: Long): Result<Unit> = runCatching {
         require(reason.isNotBlank()) { "Barren reason is required" }
         val nowMs = System.currentTimeMillis()
         db.withTransaction {
-            val current = animalDao.getById(animalId.value) ?: error("Animal not found: ${animalId.value}")
+            val current = animalDao.getById(farmerId.value, animalId.value) ?: error("Animal not found: ${animalId.value}")
             requireActiveFemale(current)
             animalDao.update(
                 current.copy(
@@ -663,6 +664,7 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
     }
 
     override suspend fun exitAnimal(
+        farmerId: FarmerId,
         animalId: AnimalId,
         reason: String,
         exitEpochDay: Long,
@@ -670,7 +672,7 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
     ): Result<Unit> = runCatching {
         val nowMs = System.currentTimeMillis()
         db.withTransaction {
-            val current = animalDao.getById(animalId.value) ?: error("Animal not found: ${animalId.value}")
+            val current = animalDao.getById(farmerId.value, animalId.value) ?: error("Animal not found: ${animalId.value}")
             animalDao.update(
                 current.copy(
                     status = AnimalStatus.ARCHIVED.name,
@@ -702,13 +704,14 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
     }
 
     override suspend fun restoreExitedAnimal(
+        farmerId: FarmerId,
         animalId: AnimalId,
         todayEpochDay: Long,
         keepSaleIncome: Boolean
     ): Result<Unit> = runCatching {
         val nowMs = System.currentTimeMillis()
         db.withTransaction {
-            val current = animalDao.getById(animalId.value) ?: error("Animal not found: ${animalId.value}")
+            val current = animalDao.getById(farmerId.value, animalId.value) ?: error("Animal not found: ${animalId.value}")
             require(current.status == AnimalStatus.ARCHIVED.name) { "Animal is not archived" }
             animalDao.update(
                 current.copy(
@@ -845,10 +848,15 @@ class BreedingRepositoryImpl(private val db: DairySathiDatabase) : BreedingRepos
         }
     }
 
-    override suspend fun deleteCalvingRecord(calvingId: CalvingId): Result<Unit> = runCatching {
+    override suspend fun deleteCalvingRecord(farmerId: FarmerId, calvingId: CalvingId): Result<Unit> = runCatching {
         db.withTransaction {
+            val calving = calvingRecordDao.getById(calvingId.value)
+                ?: error("Calving not found: ${calvingId.value}")
+            require(calving.farmerId == farmerId.value) {
+                "Calving does not belong to farmer"
+            }
             val linkedCalves = calfDetailDao.getByCalving(calvingId.value)
-            require(linkedCalves.none { it.calfAnimalId != null && animalDao.getById(it.calfAnimalId) != null }) {
+            require(linkedCalves.none { it.calfAnimalId != null && animalDao.getById(farmerId.value, it.calfAnimalId) != null }) {
                 "Hard-blocked: calf_animal_id exists in animals"
             }
             calvingRecordDao.deleteByIds(listOf(calvingId.value))

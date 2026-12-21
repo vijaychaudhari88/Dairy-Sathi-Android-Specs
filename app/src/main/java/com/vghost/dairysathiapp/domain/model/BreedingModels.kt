@@ -83,7 +83,8 @@ data class RecordHeatRequest(
     val entryMethod: HeatEntryMethod = HeatEntryMethod.MANUAL,
     val notes: String? = null,
     val heatTimestampMs: Long? = null,
-    val categoryCConfirmed: Boolean = false
+    val categoryCConfirmed: Boolean = false,
+    val farmerId: FarmerId
 )
 
 data class RecordAiRequest(
@@ -97,7 +98,8 @@ data class RecordAiRequest(
     val notes: String? = null,
     val aiTimestampMs: Long? = null,
     val autoFailConfirmed: Boolean = false,
-    val skipProxyHeat: Boolean = false
+    val skipProxyHeat: Boolean = false,
+    val farmerId: FarmerId
 )
 
 data class RecordPdRequest(
@@ -108,7 +110,8 @@ data class RecordPdRequest(
     val outcome: PdTestOutcome,
     val result: PdResult,
     val costPaise: Paise? = null,
-    val notes: String? = null
+    val notes: String? = null,
+    val farmerId: FarmerId
 )
 
 data class RecordCalvingRequest(
@@ -131,5 +134,6 @@ data class RecordCalvingRequest(
     val costPaise: Paise? = null,
     val placeholderBackfillIfMissingAi: Boolean = false,
     val todayEpochDay: Long = calvingDateEpochDay,
-    val notes: String? = null
+    val notes: String? = null,
+    val farmerId: FarmerId
 )

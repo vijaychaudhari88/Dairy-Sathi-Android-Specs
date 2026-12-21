@@ -229,7 +229,7 @@ class AnimalDetailViewModel(
                     return
                 }
                 scope.launch {
-                    val result = animalRepository.replaceTag(current.animalId, normalized, System.currentTimeMillis())
+                    val result = animalRepository.replaceTag(current.farmerId, current.animalId, normalized, System.currentTimeMillis())
                     result.onSuccess {
                         logActivity(
                             "TAG_REPLACED",
@@ -250,7 +250,7 @@ class AnimalDetailViewModel(
             AnimalDetailAction.ConfirmSoftDelete -> {
                 scope.launch {
                     val now = System.currentTimeMillis()
-                    animalRepository.softDeleteAnimal(current.animalId, now).onSuccess {
+                    animalRepository.softDeleteAnimal(current.farmerId, current.animalId, now).onSuccess {
                         logActivity(
                             "ANIMAL_TRASHED",
                             "${AnimalDomainRules.formatDisplayLabel(current.name, current.tagNumber)} moved to Trash"

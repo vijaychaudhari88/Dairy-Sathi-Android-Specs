@@ -321,7 +321,7 @@ class SearchListAndTrashTest {
         animalRepo.upsertAnimal(sampleAnimal("active_gauri", "Gauri", "GJ-500", AnimalStatus.ACTIVE))
         val trashedTarget = sampleAnimal("trash_gauri", "Gauri", "GJ-501", AnimalStatus.ACTIVE)
         animalRepo.upsertAnimal(trashedTarget)
-        animalRepo.softDeleteAnimal(trashedTarget.animalId, nowMs)
+        animalRepo.softDeleteAnimal(farmerId, trashedTarget.animalId, nowMs)
 
         // Dependent activity to verify ForeignKey.SET_NULL preserves history on permanent purge
         db.farmActivityDao().insert(
@@ -358,7 +358,7 @@ class SearchListAndTrashTest {
         composeRule.waitUntil(timeoutMillis = 3_000) { trashVm.state.value.items.isEmpty() }
 
         // Soft delete again and test permanent purge with DELETE / tag confirmation
-        animalRepo.softDeleteAnimal(trashedTarget.animalId, nowMs)
+        animalRepo.softDeleteAnimal(farmerId, trashedTarget.animalId, nowMs)
         trashVm.onAction(TrashAction.Refresh)
         composeRule.waitUntil(timeoutMillis = 3_000) { trashVm.state.value.items.size == 1 }
 
@@ -379,7 +379,7 @@ class SearchListAndTrashTest {
         composeRule.onNodeWithTag(TrashTestTags.CONFIRM_PURGE_BUTTON).assertIsEnabled().performClick()
 
         composeRule.waitUntil(timeoutMillis = 3_000) { trashVm.state.value.items.isEmpty() }
-        assertNull(db.animalDao().getById(trashedTarget.animalId.value))
+        assertNull(db.animalDao().getById(farmerId.value, trashedTarget.animalId.value))
         val backups = db.backupRecordDao().getByTypeForFarmer(farmerId.value, LocalBackupManager.TYPE_PRE_ACTION)
         assertTrue("Expected mandatory PreAction backup", backups.isNotEmpty())
         // Dependent activity preserved with animalId = null via ForeignKey.SET_NULL

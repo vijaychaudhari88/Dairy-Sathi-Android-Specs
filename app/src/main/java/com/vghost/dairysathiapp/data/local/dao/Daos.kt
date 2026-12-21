@@ -207,11 +207,11 @@ interface AnimalDao {
     @Query("SELECT * FROM animals WHERE farmer_id = :farmerId AND status != 'TRASHED' ORDER BY updated_at DESC")
     fun observeByFarmer(farmerId: String): Flow<List<AnimalEntity>>
 
-    @Query("SELECT * FROM animals WHERE animal_id = :animalId LIMIT 1")
-    fun observeById(animalId: String): Flow<AnimalEntity?>
+    @Query("SELECT * FROM animals WHERE animal_id = :animalId AND farmer_id = :farmerId LIMIT 1")
+    fun observeById(farmerId: String, animalId: String): Flow<AnimalEntity?>
 
-    @Query("SELECT * FROM animals WHERE animal_id = :animalId LIMIT 1")
-    suspend fun getById(animalId: String): AnimalEntity?
+    @Query("SELECT * FROM animals WHERE animal_id = :animalId AND farmer_id = :farmerId LIMIT 1")
+    suspend fun getById(farmerId: String, animalId: String): AnimalEntity?
 
     @Query("SELECT * FROM animals WHERE farmer_id = :farmerId AND tag_number = :tagNumber LIMIT 1")
     suspend fun findByTagNumber(farmerId: String, tagNumber: String): AnimalEntity?
@@ -222,11 +222,11 @@ interface AnimalDao {
     @Query("SELECT COUNT(*) FROM animals WHERE shed_id = :shedId AND status = 'ACTIVE'")
     suspend fun countActiveInShed(shedId: String): Int
 
-    @Query("UPDATE animals SET status = :status, updated_at = :updatedAt WHERE animal_id = :animalId")
-    suspend fun updateStatus(animalId: String, status: String, updatedAt: Long)
+    @Query("UPDATE animals SET status = :status, updated_at = :updatedAt WHERE animal_id = :animalId AND farmer_id = :farmerId")
+    suspend fun updateStatus(farmerId: String, animalId: String, status: String, updatedAt: Long)
 
-    @Query("UPDATE animals SET status = 'ACTIVE', name = :name, updated_at = :updatedAt WHERE animal_id = :animalId")
-    suspend fun restoreActive(animalId: String, name: String, updatedAt: Long)
+    @Query("UPDATE animals SET status = 'ACTIVE', name = :name, updated_at = :updatedAt WHERE animal_id = :animalId AND farmer_id = :farmerId")
+    suspend fun restoreActive(farmerId: String, animalId: String, name: String, updatedAt: Long)
 
     @Query(
         """
@@ -236,10 +236,11 @@ interface AnimalDao {
             previous_tags_search = :previousTagsSearch,
             phonetic_tokens = :phoneticTokens,
             updated_at = :updatedAt
-        WHERE animal_id = :animalId
+        WHERE animal_id = :animalId AND farmer_id = :farmerId
         """
     )
     suspend fun replaceTagFields(
+        farmerId: String,
         animalId: String,
         newTag: String,
         previousTagsJson: String,

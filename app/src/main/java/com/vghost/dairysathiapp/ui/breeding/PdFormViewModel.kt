@@ -241,7 +241,8 @@ class PdFormViewModel(
                     outcome = s.outcome,
                     result = resultEnum,
                     costPaise = costPaise,
-                    notes = s.notes.takeIf { it.isNotBlank() }
+                    notes = s.notes.takeIf { it.isNotBlank() },
+                    farmerId = farmerId
                 )
             )
             result.onSuccess { pdId ->

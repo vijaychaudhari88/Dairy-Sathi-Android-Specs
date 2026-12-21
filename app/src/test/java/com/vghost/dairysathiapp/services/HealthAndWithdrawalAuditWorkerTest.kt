@@ -143,7 +143,7 @@ class HealthAndWithdrawalAuditWorkerTest {
         assertTrue(HealthAndWithdrawalAuditWorker.lastProcessedChunkCount >= 3)
 
         // Expired withdrawal cleared
-        val a1 = db.animalDao().getById("a-1")!!
+        val a1 = db.animalDao().getById(farmerId, "a-1")!!
         assertNull(a1.withdrawalEndEpochDay)
         assertNull(a1.meatWithdrawalUntilEpochDay)
 

@@ -153,7 +153,7 @@ class AnimalFormViewModel(
     init {
         viewModelScope.launch {
             if (editingAnimalId != null) {
-                val existing = animalRepository.observeAnimalById(editingAnimalId).first()
+                val existing = animalRepository.observeAnimalById(farmerId, editingAnimalId).first()
                 if (existing != null) {
                     loadedExistingAnimal = existing
                     val breeds = AnimalDomainRules.breedsFor(existing.species)
@@ -351,9 +351,9 @@ class AnimalFormViewModel(
         val cur = _state.value
         if (!cur.isEditMode) return
         viewModelScope.launch {
-            val res = animalRepository.replaceTag(cur.animalId, newTag, clockMs())
+            val res = animalRepository.replaceTag(farmerId, cur.animalId, newTag, clockMs())
             res.onSuccess {
-                val updated = animalRepository.observeAnimalById(cur.animalId).first()
+                val updated = animalRepository.observeAnimalById(farmerId, cur.animalId).first()
                 if (updated != null) {
                     _state.value = _state.value.copy(
                         tagNumber = updated.tagNumber.orEmpty(),
@@ -371,7 +371,7 @@ class AnimalFormViewModel(
     private fun restoreTrashedConflict() {
         val conflict = _state.value.tagConflict as? TagConflict.ExistsInTrash ?: return
         viewModelScope.launch {
-            val res = animalRepository.restoreFromTrash(conflict.existingAnimalId)
+            val res = animalRepository.restoreFromTrash(farmerId, conflict.existingAnimalId)
             _state.value = _state.value.copy(tagConflict = TagConflict.None)
             _events.send(AnimalFormEvent.RestoredFromTrash(conflict.existingAnimalId, res))
         }

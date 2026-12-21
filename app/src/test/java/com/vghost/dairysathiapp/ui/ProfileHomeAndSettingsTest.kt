@@ -265,7 +265,7 @@ class ProfileHomeAndSettingsTest {
         assertTrue(bullVm.state.value.isMaleExcluded)
         bullVm.onAction(AnimalDetailAction.UpdateReproStatus(ReproStatus.IN_HEAT))
         runBlocking {
-            assertEquals(null, db.animalDao().getById(bull.animalId.value)?.reproStatus)
+            assertEquals(null, db.animalDao().getById(farmerId.value, bull.animalId.value)?.reproStatus)
         }
 
         // Archived read-only lock: mutations blocked
@@ -273,13 +273,13 @@ class ProfileHomeAndSettingsTest {
         assertTrue(archVm.state.value.isReadOnlyArchived)
         archVm.onAction(AnimalDetailAction.ToggleQuarantine)
         runBlocking {
-            assertFalse(db.animalDao().getById(archived.animalId.value)!!.isQuarantined)
+            assertFalse(db.animalDao().getById(farmerId.value, archived.animalId.value)!!.isQuarantined)
         }
 
         // Soft delete moves to TRASHED
         vm.onAction(AnimalDetailAction.ConfirmSoftDelete)
         runBlocking {
-            assertEquals(AnimalStatus.TRASHED.name, db.animalDao().getById(cow.animalId.value)?.status)
+            assertEquals(AnimalStatus.TRASHED.name, db.animalDao().getById(farmerId.value, cow.animalId.value)?.status)
         }
     }
 

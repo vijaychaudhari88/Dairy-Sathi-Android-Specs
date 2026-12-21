@@ -202,7 +202,7 @@ class AnimalFormAndPhotoTest {
         assertEquals(Species.COW, vm.state.value.species)
 
         vm.onAction(AnimalFormAction.ReplaceTag("NEW-202"))
-        val updated = animalRepo.observeAnimalById(existingId).first()
+        val updated = animalRepo.observeAnimalById(farmerId, existingId).first()
         assertNotNull(updated)
         assertEquals("NEW-202", updated!!.tagNumber)
         assertTrue(updated.previousTags.contains("OLD-101"))
@@ -244,7 +244,7 @@ class AnimalFormAndPhotoTest {
         assertTrue(vm.state.value.tagConflict is TagConflict.ExistsInTrash)
 
         vm.onAction(AnimalFormAction.RestoreTrashedTagConflict)
-        val restored = animalRepo.observeAnimalById(trashedAnimal.animalId).first()
+        val restored = animalRepo.observeAnimalById(farmerId, trashedAnimal.animalId).first()
         assertEquals(AnimalStatus.ACTIVE, restored?.status)
         assertTrue(vm.state.value.tagConflict is TagConflict.None)
 

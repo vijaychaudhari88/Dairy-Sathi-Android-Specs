@@ -192,7 +192,7 @@ class BackupAndWorkManagerTest {
             expectedChecksumSha256 = exported.checksumSha256
         )
         assertTrue(checksumResult is RestoreBackupResult.ChecksumMismatch)
-        assertEquals("Ganga", db.animalDao().getById("a_active")!!.name)
+        assertEquals("Ganga", db.animalDao().getById(farmerId, "a_active")!!.name)
     }
 
     @Test
@@ -205,7 +205,7 @@ class BackupAndWorkManagerTest {
 
         // Mutate live DB after backup
         db.animalDao().upsert(sampleAnimal("a_new_live", "Yamuna", "GJ-99", "ACTIVE"))
-        assertNotNull(db.animalDao().getById("a_new_live"))
+        assertNotNull(db.animalDao().getById(farmerId, "a_new_live"))
 
         // Simulate mid-restore failure after wipe/partial write
         val failedRestore = backupManager.restoreFromBackup(
@@ -217,8 +217,8 @@ class BackupAndWorkManagerTest {
         assertTrue(failedRestore is RestoreBackupResult.RolledBack)
 
         // Live data restored back to PreAction snapshot state
-        assertNotNull(db.animalDao().getById("a_new_live"))
-        assertEquals("Ganga", db.animalDao().getById("a_active")!!.name)
+        assertNotNull(db.animalDao().getById(farmerId, "a_new_live"))
+        assertEquals("Ganga", db.animalDao().getById(farmerId, "a_active")!!.name)
 
         // PreAction snapshot exists with 7-day expiry
         val preActions = db.backupRecordDao().getForFarmer(farmerId)
@@ -308,10 +308,10 @@ class BackupAndWorkManagerTest {
         val result = worker.doWork()
         assertEquals(ListenableWorker.Result.success(), result)
 
-        assertNull(db.animalDao().getById("a_trash"))
+        assertNull(db.animalDao().getById(farmerId, "a_trash"))
         assertNull(db.formDraftDao().getDraft(farmerId, "ANIMAL", "NEW"))
         assertTrue(db.backupRecordDao().getForFarmer(farmerId).none { it.backupId == "pre_expired" })
-        assertTrue(db.animalDao().getById("a_purchased")!!.isGrandfathered)
+        assertTrue(db.animalDao().getById(farmerId, "a_purchased")!!.isGrandfathered)
     }
 
     @Test

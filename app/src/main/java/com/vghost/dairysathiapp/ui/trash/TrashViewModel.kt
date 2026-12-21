@@ -166,7 +166,7 @@ class TrashViewModel(
     private fun requestRestore(animalId: AnimalId, overrideName: String?) {
         viewModelScope.launch {
             _state.value = _state.value.copy(isProcessing = true)
-            when (val res = animalRepository.restoreFromTrash(animalId, overrideName)) {
+            when (val res = animalRepository.restoreFromTrash(farmerId, animalId, overrideName)) {
                 RestoreResult.Restored -> {
                     _state.value = _state.value.copy(
                         isProcessing = false,

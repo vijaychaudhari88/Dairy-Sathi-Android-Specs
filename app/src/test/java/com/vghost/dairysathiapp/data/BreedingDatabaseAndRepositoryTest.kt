@@ -329,7 +329,8 @@ class BreedingDatabaseAndRepositoryTest {
                 semenType = SemenType.CONVENTIONAL,
                 bullType = BullType.REGISTERED_SEMEN,
                 sireId = "SIRE-1",
-                aiTimestampMs = (todayEpochDay - 20L) * 86_400_000L + 10 * 3_600_000L
+                aiTimestampMs = (todayEpochDay - 20L) * 86_400_000L + 10 * 3_600_000L,
+                farmerId = farmerA
             )
         ).getOrThrow()
 
@@ -340,7 +341,8 @@ class BreedingDatabaseAndRepositoryTest {
                 intensity = HeatIntensity.WEAK,
                 symptoms = setOf("Standing Heat", "Mucus Discharge"),
                 entryMethod = HeatEntryMethod.MANUAL,
-                heatTimestampMs = todayEpochDay * 86_400_000L + 8 * 3_600_000L
+                heatTimestampMs = todayEpochDay * 86_400_000L + 8 * 3_600_000L,
+                farmerId = farmerA
             )
         ).getOrThrow()
 
@@ -349,7 +351,7 @@ class BreedingDatabaseAndRepositoryTest {
         assertEquals(farmerA.value, savedHeat.farmerId)
 
         // Prior 20d Pending AI should be auto-failed (NEGATIVE) and animal failure count incremented
-        val updatedCow = db.animalDao().getById(cow.animalId)!!
+        val updatedCow = db.animalDao().getById(farmerA.value, cow.animalId)!!
         assertEquals(AnimalStatus.ACTIVE.name, updatedCow.status)
         assertEquals(ReproStatus.IN_HEAT.name, updatedCow.reproStatus)
         assertEquals(todayEpochDay, updatedCow.lastHeatDateEpochDay)
@@ -380,7 +382,8 @@ class BreedingDatabaseAndRepositoryTest {
                 heatId = null,
                 aiDateEpochDay = todayEpochDay,
                 semenType = SemenType.CONVENTIONAL,
-                sireId = "BULL-FATHER-1"
+                sireId = "BULL-FATHER-1",
+                farmerId = farmerA
             )
         )
         assertTrue("Selected_Sire_ID == Animal.Sire_ID must fail", inbredResult.isFailure)
@@ -396,7 +399,8 @@ class BreedingDatabaseAndRepositoryTest {
                 bullType = BullType.REGISTERED_SEMEN,
                 sireId = "BULL-SAFE-2",
                 costPaise = Paise(45_000L),
-                aiTimestampMs = aiMorningMs
+                aiTimestampMs = aiMorningMs,
+                farmerId = farmerA
             )
         ).getOrThrow()
 
@@ -413,19 +417,19 @@ class BreedingDatabaseAndRepositoryTest {
 
         // 3. Repeat breeder flag at consecutiveAiFailures >= 3 via 3 negative PDs
         val ai2 = repo.recordAi(
-            RecordAiRequest(AnimalId(cow.animalId), null, todayEpochDay + 22, SemenType.CONVENTIONAL, sireId = "BULL-2", autoFailConfirmed = true)
+            RecordAiRequest(AnimalId(cow.animalId), null, todayEpochDay + 22, SemenType.CONVENTIONAL, sireId = "BULL-2", autoFailConfirmed = true, farmerId = farmerA)
         ).getOrThrow()
-        repo.recordPd(RecordPdRequest(AnimalId(cow.animalId), ai2, todayEpochDay + 52, 30, PdTestOutcome.NOT_PREGNANT, PdResult.NEGATIVE)).getOrThrow()
+        repo.recordPd(RecordPdRequest(AnimalId(cow.animalId), ai2, todayEpochDay + 52, 30, PdTestOutcome.NOT_PREGNANT, PdResult.NEGATIVE, farmerId = farmerA)).getOrThrow()
         val ai3 = repo.recordAi(
-            RecordAiRequest(AnimalId(cow.animalId), null, todayEpochDay + 60, SemenType.CONVENTIONAL, sireId = "BULL-3")
+            RecordAiRequest(AnimalId(cow.animalId), null, todayEpochDay + 60, SemenType.CONVENTIONAL, sireId = "BULL-3", farmerId = farmerA)
         ).getOrThrow()
-        repo.recordPd(RecordPdRequest(AnimalId(cow.animalId), ai3, todayEpochDay + 90, 30, PdTestOutcome.NOT_PREGNANT, PdResult.NEGATIVE)).getOrThrow()
+        repo.recordPd(RecordPdRequest(AnimalId(cow.animalId), ai3, todayEpochDay + 90, 30, PdTestOutcome.NOT_PREGNANT, PdResult.NEGATIVE, farmerId = farmerA)).getOrThrow()
         val ai4 = repo.recordAi(
-            RecordAiRequest(AnimalId(cow.animalId), null, todayEpochDay + 100, SemenType.CONVENTIONAL, sireId = "BULL-4")
+            RecordAiRequest(AnimalId(cow.animalId), null, todayEpochDay + 100, SemenType.CONVENTIONAL, sireId = "BULL-4", farmerId = farmerA)
         ).getOrThrow()
-        repo.recordPd(RecordPdRequest(AnimalId(cow.animalId), ai4, todayEpochDay + 130, 30, PdTestOutcome.NOT_PREGNANT, PdResult.NEGATIVE)).getOrThrow()
+        repo.recordPd(RecordPdRequest(AnimalId(cow.animalId), ai4, todayEpochDay + 130, 30, PdTestOutcome.NOT_PREGNANT, PdResult.NEGATIVE, farmerId = farmerA)).getOrThrow()
 
-        val repeatCow = db.animalDao().getById(cow.animalId)!!
+        val repeatCow = db.animalDao().getById(farmerA.value, cow.animalId)!!
         assertTrue(repeatCow.consecutiveAiFailures >= 3)
         assertTrue(repeatCow.repeatBreederFlag)
     }
@@ -437,30 +441,30 @@ class BreedingDatabaseAndRepositoryTest {
         val buffalo = insertAnimal("buf_pd", farmerA.value, "Mehsani", Species.BUFFALO, Sex.FEMALE, AgeGroup.ADULT)
         val aiDay = todayEpochDay - 70L
         val aiId = repo.recordAi(
-            RecordAiRequest(AnimalId(buffalo.animalId), null, aiDay, SemenType.CONVENTIONAL, sireId = "BUF-SIRE-1")
+            RecordAiRequest(AnimalId(buffalo.animalId), null, aiDay, SemenType.CONVENTIONAL, sireId = "BUF-SIRE-1", farmerId = farmerA)
         ).getOrThrow()
 
         // <21d hard block
         val earlyPd = repo.recordPd(
-            RecordPdRequest(AnimalId(buffalo.animalId), aiId, aiDay + 15, 15, PdTestOutcome.PREGNANT, PdResult.POSITIVE)
+            RecordPdRequest(AnimalId(buffalo.animalId), aiId, aiDay + 15, 15, PdTestOutcome.PREGNANT, PdResult.POSITIVE, farmerId = farmerA)
         )
         assertTrue("PD < 21d must hard block", earlyPd.isFailure)
 
         // INCONCLUSIVE keeps BRED_AI / PENDING
         repo.recordPd(
-            RecordPdRequest(AnimalId(buffalo.animalId), aiId, aiDay + 30, 30, PdTestOutcome.INCONCLUSIVE, PdResult.INCONCLUSIVE)
+            RecordPdRequest(AnimalId(buffalo.animalId), aiId, aiDay + 30, 30, PdTestOutcome.INCONCLUSIVE, PdResult.INCONCLUSIVE, farmerId = farmerA)
         ).getOrThrow()
-        assertEquals(ReproStatus.BRED_AI.name, db.animalDao().getById(buffalo.animalId)!!.reproStatus)
+        assertEquals(ReproStatus.BRED_AI.name, db.animalDao().getById(farmerA.value, buffalo.animalId)!!.reproStatus)
 
         // PREGNANT locks ECD (+310d Buffalo) and Dry date (ECD - 90d) + inserts Expense
         repo.recordPd(
             RecordPdRequest(
                 AnimalId(buffalo.animalId), aiId, aiDay + 65, 65,
-                PdTestOutcome.PREGNANT, PdResult.POSITIVE, costPaise = Paise(30_000L)
+                PdTestOutcome.PREGNANT, PdResult.POSITIVE, costPaise = Paise(30_000L), farmerId = farmerA
             )
         ).getOrThrow()
 
-        val updated = db.animalDao().getById(buffalo.animalId)!!
+        val updated = db.animalDao().getById(farmerA.value, buffalo.animalId)!!
         val expectedCalving = aiDay + 310L
         assertEquals(ReproStatus.PREGNANT.name, updated.reproStatus)
         assertEquals(aiDay, updated.conceptionDateEpochDay)
@@ -500,11 +504,12 @@ class BreedingDatabaseAndRepositoryTest {
                 calf2BirthStatus = CalfBirthStatus.STILLBORN,
                 costPaise = Paise(120_000L),
                 placeholderBackfillIfMissingAi = true,
-                todayEpochDay = todayEpochDay
+                todayEpochDay = todayEpochDay,
+                farmerId = farmerA
             )
         ).getOrThrow()
 
-        val mother = db.animalDao().getById(heifer.animalId)!!
+        val mother = db.animalDao().getById(farmerA.value, heifer.animalId)!!
         assertEquals(AgeGroup.ADULT.name, mother.ageGroup)
         assertEquals(1, mother.lactationNumber)
         assertEquals(1, mother.totalCalvings)
@@ -519,8 +524,8 @@ class BreedingDatabaseAndRepositoryTest {
         // Check twins in calf_details and animals
         val calves = db.calfDetailDao().getByCalving(calvingId.value)
         assertEquals(2, calves.size)
-        val c1 = db.animalDao().getById(calves[0].calfAnimalId!!)!!
-        val c2 = db.animalDao().getById(calves[1].calfAnimalId!!)!!
+        val c1 = db.animalDao().getById(farmerA.value, calves[0].calfAnimalId!!)!!
+        val c2 = db.animalDao().getById(farmerA.value, calves[1].calfAnimalId!!)!!
         assertNotEquals(c1.tagNumber, c2.tagNumber)
         assertEquals("Lakshmi-C1", c1.name)
         assertEquals(AnimalStatus.ACTIVE.name, c1.status)
@@ -530,7 +535,10 @@ class BreedingDatabaseAndRepositoryTest {
         assertEquals(mother.breed, c1.breed)
 
         // Hard-block deletion while calf_animal_id exists
-        assertTrue(repo.deleteCalvingRecord(calvingId).isFailure)
+        assertTrue(repo.deleteCalvingRecord(farmerA, calvingId).isFailure)
+        // Cross-tenant deleteCalvingRecord must also fail cleanly
+        assertTrue(repo.deleteCalvingRecord(farmerB, calvingId).isFailure)
+        assertNotNull(db.calvingRecordDao().getById(calvingId.value))
 
         // 240d inter-calving guard
         val tooSoon = repo.recordCalving(
@@ -542,7 +550,8 @@ class BreedingDatabaseAndRepositoryTest {
                 calfCountType = CalfCountType.SINGLE,
                 calfBirthStatus = CalfBirthStatus.ALIVE_HEALTHY,
                 postCalvingHealth = PostCalvingHealth.GOOD,
-                todayEpochDay = calvingDay + 200L
+                todayEpochDay = calvingDay + 200L,
+                farmerId = farmerA
             )
         )
         assertTrue("Inter-calving < 240d must fail", tooSoon.isFailure)
@@ -554,36 +563,36 @@ class BreedingDatabaseAndRepositoryTest {
     fun `pregnancy loss barren exit and restore reconcile stages lockout and sale income`() = runTest {
         val cow = insertAnimal("cow_loss", farmerA.value, "Sita", Species.COW, Sex.FEMALE, AgeGroup.ADULT)
         val aiId = repo.recordAi(
-            RecordAiRequest(AnimalId(cow.animalId), null, todayEpochDay - 90, SemenType.CONVENTIONAL, sireId = "S-1")
+            RecordAiRequest(AnimalId(cow.animalId), null, todayEpochDay - 90, SemenType.CONVENTIONAL, sireId = "S-1", farmerId = farmerA)
         ).getOrThrow()
         repo.recordPd(
-            RecordPdRequest(AnimalId(cow.animalId), aiId, todayEpochDay - 20, 70, PdTestOutcome.PREGNANT, PdResult.POSITIVE)
+            RecordPdRequest(AnimalId(cow.animalId), aiId, todayEpochDay - 20, 70, PdTestOutcome.PREGNANT, PdResult.POSITIVE, farmerId = farmerA)
         ).getOrThrow()
 
-        repo.recordPregnancyLoss(AnimalId(cow.animalId), todayEpochDay, "MID_GESTATION", todayEpochDay).getOrThrow()
-        val afterLoss = db.animalDao().getById(cow.animalId)!!
+        repo.recordPregnancyLoss(farmerA, AnimalId(cow.animalId), todayEpochDay, "MID_GESTATION", todayEpochDay).getOrThrow()
+        val afterLoss = db.animalDao().getById(farmerA.value, cow.animalId)!!
         assertEquals(ReproStatus.OPEN.name, afterLoss.reproStatus)
         assertEquals(todayEpochDay + 45L, afterLoss.earliestRebreedDateEpochDay)
         assertEquals(1, afterLoss.lifetimePregnancyLossCount)
 
         // Mark as Barren requires non-blank reason
-        assertTrue(repo.markAsBarren(AnimalId(cow.animalId), "  ", todayEpochDay).isFailure)
-        repo.markAsBarren(AnimalId(cow.animalId), "VET_DIAGNOSIS", todayEpochDay).getOrThrow()
-        assertEquals(ReproStatus.BARREN.name, db.animalDao().getById(cow.animalId)!!.reproStatus)
+        assertTrue(repo.markAsBarren(farmerA, AnimalId(cow.animalId), "  ", todayEpochDay).isFailure)
+        repo.markAsBarren(farmerA, AnimalId(cow.animalId), "VET_DIAGNOSIS", todayEpochDay).getOrThrow()
+        assertEquals(ReproStatus.BARREN.name, db.animalDao().getById(farmerA.value, cow.animalId)!!.reproStatus)
 
         // SOLD creates Income, restore deletes it when keepSaleIncome = false
-        repo.exitAnimal(AnimalId(cow.animalId), ExitReason.SOLD.name, todayEpochDay, Paise(4_500_000L)).getOrThrow()
-        assertEquals(AnimalStatus.ARCHIVED.name, db.animalDao().getById(cow.animalId)!!.status)
+        repo.exitAnimal(farmerA, AnimalId(cow.animalId), ExitReason.SOLD.name, todayEpochDay, Paise(4_500_000L)).getOrThrow()
+        assertEquals(AnimalStatus.ARCHIVED.name, db.animalDao().getById(farmerA.value, cow.animalId)!!.status)
         assertEquals(1, db.financialTransactionDao().getAutoGeneratedForFarmer(farmerA.value).size)
 
-        repo.restoreExitedAnimal(AnimalId(cow.animalId), todayEpochDay + 1, keepSaleIncome = false).getOrThrow()
-        assertEquals(AnimalStatus.ACTIVE.name, db.animalDao().getById(cow.animalId)!!.status)
+        repo.restoreExitedAnimal(farmerA, AnimalId(cow.animalId), todayEpochDay + 1, keepSaleIncome = false).getOrThrow()
+        assertEquals(AnimalStatus.ACTIVE.name, db.animalDao().getById(farmerA.value, cow.animalId)!!.status)
         assertTrue(db.financialTransactionDao().getAutoGeneratedForFarmer(farmerA.value).isEmpty())
 
         // DECEASED enforces post-exit lockout
-        repo.exitAnimal(AnimalId(cow.animalId), ExitReason.DECEASED.name, todayEpochDay + 2).getOrThrow()
+        repo.exitAnimal(farmerA, AnimalId(cow.animalId), ExitReason.DECEASED.name, todayEpochDay + 2).getOrThrow()
         assertTrue(
-            repo.recordHeat(RecordHeatRequest(AnimalId(cow.animalId), todayEpochDay + 3, HeatIntensity.STRONG)).isFailure
+            repo.recordHeat(RecordHeatRequest(AnimalId(cow.animalId), todayEpochDay + 3, HeatIntensity.STRONG, farmerId = farmerA)).isFailure
         )
     }
 
@@ -593,7 +602,7 @@ class BreedingDatabaseAndRepositoryTest {
     fun `category F update cascades to financial_transactions and 24h undo restores prior AI state`() = runTest {
         val cow = insertAnimal("cow_catf", farmerA.value, "Nandi", Species.COW, Sex.FEMALE, AgeGroup.ADULT)
         val aiId = repo.recordAi(
-            RecordAiRequest(AnimalId(cow.animalId), null, todayEpochDay - 5, SemenType.CONVENTIONAL, sireId = "S-1", costPaise = Paise(25_000L))
+            RecordAiRequest(AnimalId(cow.animalId), null, todayEpochDay - 5, SemenType.CONVENTIONAL, sireId = "S-1", costPaise = Paise(25_000L), farmerId = farmerA)
         ).getOrThrow()
 
         repo.updateAiRecord(aiId, todayEpochDay - 4, Paise(35_000L), todayEpochDay).getOrThrow()

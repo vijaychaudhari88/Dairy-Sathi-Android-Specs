@@ -178,7 +178,7 @@ class HealthRepositoryTest {
         )
 
         assertTrue(result.isSuccess)
-        val a1 = db.animalDao().getById("a1")!!
+        val a1 = db.animalDao().getById(farmerA, "a1")!!
         assertEquals(today + 7L, a1.withdrawalEndEpochDay)
         assertEquals(today + 14L, a1.meatWithdrawalUntilEpochDay)
         val d1 = db.dewormingDao().getById(farmerA, "d1")!!
@@ -229,7 +229,7 @@ class HealthRepositoryTest {
             nowEpochMs = nowMs
         )
         assertTrue(t1.isSuccess)
-        val a1AfterT1 = db.animalDao().getById("a1")!!
+        val a1AfterT1 = db.animalDao().getById(farmerA, "a1")!!
         assertEquals(today + 10L, a1AfterT1.withdrawalEndEpochDay)
         assertEquals(today + 5L, a1AfterT1.meatWithdrawalUntilEpochDay)
         assertTrue(a1AfterT1.healthScore < 100)
@@ -263,19 +263,19 @@ class HealthRepositoryTest {
             nowEpochMs = nowMs
         )
         assertTrue(tDied.isSuccess)
-        assertEquals("DECEASED", db.animalDao().getById("a1")!!.status)
+        assertEquals("DECEASED", db.animalDao().getById(farmerA, "a1")!!.status)
     }
 
     @Test
     fun `quarantine set and clear updates animal audit fields`() = runBlocking {
         insertAnimal("a1")
         repo.setQuarantine(farmerA, "a1", "FMD suspect", today, nowMs)
-        val q = db.animalDao().getById("a1")!!
+        val q = db.animalDao().getById(farmerA, "a1")!!
         assertTrue(q.isQuarantined)
         assertEquals("FMD suspect", q.quarantineReason)
 
         repo.clearQuarantine(farmerA, "a1", today + 7, "Vet cleared", nowMs)
-        val cleared = db.animalDao().getById("a1")!!
+        val cleared = db.animalDao().getById(farmerA, "a1")!!
         assertFalse(cleared.isQuarantined)
         assertEquals(today + 7, cleared.quarantineClearedEpochDay)
         assertEquals("Vet cleared", cleared.quarantineClearanceNote)
@@ -302,7 +302,7 @@ class HealthRepositoryTest {
             )
             assertTrue(res.isSuccess)
         }
-        assertEquals(1, db.animalDao().getById("a1")!!.economicFlag)
+        assertEquals(1, db.animalDao().getById(farmerA, "a1")!!.economicFlag)
 
         val evpRes = repo.saveEvpLog(
             farmerId = farmerA,

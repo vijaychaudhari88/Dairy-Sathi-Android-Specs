@@ -134,8 +134,8 @@ class DairySathiDatabaseContractTest {
         animalRepo.upsertAnimal(sampleAnimal("a2", farmerA, "GJ-02", "રાધા"))
         animalRepo.upsertAnimal(sampleAnimal("b1", farmerB, "GJ-01", "ગૌરી"))
 
-        animalRepo.softDeleteAnimal(AnimalId("a1"), nowMs)
-        animalRepo.softDeleteAnimal(AnimalId("b1"), nowMs)
+        animalRepo.softDeleteAnimal(farmerA, AnimalId("a1"), nowMs)
+        animalRepo.softDeleteAnimal(farmerB, AnimalId("b1"), nowMs)
 
         draftRepo.upsertDraftNonCancellable(
             FormDraftEntity("d_a", farmerA.value, "ANIMAL", "NEW", "{}", nowMs, nowMs + 7 * 86_400_000L)
@@ -198,7 +198,7 @@ class DairySathiDatabaseContractTest {
         }
 
         // Moving original to ARCHIVED allows reusing the name for a new ACTIVE animal
-        db.animalDao().updateStatus("t1", AnimalStatus.ARCHIVED.name, nowMs + 1000)
+        db.animalDao().updateStatus(farmerA.value, "t1", AnimalStatus.ARCHIVED.name, nowMs + 1000)
         assertTrue(animalRepo.upsertAnimal(sampleAnimal("reuse_name", farmerA, "TAG-101", "લક્ષ્મી")).isSuccess)
     }
 
@@ -206,10 +206,10 @@ class DairySathiDatabaseContractTest {
     fun `replaceTag atomically moves old tag to previous_tags and updates FTS4`() = runTest {
         assertTrue(animalRepo.upsertAnimal(sampleAnimal("a1", farmerA, "OLD-01", "ગૌરી")).isSuccess)
 
-        val result = animalRepo.replaceTag(AnimalId("a1"), "NEW-99", nowMs + 5000)
+        val result = animalRepo.replaceTag(farmerA, AnimalId("a1"), "NEW-99", nowMs + 5000)
         assertTrue(result.isSuccess)
 
-        val updated = animalRepo.observeAnimalById(AnimalId("a1")).first()!!
+        val updated = animalRepo.observeAnimalById(farmerA, AnimalId("a1")).first()!!
         assertEquals("NEW-99", updated.tagNumber)
         assertEquals(listOf("OLD-01"), updated.previousTags)
 
@@ -262,28 +262,28 @@ class DairySathiDatabaseContractTest {
         assertTrue(shedRepo.softDeleteShed(ShedId("shed_1"), nowMs).isFailure)
 
         // Soft-delete mother
-        assertTrue(animalRepo.softDeleteAnimal(AnimalId("mom"), nowMs).isSuccess)
+        assertTrue(animalRepo.softDeleteAnimal(farmerA, AnimalId("mom"), nowMs).isSuccess)
         val pendingMeta = db.deletionMetadataDao().getPendingForFarmer(farmerA.value)
         assertEquals(1, pendingMeta.size)
         assertEquals(nowMs + 30L * 86_400_000L, pendingMeta.first().purgeAfter)
 
         // Create active animal with same name "ગંગા" to trigger restore collision
         assertTrue(animalRepo.upsertAnimal(sampleAnimal("new_ganga", farmerA, "M-02", "ગંગા")).isSuccess)
-        val collision = animalRepo.restoreFromTrash(AnimalId("mom"))
+        val collision = animalRepo.restoreFromTrash(farmerA, AnimalId("mom"))
         assertTrue(collision is RestoreResult.NameCollision)
 
         // Restore with override name succeeds
-        val restored = animalRepo.restoreFromTrash(AnimalId("mom"), overrideName = "ગંગા-2")
+        val restored = animalRepo.restoreFromTrash(farmerA, AnimalId("mom"), overrideName = "ગંગા-2")
         assertEquals(RestoreResult.Restored, restored)
 
         // Now soft-delete again and purge after 30 days -> calf.motherId becomes NULL via ForeignKey.SET_NULL
-        animalRepo.softDeleteAnimal(AnimalId("mom"), nowMs)
+        animalRepo.softDeleteAnimal(farmerA, AnimalId("mom"), nowMs)
         db.farmActivityDao().insert(
             FarmActivityEntity("act_mom", farmerA.value, "mom", "HEALTH", "k", null, nowMs)
         )
         animalRepo.purgeExpiredTrash(nowMs + 31L * 86_400_000L)
 
-        val calfAfterPurge = animalRepo.observeAnimalById(AnimalId("calf")).first()!!
+        val calfAfterPurge = animalRepo.observeAnimalById(farmerA, AnimalId("calf")).first()!!
         assertNull(calfAfterPurge.motherId)
         val actAfterPurge = db.farmActivityDao().observeRecent(farmerA.value, 10).first().first()
         assertNull(actAfterPurge.animalId)

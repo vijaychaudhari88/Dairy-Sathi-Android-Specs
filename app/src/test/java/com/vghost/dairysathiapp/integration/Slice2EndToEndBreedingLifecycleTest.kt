@@ -15,6 +15,7 @@ import com.vghost.dairysathiapp.domain.model.BullType
 import com.vghost.dairysathiapp.domain.model.CalfBirthStatus
 import com.vghost.dairysathiapp.domain.model.CalfCountType
 import com.vghost.dairysathiapp.domain.model.CalvingType
+import com.vghost.dairysathiapp.domain.model.FarmerId
 import com.vghost.dairysathiapp.domain.model.HeatEntryMethod
 import com.vghost.dairysathiapp.domain.model.HeatIntensity
 import com.vghost.dairysathiapp.domain.model.Paise
@@ -113,7 +114,7 @@ class Slice2EndToEndBreedingLifecycleTest {
             )
         )
 
-        val afterClock = db.animalDao().getById(cowId)!!
+        val afterClock = db.animalDao().getById(farmerId, cowId)!!
         assertEquals(AgeGroup.HEIFER.name, afterClock.ageGroup)
         assertEquals(0, afterClock.lactationNumber)
 
@@ -124,7 +125,8 @@ class Slice2EndToEndBreedingLifecycleTest {
                 animalId = AnimalId(cowId),
                 heatDateEpochDay = heatDay1,
                 intensity = HeatIntensity.STRONG,
-                symptoms = setOf("STANDING_HEAT", "MUCUS_DISCHARGE")
+                symptoms = setOf("STANDING_HEAT", "MUCUS_DISCHARGE"),
+                farmerId = FarmerId(farmerId)
             )
         )
         assertTrue(heat1.isSuccess)
@@ -139,7 +141,8 @@ class Slice2EndToEndBreedingLifecycleTest {
                 semenType = SemenType.CONVENTIONAL,
                 bullType = BullType.REGISTERED_SEMEN,
                 sireId = "BULL-1",
-                costPaise = Paise(35_000L)
+                costPaise = Paise(35_000L),
+                farmerId = FarmerId(farmerId)
             )
         )
         assertTrue(ai1.isSuccess)
@@ -152,7 +155,8 @@ class Slice2EndToEndBreedingLifecycleTest {
                 semenType = SemenType.CONVENTIONAL,
                 bullType = BullType.REGISTERED_SEMEN,
                 sireId = "BULL-1",
-                costPaise = Paise(0L)
+                costPaise = Paise(0L),
+                farmerId = FarmerId(farmerId)
             )
         )
         assertTrue(aiSplit.isSuccess)
@@ -168,7 +172,8 @@ class Slice2EndToEndBreedingLifecycleTest {
                 bullType = BullType.REGISTERED_SEMEN,
                 sireId = null,
                 costPaise = Paise(85_000L),
-                autoFailConfirmed = true
+                autoFailConfirmed = true,
+                farmerId = FarmerId(farmerId)
             )
         )
         assertTrue(ai2.isSuccess)
@@ -184,7 +189,8 @@ class Slice2EndToEndBreedingLifecycleTest {
                 daysPostAi = 72,
                 outcome = PdTestOutcome.PREGNANT,
                 result = PdResult.POSITIVE,
-                costPaise = Paise(20_000L)
+                costPaise = Paise(20_000L),
+                farmerId = FarmerId(farmerId)
             )
         )
         assertTrue(pd.isSuccess)
@@ -209,16 +215,17 @@ class Slice2EndToEndBreedingLifecycleTest {
                 calf2Sex = Sex.MALE,
                 calf2Tag = "GJ-E2E-C2",
                 calf2BirthStatus = CalfBirthStatus.STILLBORN,
-                todayEpochDay = calvingDay
+                todayEpochDay = calvingDay,
+                farmerId = FarmerId(farmerId)
             )
         )
         calving.getOrThrow()
-        val motherAfterCalving = db.animalDao().getById(cowId)!!
+        val motherAfterCalving = db.animalDao().getById(farmerId, cowId)!!
         assertEquals(AgeGroup.ADULT.name, motherAfterCalving.ageGroup)
         assertEquals(1, motherAfterCalving.lactationNumber)
 
         // Orphan deletion check
-        val deleteCalving = repo.deleteCalvingRecord(calving.getOrThrow())
+        val deleteCalving = repo.deleteCalvingRecord(FarmerId(farmerId), calving.getOrThrow())
         assertNotNull(deleteCalving)
 
         // 7. Post-calving POSITIVE lock blocks retroactive ai_date edit

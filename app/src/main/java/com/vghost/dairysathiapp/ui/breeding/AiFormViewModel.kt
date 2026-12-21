@@ -306,7 +306,8 @@ class AiFormViewModel(
                     notes = s.notes.takeIf { it.isNotBlank() },
                     aiTimestampMs = aiMs,
                     autoFailConfirmed = autoFailConfirmed,
-                    skipProxyHeat = skipProxyHeat
+                    skipProxyHeat = skipProxyHeat,
+                    farmerId = farmerId
                 )
             )
             result.onSuccess { aiId ->

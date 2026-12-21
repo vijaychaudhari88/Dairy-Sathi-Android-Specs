@@ -85,7 +85,7 @@ class HealthRepositoryImpl(private val db: DairySathiDatabase) : HealthRepositor
             }
 
             items.forEachIndexed { idx, item ->
-                val animal = animalDao.getById(item.animalId)
+                val animal = animalDao.getById(farmerId, item.animalId)
                     ?.takeIf { it.farmerId == farmerId && it.status != AnimalStatus.TRASHED.name }
                     ?: error("Animal not found for farmer")
 
@@ -178,7 +178,7 @@ class HealthRepositoryImpl(private val db: DairySathiDatabase) : HealthRepositor
             }
 
             items.forEachIndexed { idx, item ->
-                val animal = animalDao.getById(item.animalId)
+                val animal = animalDao.getById(farmerId, item.animalId)
                     ?.takeIf { it.farmerId == farmerId && it.status != AnimalStatus.TRASHED.name }
                     ?: error("Animal not found for farmer")
 
@@ -255,7 +255,7 @@ class HealthRepositoryImpl(private val db: DairySathiDatabase) : HealthRepositor
         nowEpochMs: Long
     ): Result<Unit> = runCatching {
         db.withTransaction {
-            val animal = animalDao.getById(request.animalId)
+            val animal = animalDao.getById(farmerId, request.animalId)
                 ?.takeIf { it.farmerId == farmerId && it.status != AnimalStatus.TRASHED.name }
                 ?: error("Animal not found for farmer")
 
@@ -350,7 +350,7 @@ class HealthRepositoryImpl(private val db: DairySathiDatabase) : HealthRepositor
         nowEpochMs: Long
     ): Result<Unit> = runCatching {
         db.withTransaction {
-            val animal = animalDao.getById(request.animalId)
+            val animal = animalDao.getById(farmerId, request.animalId)
                 ?.takeIf { it.farmerId == farmerId && it.status != AnimalStatus.TRASHED.name }
                 ?: error("Animal not found for farmer")
 
@@ -497,7 +497,7 @@ class HealthRepositoryImpl(private val db: DairySathiDatabase) : HealthRepositor
         nowEpochMs: Long
     ): Result<Unit> = runCatching {
         db.withTransaction {
-            val animal = animalDao.getById(animalId)
+            val animal = animalDao.getById(farmerId, animalId)
                 ?.takeIf { it.farmerId == farmerId && it.status != AnimalStatus.TRASHED.name }
                 ?: error("Animal not found for farmer")
             animalDao.update(
@@ -519,7 +519,7 @@ class HealthRepositoryImpl(private val db: DairySathiDatabase) : HealthRepositor
         nowEpochMs: Long
     ): Result<Unit> = runCatching {
         db.withTransaction {
-            val animal = animalDao.getById(animalId)
+            val animal = animalDao.getById(farmerId, animalId)
                 ?.takeIf { it.farmerId == farmerId && it.status != AnimalStatus.TRASHED.name }
                 ?: error("Animal not found for farmer")
             animalDao.update(
@@ -539,7 +539,7 @@ class HealthRepositoryImpl(private val db: DairySathiDatabase) : HealthRepositor
         nowEpochMs: Long
     ): Result<Unit> = runCatching {
         db.withTransaction {
-            val animal = animalDao.getById(request.animalId)
+            val animal = animalDao.getById(farmerId, request.animalId)
                 ?.takeIf { it.farmerId == farmerId && it.status != AnimalStatus.TRASHED.name }
                 ?: error("Animal not found for farmer")
 
@@ -634,7 +634,7 @@ class HealthRepositoryImpl(private val db: DairySathiDatabase) : HealthRepositor
         todayEpochDay: Long,
         nowEpochMs: Long
     ) {
-        val animal = animalDao.getById(animalId) ?: return
+        val animal = animalDao.getById(farmerId, animalId) ?: return
         val treatments = treatmentDao.getByAnimal(farmerId, animalId)
         val activeIllnesses = treatments.count { it.outcome == TreatmentOutcome.UNDER_TREATMENT.name }
         val chronicCount = treatments.count { it.outcome == TreatmentOutcome.CHRONIC.name }

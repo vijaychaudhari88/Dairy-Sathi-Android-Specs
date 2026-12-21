@@ -4,6 +4,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import com.vghost.dairysathiapp.data.local.DairySathiDatabase
 import com.vghost.dairysathiapp.data.local.entity.DismissedAlertArchiveEntity
+import com.vghost.dairysathiapp.domain.health.AlertDismissalGuard
 import com.vghost.dairysathiapp.domain.model.AlertSeverity
 import com.vghost.dairysathiapp.domain.model.AnimalId
 import com.vghost.dairysathiapp.domain.model.AnimalStatus
@@ -146,7 +147,7 @@ class BreedingHubViewModel(
                 val id = _state.value.barrenModalAnimalId ?: return
                 val reason = _state.value.selectedBarrenReason ?: return
                 scope.launch {
-                    val res = breedingRepository.markAsBarren(id, reason.name, todayEpochDay())
+                    val res = breedingRepository.markAsBarren(farmerId, id, reason.name, todayEpochDay())
                     if (res.isSuccess) {
                         _state.value = _state.value.copy(barrenModalAnimalId = null, selectedBarrenReason = null)
                     } else {
@@ -156,6 +157,7 @@ class BreedingHubViewModel(
             }
             is BreedingHubAction.DismissAlert -> {
                 if (action.alert.severity == AlertSeverity.RED) return
+                if (!AlertDismissalGuard.canDismissPermanently(action.alert.alertId)) return
                 scope.launch {
                     val now = System.currentTimeMillis()
                     db.dismissedAlertArchiveDao().insert(

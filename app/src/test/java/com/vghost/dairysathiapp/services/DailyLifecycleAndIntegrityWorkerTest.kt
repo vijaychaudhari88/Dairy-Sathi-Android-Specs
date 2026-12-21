@@ -327,11 +327,11 @@ class DailyLifecycleAndIntegrityWorkerTest {
         val worker = TestListenableWorkerBuilder<DailyLifecycleAndIntegrityWorker>(context).build()
         assertEquals(ListenableWorker.Result.success(), worker.doWork())
 
-        assertEquals("WEANER", db.animalDao().getById("calf_to_weaner")!!.ageGroup)
-        assertEquals("HEIFER", db.animalDao().getById("weaner_to_heifer")!!.ageGroup)
-        assertEquals("YOUNG_BULL", db.animalDao().getById("weaner_to_yb")!!.ageGroup)
-        assertEquals("BULL", db.animalDao().getById("yb_to_bull")!!.ageGroup)
-        assertEquals("HEIFER", db.animalDao().getById("old_heifer")!!.ageGroup) // Never promoted by age alone
+        assertEquals("WEANER", db.animalDao().getById(farmerA, "calf_to_weaner")!!.ageGroup)
+        assertEquals("HEIFER", db.animalDao().getById(farmerA, "weaner_to_heifer")!!.ageGroup)
+        assertEquals("YOUNG_BULL", db.animalDao().getById(farmerA, "weaner_to_yb")!!.ageGroup)
+        assertEquals("BULL", db.animalDao().getById(farmerA, "yb_to_bull")!!.ageGroup)
+        assertEquals("HEIFER", db.animalDao().getById(farmerA, "old_heifer")!!.ageGroup) // Never promoted by age alone
 
         // Day 8 RECENTLY_CALVED expired, MILKING intact
         assertNull(db.productionStatusDao().getByAnimalDimension("day8_cow", "POST_PARTUM"))
@@ -341,8 +341,8 @@ class DailyLifecycleAndIntegrityWorkerTest {
         assertEquals("OPEN", db.productionStatusDao().getByAnimalDimension("day95_cow", "REPRODUCTION")?.stage)
 
         // Day 8 grandfathered ratchet
-        assertFalse(db.animalDao().getById("purch_day5")!!.isGrandfathered)
-        assertTrue(db.animalDao().getById("purch_day8")!!.isGrandfathered)
+        assertFalse(db.animalDao().getById(farmerA, "purch_day5")!!.isGrandfathered)
+        assertTrue(db.animalDao().getById(farmerA, "purch_day8")!!.isGrandfathered)
 
         val activities = db.farmActivityDao().getForFarmer(farmerA)
         assertTrue(activities.any { it.animalId == "old_heifer" && it.activityType == "LOW_FERTILITY_ADVISORY" })
@@ -548,13 +548,13 @@ class DailyLifecycleAndIntegrityWorkerTest {
         assertFalse(logs.any { it.checkCategory == "ORPHANED_RECORD" && it.entityId == "calv_gf" })
 
         // Quick-entry incomplete animal updated_at MUST NOT be mutated
-        assertEquals(quickEntryOriginalUpdatedAt, db.animalDao().getById("quick_incomplete")!!.updatedAt)
+        assertEquals(quickEntryOriginalUpdatedAt, db.animalDao().getById(farmerA, "quick_incomplete")!!.updatedAt)
 
         // Expired trash purged
-        assertNull(db.animalDao().getById("expired_trash"))
+        assertNull(db.animalDao().getById(farmerA, "expired_trash"))
 
         // Scan 8 repaired totalCalvings on broken_cow
-        assertEquals(1, db.animalDao().getById("broken_cow")!!.totalCalvings)
+        assertEquals(1, db.animalDao().getById(farmerA, "broken_cow")!!.totalCalvings)
     }
 
     @Test
@@ -679,15 +679,15 @@ class DailyLifecycleAndIntegrityWorkerTest {
         assertTrue(archiveDir.exists() && archiveDir.listFiles()?.isNotEmpty() == true)
 
         // Exempted tables remain intact
-        assertNotNull(db.animalDao().getById("dam_a"))
-        assertNotNull(db.animalDao().getById("child_a"))
+        assertNotNull(db.animalDao().getById(farmerA, "dam_a"))
+        assertNotNull(db.animalDao().getById(farmerA, "child_a"))
         assertNotNull(db.financialTransactionDao().getById("tx_old_exempt"))
 
         // Expired dismissed alert (>365d) purged
         assertTrue(db.dismissedAlertArchiveDao().getAllForFarmer(farmerA).isEmpty())
 
         // Farmer B isolated and processed under farmer_b
-        assertEquals("WEANER", db.animalDao().getById("animal_b")!!.ageGroup)
+        assertEquals("WEANER", db.animalDao().getById(farmerB, "animal_b")!!.ageGroup)
         assertTrue(db.dataIntegrityLogDao().getAllForFarmer(farmerA).none { it.entityId == "animal_b" })
     }
 

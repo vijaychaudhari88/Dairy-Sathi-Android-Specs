@@ -38,8 +38,8 @@ class RoomAnimalRepository(
     fun observeAnimals(farmerId: FarmerId): Flow<List<Animal>> =
         animalDao.observeByFarmer(farmerId.value).map { list -> list.map { it.toDomain() } }
 
-    fun observeAnimalById(animalId: AnimalId): Flow<Animal?> =
-        animalDao.observeById(animalId.value).map { it?.toDomain() }
+    fun observeAnimalById(farmerId: FarmerId, animalId: AnimalId): Flow<Animal?> =
+        animalDao.observeById(farmerId.value, animalId.value).map { it?.toDomain() }
 
     suspend fun checkTagConflict(
         farmerId: FarmerId,
@@ -66,7 +66,7 @@ class RoomAnimalRepository(
         val count = animalDao.countActiveByName(farmerId.value, trimmed)
         if (count == 0) return false
         if (excludeId == null) return true
-        val existing = animalDao.getById(excludeId.value)
+        val existing = animalDao.getById(farmerId.value, excludeId.value)
         return !(existing != null && existing.status == AnimalStatus.ACTIVE.name && existing.name == trimmed && count == 1)
     }
 
@@ -85,11 +85,11 @@ class RoomAnimalRepository(
         animalDao.upsert(entity)
     }
 
-    suspend fun replaceTag(animalId: AnimalId, newTag: String, nowEpochMs: Long): Result<Unit> = runCatching {
+    suspend fun replaceTag(farmerId: FarmerId, animalId: AnimalId, newTag: String, nowEpochMs: Long): Result<Unit> = runCatching {
         val normalizedNew = AnimalDomainRules.normalizeTag(newTag)
         require(normalizedNew != null && AnimalDomainRules.validateTagFormat(normalizedNew)) { "Invalid replacement tag" }
         db.withTransaction {
-            val current = animalDao.getById(animalId.value) ?: error("Animal not found: ${animalId.value}")
+            val current = animalDao.getById(farmerId.value, animalId.value) ?: error("Animal not found: ${animalId.value}")
             val updatedPrev = buildList {
                 addAll(decodeStringList(current.previousTagsJson))
                 current.tagNumber?.let { if (it != normalizedNew && !contains(it)) add(it) }
@@ -101,6 +101,7 @@ class RoomAnimalRepository(
                 breed = current.breed
             )
             animalDao.replaceTagFields(
+                farmerId = current.farmerId,
                 animalId = current.animalId,
                 newTag = normalizedNew,
                 previousTagsJson = encodeStringList(updatedPrev),
@@ -111,10 +112,10 @@ class RoomAnimalRepository(
         }
     }
 
-    suspend fun softDeleteAnimal(animalId: AnimalId, nowEpochMs: Long): Result<Unit> = runCatching {
+    suspend fun softDeleteAnimal(farmerId: FarmerId, animalId: AnimalId, nowEpochMs: Long): Result<Unit> = runCatching {
         db.withTransaction {
-            val current = animalDao.getById(animalId.value) ?: error("Animal not found: ${animalId.value}")
-            animalDao.updateStatus(current.animalId, AnimalStatus.TRASHED.name, nowEpochMs)
+            val current = animalDao.getById(farmerId.value, animalId.value) ?: error("Animal not found: ${animalId.value}")
+            animalDao.updateStatus(current.farmerId, current.animalId, AnimalStatus.TRASHED.name, nowEpochMs)
             deletionDao.insert(
                 DeletionMetadataEntity(
                     deletionId = UUID.randomUUID().toString(),
@@ -130,9 +131,9 @@ class RoomAnimalRepository(
         }
     }
 
-    suspend fun restoreFromTrash(animalId: AnimalId, overrideName: String? = null): RestoreResult {
+    suspend fun restoreFromTrash(farmerId: FarmerId, animalId: AnimalId, overrideName: String? = null): RestoreResult {
         return db.withTransaction {
-            val current = animalDao.getById(animalId.value) ?: error("Animal not found: ${animalId.value}")
+            val current = animalDao.getById(farmerId.value, animalId.value) ?: error("Animal not found: ${animalId.value}")
             val candidateName = (overrideName ?: current.name).trim()
             val collisions = animalDao.countActiveByName(current.farmerId, candidateName)
             if (collisions > 0) {
@@ -143,7 +144,7 @@ class RoomAnimalRepository(
                 )
             } else {
                 val nowMs = System.currentTimeMillis()
-                animalDao.restoreActive(current.animalId, candidateName, nowMs)
+                animalDao.restoreActive(current.farmerId, current.animalId, candidateName, nowMs)
                 deletionDao.markRestored(current.animalId, nowMs)
                 RestoreResult.Restored
             }

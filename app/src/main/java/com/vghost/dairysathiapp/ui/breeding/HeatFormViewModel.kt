@@ -300,7 +300,8 @@ class HeatFormViewModel(
                     symptoms = s.selectedSymptoms,
                     notes = s.notes.takeIf { it.isNotBlank() },
                     heatTimestampMs = s.heatDateEpochDay * 86_400_000L + onsetHour * 3_600_000L,
-                    categoryCConfirmed = categoryCConfirmed
+                    categoryCConfirmed = categoryCConfirmed,
+                    farmerId = farmerId
                 )
             )
             result.onSuccess { heatId ->

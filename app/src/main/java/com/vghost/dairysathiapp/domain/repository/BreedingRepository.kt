@@ -26,19 +26,22 @@ interface BreedingRepository {
     suspend fun recordPd(request: RecordPdRequest): Result<PdId>
     suspend fun recordCalving(request: RecordCalvingRequest): Result<CalvingId>
     suspend fun recordPregnancyLoss(
+        farmerId: FarmerId,
         animalId: AnimalId,
         lossDateEpochDay: Long,
         phase: String,
         todayEpochDay: Long = lossDateEpochDay
     ): Result<Unit>
-    suspend fun markAsBarren(animalId: AnimalId, reason: String, todayEpochDay: Long): Result<Unit>
+    suspend fun markAsBarren(farmerId: FarmerId, animalId: AnimalId, reason: String, todayEpochDay: Long): Result<Unit>
     suspend fun exitAnimal(
+        farmerId: FarmerId,
         animalId: AnimalId,
         reason: String,
         exitEpochDay: Long,
         saleAmountPaise: Paise? = null
     ): Result<Unit>
     suspend fun restoreExitedAnimal(
+        farmerId: FarmerId,
         animalId: AnimalId,
         todayEpochDay: Long,
         keepSaleIncome: Boolean = false
@@ -51,5 +54,5 @@ interface BreedingRepository {
     ): Result<Unit>
     suspend fun deleteAiRecord(aiId: AiId): Result<Unit>
     suspend fun undoRecentEdit(historyId: HistoryId): Result<Unit>
-    suspend fun deleteCalvingRecord(calvingId: CalvingId): Result<Unit>
+    suspend fun deleteCalvingRecord(farmerId: FarmerId, calvingId: CalvingId): Result<Unit>
 }

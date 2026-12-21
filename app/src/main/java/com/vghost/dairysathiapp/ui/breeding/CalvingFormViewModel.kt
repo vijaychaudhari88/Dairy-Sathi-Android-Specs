@@ -142,7 +142,7 @@ class CalvingFormViewModel(
     }
 
     private suspend fun refreshMotherContext(mother: EligibleFemaleUi, calvingDate: Long) {
-        val animalEntity = db.animalDao().getById(mother.animalId)
+        val animalEntity = db.animalDao().getById(farmerId.value, mother.animalId)
         val ais = db.aiRecordDao().getForAnimal(mother.animalId)
         val ai = ais.firstOrNull()
         val species = runCatching { Species.valueOf(mother.species) }.getOrDefault(Species.COW)
@@ -231,6 +231,7 @@ class CalvingFormViewModel(
         scope.launch {
             if (s.isAbortionRoute) {
                 breedingRepository.recordPregnancyLoss(
+                    farmerId = farmerId,
                     animalId = AnimalId(mother.animalId),
                     lossDateEpochDay = s.calvingDateEpochDay,
                     phase = "EARLY_ABORTION",
@@ -267,7 +268,8 @@ class CalvingFormViewModel(
                     costPaise = costPaise,
                     placeholderBackfillIfMissingAi = s.linkedAi == null,
                     todayEpochDay = todayDay,
-                    notes = s.notes.takeIf { it.isNotBlank() }
+                    notes = s.notes.takeIf { it.isNotBlank() },
+                    farmerId = farmerId
                 )
             )
             result.onSuccess { calvingId ->
