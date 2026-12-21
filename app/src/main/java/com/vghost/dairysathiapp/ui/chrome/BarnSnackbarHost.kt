@@ -1,5 +1,8 @@
 package com.vghost.dairysathiapp.ui.chrome
 
+import android.content.Context
+import android.os.Build
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -20,6 +23,40 @@ import androidx.compose.ui.text.font.FontWeight
 import com.vghost.dairysathiapp.ui.theme.BarnDimens
 import com.vghost.dairysathiapp.ui.theme.LocalBarnColors
 import com.vghost.dairysathiapp.ui.theme.LocalBarnTypography
+
+enum class BarnSnackbarPriority {
+    INFO,
+    UNDO
+}
+
+class BarnSnackbarController {
+    var activeIsUndo: Boolean = false
+        private set
+
+    fun canShow(priority: BarnSnackbarPriority): Boolean =
+        if (activeIsUndo && priority == BarnSnackbarPriority.INFO) false else true
+
+    fun onShowStarted(priority: BarnSnackbarPriority) {
+        activeIsUndo = (priority == BarnSnackbarPriority.UNDO)
+    }
+
+    fun onDismissed() {
+        activeIsUndo = false
+    }
+
+    fun recommendedTimeoutMillis(context: Context, baseMillis: Int): Int {
+        val am = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
+            ?: return baseMillis
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            am.getRecommendedTimeoutMillis(
+                baseMillis,
+                AccessibilityManager.FLAG_CONTENT_TEXT or AccessibilityManager.FLAG_CONTENT_CONTROLS
+            )
+        } else {
+            baseMillis
+        }
+    }
+}
 
 @Composable
 fun BarnSnackbarHost(

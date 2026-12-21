@@ -59,7 +59,7 @@ val MvpBottomNavDestinations: List<BottomNavDestination> = listOf(
         labelResKey = BarnStringKeys.NAV_BREEDING_HEALTH,
         selectedIcon = Icons.Default.Favorite,
         unselectedIcon = Icons.Outlined.FavoriteBorder,
-        isReadOnlyStub = true
+        isReadOnlyStub = false
     ),
     BottomNavDestination(
         route = BarnRoutes.SETTINGS,

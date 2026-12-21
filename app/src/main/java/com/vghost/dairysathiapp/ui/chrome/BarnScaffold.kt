@@ -407,8 +407,7 @@ fun BarnNavigationDrawerContent(
         BarnRoutes.HOME to BarnStringKeys.NAV_HOME,
         BarnRoutes.ANIMALS to BarnStringKeys.NAV_ANIMALS,
         BarnRoutes.TRASH to BarnStringKeys.NAV_TRASH,
-        BarnRoutes.BREEDING_STUB to BarnStringKeys.NAV_BREEDING,
-        BarnRoutes.HEALTH_STUB to BarnStringKeys.NAV_HEALTH,
+        BarnRoutes.BREEDING_HEALTH to BarnStringKeys.NAV_BREEDING_HEALTH,
         BarnRoutes.EVP_GUIDE to BarnStringKeys.NAV_EVP_GUIDE,
         BarnRoutes.SETTINGS to BarnStringKeys.NAV_SETTINGS,
         BarnRoutes.BACKUP_RESTORE to BarnStringKeys.NAV_BACKUP_RESTORE,
@@ -600,6 +599,12 @@ fun ContextAwareFab(
     }
 }
 
+fun quickActionGridColumns(widthDp: Int, fontScale: Float): Int = when {
+    widthDp >= 640 -> 4
+    fontScale >= 1.8f && widthDp < 400 -> 2
+    else -> 3
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QuickActionsSheet(
@@ -610,6 +615,8 @@ fun QuickActionsSheet(
     onThemePreferenceSelect: ((BarnThemePreference) -> Unit)? = null
 ) {
     val colors = LocalBarnColors.current
+    val configuration = LocalConfiguration.current
+    val gridColumns = quickActionGridColumns(configuration.screenWidthDp, configuration.fontScale)
     val effectiveActions = if (actions.size >= 3) actions else DefaultQuickActions
 
     ModalBottomSheet(
@@ -639,7 +646,7 @@ fun QuickActionsSheet(
                 )
             }
             LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                columns = GridCells.Fixed(gridColumns),
                 horizontalArrangement = Arrangement.spacedBy(BarnDimens.Space12),
                 verticalArrangement = Arrangement.spacedBy(BarnDimens.Space12),
                 modifier = Modifier.fillMaxWidth()

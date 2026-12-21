@@ -17,6 +17,9 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -329,7 +332,10 @@ class FieldFirstV2MatrixTest {
         val tabBounds = composeRule.onNodeWithTag(BarnTestTags.bottomTab(BarnRoutes.BREEDING_HEALTH))
             .getUnclippedBoundsInRoot()
         assertTrue("Expected breeding tab right <= 360.dp, got $tabBounds", tabBounds.right <= 360.dp)
-        val breedingText = composeRule.onNodeWithText("સંવર્ધન/આરોગ્ય", useUnmergedTree = true)
+        val breedingText = composeRule.onNode(
+            hasText("સંવર્ધન/આરોગ્ય") and hasAnyAncestor(hasTestTag(BarnTestTags.BOTTOM_NAV)),
+            useUnmergedTree = true
+        )
         val layouts = mutableListOf<TextLayoutResult>()
         breedingText.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
         if (layouts.isNotEmpty()) {

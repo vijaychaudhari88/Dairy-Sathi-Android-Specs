@@ -67,6 +67,8 @@ data class BarnColors(
     val infoBorder: Color,
     val infoAccent: Color,
     val infoText: Color,
+    val shimmerBase: Color,
+    val shimmerHighlight: Color,
     val modalScrim: Color = Color.Black.copy(alpha = 0.80f),
     val isNightVision: Boolean,
     val mediaColorFilter: ColorFilter?
@@ -113,6 +115,8 @@ val SunlightFlatColors = BarnColors(
     infoBorder = Color(0xFF1E40AF),
     infoAccent = Color(0xFF1E40AF),
     infoText = Color(0xFF1E40AF),
+    shimmerBase = Color(0xFFE2E8F0),
+    shimmerHighlight = Color(0xFFF1F5F9),
     modalScrim = Color.Black.copy(alpha = 0.80f),
     isNightVision = false,
     mediaColorFilter = null
@@ -159,6 +163,8 @@ val StandardColors = BarnColors(
     infoBorder = Color(0xFF1E40AF),
     infoAccent = Color(0xFF1E40AF),
     infoText = Color(0xFF1E40AF),
+    shimmerBase = Color(0xFFE5E7EB),
+    shimmerHighlight = Color(0xFFF3F4F6),
     modalScrim = Color.Black.copy(alpha = 0.80f),
     isNightVision = false,
     mediaColorFilter = null
@@ -205,6 +211,8 @@ val NightVisionColors = BarnColors(
     infoBorder = Color(0xFF7F1D1D),
     infoAccent = Color(0xFFF59E0B),
     infoText = Color(0xFFFCA5A5),
+    shimmerBase = Color(0xFF1A0505),
+    shimmerHighlight = Color(0xFF3B0A0A),
     modalScrim = Color.Black.copy(alpha = 0.80f),
     isNightVision = true,
     mediaColorFilter = NightVisionRedTintFilter

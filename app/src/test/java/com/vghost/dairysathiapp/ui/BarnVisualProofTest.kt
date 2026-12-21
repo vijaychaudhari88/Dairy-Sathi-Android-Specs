@@ -15,6 +15,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -439,7 +442,10 @@ class BarnVisualProofTest {
             "Expected >= 16.dp clearance between FAB bottom (${fabBounds.bottom}) and BottomNav top (${bottomNavBounds.top})",
             bottomNavBounds.top - fabBounds.bottom >= 16.dp
         )
-        composeRule.onNodeWithText("સંવર્ધન/આરોગ્ય").assertIsDisplayed()
+        composeRule.onNode(
+            hasText("સંવર્ધન/આરોગ્ય") and hasAnyAncestor(hasTestTag(BarnTestTags.BOTTOM_NAV)),
+            useUnmergedTree = true
+        ).assertIsDisplayed()
         assertEquals(Color(0xFF111827), SunlightFlatColors.primaryText)
         assertEquals(Color(0xFF374151), SunlightFlatColors.secondaryText)
         assertEquals(Color(0xFFF59E0B), NightVisionColors.fabContainer)
