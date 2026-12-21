@@ -11,6 +11,7 @@ import com.vghost.dairysathiapp.data.repository.RoomShedRepository
 import com.vghost.dairysathiapp.domain.model.AgeGroup
 import com.vghost.dairysathiapp.domain.model.AlertSeverity
 import com.vghost.dairysathiapp.domain.model.Animal
+import com.vghost.dairysathiapp.domain.model.AnimalId
 import com.vghost.dairysathiapp.domain.model.AnimalStatus
 import com.vghost.dairysathiapp.domain.model.FarmerId
 import com.vghost.dairysathiapp.domain.model.ReproStatus
@@ -33,7 +34,8 @@ data class AnimalListFilter(
     val species: Species? = null,
     val shedId: ShedId? = null,
     val quarantinedOnly: Boolean = false,
-    val withdrawalOnly: Boolean = false
+    val withdrawalOnly: Boolean = false,
+    val alertsOnly: Boolean = false
 )
 
 @Immutable
@@ -48,7 +50,14 @@ data class AnimalListState(
     val selectedTab: AnimalTab = AnimalTab.ALL_ACTIVE,
     val filter: AnimalListFilter = AnimalListFilter(),
     val availableSheds: List<ShedEntity> = emptyList(),
-    val items: List<AnimalListItem> = emptyList()
+    val items: List<AnimalListItem> = emptyList(),
+    val totalCount: Int = 0,
+    val activeCount: Int = 0,
+    val alertAnimalCount: Int = 0,
+    val isInitialLoading: Boolean = false,
+    val isSelectionMode: Boolean = false,
+    val selectedIds: Set<AnimalId> = emptySet(),
+    val snackbarMessage: String? = null
 )
 
 sealed interface AnimalListAction {
@@ -57,6 +66,13 @@ sealed interface AnimalListAction {
     data class SelectShed(val shedId: ShedId?) : AnimalListAction
     data object ToggleQuarantined : AnimalListAction
     data object ToggleWithdrawal : AnimalListAction
+    data object ToggleAlertsOnly : AnimalListAction
+    data object EnterSelectionMode : AnimalListAction
+    data object ExitSelectionMode : AnimalListAction
+    data class ToggleSelectAnimal(val animalId: AnimalId) : AnimalListAction
+    data object SelectAllVisible : AnimalListAction
+    data object ClearSelection : AnimalListAction
+    data object DismissSnackbar : AnimalListAction
 }
 
 class AnimalListViewModel(
@@ -66,7 +82,7 @@ class AnimalListViewModel(
     private val currentEpochDay: () -> Long = { LocalDate.now().toEpochDay() }
 ) : ViewModel() {
 
-    private val _state = mutableStateOf(AnimalListState())
+    private val _state = mutableStateOf(AnimalListState(isInitialLoading = true))
     val state: State<AnimalListState> = _state
 
     private var allAnimals: List<Animal> = emptyList()
@@ -75,7 +91,7 @@ class AnimalListViewModel(
         viewModelScope.launch {
             animalRepository.observeAnimals(farmerId).collect { animals ->
                 allAnimals = animals
-                recompute()
+                recompute(initialLoaded = true)
             }
         }
         shedRepository?.let { repo ->
@@ -90,7 +106,10 @@ class AnimalListViewModel(
     fun onAction(action: AnimalListAction) {
         val cur = _state.value
         val next = when (action) {
-            is AnimalListAction.SelectTab -> cur.copy(selectedTab = action.tab)
+            is AnimalListAction.SelectTab -> cur.copy(
+                selectedTab = action.tab,
+                filter = cur.filter.copy(alertsOnly = false)
+            )
             is AnimalListAction.ToggleSpecies -> cur.copy(
                 filter = cur.filter.copy(
                     species = if (cur.filter.species == action.species) null else action.species
@@ -107,15 +126,44 @@ class AnimalListViewModel(
             AnimalListAction.ToggleWithdrawal -> cur.copy(
                 filter = cur.filter.copy(withdrawalOnly = !cur.filter.withdrawalOnly)
             )
+            AnimalListAction.ToggleAlertsOnly -> cur.copy(
+                selectedTab = AnimalTab.ALL_ACTIVE,
+                filter = cur.filter.copy(alertsOnly = !cur.filter.alertsOnly)
+            )
+            AnimalListAction.EnterSelectionMode -> cur.copy(isSelectionMode = true)
+            AnimalListAction.ExitSelectionMode -> cur.copy(
+                isSelectionMode = false,
+                selectedIds = emptySet()
+            )
+            is AnimalListAction.ToggleSelectAnimal -> {
+                val updated = if (action.animalId in cur.selectedIds) {
+                    cur.selectedIds - action.animalId
+                } else {
+                    cur.selectedIds + action.animalId
+                }
+                cur.copy(isSelectionMode = true, selectedIds = updated)
+            }
+            AnimalListAction.SelectAllVisible -> cur.copy(
+                selectedIds = cur.items.map { it.animal.animalId }.toSet()
+            )
+            AnimalListAction.ClearSelection -> cur.copy(selectedIds = emptySet())
+            AnimalListAction.DismissSnackbar -> cur.copy(snackbarMessage = null)
         }
         _state.value = next
-        recompute()
+        recompute(initialLoaded = !next.isInitialLoading)
     }
 
-    private fun recompute() {
+    private fun recompute(initialLoaded: Boolean) {
         val cur = _state.value
         val today = currentEpochDay()
-        val filtered = allAnimals
+        val nonTrashed = allAnimals.filter { it.status != AnimalStatus.TRASHED }
+        val activeAnimals = nonTrashed.filter { it.status == AnimalStatus.ACTIVE }
+        val alertAnimalCount = activeAnimals.count { animal ->
+            val underWithdrawal = AnimalDomainRules.isUnderActiveWithdrawal(animal.withdrawalEndEpochDay, today)
+            deriveAlertSeverity(animal, underWithdrawal) != null
+        }
+
+        val filtered = nonTrashed
             .filter { animal -> matchesTab(animal, cur.selectedTab, today) }
             .filter { animal -> matchesFilter(animal, cur.filter, today) }
             .map { animal ->
@@ -132,7 +180,13 @@ class AnimalListViewModel(
                     .thenBy { it.animal.name.lowercase() }
                     .thenBy { it.animal.animalId.value }
             )
-        _state.value = cur.copy(items = filtered)
+        _state.value = cur.copy(
+            items = filtered,
+            totalCount = nonTrashed.size,
+            activeCount = activeAnimals.size,
+            alertAnimalCount = alertAnimalCount,
+            isInitialLoading = !initialLoaded
+        )
     }
 
     private fun matchesTab(animal: Animal, tab: AnimalTab, today: Long): Boolean = when (tab) {
@@ -152,9 +206,9 @@ class AnimalListViewModel(
         if (filter.species != null && animal.species != filter.species) return false
         if (filter.shedId != null && animal.shedId != filter.shedId) return false
         if (filter.quarantinedOnly && !animal.isQuarantined) return false
-        if (filter.withdrawalOnly && !AnimalDomainRules.isUnderActiveWithdrawal(animal.withdrawalEndEpochDay, today)) {
-            return false
-        }
+        val underWithdrawal = AnimalDomainRules.isUnderActiveWithdrawal(animal.withdrawalEndEpochDay, today)
+        if (filter.withdrawalOnly && !underWithdrawal) return false
+        if (filter.alertsOnly && deriveAlertSeverity(animal, underWithdrawal) == null) return false
         return true
     }
 

@@ -38,6 +38,8 @@ object OfflineSearchTestTags {
     const val OVERLAY = "offline_search_overlay"
     const val SEARCH_INPUT = "offline_search_input"
     const val CLOSE_BUTTON = "offline_search_close"
+    const val VOICE_STUB = "offline_search_voice_stub"
+    const val QR_STUB = "offline_search_qr_stub"
     fun resultRow(animalId: String) = "offline_search_result_$animalId"
 }
 
@@ -85,6 +87,50 @@ fun OfflineSearchOverlay(
             ) {
                 Box(modifier = Modifier.padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
                     BarnText(textKey = BarnStringKeys.ACTION_BACK, style = BarnTypography.label)
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Surface(
+                color = colors.tileMutedSurface,
+                shape = RoundedCornerShape(8.dp),
+                border = BorderStroke(BarnDimens.CardBorder, colors.cardBorder),
+                shadowElevation = BarnDimens.ZeroElevation,
+                modifier = Modifier
+                    .weight(1f)
+                    .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
+                    .testTag(OfflineSearchTestTags.VOICE_STUB)
+            ) {
+                Box(modifier = Modifier.padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
+                    BarnText(
+                        textKey = BarnStringKeys.SEARCH_VOICE_SLICE6_STUB,
+                        style = BarnTypography.label,
+                        color = colors.secondaryText
+                    )
+                }
+            }
+            Surface(
+                color = colors.tileMutedSurface,
+                shape = RoundedCornerShape(8.dp),
+                border = BorderStroke(BarnDimens.CardBorder, colors.cardBorder),
+                shadowElevation = BarnDimens.ZeroElevation,
+                modifier = Modifier
+                    .weight(1f)
+                    .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
+                    .testTag(OfflineSearchTestTags.QR_STUB)
+            ) {
+                Box(modifier = Modifier.padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
+                    BarnText(
+                        textKey = BarnStringKeys.SEARCH_QR_SLICE6_STUB,
+                        style = BarnTypography.label,
+                        color = colors.secondaryText
+                    )
                 }
             }
         }

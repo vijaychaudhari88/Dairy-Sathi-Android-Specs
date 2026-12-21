@@ -148,6 +148,20 @@ object BarnStringKeys {
     const val LIST_TAB_CALVES = "list_tab_calves"
     const val LIST_TAB_ARCHIVED = "list_tab_archived"
     const val LIST_EMPTY = "list_empty"
+    const val LIST_STAT_TOTAL = "list_stat_total"
+    const val LIST_STAT_ACTIVE = "list_stat_active"
+    const val LIST_STAT_ALERTS = "list_stat_alerts"
+    const val LIST_FILTER_PREGNANT = "list_filter_pregnant"
+    const val LIST_FILTER_ALERTS = "list_filter_alerts"
+    const val LIST_BULK_SELECT = "list_bulk_select"
+    const val LIST_BULK_SELECTED = "list_bulk_selected"
+    const val LIST_BULK_SELECT_ALL = "list_bulk_select_all"
+    const val LIST_BULK_CLEAR = "list_bulk_clear"
+    const val LIST_BULK_VACCINATE = "list_bulk_vaccinate"
+    const val LIST_BULK_DEWORM = "list_bulk_deworm"
+    const val LIST_EMPTY_ADD_FIRST = "list_empty_add_first"
+    const val SEARCH_VOICE_SLICE6_STUB = "search_voice_slice6_stub"
+    const val SEARCH_QR_SLICE6_STUB = "search_qr_slice6_stub"
     const val TRASH_EMPTY = "trash_empty"
     const val TRASH_RESTORE = "trash_restore"
     const val TRASH_DELETE_FOREVER = "trash_delete_forever"
@@ -405,6 +419,20 @@ object BarnStrings {
         BarnStringKeys.LIST_TAB_CALVES to "વાછરડાં",
         BarnStringKeys.LIST_TAB_ARCHIVED to "આર્કાઇવ",
         BarnStringKeys.LIST_EMPTY to "કોઈ પશુ નથી",
+        BarnStringKeys.LIST_STAT_TOTAL to "કુલ",
+        BarnStringKeys.LIST_STAT_ACTIVE to "સક્રિય ટોળું",
+        BarnStringKeys.LIST_STAT_ALERTS to "એલર્ટ",
+        BarnStringKeys.LIST_FILTER_PREGNANT to "ગાભણ",
+        BarnStringKeys.LIST_FILTER_ALERTS to "એલર્ટ",
+        BarnStringKeys.LIST_BULK_SELECT to "પસંદ કરો",
+        BarnStringKeys.LIST_BULK_SELECTED to "પસંદ કરેલ",
+        BarnStringKeys.LIST_BULK_SELECT_ALL to "બધા પસંદ કરો",
+        BarnStringKeys.LIST_BULK_CLEAR to "સાફ કરો",
+        BarnStringKeys.LIST_BULK_VACCINATE to "રસીકરણ",
+        BarnStringKeys.LIST_BULK_DEWORM to "કૃમિનાશક",
+        BarnStringKeys.LIST_EMPTY_ADD_FIRST to "+ પ્રથમ પશુ ઉમેરો",
+        BarnStringKeys.SEARCH_VOICE_SLICE6_STUB to "અવાજ શોધ (Slice 6)",
+        BarnStringKeys.SEARCH_QR_SLICE6_STUB to "QR સ્કેન (Slice 6)",
         BarnStringKeys.TRASH_EMPTY to "30-દિવસ કચરાપેટી ખાલી છે",
         BarnStringKeys.TRASH_RESTORE to "પાછું લાવો",
         BarnStringKeys.TRASH_DELETE_FOREVER to "હંમેશા માટે કાઢી નાખો",
@@ -655,6 +683,20 @@ object BarnStrings {
         BarnStringKeys.LIST_TAB_CALVES to "बछड़े / युवा",
         BarnStringKeys.LIST_TAB_ARCHIVED to "आर्काइव",
         BarnStringKeys.LIST_EMPTY to "कोई पशु नहीं है",
+        BarnStringKeys.LIST_STAT_TOTAL to "कुल",
+        BarnStringKeys.LIST_STAT_ACTIVE to "सक्रिय पशु",
+        BarnStringKeys.LIST_STAT_ALERTS to "अलर्ट",
+        BarnStringKeys.LIST_FILTER_PREGNANT to "गर्भवती",
+        BarnStringKeys.LIST_FILTER_ALERTS to "अलर्ट",
+        BarnStringKeys.LIST_BULK_SELECT to "चुनें",
+        BarnStringKeys.LIST_BULK_SELECTED to "चुने गए",
+        BarnStringKeys.LIST_BULK_SELECT_ALL to "सभी चुनें",
+        BarnStringKeys.LIST_BULK_CLEAR to "साफ़ करें",
+        BarnStringKeys.LIST_BULK_VACCINATE to "टीकाकरण",
+        BarnStringKeys.LIST_BULK_DEWORM to "कृमिनाशक",
+        BarnStringKeys.LIST_EMPTY_ADD_FIRST to "+ पहला पशु जोड़ें",
+        BarnStringKeys.SEARCH_VOICE_SLICE6_STUB to "आवाज़ खोज (Slice 6)",
+        BarnStringKeys.SEARCH_QR_SLICE6_STUB to "QR स्कैन (Slice 6)",
         BarnStringKeys.TRASH_EMPTY to "30-दिन ट्रैश खाली है",
         BarnStringKeys.TRASH_RESTORE to "पुनर्स्थापित करें",
         BarnStringKeys.TRASH_DELETE_FOREVER to "हमेशा के लिए हटाएं",
@@ -906,6 +948,20 @@ object BarnStrings {
         BarnStringKeys.LIST_TAB_CALVES to "Calves / Young",
         BarnStringKeys.LIST_TAB_ARCHIVED to "Archived",
         BarnStringKeys.LIST_EMPTY to "No animals found",
+        BarnStringKeys.LIST_STAT_TOTAL to "Total",
+        BarnStringKeys.LIST_STAT_ACTIVE to "Active Herd",
+        BarnStringKeys.LIST_STAT_ALERTS to "Alerts",
+        BarnStringKeys.LIST_FILTER_PREGNANT to "Pregnant",
+        BarnStringKeys.LIST_FILTER_ALERTS to "Alerts",
+        BarnStringKeys.LIST_BULK_SELECT to "Select",
+        BarnStringKeys.LIST_BULK_SELECTED to "Selected",
+        BarnStringKeys.LIST_BULK_SELECT_ALL to "Select All",
+        BarnStringKeys.LIST_BULK_CLEAR to "Clear",
+        BarnStringKeys.LIST_BULK_VACCINATE to "Vaccinate",
+        BarnStringKeys.LIST_BULK_DEWORM to "Deworm",
+        BarnStringKeys.LIST_EMPTY_ADD_FIRST to "+ Add First Animal",
+        BarnStringKeys.SEARCH_VOICE_SLICE6_STUB to "Voice (Slice 6)",
+        BarnStringKeys.SEARCH_QR_SLICE6_STUB to "QR Scan (Slice 6)",
         BarnStringKeys.TRASH_EMPTY to "30-day Trash is empty",
         BarnStringKeys.TRASH_RESTORE to "Restore",
         BarnStringKeys.TRASH_DELETE_FOREVER to "Delete Forever",
