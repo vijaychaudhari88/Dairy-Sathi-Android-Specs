@@ -23,6 +23,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
@@ -437,7 +438,7 @@ class FieldFirstV2MatrixTest {
         }
         composeRule.waitForIdle()
 
-        val identityNode = composeRule.onNodeWithText("GJ-18-042", substring = true).performScrollTo()
+        val identityNode = composeRule.onAllNodesWithText("GJ-18-042", substring = true)[0]
         identityNode.assertIsDisplayed()
         val layouts = mutableListOf<TextLayoutResult>()
         identityNode.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)

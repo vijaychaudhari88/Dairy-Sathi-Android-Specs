@@ -64,6 +64,14 @@ object AnimalDetailTestTags {
     const val DEHORNING_BADGE = "detail_dehorning_badge"
     const val ARCHIVED_BANNER = "detail_archived_banner"
     const val DELETE_BUTTON = "detail_delete_button"
+    const val PROFILE_STICKY_HEADER = "profile_sticky_header"
+    const val PROFILE_AVATAR_FULLSCREEN = "profile_avatar_fullscreen"
+    const val PROFILE_COPY_TAG = "profile_copy_tag"
+    const val PROFILE_DAM_LINK = "profile_dam_link"
+    const val PROFILE_SIRE_LINK = "profile_sire_link"
+    const val PROFILE_HEALTH_GAUGE = "profile_health_gauge"
+    const val PROFILE_REPLACE_TAG_BUTTON = "profile_replace_tag_button"
+    fun offspringCardTag(animalId: String) = "profile_offspring_card_$animalId"
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -73,6 +81,7 @@ fun AnimalDetailScreenContent(
     onAction: (AnimalDetailAction) -> Unit,
     onNavigateToAnimal: (AnimalId) -> Unit,
     onEditAnimal: (AnimalId) -> Unit,
+    onQuickLogHealth: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val colors = LocalBarnColors.current
@@ -90,13 +99,46 @@ fun AnimalDetailScreenContent(
         return
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
+    Column(modifier = modifier.fillMaxSize()) {
+        // Sticky compact header pinned above scrollable accordions (preserves >=50% viewport at w360dp @ 2.0x)
+        Surface(
+            color = colors.cardSurface,
+            border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder),
+            shadowElevation = BarnDimens.ZeroElevation,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag(AnimalDetailTestTags.PROFILE_STICKY_HEADER)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = AnimalDomainRules.formatDisplayLabel(animal.name, animal.tagNumber),
+                        style = BarnTypography.title.copy(fontWeight = FontWeight.Bold),
+                        color = colors.primaryText
+                    )
+                    Text(
+                        text = "${animal.species.name} · ${animal.breed} · ${animal.sex.name}",
+                        style = BarnTypography.label,
+                        color = colors.secondaryText
+                    )
+                }
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
         if (state.isReadOnlyArchived) {
             BarnSectionCard(testTag = AnimalDetailTestTags.ARCHIVED_BANNER) {
                 Text(
@@ -192,6 +234,7 @@ fun AnimalDetailScreenContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
+                    .testTag(AnimalDetailTestTags.PROFILE_DAM_LINK)
                     .clickable(enabled = state.mother != null) { state.mother?.let { onNavigateToAnimal(it.animalId) } },
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -205,6 +248,7 @@ fun AnimalDetailScreenContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
+                    .testTag(AnimalDetailTestTags.PROFILE_SIRE_LINK)
                     .clickable(enabled = state.father != null) { state.father?.let { onNavigateToAnimal(it.animalId) } },
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -322,25 +366,48 @@ fun AnimalDetailScreenContent(
 
         // Card 1 Health Header (Score Pill, Quarantine Badge, Pinned Withdrawal Banner)
         com.vghost.dairysathiapp.ui.health.AnimalProfileCard1HealthHeader(
-            healthScore = 100,
+            healthScore = state.healthScore,
             isQuarantined = animal.isQuarantined,
             withdrawalEndEpochDay = animal.withdrawalEndEpochDay,
             todayEpochDay = java.time.LocalDate.now().toEpochDay(),
-            locale = locale
+            locale = locale,
+            modifier = Modifier.testTag(AnimalDetailTestTags.PROFILE_HEALTH_GAUGE)
         )
 
         // Card 5: Unified Health History Timeline
         com.vghost.dairysathiapp.ui.health.AnimalProfileCard5HealthTimeline(
-            vaccinationCount = 0,
-            dewormingCount = 0,
-            treatmentCount = 0,
-            mastitisCount = 0,
-            evpCount = 0,
-            totalCostPaise = 0L,
-            items = emptyList(),
+            vaccinationCount = state.vaccinationCount,
+            dewormingCount = state.dewormingCount,
+            treatmentCount = state.treatmentCount,
+            mastitisCount = state.mastitisCount,
+            evpCount = state.evpCount,
+            totalCostPaise = state.totalHealthCostPaise,
+            items = state.healthTimelineItems,
             locale = locale,
-            onQuickLogHealth = {}
+            onQuickLogHealth = onQuickLogHealth
         )
+
+        // Conditional Card 6: Offspring
+        if (state.offspring.isNotEmpty()) {
+            BarnSectionCard(testTag = "detail_card_offspring") {
+                Text("Offspring (${state.offspring.size})", style = BarnTypography.title, color = colors.primaryText)
+                state.offspring.forEach { child ->
+                    OutlinedButton(
+                        onClick = { onNavigateToAnimal(child.animalId) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
+                            .testTag(AnimalDetailTestTags.offspringCardTag(child.animalId.value)),
+                        border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder)
+                    ) {
+                        Text(
+                            text = AnimalDomainRules.formatDisplayLabel(child.name, child.tagNumber),
+                            color = colors.primaryText
+                        )
+                    }
+                }
+            }
+        }
 
         // Card 6: Health & Safety Locks
         BarnSectionCard(testTag = AnimalDetailTestTags.CARD_HEALTH_SAFETY) {
@@ -394,7 +461,10 @@ fun AnimalDetailScreenContent(
             OutlinedButton(
                 onClick = { onAction(AnimalDetailAction.OpenReplaceTag) },
                 enabled = !state.isReadOnlyArchived,
-                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = BarnDimens.MinTouchTarget),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = BarnDimens.MinTouchTarget)
+                    .testTag(AnimalDetailTestTags.PROFILE_REPLACE_TAG_BUTTON),
                 border = BorderStroke(BarnDimens.StructuralBorder, colors.structuralBorder)
             ) {
                 Text("Replace Tag", color = colors.primaryText)
@@ -420,6 +490,7 @@ fun AnimalDetailScreenContent(
             Text("Move to 30-Day Trash", color = colors.primaryText)
         }
         Spacer(Modifier.height(72.dp))
+        }
     }
 
     if (state.showReplaceTagDialog) {
