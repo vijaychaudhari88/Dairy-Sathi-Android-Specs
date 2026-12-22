@@ -19,3 +19,11 @@ class TestPack(unittest.TestCase):
             data = json.loads(out.read_text())
             self.assertEqual(data["pack"], "goat")
             self.assertEqual([e["title"] for e in data["entries"]], ["A"])
+
+    def test_invalid_language_fails_loudly(self):
+        with tempfile.TemporaryDirectory() as d:
+            kb = pathlib.Path(d) / "kb"
+            out = pathlib.Path(d) / "pack.json"
+            write_entry(kb, "milk", "x", {"title": "X", "language": "xx", "packs": ["goat"], "status": "reviewed"}, "body")
+            with self.assertRaises(ValueError):
+                build_pack(kb, "goat", out)

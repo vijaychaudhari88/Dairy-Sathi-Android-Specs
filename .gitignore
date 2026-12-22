@@ -9,3 +9,7 @@ build/
 
 # knowledge base originals (provenance kept in entry frontmatter)
 raw/
+
+# python bytecode
+__pycache__/
+*.pyc

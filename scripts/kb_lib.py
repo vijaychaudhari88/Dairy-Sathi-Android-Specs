@@ -8,7 +8,12 @@ import sys
 
 
 def parse_frontmatter(text):
-    """Split a '---' delimited header into (meta dict, body). Values stay verbatim."""
+    """Split a '---' delimited header into (meta dict, body).
+
+    Values stay verbatim, except one surrounding pair of double quotes is
+    removed (render_entry adds it for scalars that look like inline lists)
+    and '[...]' values become lists.
+    """
     lines = text.splitlines(keepends=True)
     if not lines or lines[0].strip() != "---":
         raise ValueError("missing frontmatter")
@@ -23,7 +28,9 @@ def parse_frontmatter(text):
         if not sep:
             raise ValueError(f"bad frontmatter line: {lines[i]!r}")
         value = value.strip()
-        if value.startswith("[") and value.endswith("]"):
+        if len(value) >= 2 and value.startswith('"') and value.endswith('"'):
+            meta[key.strip()] = value[1:-1]
+        elif value.startswith("[") and value.endswith("]"):
             inner = value[1:-1].strip()
             meta[key.strip()] = [v.strip() for v in inner.split(",") if v.strip()] if inner else []
         else:
@@ -36,13 +43,17 @@ def render_entry(meta, body):
     for key, value in meta.items():
         if isinstance(value, (list, tuple)):
             value = "[" + ", ".join(str(v) for v in value) + "]"
+        else:
+            value = str(value)
+            if value.startswith("[") and value.endswith("]"):
+                value = '"' + value + '"'
         lines.append(f"{key}: {value}")
     lines.append("---")
     return "\n".join(lines) + "\n\n" + body
 
 
 def slugify(title):
-    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    return re.sub(r"[^\w]+", "-", title.lower(), flags=re.UNICODE).strip("-")
 
 
 def sha256_file(path):
@@ -81,3 +92,16 @@ def write_entry(kb_root, topic, slug, meta, body):
         print(f"overwrote {path}", file=sys.stderr)
     path.write_text(render_entry(meta, body), encoding="utf-8")
     return path
+
+
+LANGUAGES = {"gu", "hi", "en"}
+
+
+def load_entry(path):
+    """Read an entry file and validate its language. Returns (meta, body)."""
+    path = pathlib.Path(path)
+    meta, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+    language = meta.get("language", "")
+    if not isinstance(language, str) or language not in LANGUAGES:
+        raise ValueError(f"{path}: unknown language {language!r}")
+    return meta, body

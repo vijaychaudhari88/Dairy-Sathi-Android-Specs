@@ -9,9 +9,7 @@ import pathlib
 import re
 import sqlite3
 
-from scripts.kb_lib import parse_frontmatter
-
-LANGUAGES = {"gu", "hi", "en"}
+from scripts.kb_lib import load_entry
 
 
 def build(kb_root, db):
@@ -27,14 +25,11 @@ def build(kb_root, db):
         for path in sorted(pathlib.Path(kb_root).rglob("*.md")):
             if "_templates" in path.parts:
                 continue
-            meta, body = parse_frontmatter(path.read_text(encoding="utf-8"))
-            language = meta.get("language", "")
-            if language not in LANGUAGES:
-                raise ValueError(f"{path}: unknown language {language!r}")
+            meta, body = load_entry(path)
             tags = meta.get("tags", [])
             con.execute(
                 "INSERT INTO entries VALUES (?, ?, ?, ?, ?, ?)",
-                (meta.get("title", ""), meta.get("slug", ""), language,
+                (meta.get("title", ""), meta.get("slug", ""), meta.get("language", ""),
                  ", ".join(tags) if isinstance(tags, list) else tags, body,
                  str(path.relative_to(kb_root))),
             )

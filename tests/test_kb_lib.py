@@ -26,6 +26,14 @@ class TestHelpers(unittest.TestCase):
     def test_slugify(self):
         self.assertEqual(slugify("Milk Yield (L/day)!"), "milk-yield-l-day")
 
+    def test_slugify_keeps_indic(self):
+        self.assertNotEqual(slugify("ગાયનું દૂધ"), "")
+
+    def test_roundtrip_bracket_scalar(self):
+        meta = {"title": "[FAQ]"}
+        parsed, _ = parse_frontmatter(render_entry(meta, ""))
+        self.assertEqual(parsed, meta)
+
     def test_chunk_splits_long_text_on_paragraphs(self):
         text = "\n\n".join(["a" * 400] * 4)
         chunks = chunk_text(text, max_chars=1000)

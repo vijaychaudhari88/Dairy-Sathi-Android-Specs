@@ -8,7 +8,7 @@ import argparse
 import json
 import pathlib
 
-from scripts.kb_lib import parse_frontmatter
+from scripts.kb_lib import load_entry
 
 
 def build_pack(kb_root, pack, out):
@@ -16,7 +16,7 @@ def build_pack(kb_root, pack, out):
     for path in sorted(pathlib.Path(kb_root).rglob("*.md")):
         if "_templates" in path.parts:
             continue
-        meta, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+        meta, body = load_entry(path)
         packs = meta.get("packs", [])
         if isinstance(packs, str):
             packs = [packs]
