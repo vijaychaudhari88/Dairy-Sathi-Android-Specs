@@ -27,11 +27,11 @@ python3 -m scripts.ingest.table FILE.csv  --topic ration
 python3 -m scripts.ingest.ocr   IMAGE.png --topic vet --language en
 
 # dev-side index + search
-python3 scripts/build_index.py
-python3 scripts/kb_search.py "mastitis treatment"
+python3 -m scripts.build_index
+python3 -m scripts.kb_search "mastitis treatment"
 
 # pack bundle (JSON for the app, reviewed entries only)
-python3 scripts/build_pack.py --pack goat
+python3 -m scripts.build_pack --pack goat
 
 # tests
 python3 -m unittest discover -s tests -v

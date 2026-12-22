@@ -1,6 +1,6 @@
 """Build the dev-side FTS index over the knowledge base.
 
-Usage: python3 scripts/build_index.py [--kb-root kb] [--db build/kb/kb.sqlite]
+Usage: python3 -m scripts.build_index [--kb-root kb] [--db build/kb/kb.sqlite]
 """
 from __future__ import annotations
 

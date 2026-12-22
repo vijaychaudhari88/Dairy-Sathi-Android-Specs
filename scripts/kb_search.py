@@ -1,6 +1,6 @@
 """Search the knowledge base index.
 
-Usage: python3 scripts/kb_search.py QUERY [-n 10] [--db build/kb/kb.sqlite]
+Usage: python3 -m scripts.kb_search QUERY [-n 10] [--db build/kb/kb.sqlite]
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def main(argv=None):
     ap.add_argument("--db", type=pathlib.Path, default=pathlib.Path("build/kb/kb.sqlite"))
     args = ap.parse_args(argv)
     if not args.db.exists():
-        print("index missing, run python3 scripts/build_index.py", file=sys.stderr)
+        print("index missing, run python3 -m scripts.build_index", file=sys.stderr)
         return 1
     hits = search(args.db, args.query, args.n)
     if not hits:
