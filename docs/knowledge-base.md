@@ -20,11 +20,11 @@ Design: [docs/superpowers/specs/2026-12-22-agriculture-knowledge-base-design.md]
 ## Commands
 
 ```bash
-# importers (FILE / URL as the source)
-python3 scripts/ingest/pdf.py   FILE.pdf  --topic milk --language en
-python3 scripts/ingest/web.py   URL       --topic feed --language hi
-python3 scripts/ingest/table.py FILE.csv  --topic ration
-python3 scripts/ingest/ocr.py   IMAGE.png --topic vet --language en
+# importers (FILE / URL as the source; run from the repo root)
+python3 -m scripts.ingest.pdf   FILE.pdf  --topic milk --language en
+python3 -m scripts.ingest.web   URL       --topic feed --language hi
+python3 -m scripts.ingest.table FILE.csv  --topic ration
+python3 -m scripts.ingest.ocr   IMAGE.png --topic vet --language en
 
 # dev-side index + search
 python3 scripts/build_index.py
