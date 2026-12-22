@@ -6,3 +6,6 @@
 build/
 .kotlin/
 .maestro/diffs/
+
+# knowledge base originals (provenance kept in entry frontmatter)
+raw/
