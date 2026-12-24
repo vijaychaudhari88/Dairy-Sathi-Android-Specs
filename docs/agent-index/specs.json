@@ -1,0 +1,2437 @@
+{
+  "modules": [
+    {
+      "module": "01",
+      "folder": "01-product-and-adrs",
+      "path": "docs/prd/01-product-and-adrs/README.md",
+      "title": "Module 01 — Product Vision, Personas, Scope & ADRs",
+      "specs": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6"
+      ]
+    },
+    {
+      "module": "02",
+      "folder": "02-architecture-and-stack",
+      "path": "docs/prd/02-architecture-and-stack/README.md",
+      "title": "Module 02 — System Architecture & Native Android Stack",
+      "specs": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6"
+      ]
+    },
+    {
+      "module": "03",
+      "folder": "03-database-schema",
+      "path": "docs/prd/03-database-schema/README.md",
+      "title": "Module 03 — Database Schema v3.5.0, Indexing & Search",
+      "specs": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7"
+      ]
+    },
+    {
+      "module": "04",
+      "folder": "04-business-rules-and-validation",
+      "path": "docs/prd/04-business-rules-and-validation/README.md",
+      "title": "Module 04 — Business Rules, Constants & Validation Firewall",
+      "specs": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5",
+        "4.6"
+      ]
+    },
+    {
+      "module": "05",
+      "folder": "05-operational-modules",
+      "path": "docs/prd/05-operational-modules/README.md",
+      "title": "Module 05 — Core Operational Modules & Workflows",
+      "specs": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7",
+        "5.8"
+      ]
+    },
+    {
+      "module": "06",
+      "folder": "06-alerts-and-automation",
+      "path": "docs/prd/06-alerts-and-automation/README.md",
+      "title": "Module 06 — Alert Engine (23 Types), Dry Period & Workers",
+      "specs": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4"
+      ]
+    },
+    {
+      "module": "07",
+      "folder": "07-finance-milk-and-pdf",
+      "path": "docs/prd/07-finance-milk-and-pdf/README.md",
+      "title": "Module 07 — Financial Core, Milk Accounting & PDF Audit",
+      "specs": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5"
+      ]
+    },
+    {
+      "module": "08",
+      "folder": "08-ai-voice-and-safety",
+      "path": "docs/prd/08-ai-voice-and-safety/README.md",
+      "title": "Module 08 — Zero-Cost AI, Voice, RAG & Medical Liability",
+      "specs": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4"
+      ]
+    },
+    {
+      "module": "09",
+      "folder": "09-design-system-ux-i18n",
+      "path": "docs/prd/09-design-system-ux-i18n/README.md",
+      "title": "Module 09 — Design System, UI/UX, Wireframes & i18n",
+      "specs": [
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4",
+        "9.5"
+      ]
+    },
+    {
+      "module": "10",
+      "folder": "10-security-sync-and-backup",
+      "path": "docs/prd/10-security-sync-and-backup/README.md",
+      "title": "Module 10 — Security, Sync, BYOS Storage, Backup & DPDP",
+      "specs": [
+        "10.1",
+        "10.2",
+        "10.3",
+        "10.4",
+        "10.5"
+      ]
+    },
+    {
+      "module": "11",
+      "folder": "11-reports-and-exports",
+      "path": "docs/prd/11-reports-and-exports/README.md",
+      "title": "Module 11 — Reports Catalog (20 Reports), Formulas & Exports",
+      "specs": [
+        "11.1"
+      ]
+    },
+    {
+      "module": "12",
+      "folder": "12-android-nfrs-qa-and-release",
+      "path": "docs/prd/12-android-nfrs-qa-and-release/README.md",
+      "title": "Module 12 — Android Lifecycle, NFRs, QA, Release & Glossary",
+      "specs": [
+        "12.1",
+        "12.2",
+        "12.3",
+        "12.4",
+        "12.5",
+        "12.6"
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "id": "1.1",
+      "kind": "prd-spec",
+      "module": "01",
+      "path": "docs/prd/01-product-and-adrs/1.1-product-identity-mission.md",
+      "title": "1.1 Product Identity & Mission",
+      "lines": 16,
+      "words": 181,
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.1 Product Identity & Mission",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P01"
+      ]
+    },
+    {
+      "id": "1.2",
+      "kind": "prd-spec",
+      "module": "01",
+      "path": "docs/prd/01-product-and-adrs/1.2-core-value-propositions.md",
+      "title": "1.2 Core Value Propositions",
+      "lines": 22,
+      "words": 332,
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.2 Core Value Propositions",
+          "start_line": 1,
+          "end_line": 22
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P01",
+        "P13",
+        "P19",
+        "P39"
+      ]
+    },
+    {
+      "id": "1.3",
+      "kind": "prd-spec",
+      "module": "01",
+      "path": "docs/prd/01-product-and-adrs/1.3-target-personas.md",
+      "title": "1.3 Target Personas",
+      "lines": 16,
+      "words": 181,
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.3 Target Personas",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P48"
+      ]
+    },
+    {
+      "id": "1.4",
+      "kind": "prd-spec",
+      "module": "01",
+      "path": "docs/prd/01-product-and-adrs/1.4-product-scope-boundaries.md",
+      "title": "1.4 Product Scope Boundaries",
+      "lines": 31,
+      "words": 396,
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.4 Product Scope Boundaries",
+          "start_line": 1,
+          "end_line": 31
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P50"
+      ]
+    },
+    {
+      "id": "1.5",
+      "kind": "prd-spec",
+      "module": "01",
+      "path": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
+      "title": "1.5 Canonical Architecture Decision Records (ADRs)",
+      "lines": 27,
+      "words": 770,
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.5 Canonical Architecture Decision Records (ADRs)",
+          "start_line": 1,
+          "end_line": 27
+        }
+      ],
+      "adrs": [
+        "ADR-01",
+        "ADR-02",
+        "ADR-03",
+        "ADR-04",
+        "ADR-05",
+        "ADR-06",
+        "ADR-07",
+        "ADR-08",
+        "ADR-09",
+        "ADR-10"
+      ],
+      "implementing_phases": [
+        "P01",
+        "P03",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P12",
+        "P20",
+        "P30",
+        "P33",
+        "P37",
+        "P39",
+        "P49"
+      ]
+    },
+    {
+      "id": "1.6",
+      "kind": "prd-spec",
+      "module": "01",
+      "path": "docs/prd/01-product-and-adrs/1.6-success-metrics-product-kpis-farmer-roi-targets.md",
+      "title": "1.6 Success Metrics, Product KPIs & Farmer ROI Targets",
+      "lines": 26,
+      "words": 261,
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.6 Success Metrics, Product KPIs & Farmer ROI Targets",
+          "start_line": 1,
+          "end_line": 26
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P48",
+        "P50"
+      ]
+    },
+    {
+      "id": "module:01",
+      "kind": "module-index",
+      "module": "01",
+      "path": "docs/prd/01-product-and-adrs/README.md",
+      "title": "Module 01 — Product Vision, Personas, Scope & ADRs",
+      "lines": 24,
+      "words": 160,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 01 — Product Vision, Personas, Scope & ADRs",
+          "start_line": 1,
+          "end_line": 24
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 9,
+          "end_line": 24
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "2.1",
+      "kind": "prd-spec",
+      "module": "02",
+      "path": "docs/prd/02-architecture-and-stack/2.1-high-level-offline-first-native-android-architecture.md",
+      "title": "2.1 High-Level Offline-First Native Android Architecture",
+      "lines": 52,
+      "words": 306,
+      "headings": [
+        {
+          "level": 1,
+          "text": "2.1 High-Level Offline-First Native Android Architecture",
+          "start_line": 1,
+          "end_line": 52
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P15"
+      ]
+    },
+    {
+      "id": "2.2",
+      "kind": "prd-spec",
+      "module": "02",
+      "path": "docs/prd/02-architecture-and-stack/2.2-canonical-native-android-technology-stack-matrix.md",
+      "title": "2.2 Canonical Native Android Technology Stack Matrix",
+      "lines": 38,
+      "words": 597,
+      "headings": [
+        {
+          "level": 1,
+          "text": "2.2 Canonical Native Android Technology Stack Matrix",
+          "start_line": 1,
+          "end_line": 38
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P01",
+        "P02",
+        "P04",
+        "P16",
+        "P41"
+      ]
+    },
+    {
+      "id": "2.3",
+      "kind": "prd-spec",
+      "module": "02",
+      "path": "docs/prd/02-architecture-and-stack/2.3-clean-architecture-module-package-layout.md",
+      "title": "2.3 Clean Architecture Module & Package Layout",
+      "lines": 52,
+      "words": 338,
+      "headings": [
+        {
+          "level": 1,
+          "text": "2.3 Clean Architecture Module & Package Layout",
+          "start_line": 1,
+          "end_line": 52
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "id": "2.4",
+      "kind": "prd-spec",
+      "module": "02",
+      "path": "docs/prd/02-architecture-and-stack/2.4-16-layer-dependency-sorted-build-order.md",
+      "title": "2.4 16-Layer Dependency-Sorted Build Order",
+      "lines": 29,
+      "words": 499,
+      "headings": [
+        {
+          "level": 1,
+          "text": "2.4 16-Layer Dependency-Sorted Build Order",
+          "start_line": 1,
+          "end_line": 29
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P01"
+      ]
+    },
+    {
+      "id": "2.5",
+      "kind": "prd-spec",
+      "module": "02",
+      "path": "docs/prd/02-architecture-and-stack/2.5-dual-timestamp-clock-drift-architecture.md",
+      "title": "2.5 Dual-Timestamp & Clock Drift Architecture",
+      "lines": 19,
+      "words": 173,
+      "headings": [
+        {
+          "level": 1,
+          "text": "2.5 Dual-Timestamp & Clock Drift Architecture",
+          "start_line": 1,
+          "end_line": 19
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P03",
+        "P19",
+        "P35"
+      ]
+    },
+    {
+      "id": "2.6",
+      "kind": "prd-spec",
+      "module": "02",
+      "path": "docs/prd/02-architecture-and-stack/2.6-android-manifest-permissions-room-configuration.md",
+      "title": "2.6 Android Manifest Permissions & Room Configuration",
+      "lines": 24,
+      "words": 265,
+      "headings": [
+        {
+          "level": 1,
+          "text": "2.6 Android Manifest Permissions & Room Configuration",
+          "start_line": 1,
+          "end_line": 24
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P02",
+        "P08",
+        "P16",
+        "P18"
+      ]
+    },
+    {
+      "id": "module:02",
+      "kind": "module-index",
+      "module": "02",
+      "path": "docs/prd/02-architecture-and-stack/README.md",
+      "title": "Module 02 — System Architecture & Native Android Stack",
+      "lines": 24,
+      "words": 168,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 02 — System Architecture & Native Android Stack",
+          "start_line": 1,
+          "end_line": 24
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 9,
+          "end_line": 24
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "3.1",
+      "kind": "prd-spec",
+      "module": "03",
+      "path": "docs/prd/03-database-schema/3.1-naming-common-fields-id-conventions.md",
+      "title": "3.1 Naming, Common Fields & ID Conventions",
+      "lines": 35,
+      "words": 311,
+      "headings": [
+        {
+          "level": 1,
+          "text": "3.1 Naming, Common Fields & ID Conventions",
+          "start_line": 1,
+          "end_line": 35
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P03",
+        "P06"
+      ]
+    },
+    {
+      "id": "3.2",
+      "kind": "prd-spec",
+      "module": "03",
+      "path": "docs/prd/03-database-schema/3.2-complete-schema-history-v1-0-0-v3-5-0.md",
+      "title": "3.2 Complete Schema History (v1.0.0 → v3.5.0)",
+      "lines": 26,
+      "words": 252,
+      "headings": [
+        {
+          "level": 1,
+          "text": "3.2 Complete Schema History (v1.0.0 → v3.5.0)",
+          "start_line": 1,
+          "end_line": 26
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P08"
+      ]
+    },
+    {
+      "id": "3.3",
+      "kind": "prd-spec",
+      "module": "03",
+      "path": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "title": "3.3 Core Entity Tables (21 Baseline Tables)",
+      "lines": 62,
+      "words": 1481,
+      "headings": [
+        {
+          "level": 1,
+          "text": "3.3 Core Entity Tables (21 Baseline Tables)",
+          "start_line": 1,
+          "end_line": 62
+        },
+        {
+          "level": 4,
+          "text": "1. farmers (Tenant Root)",
+          "start_line": 8,
+          "end_line": 10
+        },
+        {
+          "level": 4,
+          "text": "2. animals (Master Anchor — Root FK for All Biological Records)",
+          "start_line": 11,
+          "end_line": 13
+        },
+        {
+          "level": 4,
+          "text": "3. heat_records",
+          "start_line": 14,
+          "end_line": 16
+        },
+        {
+          "level": 4,
+          "text": "4. ai_records",
+          "start_line": 17,
+          "end_line": 19
+        },
+        {
+          "level": 4,
+          "text": "5. pregnancy_tests",
+          "start_line": 20,
+          "end_line": 22
+        },
+        {
+          "level": 4,
+          "text": "6. calving_records",
+          "start_line": 23,
+          "end_line": 25
+        },
+        {
+          "level": 4,
+          "text": "7. vaccination_records",
+          "start_line": 26,
+          "end_line": 28
+        },
+        {
+          "level": 4,
+          "text": "8. deworming_records",
+          "start_line": 29,
+          "end_line": 31
+        },
+        {
+          "level": 4,
+          "text": "9. dehorning_records",
+          "start_line": 32,
+          "end_line": 34
+        },
+        {
+          "level": 4,
+          "text": "10. health_records",
+          "start_line": 35,
+          "end_line": 37
+        },
+        {
+          "level": 4,
+          "text": "11. production_records (Normalized Milk Production)",
+          "start_line": 38,
+          "end_line": 40
+        },
+        {
+          "level": 4,
+          "text": "12. financial_transactions (\"No-Wallet\" Single-Farm Ledger)",
+          "start_line": 41,
+          "end_line": 43
+        },
+        {
+          "level": 4,
+          "text": "13. alerts (Client-Side Computed Optimization)",
+          "start_line": 44,
+          "end_line": 47
+        },
+        {
+          "level": 4,
+          "text": "14–21. Supporting Baseline Tables",
+          "start_line": 48,
+          "end_line": 62
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P06",
+        "P07",
+        "P10",
+        "P11",
+        "P36"
+      ]
+    },
+    {
+      "id": "3.4",
+      "kind": "prd-spec",
+      "module": "03",
+      "path": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "title": "3.4 Module & Infrastructure Tables Added in v3.3.0–v3.5.0",
+      "lines": 40,
+      "words": 650,
+      "headings": [
+        {
+          "level": 1,
+          "text": "3.4 Module & Infrastructure Tables Added in v3.3.0–v3.5.0",
+          "start_line": 1,
+          "end_line": 40
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P07",
+        "P10",
+        "P15",
+        "P19",
+        "P20",
+        "P23",
+        "P32",
+        "P34",
+        "P43"
+      ]
+    },
+    {
+      "id": "3.5",
+      "kind": "prd-spec",
+      "module": "03",
+      "path": "docs/prd/03-database-schema/3.5-byosmediaobject-embedded-descriptor-v3-5-0.md",
+      "title": "3.5 ByosMediaObject Embedded Descriptor (v3.5.0)",
+      "lines": 25,
+      "words": 167,
+      "headings": [
+        {
+          "level": 1,
+          "text": "3.5 ByosMediaObject Embedded Descriptor (v3.5.0)",
+          "start_line": 1,
+          "end_line": 25
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P06",
+        "P16",
+        "P20"
+      ]
+    },
+    {
+      "id": "3.6",
+      "kind": "prd-spec",
+      "module": "03",
+      "path": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "title": "3.6 Compound Indexes (20 Total — Room SQLite @Index)",
+      "lines": 35,
+      "words": 271,
+      "headings": [
+        {
+          "level": 1,
+          "text": "3.6 Compound Indexes (20 Total — Room SQLite @Index)",
+          "start_line": 1,
+          "end_line": 35
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P08"
+      ]
+    },
+    {
+      "id": "3.7",
+      "kind": "prd-spec",
+      "module": "03",
+      "path": "docs/prd/03-database-schema/3.7-search-query-cache-eviction-targets.md",
+      "title": "3.7 Search, Query Cache & Eviction Targets",
+      "lines": 17,
+      "words": 192,
+      "headings": [
+        {
+          "level": 1,
+          "text": "3.7 Search, Query Cache & Eviction Targets",
+          "start_line": 1,
+          "end_line": 17
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P09",
+        "P10",
+        "P38"
+      ]
+    },
+    {
+      "id": "module:03",
+      "kind": "module-index",
+      "module": "03",
+      "path": "docs/prd/03-database-schema/README.md",
+      "title": "Module 03 — Database Schema v3.5.0, Indexing & Search",
+      "lines": 25,
+      "words": 187,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 03 — Database Schema v3.5.0, Indexing & Search",
+          "start_line": 1,
+          "end_line": 25
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 9,
+          "end_line": 25
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "4.1",
+      "kind": "prd-spec",
+      "module": "04",
+      "path": "docs/prd/04-business-rules-and-validation/4.1-4-layer-validation-architecture.md",
+      "title": "4.1 4-Layer Validation Architecture",
+      "lines": 17,
+      "words": 173,
+      "headings": [
+        {
+          "level": 1,
+          "text": "4.1 4-Layer Validation Architecture",
+          "start_line": 1,
+          "end_line": 17
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P12",
+        "P15",
+        "P38"
+      ]
+    },
+    {
+      "id": "4.2",
+      "kind": "prd-spec",
+      "module": "04",
+      "path": "docs/prd/04-business-rules-and-validation/4.2-severity-matrix-categories-a-f.md",
+      "title": "4.2 Severity Matrix (Categories A–F)",
+      "lines": 21,
+      "words": 331,
+      "headings": [
+        {
+          "level": 1,
+          "text": "4.2 Severity Matrix (Categories A–F)",
+          "start_line": 1,
+          "end_line": 21
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P12",
+        "P26",
+        "P27",
+        "P31"
+      ]
+    },
+    {
+      "id": "4.3",
+      "kind": "prd-spec",
+      "module": "04",
+      "path": "docs/prd/04-business-rules-and-validation/4.3-immutable-locked-fields.md",
+      "title": "4.3 Immutable & Locked Fields",
+      "lines": 19,
+      "words": 135,
+      "headings": [
+        {
+          "level": 1,
+          "text": "4.3 Immutable & Locked Fields",
+          "start_line": 1,
+          "end_line": 19
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P12",
+        "P25",
+        "P34"
+      ]
+    },
+    {
+      "id": "4.4",
+      "kind": "prd-spec",
+      "module": "04",
+      "path": "docs/prd/04-business-rules-and-validation/4.4-canonical-species-biological-constants.md",
+      "title": "4.4 Canonical Species & Biological Constants",
+      "lines": 33,
+      "words": 336,
+      "headings": [
+        {
+          "level": 1,
+          "text": "4.4 Canonical Species & Biological Constants",
+          "start_line": 1,
+          "end_line": 33
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P12",
+        "P26",
+        "P27",
+        "P28",
+        "P30",
+        "P32"
+      ]
+    },
+    {
+      "id": "4.5",
+      "kind": "prd-spec",
+      "module": "04",
+      "path": "docs/prd/04-business-rules-and-validation/4.5-purchased-animal-grace-period-grandfathered-records.md",
+      "title": "4.5 Purchased Animal Grace Period & Grandfathered Records",
+      "lines": 20,
+      "words": 231,
+      "headings": [
+        {
+          "level": 1,
+          "text": "4.5 Purchased Animal Grace Period & Grandfathered Records",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P12",
+        "P13",
+        "P25",
+        "P27",
+        "P42"
+      ]
+    },
+    {
+      "id": "4.6",
+      "kind": "prd-spec",
+      "module": "04",
+      "path": "docs/prd/04-business-rules-and-validation/4.6-lifecycle-retention-soft-delete-archiving.md",
+      "title": "4.6 Lifecycle Retention, Soft-Delete & Archiving",
+      "lines": 17,
+      "words": 151,
+      "headings": [
+        {
+          "level": 1,
+          "text": "4.6 Lifecycle Retention, Soft-Delete & Archiving",
+          "start_line": 1,
+          "end_line": 17
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P07",
+        "P12",
+        "P38"
+      ]
+    },
+    {
+      "id": "module:04",
+      "kind": "module-index",
+      "module": "04",
+      "path": "docs/prd/04-business-rules-and-validation/README.md",
+      "title": "Module 04 — Business Rules, Constants & Validation Firewall",
+      "lines": 24,
+      "words": 164,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 04 — Business Rules, Constants & Validation Firewall",
+          "start_line": 1,
+          "end_line": 24
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 9,
+          "end_line": 24
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "5.1",
+      "kind": "prd-spec",
+      "module": "05",
+      "path": "docs/prd/05-operational-modules/5.1-animal-master-lifecycle-module.md",
+      "title": "5.1 Animal Master & Lifecycle Module",
+      "lines": 34,
+      "words": 523,
+      "headings": [
+        {
+          "level": 1,
+          "text": "5.1 Animal Master & Lifecycle Module",
+          "start_line": 1,
+          "end_line": 34
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P16",
+        "P17",
+        "P24",
+        "P25"
+      ]
+    },
+    {
+      "id": "5.2",
+      "kind": "prd-spec",
+      "module": "05",
+      "path": "docs/prd/05-operational-modules/5.2-breeding-reproduction-engine.md",
+      "title": "5.2 Breeding & Reproduction Engine",
+      "lines": 40,
+      "words": 640,
+      "headings": [
+        {
+          "level": 1,
+          "text": "5.2 Breeding & Reproduction Engine",
+          "start_line": 1,
+          "end_line": 40
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P13",
+        "P14",
+        "P26",
+        "P27"
+      ]
+    },
+    {
+      "id": "5.3",
+      "kind": "prd-spec",
+      "module": "05",
+      "path": "docs/prd/05-operational-modules/5.3-pregnancy-loss-prolapse-management-plm.md",
+      "title": "5.3 Pregnancy Loss & Prolapse Management (PLM)",
+      "lines": 21,
+      "words": 342,
+      "headings": [
+        {
+          "level": 1,
+          "text": "5.3 Pregnancy Loss & Prolapse Management (PLM)",
+          "start_line": 1,
+          "end_line": 21
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P14",
+        "P28"
+      ]
+    },
+    {
+      "id": "5.4",
+      "kind": "prd-spec",
+      "module": "05",
+      "path": "docs/prd/05-operational-modules/5.4-close-up-transition-period-tracker-module-105-105-3.md",
+      "title": "5.4 Close-Up Transition Period Tracker (Module 105 / 105.3 — V11.10 Authoritative)",
+      "lines": 21,
+      "words": 254,
+      "headings": [
+        {
+          "level": 1,
+          "text": "5.4 Close-Up Transition Period Tracker (Module 105 / 105.3 — V11.10 Authoritative)",
+          "start_line": 1,
+          "end_line": 21
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P14",
+        "P29"
+      ]
+    },
+    {
+      "id": "5.5",
+      "kind": "prd-spec",
+      "module": "05",
+      "path": "docs/prd/05-operational-modules/5.5-health-vaccination-deworming-dehorning-evp.md",
+      "title": "5.5 Health, Vaccination, Deworming, Dehorning & EVP",
+      "lines": 29,
+      "words": 749,
+      "headings": [
+        {
+          "level": 1,
+          "text": "5.5 Health, Vaccination, Deworming, Dehorning & EVP",
+          "start_line": 1,
+          "end_line": 29
+        }
+      ],
+      "adrs": [
+        "ADR-08"
+      ],
+      "implementing_phases": [
+        "P07",
+        "P13",
+        "P30"
+      ]
+    },
+    {
+      "id": "5.6",
+      "kind": "prd-spec",
+      "module": "05",
+      "path": "docs/prd/05-operational-modules/5.6-animal-insurance-module-ins.md",
+      "title": "5.6 Animal Insurance Module (INS)",
+      "lines": 19,
+      "words": 227,
+      "headings": [
+        {
+          "level": 1,
+          "text": "5.6 Animal Insurance Module (INS)",
+          "start_line": 1,
+          "end_line": 19
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P14",
+        "P34"
+      ]
+    },
+    {
+      "id": "5.7",
+      "kind": "prd-spec",
+      "module": "05",
+      "path": "docs/prd/05-operational-modules/5.7-extended-farm-modules-master-prd-2-v3-5-0.md",
+      "title": "5.7 Extended Farm Modules (Master PRD 2 — v3.5.0)",
+      "lines": 21,
+      "words": 319,
+      "headings": [
+        {
+          "level": 1,
+          "text": "5.7 Extended Farm Modules (Master PRD 2 — v3.5.0)",
+          "start_line": 1,
+          "end_line": 21
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P13",
+        "P35"
+      ]
+    },
+    {
+      "id": "5.8",
+      "kind": "prd-spec",
+      "module": "05",
+      "path": "docs/prd/05-operational-modules/5.8-in-place-mock-data-generator-utility.md",
+      "title": "5.8 In-Place Mock Data Generator Utility",
+      "lines": 18,
+      "words": 300,
+      "headings": [
+        {
+          "level": 1,
+          "text": "5.8 In-Place Mock Data Generator Utility",
+          "start_line": 1,
+          "end_line": 18
+        }
+      ],
+      "adrs": [
+        "ADR-09"
+      ],
+      "implementing_phases": [
+        "P10",
+        "P15",
+        "P35",
+        "P43"
+      ]
+    },
+    {
+      "id": "module:05",
+      "kind": "module-index",
+      "module": "05",
+      "path": "docs/prd/05-operational-modules/README.md",
+      "title": "Module 05 — Core Operational Modules & Workflows",
+      "lines": 29,
+      "words": 246,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 05 — Core Operational Modules & Workflows",
+          "start_line": 1,
+          "end_line": 29
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 12,
+          "end_line": 29
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "6.1",
+      "kind": "prd-spec",
+      "module": "06",
+      "path": "docs/prd/06-alerts-and-automation/6.1-universal-alert-design-rules.md",
+      "title": "6.1 Universal Alert Design Rules",
+      "lines": 19,
+      "words": 194,
+      "headings": [
+        {
+          "level": 1,
+          "text": "6.1 Universal Alert Design Rules",
+          "start_line": 1,
+          "end_line": 19
+        }
+      ],
+      "adrs": [
+        "ADR-08"
+      ],
+      "implementing_phases": [
+        "P36"
+      ]
+    },
+    {
+      "id": "6.2",
+      "kind": "prd-spec",
+      "module": "06",
+      "path": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "title": "6.2 Canonical 23-Alert Taxonomy (Zero ID Collisions)",
+      "lines": 38,
+      "words": 633,
+      "headings": [
+        {
+          "level": 1,
+          "text": "6.2 Canonical 23-Alert Taxonomy (Zero ID Collisions)",
+          "start_line": 1,
+          "end_line": 38
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P28",
+        "P29",
+        "P34",
+        "P37"
+      ]
+    },
+    {
+      "id": "6.3",
+      "kind": "prd-spec",
+      "module": "06",
+      "path": "docs/prd/06-alerts-and-automation/6.3-3-phase-dry-period-alert-state-machine-alert-12.md",
+      "title": "6.3 3-Phase Dry Period Alert State Machine (Alert 12)",
+      "lines": 21,
+      "words": 245,
+      "headings": [
+        {
+          "level": 1,
+          "text": "6.3 3-Phase Dry Period Alert State Machine (Alert 12)",
+          "start_line": 1,
+          "end_line": 21
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P14",
+        "P37"
+      ]
+    },
+    {
+      "id": "6.4",
+      "kind": "prd-spec",
+      "module": "06",
+      "path": "docs/prd/06-alerts-and-automation/6.4-nightly-background-automation-android-workmanager.md",
+      "title": "6.4 Nightly Background Automation (Android WorkManager)",
+      "lines": 19,
+      "words": 197,
+      "headings": [
+        {
+          "level": 1,
+          "text": "6.4 Nightly Background Automation (Android WorkManager)",
+          "start_line": 1,
+          "end_line": 19
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P38"
+      ]
+    },
+    {
+      "id": "module:06",
+      "kind": "module-index",
+      "module": "06",
+      "path": "docs/prd/06-alerts-and-automation/README.md",
+      "title": "Module 06 — Alert Engine (23 Types), Dry Period & Workers",
+      "lines": 22,
+      "words": 145,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 06 — Alert Engine (23 Types), Dry Period & Workers",
+          "start_line": 1,
+          "end_line": 22
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 9,
+          "end_line": 22
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "7.1",
+      "kind": "prd-spec",
+      "module": "07",
+      "path": "docs/prd/07-finance-milk-and-pdf/7.1-normalized-milk-production-sold-first-allocation.md",
+      "title": "7.1 Normalized Milk Production (\"Sold-First\" Allocation)",
+      "lines": 28,
+      "words": 327,
+      "headings": [
+        {
+          "level": 1,
+          "text": "7.1 Normalized Milk Production (\"Sold-First\" Allocation)",
+          "start_line": 1,
+          "end_line": 28
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P13",
+        "P31"
+      ]
+    },
+    {
+      "id": "7.2",
+      "kind": "prd-spec",
+      "module": "07",
+      "path": "docs/prd/07-finance-milk-and-pdf/7.2-three-milk-entry-channels-cooperative-pdf-audit-milk.md",
+      "title": "7.2 Three Milk Entry Channels + Cooperative PDF Audit (MILK-PDF-IMP)",
+      "lines": 27,
+      "words": 430,
+      "headings": [
+        {
+          "level": 1,
+          "text": "7.2 Three Milk Entry Channels + Cooperative PDF Audit (MILK-PDF-IMP)",
+          "start_line": 1,
+          "end_line": 27
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P13",
+        "P16",
+        "P31",
+        "P32"
+      ]
+    },
+    {
+      "id": "7.3",
+      "kind": "prd-spec",
+      "module": "07",
+      "path": "docs/prd/07-finance-milk-and-pdf/7.3-no-wallet-financial-core-dynamic-categories-v12-0-fi.md",
+      "title": "7.3 \"No-Wallet\" Financial Core & Dynamic Categories (v12.0 + FIN-CAT-DYNAMIC-INGESTION)",
+      "lines": 30,
+      "words": 513,
+      "headings": [
+        {
+          "level": 1,
+          "text": "7.3 \"No-Wallet\" Financial Core & Dynamic Categories (v12.0 + FIN-CAT-DYNAMIC-INGESTION)",
+          "start_line": 1,
+          "end_line": 30
+        }
+      ],
+      "adrs": [
+        "ADR-07"
+      ],
+      "implementing_phases": [
+        "P09",
+        "P14",
+        "P21",
+        "P33",
+        "P38"
+      ]
+    },
+    {
+      "id": "7.4",
+      "kind": "prd-spec",
+      "module": "07",
+      "path": "docs/prd/07-finance-milk-and-pdf/7.4-complete-financial-category-taxonomy-12-expense-7-in.md",
+      "title": "7.4 Complete Financial Category Taxonomy (12 Expense / 7 Income / 5 Debt-Loan)",
+      "lines": 18,
+      "words": 358,
+      "headings": [
+        {
+          "level": 1,
+          "text": "7.4 Complete Financial Category Taxonomy (12 Expense / 7 Income / 5 Debt-Loan)",
+          "start_line": 1,
+          "end_line": 18
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P15",
+        "P33"
+      ]
+    },
+    {
+      "id": "7.5",
+      "kind": "prd-spec",
+      "module": "07",
+      "path": "docs/prd/07-finance-milk-and-pdf/7.5-canonical-9-auto-creation-financial-triggers.md",
+      "title": "7.5 Canonical 9 Auto-Creation Financial Triggers",
+      "lines": 26,
+      "words": 241,
+      "headings": [
+        {
+          "level": 1,
+          "text": "7.5 Canonical 9 Auto-Creation Financial Triggers",
+          "start_line": 1,
+          "end_line": 26
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P15",
+        "P26",
+        "P27",
+        "P30",
+        "P31",
+        "P33"
+      ]
+    },
+    {
+      "id": "module:07",
+      "kind": "module-index",
+      "module": "07",
+      "path": "docs/prd/07-finance-milk-and-pdf/README.md",
+      "title": "Module 07 — Financial Core, Milk Accounting & PDF Audit",
+      "lines": 23,
+      "words": 169,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 07 — Financial Core, Milk Accounting & PDF Audit",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 9,
+          "end_line": 23
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "8.1",
+      "kind": "prd-spec",
+      "module": "08",
+      "path": "docs/prd/08-ai-voice-and-safety/8.1-free-tier-reality-quota-guardrails.md",
+      "title": "8.1 Free-Tier Reality & Quota Guardrails",
+      "lines": 24,
+      "words": 342,
+      "headings": [
+        {
+          "level": 1,
+          "text": "8.1 Free-Tier Reality & Quota Guardrails",
+          "start_line": 1,
+          "end_line": 24
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P04",
+        "P39",
+        "P40"
+      ]
+    },
+    {
+      "id": "8.2",
+      "kind": "prd-spec",
+      "module": "08",
+      "path": "docs/prd/08-ai-voice-and-safety/8.2-4-tier-priority-queue-fair-share-scheduler.md",
+      "title": "8.2 4-Tier Priority Queue & Fair-Share Scheduler",
+      "lines": 23,
+      "words": 244,
+      "headings": [
+        {
+          "level": 1,
+          "text": "8.2 4-Tier Priority Queue & Fair-Share Scheduler",
+          "start_line": 1,
+          "end_line": 23
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P39"
+      ]
+    },
+    {
+      "id": "8.3",
+      "kind": "prd-spec",
+      "module": "08",
+      "path": "docs/prd/08-ai-voice-and-safety/8.3-context-pre-processing-97-token-reduction-rag.md",
+      "title": "8.3 Context Pre-Processing (97% Token Reduction) & RAG",
+      "lines": 18,
+      "words": 218,
+      "headings": [
+        {
+          "level": 1,
+          "text": "8.3 Context Pre-Processing (97% Token Reduction) & RAG",
+          "start_line": 1,
+          "end_line": 18
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P39"
+      ]
+    },
+    {
+      "id": "8.4",
+      "kind": "prd-spec",
+      "module": "08",
+      "path": "docs/prd/08-ai-voice-and-safety/8.4-native-multilingual-privacy-anonymization-medical-li.md",
+      "title": "8.4 Native Multilingual, Privacy Anonymization & Medical Liability",
+      "lines": 22,
+      "words": 295,
+      "headings": [
+        {
+          "level": 1,
+          "text": "8.4 Native Multilingual, Privacy Anonymization & Medical Liability",
+          "start_line": 1,
+          "end_line": 22
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P16",
+        "P21",
+        "P40"
+      ]
+    },
+    {
+      "id": "module:08",
+      "kind": "module-index",
+      "module": "08",
+      "path": "docs/prd/08-ai-voice-and-safety/README.md",
+      "title": "Module 08 — Zero-Cost AI, Voice, RAG & Medical Liability",
+      "lines": 22,
+      "words": 146,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 08 — Zero-Cost AI, Voice, RAG & Medical Liability",
+          "start_line": 1,
+          "end_line": 22
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 9,
+          "end_line": 22
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "9.1",
+      "kind": "prd-spec",
+      "module": "09",
+      "path": "docs/prd/09-design-system-ux-i18n/9.1-color-tokens-dual-theme-modes-design-system-md-v1-0.md",
+      "title": "9.1 Color Tokens & Dual Theme Modes (DESIGN_SYSTEM.md v1.0 — ADR-06)",
+      "lines": 28,
+      "words": 332,
+      "headings": [
+        {
+          "level": 1,
+          "text": "9.1 Color Tokens & Dual Theme Modes (DESIGN_SYSTEM.md v1.0 — ADR-06)",
+          "start_line": 1,
+          "end_line": 28
+        },
+        {
+          "level": 4,
+          "text": "Sunlight Mode (Default 06:00–20:00, WCAG AAA 7:1 body contrast)",
+          "start_line": 8,
+          "end_line": 19
+        },
+        {
+          "level": 4,
+          "text": "Night Vision Mode (Auto 04:00–06:00 or manual dairy_sathi_night_mode)",
+          "start_line": 20,
+          "end_line": 28
+        }
+      ],
+      "adrs": [
+        "ADR-06"
+      ],
+      "implementing_phases": [
+        "P05",
+        "P44"
+      ]
+    },
+    {
+      "id": "9.2",
+      "kind": "prd-spec",
+      "module": "09",
+      "path": "docs/prd/09-design-system-ux-i18n/9.2-typography-spacing-ergonomics-motion.md",
+      "title": "9.2 Typography, Spacing, Ergonomics & Motion",
+      "lines": 21,
+      "words": 321,
+      "headings": [
+        {
+          "level": 1,
+          "text": "9.2 Typography, Spacing, Ergonomics & Motion",
+          "start_line": 1,
+          "end_line": 21
+        }
+      ],
+      "adrs": [
+        "ADR-06"
+      ],
+      "implementing_phases": [
+        "P05",
+        "P21",
+        "P22",
+        "P29",
+        "P41",
+        "P44"
+      ]
+    },
+    {
+      "id": "9.3",
+      "kind": "prd-spec",
+      "module": "09",
+      "path": "docs/prd/09-design-system-ux-i18n/9.3-application-shell-action-separation-animalselect.md",
+      "title": "9.3 Application Shell, Action Separation & <AnimalSelect />",
+      "lines": 30,
+      "words": 485,
+      "headings": [
+        {
+          "level": 1,
+          "text": "9.3 Application Shell, Action Separation & <AnimalSelect />",
+          "start_line": 1,
+          "end_line": 30
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P21",
+        "P22",
+        "P23",
+        "P25",
+        "P41"
+      ]
+    },
+    {
+      "id": "9.4",
+      "kind": "prd-spec",
+      "module": "09",
+      "path": "docs/prd/09-design-system-ux-i18n/9.4-ux-state-machines-sync-indicators-toasts-empty-state.md",
+      "title": "9.4 UX State Machines, Sync Indicators, Toasts & Empty States",
+      "lines": 20,
+      "words": 395,
+      "headings": [
+        {
+          "level": 1,
+          "text": "9.4 UX State Machines, Sync Indicators, Toasts & Empty States",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P19",
+        "P21",
+        "P22",
+        "P23",
+        "P36",
+        "P41"
+      ]
+    },
+    {
+      "id": "9.5",
+      "kind": "prd-spec",
+      "module": "09",
+      "path": "docs/prd/09-design-system-ux-i18n/9.5-internationalization-i18n-architecture.md",
+      "title": "9.5 Internationalization (i18n) Architecture",
+      "lines": 19,
+      "words": 207,
+      "headings": [
+        {
+          "level": 1,
+          "text": "9.5 Internationalization (i18n) Architecture",
+          "start_line": 1,
+          "end_line": 19
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P03",
+        "P11",
+        "P24",
+        "P44"
+      ]
+    },
+    {
+      "id": "module:09",
+      "kind": "module-index",
+      "module": "09",
+      "path": "docs/prd/09-design-system-ux-i18n/README.md",
+      "title": "Module 09 — Design System, UI/UX, Wireframes & i18n",
+      "lines": 23,
+      "words": 162,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 09 — Design System, UI/UX, Wireframes & i18n",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 9,
+          "end_line": 23
+        }
+      ],
+      "adrs": [
+        "ADR-06"
+      ],
+      "implementing_phases": []
+    },
+    {
+      "id": "10.1",
+      "kind": "prd-spec",
+      "module": "10",
+      "path": "docs/prd/10-security-sync-and-backup/10.1-access-model-sessions-critical-action-protection.md",
+      "title": "10.1 Access Model, Sessions & Critical Action Protection",
+      "lines": 20,
+      "words": 280,
+      "headings": [
+        {
+          "level": 1,
+          "text": "10.1 Access Model, Sessions & Critical Action Protection",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P04",
+        "P11",
+        "P17",
+        "P24"
+      ]
+    },
+    {
+      "id": "10.2",
+      "kind": "prd-spec",
+      "module": "10",
+      "path": "docs/prd/10-security-sync-and-backup/10.2-encryption-corrected-firestore-storage-rules.md",
+      "title": "10.2 Encryption & Corrected Firestore / Storage Rules",
+      "lines": 44,
+      "words": 295,
+      "headings": [
+        {
+          "level": 1,
+          "text": "10.2 Encryption & Corrected Firestore / Storage Rules",
+          "start_line": 1,
+          "end_line": 44
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P02",
+        "P04",
+        "P18",
+        "P20",
+        "P42",
+        "P46"
+      ]
+    },
+    {
+      "id": "10.3",
+      "kind": "prd-spec",
+      "module": "10",
+      "path": "docs/prd/10-security-sync-and-backup/10.3-adaptive-multi-device-sync-engine.md",
+      "title": "10.3 Adaptive Multi-Device Sync Engine",
+      "lines": 20,
+      "words": 270,
+      "headings": [
+        {
+          "level": 1,
+          "text": "10.3 Adaptive Multi-Device Sync Engine",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P14",
+        "P19",
+        "P23"
+      ]
+    },
+    {
+      "id": "10.4",
+      "kind": "prd-spec",
+      "module": "10",
+      "path": "docs/prd/10-security-sync-and-backup/10.4-zero-cost-firebase-optimization-byos-v3-5-0-media-va.md",
+      "title": "10.4 Zero-Cost Firebase Optimization & BYOS v3.5.0 Media Vault",
+      "lines": 25,
+      "words": 337,
+      "headings": [
+        {
+          "level": 1,
+          "text": "10.4 Zero-Cost Firebase Optimization & BYOS v3.5.0 Media Vault",
+          "start_line": 1,
+          "end_line": 25
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P16",
+        "P18",
+        "P20",
+        "P38"
+      ]
+    },
+    {
+      "id": "10.5",
+      "kind": "prd-spec",
+      "module": "10",
+      "path": "docs/prd/10-security-sync-and-backup/10.5-india-dpdp-act-gdpr-compliance.md",
+      "title": "10.5 India DPDP Act & GDPR Compliance",
+      "lines": 18,
+      "words": 183,
+      "headings": [
+        {
+          "level": 1,
+          "text": "10.5 India DPDP Act & GDPR Compliance",
+          "start_line": 1,
+          "end_line": 18
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P17",
+        "P18",
+        "P24",
+        "P40",
+        "P43",
+        "P49"
+      ]
+    },
+    {
+      "id": "module:10",
+      "kind": "module-index",
+      "module": "10",
+      "path": "docs/prd/10-security-sync-and-backup/README.md",
+      "title": "Module 10 — Security, Sync, BYOS Storage, Backup & DPDP",
+      "lines": 23,
+      "words": 161,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 10 — Security, Sync, BYOS Storage, Backup & DPDP",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 9,
+          "end_line": 23
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "11.1",
+      "kind": "prd-spec",
+      "module": "11",
+      "path": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "title": "11.1 Reports Catalog (20 Reports), Formulas & Exports",
+      "lines": 39,
+      "words": 628,
+      "headings": [
+        {
+          "level": 1,
+          "text": "11.1 Reports Catalog (20 Reports), Formulas & Exports",
+          "start_line": 1,
+          "end_line": 39
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P13",
+        "P42"
+      ]
+    },
+    {
+      "id": "module:11",
+      "kind": "module-index",
+      "module": "11",
+      "path": "docs/prd/11-reports-and-exports/README.md",
+      "title": "Module 11 — Reports Catalog (20 Reports), Formulas & Exports",
+      "lines": 19,
+      "words": 104,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 11 — Reports Catalog (20 Reports), Formulas & Exports",
+          "start_line": 1,
+          "end_line": 19
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 9,
+          "end_line": 19
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "12.1",
+      "kind": "prd-spec",
+      "module": "12",
+      "path": "docs/prd/12-android-nfrs-qa-and-release/12.1-android-app-lifecycle-shortcuts-ota-update-strategy.md",
+      "title": "12.1 Android App Lifecycle, Shortcuts & OTA Update Strategy",
+      "lines": 25,
+      "words": 221,
+      "headings": [
+        {
+          "level": 1,
+          "text": "12.1 Android App Lifecycle, Shortcuts & OTA Update Strategy",
+          "start_line": 1,
+          "end_line": 25
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P01",
+        "P02",
+        "P22",
+        "P36",
+        "P47"
+      ]
+    },
+    {
+      "id": "12.2",
+      "kind": "prd-spec",
+      "module": "12",
+      "path": "docs/prd/12-android-nfrs-qa-and-release/12.2-non-functional-requirements-performance-slas.md",
+      "title": "12.2 Non-Functional Requirements & Performance SLAs",
+      "lines": 27,
+      "words": 286,
+      "headings": [
+        {
+          "level": 1,
+          "text": "12.2 Non-Functional Requirements & Performance SLAs",
+          "start_line": 1,
+          "end_line": 27
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P09",
+        "P45",
+        "P46"
+      ]
+    },
+    {
+      "id": "12.3",
+      "kind": "prd-spec",
+      "module": "12",
+      "path": "docs/prd/12-android-nfrs-qa-and-release/12.3-automated-qa-chaos-engineering-village-beta-gates.md",
+      "title": "12.3 Automated QA, Chaos Engineering & Village Beta Gates",
+      "lines": 17,
+      "words": 220,
+      "headings": [
+        {
+          "level": 1,
+          "text": "12.3 Automated QA, Chaos Engineering & Village Beta Gates",
+          "start_line": 1,
+          "end_line": 17
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P45",
+        "P46",
+        "P48"
+      ]
+    },
+    {
+      "id": "12.4",
+      "kind": "prd-spec",
+      "module": "12",
+      "path": "docs/prd/12-android-nfrs-qa-and-release/12.4-distribution-signing-monitoring-scaling-support-slas.md",
+      "title": "12.4 Distribution, Signing, Monitoring, Scaling & Support SLAs",
+      "lines": 21,
+      "words": 211,
+      "headings": [
+        {
+          "level": 1,
+          "text": "12.4 Distribution, Signing, Monitoring, Scaling & Support SLAs",
+          "start_line": 1,
+          "end_line": 21
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P47",
+        "P49",
+        "P50"
+      ]
+    },
+    {
+      "id": "12.5",
+      "kind": "prd-spec",
+      "module": "12",
+      "path": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "title": "12.5 18 Universal Settings Categories",
+      "lines": 14,
+      "words": 202,
+      "headings": [
+        {
+          "level": 1,
+          "text": "12.5 18 Universal Settings Categories",
+          "start_line": 1,
+          "end_line": 14
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P11",
+        "P43"
+      ]
+    },
+    {
+      "id": "12.6",
+      "kind": "prd-spec",
+      "module": "12",
+      "path": "docs/prd/12-android-nfrs-qa-and-release/12.6-domain-glossary.md",
+      "title": "12.6 Domain Glossary",
+      "lines": 31,
+      "words": 342,
+      "headings": [
+        {
+          "level": 1,
+          "text": "12.6 Domain Glossary",
+          "start_line": 1,
+          "end_line": 31
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": [
+        "P44"
+      ]
+    },
+    {
+      "id": "module:12",
+      "kind": "module-index",
+      "module": "12",
+      "path": "docs/prd/12-android-nfrs-qa-and-release/README.md",
+      "title": "Module 12 — Android Lifecycle, NFRs, QA, Release & Glossary",
+      "lines": 24,
+      "words": 170,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Module 12 — Android Lifecycle, NFRs, QA, Release & Glossary",
+          "start_line": 1,
+          "end_line": 24
+        },
+        {
+          "level": 2,
+          "text": "Section / Feature Index",
+          "start_line": 9,
+          "end_line": 24
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "prd-index",
+      "kind": "index",
+      "module": null,
+      "path": "docs/prd/README.md",
+      "title": "Dairy Sathi (તમારા ડેરીનો સાથી) — Modular Native Android PRD & Specifications",
+      "lines": 138,
+      "words": 1179,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Dairy Sathi (તમારા ડેરીનો સાથી) — Modular Native Android PRD & Specifications",
+          "start_line": 1,
+          "end_line": 138
+        },
+        {
+          "level": 2,
+          "text": "1. Domain Modules Overview",
+          "start_line": 13,
+          "end_line": 32
+        },
+        {
+          "level": 2,
+          "text": "2. Complete Hierarchical Section & Feature Index",
+          "start_line": 33,
+          "end_line": 122
+        },
+        {
+          "level": 3,
+          "text": "01. Product Vision, Personas, Scope & ADRs (6 specs)",
+          "start_line": 35,
+          "end_line": 42
+        },
+        {
+          "level": 3,
+          "text": "02. System Architecture & Native Android Stack (6 specs)",
+          "start_line": 43,
+          "end_line": 50
+        },
+        {
+          "level": 3,
+          "text": "03. Database Schema v3.5.0, Indexing & Search (7 specs)",
+          "start_line": 51,
+          "end_line": 59
+        },
+        {
+          "level": 3,
+          "text": "04. Business Rules, Constants & Validation Firewall (6 specs)",
+          "start_line": 60,
+          "end_line": 67
+        },
+        {
+          "level": 3,
+          "text": "05. Core Operational Modules & Workflows (8 specs)",
+          "start_line": 68,
+          "end_line": 77
+        },
+        {
+          "level": 3,
+          "text": "06. Alert Engine (23 Types), Dry Period & Workers (4 specs)",
+          "start_line": 78,
+          "end_line": 83
+        },
+        {
+          "level": 3,
+          "text": "07. Financial Core, Milk Accounting & PDF Audit (5 specs)",
+          "start_line": 84,
+          "end_line": 90
+        },
+        {
+          "level": 3,
+          "text": "08. Zero-Cost AI, Voice, RAG & Medical Liability (4 specs)",
+          "start_line": 91,
+          "end_line": 96
+        },
+        {
+          "level": 3,
+          "text": "09. Design System, UI/UX, Wireframes & i18n (5 specs)",
+          "start_line": 97,
+          "end_line": 103
+        },
+        {
+          "level": 3,
+          "text": "10. Security, Sync, BYOS Storage, Backup & DPDP (5 specs)",
+          "start_line": 104,
+          "end_line": 110
+        },
+        {
+          "level": 3,
+          "text": "11. Reports Catalog (20 Reports), Formulas & Exports (1 specs)",
+          "start_line": 111,
+          "end_line": 113
+        },
+        {
+          "level": 3,
+          "text": "12. Android Lifecycle, NFRs, QA, Release & Glossary (6 specs)",
+          "start_line": 114,
+          "end_line": 122
+        },
+        {
+          "level": 2,
+          "text": "3. Role-Based Reading Paths",
+          "start_line": 123,
+          "end_line": 132
+        },
+        {
+          "level": 2,
+          "text": "4. Companion Documents",
+          "start_line": 133,
+          "end_line": 138
+        }
+      ],
+      "adrs": [
+        "ADR-06"
+      ],
+      "implementing_phases": []
+    },
+    {
+      "id": "conflict-matrix",
+      "kind": "matrix",
+      "module": null,
+      "path": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "title": "Source Coverage & Conflict Resolution Matrix",
+      "lines": 197,
+      "words": 3526,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Source Coverage & Conflict Resolution Matrix",
+          "start_line": 1,
+          "end_line": 197
+        },
+        {
+          "level": 2,
+          "text": "1. Summary by Category",
+          "start_line": 10,
+          "end_line": 24
+        },
+        {
+          "level": 2,
+          "text": "2. Complete 106-File Coverage Register",
+          "start_line": 25,
+          "end_line": 169
+        },
+        {
+          "level": 3,
+          "text": "Handoff Evolution (27 files)",
+          "start_line": 27,
+          "end_line": 58
+        },
+        {
+          "level": 3,
+          "text": "NotebookLM & Gemini Discovery (19 files)",
+          "start_line": 59,
+          "end_line": 82
+        },
+        {
+          "level": 3,
+          "text": "PRD & Architecture Specs (27 files)",
+          "start_line": 83,
+          "end_line": 114
+        },
+        {
+          "level": 3,
+          "text": "Domain Modules & Specialized Specs (8 files)",
+          "start_line": 115,
+          "end_line": 127
+        },
+        {
+          "level": 3,
+          "text": "UI/UX, Design System & Behaviors (8 files)",
+          "start_line": 128,
+          "end_line": 140
+        },
+        {
+          "level": 3,
+          "text": "Implementation & Android Plans (16 files)",
+          "start_line": 141,
+          "end_line": 161
+        },
+        {
+          "level": 3,
+          "text": "Other / Misc (1 files)",
+          "start_line": 162,
+          "end_line": 169
+        },
+        {
+          "level": 2,
+          "text": "3. Cross-Source Conflict Resolution Register",
+          "start_line": 170,
+          "end_line": 197
+        }
+      ],
+      "adrs": [
+        "ADR-01",
+        "ADR-02",
+        "ADR-03",
+        "ADR-04",
+        "ADR-05",
+        "ADR-06",
+        "ADR-07",
+        "ADR-08",
+        "ADR-09",
+        "ADR-10"
+      ],
+      "implementing_phases": []
+    },
+    {
+      "id": "roadmap",
+      "kind": "plan",
+      "module": null,
+      "path": "docs/plan/IMPLEMENTATION_ROADMAP.md",
+      "title": "Dairy Sathi — Native Android Implementation Roadmap (50 Phases / 300 Steps)",
+      "lines": 52,
+      "words": 876,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Dairy Sathi — Native Android Implementation Roadmap (50 Phases / 300 Steps)",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "level": 2,
+          "text": "1. Execution Track Overview",
+          "start_line": 10,
+          "end_line": 23
+        },
+        {
+          "level": 2,
+          "text": "2. Phase-by-Phase Milestone Schedule (Native Android — 50 Phases)",
+          "start_line": 24,
+          "end_line": 44
+        },
+        {
+          "level": 2,
+          "text": "3. Mandatory Verification Gates (Zero Slop Debt)",
+          "start_line": 45,
+          "end_line": 52
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "synthesis-plan",
+      "kind": "plan",
+      "module": null,
+      "path": "docs/plan/PRD_TSD_SYNTHESIS_PLAN.md",
+      "title": "Dairy Sathi — Master PRD & Technical Specification Synthesis Plan",
+      "lines": 40,
+      "words": 570,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Dairy Sathi — Master PRD & Technical Specification Synthesis Plan",
+          "start_line": 1,
+          "end_line": 40
+        },
+        {
+          "level": 2,
+          "text": "Phase 1: Inventory & Deduplication (Completed)",
+          "start_line": 6,
+          "end_line": 13
+        },
+        {
+          "level": 2,
+          "text": "Phase 2: Parallel Deep Extraction (max 2 subagents concurrently)",
+          "start_line": 14,
+          "end_line": 22
+        },
+        {
+          "level": 3,
+          "text": "Wave A",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "level": 3,
+          "text": "Wave B",
+          "start_line": 19,
+          "end_line": 22
+        },
+        {
+          "level": 2,
+          "text": "Phase 3: Conflict Reconciliation & Decision Records",
+          "start_line": 23,
+          "end_line": 30
+        },
+        {
+          "level": 2,
+          "text": "Phase 4: Deliverables Authoring",
+          "start_line": 31,
+          "end_line": 35
+        },
+        {
+          "level": 2,
+          "text": "Phase 5: Deterministic Verification & Audit",
+          "start_line": 36,
+          "end_line": 40
+        }
+      ],
+      "adrs": [],
+      "implementing_phases": []
+    },
+    {
+      "id": "plan-index",
+      "kind": "index",
+      "module": null,
+      "path": "docs/plan/implementation-plan/README.md",
+      "title": "Dairy Sathi — Complete 50-Phase / 300-Step Dependency-Sorted Implementation Plan",
+      "lines": 261,
+      "words": 4305,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Dairy Sathi — Complete 50-Phase / 300-Step Dependency-Sorted Implementation Plan",
+          "start_line": 1,
+          "end_line": 261
+        },
+        {
+          "level": 2,
+          "text": "1. Execution Dependency DAG (10 Tracks · 50 Phases)",
+          "start_line": 13,
+          "end_line": 52
+        },
+        {
+          "level": 2,
+          "text": "2. Track Index (10 Modular Files)",
+          "start_line": 53,
+          "end_line": 70
+        },
+        {
+          "level": 2,
+          "text": "3. Complete 50-Phase Master Schedule",
+          "start_line": 71,
+          "end_line": 129
+        },
+        {
+          "level": 2,
+          "text": "4. Complete 63/63 PRD Spec-to-Phase Traceability Matrix",
+          "start_line": 130,
+          "end_line": 199
+        },
+        {
+          "level": 2,
+          "text": "5. Canonical Inventory Coverage Check",
+          "start_line": 200,
+          "end_line": 226
+        },
+        {
+          "level": 2,
+          "text": "6. Parallelization Lanes (2-Dev Team Fast-Track)",
+          "start_line": 227,
+          "end_line": 242
+        },
+        {
+          "level": 2,
+          "text": "7. Mandatory Global Verification Gates (Every Phase)",
+          "start_line": 243,
+          "end_line": 253
+        },
+        {
+          "level": 2,
+          "text": "8. Source PRD Errata Noted During Plan Synthesis & Open v1.1 Items",
+          "start_line": 254,
+          "end_line": 261
+        }
+      ],
+      "adrs": [
+        "ADR-02",
+        "ADR-03",
+        "ADR-04",
+        "ADR-05",
+        "ADR-06",
+        "ADR-07",
+        "ADR-08",
+        "ADR-09",
+        "ADR-10"
+      ],
+      "implementing_phases": []
+    }
+  ]
+}

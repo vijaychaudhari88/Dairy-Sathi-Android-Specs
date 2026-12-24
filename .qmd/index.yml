@@ -1,0 +1,15 @@
+collections:
+  dairy-sathi-prd:
+    path: /data/user/0/ai.antigem/files/home/projects/dairy Sathi app prd and specs/docs/prd
+    pattern: "**/*.md"
+    context:
+      "": "Dairy Sathi Native Android canonical PRD & technical specifications: 12 domain modules, 63 atomic feature specs, schema v3.5.0, ADR-01..10, 23 alerts, 20 reports, 18 settings, conflict matrix."
+  dairy-sathi-plan:
+    path: /data/user/0/ai.antigem/files/home/projects/dairy Sathi app prd and specs/docs/plan
+    pattern: "**/*.md"
+    context:
+      "": Dairy Sathi Native Android 50-phase / 300-step dependency-sorted implementation plan across 10 tracks, roadmap summary, and synthesis record.
+models:
+  embed: hf:ggml-org/embeddinggemma-300M-GGUF/embeddinggemma-300M-Q8_0.gguf
+  generate: hf:tobil/qmd-query-expansion-1.7B-gguf/qmd-query-expansion-1.7B-q4_k_m.gguf
+  rerank: hf:ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF/qwen3-reranker-0.6b-q8_0.gguf

@@ -1,0 +1,33 @@
+# Agent ignore rules (lossless noise pruning for ripgrep / search / indexing)
+node_modules/
+.pnpm-store/
+dist/
+build/
+.next/
+out/
+coverage/
+.turbo/
+.cache/
+*.log
+*.tmp
+*.map
+*.min.js
+*.min.css
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+.git/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.ico
+*.pdf
+*.zip
+# Raw historical PWA source dumps (31 MB) — excluded so search hits canonical specs/plans
+docs/sources/
+# Generated index/graph outputs (query via lookup.py / graphify / qmd)
+graphify-out/
+.qmd/
+docs/agent-index/*.json

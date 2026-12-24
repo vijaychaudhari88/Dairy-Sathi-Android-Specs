@@ -1,0 +1,12 @@
+# Graphify exclusions for Dairy Sathi
+# Exclude 31 MB raw historical PWA source exports and generated outputs
+docs/sources/
+*.zip
+*.pdf
+graphify-out/
+.qmd/
+docs/agent-index/*.json
+build/
+.gradle/
+.git/
+node_modules/

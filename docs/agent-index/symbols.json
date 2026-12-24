@@ -1,0 +1,4051 @@
+{
+  "prd_modules": {
+    "01": {
+      "module": "01",
+      "folder": "01-product-and-adrs",
+      "path": "docs/prd/01-product-and-adrs/README.md",
+      "title": "Module 01 — Product Vision, Personas, Scope & ADRs",
+      "specs": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6"
+      ]
+    },
+    "02": {
+      "module": "02",
+      "folder": "02-architecture-and-stack",
+      "path": "docs/prd/02-architecture-and-stack/README.md",
+      "title": "Module 02 — System Architecture & Native Android Stack",
+      "specs": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6"
+      ]
+    },
+    "03": {
+      "module": "03",
+      "folder": "03-database-schema",
+      "path": "docs/prd/03-database-schema/README.md",
+      "title": "Module 03 — Database Schema v3.5.0, Indexing & Search",
+      "specs": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7"
+      ]
+    },
+    "04": {
+      "module": "04",
+      "folder": "04-business-rules-and-validation",
+      "path": "docs/prd/04-business-rules-and-validation/README.md",
+      "title": "Module 04 — Business Rules, Constants & Validation Firewall",
+      "specs": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5",
+        "4.6"
+      ]
+    },
+    "05": {
+      "module": "05",
+      "folder": "05-operational-modules",
+      "path": "docs/prd/05-operational-modules/README.md",
+      "title": "Module 05 — Core Operational Modules & Workflows",
+      "specs": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7",
+        "5.8"
+      ]
+    },
+    "06": {
+      "module": "06",
+      "folder": "06-alerts-and-automation",
+      "path": "docs/prd/06-alerts-and-automation/README.md",
+      "title": "Module 06 — Alert Engine (23 Types), Dry Period & Workers",
+      "specs": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4"
+      ]
+    },
+    "07": {
+      "module": "07",
+      "folder": "07-finance-milk-and-pdf",
+      "path": "docs/prd/07-finance-milk-and-pdf/README.md",
+      "title": "Module 07 — Financial Core, Milk Accounting & PDF Audit",
+      "specs": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5"
+      ]
+    },
+    "08": {
+      "module": "08",
+      "folder": "08-ai-voice-and-safety",
+      "path": "docs/prd/08-ai-voice-and-safety/README.md",
+      "title": "Module 08 — Zero-Cost AI, Voice, RAG & Medical Liability",
+      "specs": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4"
+      ]
+    },
+    "09": {
+      "module": "09",
+      "folder": "09-design-system-ux-i18n",
+      "path": "docs/prd/09-design-system-ux-i18n/README.md",
+      "title": "Module 09 — Design System, UI/UX, Wireframes & i18n",
+      "specs": [
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4",
+        "9.5"
+      ]
+    },
+    "10": {
+      "module": "10",
+      "folder": "10-security-sync-and-backup",
+      "path": "docs/prd/10-security-sync-and-backup/README.md",
+      "title": "Module 10 — Security, Sync, BYOS Storage, Backup & DPDP",
+      "specs": [
+        "10.1",
+        "10.2",
+        "10.3",
+        "10.4",
+        "10.5"
+      ]
+    },
+    "11": {
+      "module": "11",
+      "folder": "11-reports-and-exports",
+      "path": "docs/prd/11-reports-and-exports/README.md",
+      "title": "Module 11 — Reports Catalog (20 Reports), Formulas & Exports",
+      "specs": [
+        "11.1"
+      ]
+    },
+    "12": {
+      "module": "12",
+      "folder": "12-android-nfrs-qa-and-release",
+      "path": "docs/prd/12-android-nfrs-qa-and-release/README.md",
+      "title": "Module 12 — Android Lifecycle, NFRs, QA, Release & Glossary",
+      "specs": [
+        "12.1",
+        "12.2",
+        "12.3",
+        "12.4",
+        "12.5",
+        "12.6"
+      ]
+    }
+  },
+  "adrs": {
+    "ADR-01": {
+      "area": "Native Android Stack",
+      "choice": "Kotlin, Jetpack Compose, Material 3, Dagger-Hilt, Coroutines/StateFlow, Room SQLite (KSP, optional SQLCipher), Jetpack DataStore, WorkManager, CameraX + ML Kit, Retrofit/OkHttp, Vico/MPAndroidChart, Android PdfDocument, Firebase BoM (asia-south1), Google GenAI SDK, R8 + Baseline Profiles (SDK 26–35, sub-15 MB APK)",
+      "superseded": "PWA (React 18/19, Vite, Tailwind, Dexie.js, Workbox, Appilix wrapper)",
+      "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
+      "line": 12,
+      "phases": [
+        "P01"
+      ]
+    },
+    "ADR-02": {
+      "area": "Schema Versioning",
+      "choice": "Single sequential chain: v1.0.0 → v2.0.0 → v2.1.0 → v3.0.0 → v3.1.0 → v3.2.0 → v3.3.0 (INS + Transition V11.10) → v3.4.0 (PLM + Milk PDF Audit + Individual Milk + Drafts + Categories) → v3.5.0 (BYOS Drive + AI Telemetry + Extended V12)",
+      "superseded": "Colliding v3.3.0 (INS vs Transition V11.5) and v3.4.0 (PLM vs Milk Audit)",
+      "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
+      "line": 13,
+      "phases": [
+        "P08"
+      ]
+    },
+    "ADR-03": {
+      "area": "Primary Key IDs",
+      "choice": "20-char base62 Firebase Auto-ID (pushID) for core synced tables via single IdGenerator utility; UUIDv7 permitted strictly for time-ordered append-only log tables (individual_milk_logs, financial_categories, ai_telemetry_logs)",
+      "superseded": "Mixed ad-hoc UUIDv4/pushID per module",
+      "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
+      "line": 14,
+      "phases": [
+        "P03",
+        "P07"
+      ]
+    },
+    "ADR-04": {
+      "area": "Local Search Engine",
+      "choice": "SQLite FTS5 virtual tables + Room triggers with Kotlin EN/HI/GU phonetic transliteration & Levenshtein fuzzy dedup (>= 0.82, <= 15 ms)",
+      "superseded": "MiniSearch, @orama/orama (JS/Web Worker engines)",
+      "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
+      "line": 15,
+      "phases": [
+        "P09"
+      ]
+    },
+    "ADR-05": {
+      "area": "Alert Taxonomy",
+      "choice": "23 unique Alert Type IDs (1–23): Baseline 1–14, Insurance 15–16, PLM 17–21, Transition V11.10 22–23",
+      "superseded": "Colliding IDs 15–16 between Insurance and Transition V11.5",
+      "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
+      "line": 16,
+      "phases": [
+        "P37"
+      ]
+    },
+    "ADR-06": {
+      "area": "Design System & A11y",
+      "choice": "DESIGN_SYSTEM.md v1.0: Forest Green #2E7D32 brand, Safety Orange #FF6D00 CTA, #1A1A1A text, WCAG AAA (7:1 body 18sp+), Night Vision #000000/#FF0000, 60dp min / 72dp critical tap, 64dp FAB (72dp critical variant), Amber #D97706/#FFC107 (no pure yellow), Roboto Mono tabular figures, Noto Sans Gujarati (+20% line-height, +30% horizontal buffer)",
+      "superseded": "Cobalt #2563EB WCAG AA-only; pure #000000 16sp V11.4.6 draft",
+      "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
+      "line": 17,
+      "phases": [
+        "P05"
+      ]
+    },
+    "ADR-07": {
+      "area": "Financial Category Save",
+      "choice": "v12.0 Quick Save Rule: allow 1-tap save at any folder level; auto-map parent selection to hidden virtual leaf General",
+      "superseded": "Rigid Leaf-Node-only blocking",
+      "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
+      "line": 18,
+      "phases": [
+        "P33"
+      ]
+    },
+    "ADR-08": {
+      "area": "Safety & Biological Rules",
+      "choice": "Milk Withdrawal: Warning + mandatory Override checkbox & reason (audit-logged). Min Breeding Age: 13 mo Heat observation, 15 mo AI/breeding (<13 mo hard block). Deworming Alerts: Universally dismissible w/ reason. Dehorning: 6–12 wk optimal, 12–16 wk warn, >150d overdue (Cow calves only).",
+      "superseded": "Hard block vs silent badge on withdrawal; legacy non-dismissible female deworming",
+      "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
+      "line": 19,
+      "phases": [
+        "P12",
+        "P30",
+        "P31",
+        "P36"
+      ]
+    },
+    "ADR-09": {
+      "area": "Zero-Cost Storage & AI",
+      "choice": "BYOS v3.5.0 (Firestore JSON + 1.5 KB thumb; Google Drive drive.file 300 KB WebP, 0 B Firebase Storage). Gemini Free Tier (15 RPM / 1,500 RPD / 1M TPM), 97% Kotlin token crush, local semantic cache, opt-in BYOK (BiometricPrompt + Android Keystore AES-256-GCM, 100 req/day & 500K tokens/day breaker), optional on-device Gemma-2B / MediaPipe LLM",
+      "superseded": "Erroneous \"60 RPM\" typo; unrestricted client-side central keys ($14k risk)",
+      "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
+      "line": 20,
+      "phases": [
+        "P01",
+        "P04",
+        "P18",
+        "P20",
+        "P39"
+      ]
+    },
+    "ADR-10": {
+      "area": "Distribution & Roadmap",
+      "choice": "Native Android (com.dairysathi.app): Play Store (Internal/Closed Beta → Production) + direct signed APK sideload (15-min OTA check). Roadmap: 50 Phases / 250 Steps (reconciled with Android 50-phase plan)",
+      "superseded": "PWA + Appilix wrapper; legacy 60-phase / 6-phase drafts",
+      "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
+      "line": 21,
+      "phases": [
+        "P01",
+        "P47"
+      ]
+    }
+  },
+  "alerts": {
+    "1": {
+      "id": 1,
+      "category": "Breeding",
+      "name": "Heat Expected",
+      "trigger": "last_heat + 18–24d (Cow) / 20–24d (Buf)",
+      "dismissible": "Yes (reason)",
+      "priority": "Yellow → Orange",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 10,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S217",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 72,
+          "end_line": 83
+        }
+      ]
+    },
+    "2": {
+      "id": 2,
+      "category": "Breeding",
+      "name": "Calving Expected",
+      "trigger": "ECD − 7d (escalates Red on due date)",
+      "dismissible": "Yes (reason)",
+      "priority": "Yellow → Red",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 11,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S217",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 72,
+          "end_line": 83
+        }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "category": "Breeding",
+      "name": "Calving Overdue",
+      "trigger": "today > ECD (persistent; ECD+7d mummification check)",
+      "dismissible": "Yes (reason)",
+      "priority": "Red",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 12,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S217",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 72,
+          "end_line": 83
+        }
+      ]
+    },
+    "4": {
+      "id": 4,
+      "category": "Breeding",
+      "name": "Breeding Pending",
+      "trigger": "Open >120d post-calving",
+      "dismissible": "Yes (reason)",
+      "priority": "Orange",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 13,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S217",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 72,
+          "end_line": 83
+        }
+      ]
+    },
+    "5": {
+      "id": 5,
+      "category": "Breeding",
+      "name": "Pregnancy Check (PD) Due",
+      "trigger": "ai_date + 75d (no PD result; Orange @80d, Red @85+d)",
+      "dismissible": "Yes (reason)",
+      "priority": "Yellow → Red",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 14,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S217",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 72,
+          "end_line": 83
+        }
+      ]
+    },
+    "6": {
+      "id": 6,
+      "category": "Health",
+      "name": "Vaccination Due/Overdue",
+      "trigger": "next_due_date (FMD 180d, others 365d)",
+      "dismissible": "Yes (reason)",
+      "priority": "Yellow → Red",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 15,
+      "steps": [
+        {
+          "phase": "P36",
+          "step": "S212",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 26,
+          "end_line": 30
+        },
+        {
+          "phase": "P37",
+          "step": "S218",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 85,
+          "end_line": 96
+        }
+      ]
+    },
+    "7": {
+      "id": 7,
+      "category": "Health",
+      "name": "Deworming Due/Overdue",
+      "trigger": "next_due_date (30d calf / 60–120d adult)",
+      "dismissible": "Yes (reason)",
+      "priority": "Yellow → Red",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 16,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S218",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 85,
+          "end_line": 96
+        }
+      ]
+    },
+    "8": {
+      "id": 8,
+      "category": "Health",
+      "name": "Dehorning Due/Overdue",
+      "trigger": "Cow calves 28d–150d (stops at 5 mo; excluded for Buffalo)",
+      "dismissible": "Yes (reason)",
+      "priority": "Yellow → Red",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 17,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S218",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 85,
+          "end_line": 96
+        }
+      ]
+    },
+    "9": {
+      "id": 9,
+      "category": "Health",
+      "name": "Health Issue Follow-up",
+      "trigger": "follow_up_date reached",
+      "dismissible": "Yes (reason)",
+      "priority": "Orange",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 18,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S218",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 85,
+          "end_line": 96
+        }
+      ]
+    },
+    "10": {
+      "id": 10,
+      "category": "Status",
+      "name": "Barren Status Warning",
+      "trigger": ">120d open (or >=3 failed AIs; Type 8=365d, 9=730d report flags)",
+      "dismissible": "Yes (reason)",
+      "priority": "Orange",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 19,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S218",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 85,
+          "end_line": 96
+        }
+      ]
+    },
+    "11": {
+      "id": 11,
+      "category": "Status",
+      "name": "Cull Age Approaching",
+      "trigger": "Age/productivity threshold met",
+      "dismissible": "Yes (reason)",
+      "priority": "Yellow",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 20,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S218",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 85,
+          "end_line": 96
+        }
+      ]
+    },
+    "12": {
+      "id": 12,
+      "category": "Status",
+      "name": "Dry Period Reminder",
+      "trigger": "3-Phase Dismissal-Aware (ECD − 75d Cow / −90d Buf)",
+      "dismissible": "Smart Mode",
+      "priority": "Y → O → G Toast",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 21,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S219",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 98,
+          "end_line": 102
+        }
+      ]
+    },
+    "13": {
+      "id": 13,
+      "category": "Status",
+      "name": "Post-Calving Breeding Pending",
+      "trigger": "90d post-calving without heat/AI",
+      "dismissible": "Yes (reason)",
+      "priority": "Yellow → Orange",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 22,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S217",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 72,
+          "end_line": 83
+        }
+      ]
+    },
+    "14": {
+      "id": 14,
+      "category": "Status",
+      "name": "Severe Health Untreated",
+      "trigger": "Severe/Critical health record untreated >=24h",
+      "dismissible": "Yes (reason)",
+      "priority": "Red",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 23,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S218",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 85,
+          "end_line": 96
+        }
+      ]
+    },
+    "15": {
+      "id": 15,
+      "category": "Insurance",
+      "name": "Insurance Premium Due",
+      "trigger": "Recurring policies: 45d Y, 15d O, 0d+ R",
+      "dismissible": "No (snooze)",
+      "priority": "Y → O → R",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 24,
+      "steps": [
+        {
+          "phase": "P36",
+          "step": "S212",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 26,
+          "end_line": 30
+        },
+        {
+          "phase": "P36",
+          "step": "S214",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 38,
+          "end_line": 42
+        },
+        {
+          "phase": "P37",
+          "step": "S220",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 104,
+          "end_line": 110
+        }
+      ]
+    },
+    "16": {
+      "id": 16,
+      "category": "Insurance",
+      "name": "Policy Expiring Soon",
+      "trigger": "Active/Claim_Filed: 45d Y, 15d O, 1–7d R (end_date → Expired)",
+      "dismissible": "Yes (opt reason)",
+      "priority": "Y → O → R",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 25,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S220",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 104,
+          "end_line": 110
+        }
+      ]
+    },
+    "17": {
+      "id": 17,
+      "category": "PLM",
+      "name": "Retained Placenta",
+      "trigger": "18h post loss_time if RP unresolved",
+      "dismissible": "No",
+      "priority": "Red",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 26,
+      "steps": [
+        {
+          "phase": "P36",
+          "step": "S212",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 26,
+          "end_line": 30
+        },
+        {
+          "phase": "P36",
+          "step": "S214",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 38,
+          "end_line": 42
+        },
+        {
+          "phase": "P37",
+          "step": "S221",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 112,
+          "end_line": 123
+        }
+      ]
+    },
+    "18": {
+      "id": 18,
+      "category": "PLM",
+      "name": "Herd Disease Screening",
+      "trigger": "Brucellosis screening post Mid/Late-term loss",
+      "dismissible": "Yes (reason)",
+      "priority": "Orange",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 27,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S221",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 112,
+          "end_line": 123
+        }
+      ]
+    },
+    "19": {
+      "id": 19,
+      "category": "PLM",
+      "name": "Herd Epidemic",
+      "trigger": "3+ pregnancy losses in rolling 30d farm-wide",
+      "dismissible": "Yes (reason)",
+      "priority": "Red",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 28,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S221",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 112,
+          "end_line": 123
+        }
+      ]
+    },
+    "20": {
+      "id": 20,
+      "category": "PLM",
+      "name": "Re-Breeding Window",
+      "trigger": "earliest_rebreed_date (+45d Cow / +60d Buf)",
+      "dismissible": "Yes (reason)",
+      "priority": "Yellow",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 29,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S221",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 112,
+          "end_line": 123
+        }
+      ]
+    },
+    "21": {
+      "id": 21,
+      "category": "PLM",
+      "name": "Repeat Breeder",
+      "trigger": ">=3 consecutive AI failures or lifetime losses",
+      "dismissible": "Yes (reason)",
+      "priority": "Orange",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 30,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S221",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 112,
+          "end_line": 123
+        }
+      ]
+    },
+    "22": {
+      "id": 22,
+      "category": "Transition",
+      "name": "Close-Up Feed Procurement",
+      "trigger": "Day −26 pre-calving (buy transition feed & anionic salts)",
+      "dismissible": "Yes (stock/log)",
+      "priority": "Yellow",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 31,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S221",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 112,
+          "end_line": 123
+        }
+      ]
+    },
+    "23": {
+      "id": 23,
+      "category": "Transition",
+      "name": "Close-Up Ration Switch Gate",
+      "trigger": "Day −21 pre-calving (80dp Slide-to-Confirm 85% gate)",
+      "dismissible": "Gate-only",
+      "priority": "Orange → Red",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
+      "line": 32,
+      "steps": [
+        {
+          "phase": "P37",
+          "step": "S221",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 112,
+          "end_line": 123
+        }
+      ]
+    }
+  },
+  "reports": {
+    "1": {
+      "id": 1,
+      "group": "Financial",
+      "name": "Monthly P&L Statement",
+      "formula": "Net Profit = Total Income − Total Expenses (Milk Sold anchor) + 6-mo bar chart",
+      "exports": "PDF, Excel/CSV, WhatsApp",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 12,
+      "phase": "P42",
+      "steps": [
+        "S248"
+      ]
+    },
+    "2": {
+      "id": 2,
+      "group": "Financial",
+      "name": "Category Expense Breakdown",
+      "formula": "Hierarchical drill-down + period-over-period delta %",
+      "exports": "PDF, Excel/CSV",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 13,
+      "phase": "P42",
+      "steps": [
+        "S248"
+      ]
+    },
+    "3": {
+      "id": 3,
+      "group": "Financial",
+      "name": "Per-Animal Profitability",
+      "formula": "Net = (Milk Rev + Calf Sales) − Linked Exp; Margin % = (Net / Rev) × 100",
+      "exports": "PDF, Excel/CSV",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 14,
+      "phase": "P42",
+      "steps": [
+        "S248"
+      ]
+    },
+    "4": {
+      "id": 4,
+      "group": "Financial",
+      "name": "Cash Flow Summary",
+      "formula": "Aging 0–7d, 8–30d, 30+d; Projected = Balance + Pending In − Pending Out",
+      "exports": "PDF, Excel/CSV",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 15,
+      "phase": "P42",
+      "steps": [
+        "S248"
+      ]
+    },
+    "5": {
+      "id": 5,
+      "group": "Financial",
+      "name": "Annual Summary (Tax / KCC)",
+      "formula": "Indian FY (Apr–Mar); ROI, Cost/L, Rev/L, break-even + receipt count",
+      "exports": "Password PDF, ITR, KCC, ZIP",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 16,
+      "phase": "P42",
+      "steps": [
+        "S248"
+      ]
+    },
+    "6": {
+      "id": 6,
+      "group": "Ops/Health",
+      "name": "Breeding Calendar / Timeline",
+      "formula": "Traffic light overdue/today/5–7d; PD @75d, Breeding Pending @90d",
+      "exports": "PDF Checklist",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 17,
+      "phase": "P42",
+      "steps": [
+        "S249"
+      ]
+    },
+    "7": {
+      "id": 7,
+      "group": "Ops/Health",
+      "name": "Vaccination & Deworming Compliance",
+      "formula": "Score = (On-time / Total Due) × 100 (30% Vacc / 25% Deworm in Health Score)",
+      "exports": "PDF Checklist, Excel",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 18,
+      "phase": "P42",
+      "steps": [
+        "S249"
+      ]
+    },
+    "8": {
+      "id": 8,
+      "group": "Ops/Health",
+      "name": "Barren & Problem Animals",
+      "formula": ">120d open, >=3 failed AIs; report flags Type 8 (365d) / Type 9 (730d)",
+      "exports": "PDF, Excel",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 19,
+      "phase": "P42",
+      "steps": [
+        "S249"
+      ]
+    },
+    "9": {
+      "id": 9,
+      "group": "Ops/Health",
+      "name": "Herd Structure & Composition",
+      "formula": "Age/gender/species/stage + Replacement Rate (target 20–25%, warn >30%)",
+      "exports": "PDF, Image",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 20,
+      "phase": "P42",
+      "steps": [
+        "S249"
+      ]
+    },
+    "10": {
+      "id": 10,
+      "group": "Ops/Health",
+      "name": "Disease & Treatment History",
+      "formula": "Recurrence, chronic rate, avg cost/case & per animal/yr",
+      "exports": "PDF, Excel",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 21,
+      "phase": "P42",
+      "steps": [
+        "S249"
+      ]
+    },
+    "11": {
+      "id": 11,
+      "group": "Advanced",
+      "name": "Dry Period Management",
+      "formula": "Validates 60–75d (Cow) / 90d (Buf); Too Short <50d, Optimal 60–90d",
+      "exports": "PDF, Excel",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 22,
+      "phase": "P42",
+      "steps": [
+        "S250"
+      ]
+    },
+    "12": {
+      "id": 12,
+      "group": "Advanced",
+      "name": "Dehorning Summary",
+      "formula": "Compliance, cost, traffic light; Overdue = cow calves >150d",
+      "exports": "PDF, Excel",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 23,
+      "phase": "P42",
+      "steps": [
+        "S250"
+      ]
+    },
+    "13": {
+      "id": 13,
+      "group": "Advanced",
+      "name": "Data Health / Audit Report",
+      "formula": "Nightly 02:00 AM scan, Day-7 conflict blocker, security audit log",
+      "exports": "PDF, JSON",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 24,
+      "phase": "P42",
+      "steps": [
+        "S250"
+      ]
+    },
+    "14": {
+      "id": 14,
+      "group": "Advanced",
+      "name": "Animal Performance Report",
+      "formula": "Peak/total yield, ROI %, Services/Conception (1.5–2.0), Conception Rate = Preg / Total AIs",
+      "exports": "PDF, Excel",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 25,
+      "phase": "P42",
+      "steps": [
+        "S250"
+      ]
+    },
+    "15": {
+      "id": 15,
+      "group": "Advanced",
+      "name": "Milk Production Report",
+      "formula": "Sold-First tiers, waste breakdown, co-op PDF discrepancy flags",
+      "exports": "PDF, Excel/CSV",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 26,
+      "phase": "P42",
+      "steps": [
+        "S250"
+      ]
+    },
+    "16": {
+      "id": 16,
+      "group": "Advanced",
+      "name": "Farm Overview Report",
+      "formula": "Executive snapshot (KCC/insurance asset proof)",
+      "exports": "PDF, Excel, Image",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 27,
+      "phase": "P42",
+      "steps": [
+        "S250"
+      ]
+    },
+    "17": {
+      "id": 17,
+      "group": "Logs",
+      "name": "Activity Log Report",
+      "formula": "Full operational + auto-generated audit trail",
+      "exports": "PDF, Excel/CSV",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 28,
+      "phase": "P42",
+      "steps": [
+        "S251"
+      ]
+    },
+    "18": {
+      "id": 18,
+      "group": "Logs",
+      "name": "Dismissed Alerts Report",
+      "formula": "Compliance archive (1-year retention)",
+      "exports": "PDF, Excel",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 29,
+      "phase": "P42",
+      "steps": [
+        "S251"
+      ]
+    },
+    "19": {
+      "id": 19,
+      "group": "Logs",
+      "name": "Animal Profile \"Digital Passport\"",
+      "formula": "Header + 7 cards + optional AI summary + optional password",
+      "exports": "Password PDF, Excel, JSON",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 30,
+      "phase": "P42",
+      "steps": [
+        "S251"
+      ]
+    },
+    "20": {
+      "id": 20,
+      "group": "Logs",
+      "name": "Vaccination Schedule Report",
+      "formula": "90-day forward calendar checklist",
+      "exports": "PDF Checklist",
+      "spec_file": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
+      "line": 31,
+      "phase": "P42",
+      "steps": [
+        "S251"
+      ]
+    }
+  },
+  "settings": {
+    "1": {
+      "id": 1,
+      "name": "Account & Auth / PIN",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "2": {
+      "id": 2,
+      "name": "Language (gu/hi/en) & Regional",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "3": {
+      "id": 3,
+      "name": "Theme (Sunlight / Night / Auto)",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "4": {
+      "id": 4,
+      "name": "Herd & Breeding Defaults",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "5": {
+      "id": 5,
+      "name": "Milk Production & Individual Tracking Toggle",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "6": {
+      "id": 6,
+      "name": "Financial Categories & Currency",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "7": {
+      "id": 7,
+      "name": "Alerts & Lead Times",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "8": {
+      "id": 8,
+      "name": "Dry Period Alert Mode",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "9": {
+      "id": 9,
+      "name": "Close-Up / Transition Preferences",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "10": {
+      "id": 10,
+      "name": "Insurance Alerts (Sec 18)",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "11": {
+      "id": 11,
+      "name": "Sync Frequency & Conflict Courtroom",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "12": {
+      "id": 12,
+      "name": "Data Health & Nightly Audit",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "13": {
+      "id": 13,
+      "name": "Backup, Restore & SAF Export",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "14": {
+      "id": 14,
+      "name": "BYOS Google Drive Storage",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "15": {
+      "id": 15,
+      "name": "AI Assistant, BYOK Vault (Biometric) & MediaPipe Edge",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "16": {
+      "id": 16,
+      "name": "Accessibility, FAB & Haptics",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "17": {
+      "id": 17,
+      "name": "Developer Options & Mock Data Generator (7-tap)",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    },
+    "18": {
+      "id": 18,
+      "name": "About, Changelog, Help & Feedback",
+      "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
+      "line": 8,
+      "phase": "P43"
+    }
+  },
+  "tables": {
+    "activities": {
+      "name": "activities",
+      "group": "baseline-supporting",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 49,
+      "steps": [
+        {
+          "phase": "P08",
+          "step": "S043",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P10",
+          "step": "S059",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 252,
+          "end_line": 256
+        },
+        {
+          "phase": "P11",
+          "step": "S065",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 44,
+          "end_line": 48
+        },
+        {
+          "phase": "P21",
+          "step": "S124",
+          "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
+          "start_line": 38,
+          "end_line": 42
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        }
+      ]
+    },
+    "ai_records": {
+      "name": "ai_records",
+      "group": "baseline-4",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 17,
+      "steps": [
+        {
+          "phase": "P06",
+          "step": "S033",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 32,
+          "end_line": 36
+        },
+        {
+          "phase": "P07",
+          "step": "S041",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 96,
+          "end_line": 100
+        },
+        {
+          "phase": "P22",
+          "step": "S127",
+          "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
+          "start_line": 72,
+          "end_line": 76
+        },
+        {
+          "phase": "P26",
+          "step": "S156",
+          "file": "docs/plan/implementation-plan/track-06-phases-26-30-breeding-plm-closeup-health.md",
+          "start_line": 50,
+          "end_line": 54
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        }
+      ]
+    },
+    "ai_telemetry_logs": {
+      "name": "ai_telemetry_logs",
+      "group": "v3.5.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 25,
+      "steps": [
+        {
+          "phase": "P03",
+          "step": "S013",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P07",
+          "step": "S040",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 90,
+          "end_line": 94
+        },
+        {
+          "phase": "P08",
+          "step": "S045",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 136,
+          "end_line": 140
+        },
+        {
+          "phase": "P39",
+          "step": "S231",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 216,
+          "end_line": 220
+        },
+        {
+          "phase": "P39",
+          "step": "S232",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 222,
+          "end_line": 226
+        },
+        {
+          "phase": "P40",
+          "step": "S237",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 268,
+          "end_line": 272
+        }
+      ]
+    },
+    "alerts": {
+      "name": "alerts",
+      "group": "baseline-13",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 44,
+      "steps": [
+        {
+          "phase": "P01",
+          "step": "S005",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 44,
+          "end_line": 48
+        },
+        {
+          "phase": "P02",
+          "step": "S007",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 72,
+          "end_line": 76
+        },
+        {
+          "phase": "P05",
+          "step": "S026",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 234,
+          "end_line": 238
+        },
+        {
+          "phase": "P06",
+          "step": "S036",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 50,
+          "end_line": 54
+        },
+        {
+          "phase": "P07",
+          "step": "S037",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 72,
+          "end_line": 76
+        },
+        {
+          "phase": "P08",
+          "step": "S043",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P08",
+          "step": "S045",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 136,
+          "end_line": 140
+        },
+        {
+          "phase": "P08",
+          "step": "S048",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 154,
+          "end_line": 158
+        }
+      ]
+    },
+    "animal_analysis_cache": {
+      "name": "animal_analysis_cache",
+      "group": "static-cache",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 32,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S042",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 102,
+          "end_line": 106
+        },
+        {
+          "phase": "P38",
+          "step": "S225",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 159,
+          "end_line": 163
+        },
+        {
+          "phase": "P39",
+          "step": "S231",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 216,
+          "end_line": 220
+        }
+      ]
+    },
+    "animals": {
+      "name": "animals",
+      "group": "baseline-2",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 11,
+      "steps": [
+        {
+          "phase": "P01",
+          "step": "S005",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 44,
+          "end_line": 48
+        },
+        {
+          "phase": "P02",
+          "step": "S007",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 72,
+          "end_line": 76
+        },
+        {
+          "phase": "P04",
+          "step": "S024",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 206,
+          "end_line": 210
+        },
+        {
+          "phase": "P06",
+          "step": "S032",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 26,
+          "end_line": 30
+        },
+        {
+          "phase": "P06",
+          "step": "S033",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 32,
+          "end_line": 36
+        },
+        {
+          "phase": "P07",
+          "step": "S041",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 96,
+          "end_line": 100
+        },
+        {
+          "phase": "P08",
+          "step": "S043",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P08",
+          "step": "S044",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 130,
+          "end_line": 134
+        }
+      ]
+    },
+    "app_metadata": {
+      "name": "app_metadata",
+      "group": "baseline-supporting",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 52,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S038",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 78,
+          "end_line": 82
+        },
+        {
+          "phase": "P08",
+          "step": "S046",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 142,
+          "end_line": 146
+        },
+        {
+          "phase": "P20",
+          "step": "S118",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        },
+        {
+          "phase": "P38",
+          "step": "S225",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 159,
+          "end_line": 163
+        }
+      ]
+    },
+    "archive_activity_log": {
+      "name": "archive_activity_log",
+      "group": "static-cache",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 32,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S042",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 102,
+          "end_line": 106
+        },
+        {
+          "phase": "P38",
+          "step": "S224",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 153,
+          "end_line": 157
+        }
+      ]
+    },
+    "audit_log": {
+      "name": "audit_log",
+      "group": "infra",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 23,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S040",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 90,
+          "end_line": 94
+        },
+        {
+          "phase": "P10",
+          "step": "S058",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "phase": "P11",
+          "step": "S064",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 38,
+          "end_line": 42
+        },
+        {
+          "phase": "P15",
+          "step": "S085",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 234,
+          "end_line": 238
+        },
+        {
+          "phase": "P17",
+          "step": "S099",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 84,
+          "end_line": 88
+        },
+        {
+          "phase": "P19",
+          "step": "S112",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 194,
+          "end_line": 198
+        },
+        {
+          "phase": "P23",
+          "step": "S138",
+          "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
+          "start_line": 154,
+          "end_line": 158
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        }
+      ]
+    },
+    "bcs_logs": {
+      "name": "bcs_logs",
+      "group": "v3.5.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 31,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S041",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 96,
+          "end_line": 100
+        },
+        {
+          "phase": "P10",
+          "step": "S057",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 240,
+          "end_line": 244
+        },
+        {
+          "phase": "P15",
+          "step": "S089",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        }
+      ]
+    },
+    "breeding_insights_cache": {
+      "name": "breeding_insights_cache",
+      "group": "static-cache",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 32,
+      "steps": [
+        {
+          "phase": "P38",
+          "step": "S225",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 159,
+          "end_line": 163
+        },
+        {
+          "phase": "P39",
+          "step": "S231",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 216,
+          "end_line": 220
+        }
+      ]
+    },
+    "cache_invalidation_rules": {
+      "name": "cache_invalidation_rules",
+      "group": "baseline-supporting",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 56,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S038",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 78,
+          "end_line": 82
+        },
+        {
+          "phase": "P10",
+          "step": "S059",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 252,
+          "end_line": 256
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        }
+      ]
+    },
+    "calving_records": {
+      "name": "calving_records",
+      "group": "baseline-6",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 23,
+      "steps": [
+        {
+          "phase": "P06",
+          "step": "S033",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 32,
+          "end_line": 36
+        },
+        {
+          "phase": "P22",
+          "step": "S127",
+          "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
+          "start_line": 72,
+          "end_line": 76
+        },
+        {
+          "phase": "P27",
+          "step": "S159",
+          "file": "docs/plan/implementation-plan/track-06-phases-26-30-breeding-plm-closeup-health.md",
+          "start_line": 84,
+          "end_line": 93
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        }
+      ]
+    },
+    "data_integrity_log": {
+      "name": "data_integrity_log",
+      "group": "infra",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 24,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S040",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 90,
+          "end_line": 94
+        },
+        {
+          "phase": "P10",
+          "step": "S058",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "phase": "P38",
+          "step": "S223",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 147,
+          "end_line": 151
+        },
+        {
+          "phase": "P43",
+          "step": "S255",
+          "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+          "start_line": 156,
+          "end_line": 160
+        },
+        {
+          "phase": "P50",
+          "step": "S298",
+          "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
+          "start_line": 263,
+          "end_line": 267
+        }
+      ]
+    },
+    "deferred_requests": {
+      "name": "deferred_requests",
+      "group": "infra",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 26,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S040",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 90,
+          "end_line": 94
+        },
+        {
+          "phase": "P10",
+          "step": "S058",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "phase": "P38",
+          "step": "S224",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 153,
+          "end_line": 157
+        },
+        {
+          "phase": "P39",
+          "step": "S229",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 199,
+          "end_line": 208
+        }
+      ]
+    },
+    "dehorning_records": {
+      "name": "dehorning_records",
+      "group": "baseline-9",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 32,
+      "steps": [
+        {
+          "phase": "P06",
+          "step": "S035",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 44,
+          "end_line": 48
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        }
+      ]
+    },
+    "deletion_metadata": {
+      "name": "deletion_metadata",
+      "group": "baseline-supporting",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 53,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S038",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 78,
+          "end_line": 82
+        },
+        {
+          "phase": "P10",
+          "step": "S058",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "phase": "P12",
+          "step": "S071",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 102,
+          "end_line": 106
+        },
+        {
+          "phase": "P15",
+          "step": "S086",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 240,
+          "end_line": 244
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        },
+        {
+          "phase": "P38",
+          "step": "S223",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 147,
+          "end_line": 151
+        }
+      ]
+    },
+    "deworming_records": {
+      "name": "deworming_records",
+      "group": "baseline-8",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 29,
+      "steps": [
+        {
+          "phase": "P06",
+          "step": "S034",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 38,
+          "end_line": 42
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        }
+      ]
+    },
+    "dismissed_alerts_archive": {
+      "name": "dismissed_alerts_archive",
+      "group": "baseline-supporting",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 50,
+      "steps": [
+        {
+          "phase": "P15",
+          "step": "S089",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        },
+        {
+          "phase": "P36",
+          "step": "S212",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 26,
+          "end_line": 30
+        },
+        {
+          "phase": "P38",
+          "step": "S223",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 147,
+          "end_line": 151
+        }
+      ]
+    },
+    "evp_protocols_cache": {
+      "name": "evp_protocols_cache",
+      "group": "static-cache",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 32,
+      "steps": [
+        {
+          "phase": "P30",
+          "step": "S180",
+          "file": "docs/plan/implementation-plan/track-06-phases-26-30-breeding-plm-closeup-health.md",
+          "start_line": 268,
+          "end_line": 272
+        },
+        {
+          "phase": "P38",
+          "step": "S225",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 159,
+          "end_line": 163
+        },
+        {
+          "phase": "P39",
+          "step": "S231",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 216,
+          "end_line": 220
+        }
+      ]
+    },
+    "farmers": {
+      "name": "farmers",
+      "group": "baseline-1",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 8,
+      "steps": [
+        {
+          "phase": "P03",
+          "step": "S015",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 136,
+          "end_line": 140
+        },
+        {
+          "phase": "P04",
+          "step": "S022",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 194,
+          "end_line": 198
+        },
+        {
+          "phase": "P06",
+          "step": "S032",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 26,
+          "end_line": 30
+        },
+        {
+          "phase": "P10",
+          "step": "S055",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 228,
+          "end_line": 232
+        },
+        {
+          "phase": "P17",
+          "step": "S099",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 84,
+          "end_line": 88
+        },
+        {
+          "phase": "P17",
+          "step": "S100",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 90,
+          "end_line": 94
+        },
+        {
+          "phase": "P18",
+          "step": "S107",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 148,
+          "end_line": 152
+        },
+        {
+          "phase": "P19",
+          "step": "S114",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 206,
+          "end_line": 210
+        }
+      ]
+    },
+    "financial_categories": {
+      "name": "financial_categories",
+      "group": "v3.4.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 16,
+      "steps": [
+        {
+          "phase": "P03",
+          "step": "S013",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P08",
+          "step": "S043",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P08",
+          "step": "S045",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 136,
+          "end_line": 140
+        },
+        {
+          "phase": "P15",
+          "step": "S088",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 252,
+          "end_line": 256
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        }
+      ]
+    },
+    "financial_insights_cache": {
+      "name": "financial_insights_cache",
+      "group": "static-cache",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 32,
+      "steps": [
+        {
+          "phase": "P38",
+          "step": "S225",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 159,
+          "end_line": 163
+        },
+        {
+          "phase": "P39",
+          "step": "S231",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 216,
+          "end_line": 220
+        }
+      ]
+    },
+    "financial_transactions": {
+      "name": "financial_transactions",
+      "group": "baseline-12",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 41,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S037",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 72,
+          "end_line": 76
+        },
+        {
+          "phase": "P08",
+          "step": "S043",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P10",
+          "step": "S057",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 240,
+          "end_line": 244
+        },
+        {
+          "phase": "P12",
+          "step": "S070",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 96,
+          "end_line": 100
+        },
+        {
+          "phase": "P12",
+          "step": "S072",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 108,
+          "end_line": 112
+        },
+        {
+          "phase": "P15",
+          "step": "S088",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 252,
+          "end_line": 256
+        },
+        {
+          "phase": "P25",
+          "step": "S150",
+          "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P31",
+          "step": "S182",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 26,
+          "end_line": 30
+        }
+      ]
+    },
+    "form_drafts": {
+      "name": "form_drafts",
+      "group": "v3.4.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 17,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S039",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 84,
+          "end_line": 88
+        },
+        {
+          "phase": "P08",
+          "step": "S045",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 136,
+          "end_line": 140
+        },
+        {
+          "phase": "P10",
+          "step": "S058",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "phase": "P15",
+          "step": "S086",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 240,
+          "end_line": 244
+        },
+        {
+          "phase": "P23",
+          "step": "S137",
+          "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
+          "start_line": 148,
+          "end_line": 152
+        },
+        {
+          "phase": "P38",
+          "step": "S223",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 147,
+          "end_line": 151
+        },
+        {
+          "phase": "P47",
+          "step": "S279",
+          "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
+          "start_line": 89,
+          "end_line": 97
+        },
+        {
+          "phase": "P47",
+          "step": "S281",
+          "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
+          "start_line": 105,
+          "end_line": 109
+        }
+      ]
+    },
+    "health_records": {
+      "name": "health_records",
+      "group": "baseline-10",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 35,
+      "steps": [
+        {
+          "phase": "P06",
+          "step": "S035",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 44,
+          "end_line": 48
+        },
+        {
+          "phase": "P29",
+          "step": "S169",
+          "file": "docs/plan/implementation-plan/track-06-phases-26-30-breeding-plm-closeup-health.md",
+          "start_line": 186,
+          "end_line": 190
+        },
+        {
+          "phase": "P29",
+          "step": "S173",
+          "file": "docs/plan/implementation-plan/track-06-phases-26-30-breeding-plm-closeup-health.md",
+          "start_line": 210,
+          "end_line": 214
+        },
+        {
+          "phase": "P29",
+          "step": "S174",
+          "file": "docs/plan/implementation-plan/track-06-phases-26-30-breeding-plm-closeup-health.md",
+          "start_line": 216,
+          "end_line": 220
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        },
+        {
+          "phase": "P39",
+          "step": "S230",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 210,
+          "end_line": 214
+        }
+      ]
+    },
+    "heat_records": {
+      "name": "heat_records",
+      "group": "baseline-3",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 14,
+      "steps": [
+        {
+          "phase": "P06",
+          "step": "S033",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 32,
+          "end_line": 36
+        },
+        {
+          "phase": "P22",
+          "step": "S127",
+          "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
+          "start_line": 72,
+          "end_line": 76
+        },
+        {
+          "phase": "P26",
+          "step": "S154",
+          "file": "docs/plan/implementation-plan/track-06-phases-26-30-breeding-plm-closeup-health.md",
+          "start_line": 38,
+          "end_line": 42
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        }
+      ]
+    },
+    "help_content_cache": {
+      "name": "help_content_cache",
+      "group": "infra",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 22,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S040",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 90,
+          "end_line": 94
+        },
+        {
+          "phase": "P15",
+          "step": "S089",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P43",
+          "step": "S258",
+          "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+          "start_line": 174,
+          "end_line": 178
+        }
+      ]
+    },
+    "incomplete_records_queue": {
+      "name": "incomplete_records_queue",
+      "group": "infra",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 21,
+      "steps": [
+        {
+          "phase": "P15",
+          "step": "S089",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P38",
+          "step": "S223",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 147,
+          "end_line": 151
+        },
+        {
+          "phase": "P41",
+          "step": "S241",
+          "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+          "start_line": 20,
+          "end_line": 24
+        },
+        {
+          "phase": "P41",
+          "step": "S243",
+          "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+          "start_line": 32,
+          "end_line": 36
+        },
+        {
+          "phase": "P43",
+          "step": "S255",
+          "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+          "start_line": 156,
+          "end_line": 160
+        }
+      ]
+    },
+    "individual_milk_logs": {
+      "name": "individual_milk_logs",
+      "group": "v3.4.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 15,
+      "steps": [
+        {
+          "phase": "P03",
+          "step": "S013",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P07",
+          "step": "S039",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 84,
+          "end_line": 88
+        },
+        {
+          "phase": "P08",
+          "step": "S043",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P08",
+          "step": "S045",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 136,
+          "end_line": 140
+        },
+        {
+          "phase": "P15",
+          "step": "S088",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 252,
+          "end_line": 256
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P31",
+          "step": "S183",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 32,
+          "end_line": 36
+        },
+        {
+          "phase": "P31",
+          "step": "S184",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 38,
+          "end_line": 42
+        }
+      ]
+    },
+    "insurance_claims": {
+      "name": "insurance_claims",
+      "group": "v3.3.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 11,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S039",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 84,
+          "end_line": 88
+        },
+        {
+          "phase": "P08",
+          "step": "S043",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P10",
+          "step": "S057",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 240,
+          "end_line": 244
+        },
+        {
+          "phase": "P15",
+          "step": "S089",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        }
+      ]
+    },
+    "insurance_policies": {
+      "name": "insurance_policies",
+      "group": "v3.3.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 10,
+      "steps": [
+        {
+          "phase": "P08",
+          "step": "S043",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P09",
+          "step": "S052",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 194,
+          "end_line": 198
+        },
+        {
+          "phase": "P12",
+          "step": "S070",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 96,
+          "end_line": 100
+        },
+        {
+          "phase": "P15",
+          "step": "S089",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P25",
+          "step": "S148",
+          "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "phase": "P25",
+          "step": "S149",
+          "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
+          "start_line": 252,
+          "end_line": 256
+        }
+      ]
+    },
+    "inventory_items": {
+      "name": "inventory_items",
+      "group": "v3.5.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 28,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S041",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 96,
+          "end_line": 100
+        },
+        {
+          "phase": "P15",
+          "step": "S089",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        }
+      ]
+    },
+    "inventory_transactions": {
+      "name": "inventory_transactions",
+      "group": "v3.5.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 28,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S041",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 96,
+          "end_line": 100
+        }
+      ]
+    },
+    "media_sync_queue": {
+      "name": "media_sync_queue",
+      "group": "v3.5.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 19,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S040",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 90,
+          "end_line": 94
+        },
+        {
+          "phase": "P10",
+          "step": "S058",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "phase": "P20",
+          "step": "S115",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 228,
+          "end_line": 232
+        },
+        {
+          "phase": "P38",
+          "step": "S227",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 171,
+          "end_line": 175
+        }
+      ]
+    },
+    "migration_log": {
+      "name": "migration_log",
+      "group": "infra",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 27,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S040",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 90,
+          "end_line": 94
+        },
+        {
+          "phase": "P08",
+          "step": "S046",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 142,
+          "end_line": 146
+        },
+        {
+          "phase": "P10",
+          "step": "S058",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "phase": "P26",
+          "step": "S156",
+          "file": "docs/plan/implementation-plan/track-06-phases-26-30-breeding-plm-closeup-health.md",
+          "start_line": 50,
+          "end_line": 54
+        }
+      ]
+    },
+    "milk_coop_ledger": {
+      "name": "milk_coop_ledger",
+      "group": "v3.4.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 13,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S039",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 84,
+          "end_line": 88
+        },
+        {
+          "phase": "P08",
+          "step": "S043",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P10",
+          "step": "S057",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 240,
+          "end_line": 244
+        },
+        {
+          "phase": "P15",
+          "step": "S088",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 252,
+          "end_line": 256
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P32",
+          "step": "S190",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 94,
+          "end_line": 98
+        },
+        {
+          "phase": "P32",
+          "step": "S191",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 100,
+          "end_line": 104
+        },
+        {
+          "phase": "P42",
+          "step": "S250",
+          "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+          "start_line": 100,
+          "end_line": 110
+        }
+      ]
+    },
+    "milk_import_batches": {
+      "name": "milk_import_batches",
+      "group": "v3.4.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 14,
+      "steps": [
+        {
+          "phase": "P10",
+          "step": "S057",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 240,
+          "end_line": 244
+        },
+        {
+          "phase": "P15",
+          "step": "S088",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 252,
+          "end_line": 256
+        },
+        {
+          "phase": "P32",
+          "step": "S190",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 94,
+          "end_line": 98
+        }
+      ]
+    },
+    "pregnancy_loss_records": {
+      "name": "pregnancy_loss_records",
+      "group": "v3.4.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 12,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S039",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 84,
+          "end_line": 88
+        },
+        {
+          "phase": "P08",
+          "step": "S043",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        }
+      ]
+    },
+    "pregnancy_tests": {
+      "name": "pregnancy_tests",
+      "group": "baseline-5",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 20,
+      "steps": [
+        {
+          "phase": "P06",
+          "step": "S033",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 32,
+          "end_line": 36
+        },
+        {
+          "phase": "P10",
+          "step": "S056",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 234,
+          "end_line": 238
+        }
+      ]
+    },
+    "production_records": {
+      "name": "production_records",
+      "group": "baseline-11",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 38,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S037",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 72,
+          "end_line": 76
+        },
+        {
+          "phase": "P08",
+          "step": "S048",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 154,
+          "end_line": 158
+        },
+        {
+          "phase": "P12",
+          "step": "S072",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 108,
+          "end_line": 112
+        },
+        {
+          "phase": "P15",
+          "step": "S088",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 252,
+          "end_line": 256
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P31",
+          "step": "S184",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 38,
+          "end_line": 42
+        },
+        {
+          "phase": "P31",
+          "step": "S186",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 50,
+          "end_line": 54
+        },
+        {
+          "phase": "P32",
+          "step": "S190",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 94,
+          "end_line": 98
+        }
+      ]
+    },
+    "query_cache": {
+      "name": "query_cache",
+      "group": "baseline-supporting",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 55,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S038",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 78,
+          "end_line": 82
+        },
+        {
+          "phase": "P08",
+          "step": "S043",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P08",
+          "step": "S045",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 136,
+          "end_line": 140
+        },
+        {
+          "phase": "P19",
+          "step": "S113",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 200,
+          "end_line": 204
+        },
+        {
+          "phase": "P20",
+          "step": "S116",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 234,
+          "end_line": 238
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        },
+        {
+          "phase": "P38",
+          "step": "S225",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 159,
+          "end_line": 163
+        },
+        {
+          "phase": "P41",
+          "step": "S241",
+          "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+          "start_line": 20,
+          "end_line": 24
+        }
+      ]
+    },
+    "ration_profiles": {
+      "name": "ration_profiles",
+      "group": "v3.5.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 30,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S041",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 96,
+          "end_line": 100
+        },
+        {
+          "phase": "P10",
+          "step": "S057",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 240,
+          "end_line": 244
+        },
+        {
+          "phase": "P15",
+          "step": "S089",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        }
+      ]
+    },
+    "search_index": {
+      "name": "search_index",
+      "group": "baseline-supporting",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 54,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S038",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 78,
+          "end_line": 82
+        },
+        {
+          "phase": "P09",
+          "step": "S053",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 200,
+          "end_line": 204
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        }
+      ]
+    },
+    "sheds": {
+      "name": "sheds",
+      "group": "v3.5.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 29,
+      "steps": [
+        {
+          "phase": "P01",
+          "step": "S005",
+          "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+          "start_line": 44,
+          "end_line": 48
+        },
+        {
+          "phase": "P07",
+          "step": "S041",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 96,
+          "end_line": 100
+        },
+        {
+          "phase": "P08",
+          "step": "S044",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 130,
+          "end_line": 134
+        },
+        {
+          "phase": "P10",
+          "step": "S057",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 240,
+          "end_line": 244
+        },
+        {
+          "phase": "P13",
+          "step": "S077",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 154,
+          "end_line": 158
+        },
+        {
+          "phase": "P15",
+          "step": "S089",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P15",
+          "step": "S090",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 264,
+          "end_line": 268
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        }
+      ]
+    },
+    "sync_conflicts_queue": {
+      "name": "sync_conflicts_queue",
+      "group": "infra",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 20,
+      "steps": [
+        {
+          "phase": "P19",
+          "step": "S111",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 188,
+          "end_line": 192
+        },
+        {
+          "phase": "P23",
+          "step": "S138",
+          "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
+          "start_line": 154,
+          "end_line": 158
+        },
+        {
+          "phase": "P41",
+          "step": "S241",
+          "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+          "start_line": 20,
+          "end_line": 24
+        }
+      ]
+    },
+    "sync_queue": {
+      "name": "sync_queue",
+      "group": "infra",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 18,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S040",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 90,
+          "end_line": 94
+        },
+        {
+          "phase": "P10",
+          "step": "S058",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "phase": "P15",
+          "step": "S085",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 234,
+          "end_line": 238
+        },
+        {
+          "phase": "P17",
+          "step": "S099",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 84,
+          "end_line": 88
+        },
+        {
+          "phase": "P20",
+          "step": "S115",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 228,
+          "end_line": 232
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        },
+        {
+          "phase": "P35",
+          "step": "S210",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 262,
+          "end_line": 266
+        },
+        {
+          "phase": "P39",
+          "step": "S230",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 210,
+          "end_line": 214
+        }
+      ]
+    },
+    "translation_feedback": {
+      "name": "translation_feedback",
+      "group": "static-cache",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 32,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S042",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 102,
+          "end_line": 106
+        },
+        {
+          "phase": "P40",
+          "step": "S236",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 262,
+          "end_line": 266
+        },
+        {
+          "phase": "P50",
+          "step": "S297",
+          "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
+          "start_line": 257,
+          "end_line": 261
+        }
+      ]
+    },
+    "user_preferences": {
+      "name": "user_preferences",
+      "group": "baseline-supporting",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 51,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S038",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 78,
+          "end_line": 82
+        },
+        {
+          "phase": "P11",
+          "step": "S062",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 26,
+          "end_line": 30
+        },
+        {
+          "phase": "P31",
+          "step": "S183",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 32,
+          "end_line": 36
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        },
+        {
+          "phase": "P37",
+          "step": "S219",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 98,
+          "end_line": 102
+        }
+      ]
+    },
+    "vaccination_records": {
+      "name": "vaccination_records",
+      "group": "baseline-7",
+      "spec_file": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
+      "line": 26,
+      "steps": [
+        {
+          "phase": "P06",
+          "step": "S034",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 38,
+          "end_line": 42
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
+        }
+      ]
+    },
+    "water_troughs": {
+      "name": "water_troughs",
+      "group": "v3.5.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 29,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S041",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 96,
+          "end_line": 100
+        },
+        {
+          "phase": "P10",
+          "step": "S057",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 240,
+          "end_line": 244
+        },
+        {
+          "phase": "P15",
+          "step": "S089",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        }
+      ]
+    },
+    "weight_logs": {
+      "name": "weight_logs",
+      "group": "v3.5.0",
+      "spec_file": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
+      "line": 31,
+      "steps": [
+        {
+          "phase": "P07",
+          "step": "S041",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 96,
+          "end_line": 100
+        },
+        {
+          "phase": "P10",
+          "step": "S057",
+          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
+          "start_line": 240,
+          "end_line": 244
+        },
+        {
+          "phase": "P15",
+          "step": "S089",
+          "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+          "start_line": 258,
+          "end_line": 262
+        },
+        {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        }
+      ]
+    }
+  },
+  "indexes": {
+    "1": {
+      "id": 1,
+      "definition": "[farmer_id + created_at] (50 ms / 1,000 rows)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 8,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "2": {
+      "id": 2,
+      "definition": "[farmer_id + animal_id + record_type] (30 ms / 500)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 9,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "3": {
+      "id": 3,
+      "definition": "[farmer_id + alert_type + due_date] (20 ms / 100 — no stored is_overdue)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 10,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "4": {
+      "id": 4,
+      "definition": "[animal_id + health_record_type + date] (25 ms / 50)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 11,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "5": {
+      "id": 5,
+      "definition": "[farmer_id + transaction_type + transaction_date] (40 ms / 200)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 12,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "6": {
+      "id": 6,
+      "definition": "[animal_id + status + production_stage] (35 ms / 50)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 13,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "7": {
+      "id": 7,
+      "definition": "[farmer_id + species + breed + status] (30 ms)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 14,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "8": {
+      "id": 8,
+      "definition": "[heat_date + animal_id] (15 ms / 10)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 15,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "9": {
+      "id": 9,
+      "definition": "[ai_date + pd_test_result] (40 ms / 30)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 16,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "10": {
+      "id": 10,
+      "definition": "[vaccination_date + next_due_date + farmer_id] (25 ms / 20)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 17,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "11": {
+      "id": 11,
+      "definition": "[farmer_id + query_key] (query_cache, unique, 10 ms)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 18,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "12": {
+      "id": 12,
+      "definition": "[farmer_id + expires_at] (query_cache, 15 ms)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 19,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "13": {
+      "id": 13,
+      "definition": "[farmer_id + animal_id + status] (insurance_policies)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 20,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "14": {
+      "id": 14,
+      "definition": "[farmer_id + status + policy_end_date] (insurance_policies)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 21,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "15": {
+      "id": 15,
+      "definition": "[farmer_id + next_premium_due_date + status] (insurance_policies)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 22,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "16": {
+      "id": 16,
+      "definition": "[farmer_id + policy_id] (insurance_claims)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 23,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "17": {
+      "id": 17,
+      "definition": "[farmer_id + animal_id + claim_status] (insurance_claims)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 24,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "18": {
+      "id": 18,
+      "definition": "[farmer_id + animal_id + loss_date] (pregnancy_loss_records)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 25,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "19": {
+      "id": 19,
+      "definition": "[farmer_id + loss_date + loss_type] (pregnancy_loss_records)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 26,
+      "phase": "P08",
+      "step": "S043"
+    },
+    "20": {
+      "id": 20,
+      "definition": "[farmer_id + brucellosis_test_result + loss_date] (pregnancy_loss_records)",
+      "spec_file": "docs/prd/03-database-schema/3.6-compound-indexes-20-total-room-sqlite-index.md",
+      "line": 27,
+      "phase": "P08",
+      "step": "S043"
+    }
+  },
+  "auto_triggers": {
+    "1": {
+      "id": 1,
+      "source": "Milk Record (milk_sold × price_per_liter)",
+      "target_category": "Income: Milk Sales > Dairy Cooperative Sale (linked_production_id)",
+      "spec_file": "docs/prd/07-finance-milk-and-pdf/7.5-canonical-9-auto-creation-financial-triggers.md",
+      "line": 12,
+      "phases": [
+        "P15",
+        "P33"
+      ]
+    },
+    "2": {
+      "id": 2,
+      "source": "Animal Sale (sale_price)",
+      "target_category": "Income: Animal Sales > [Species] Sale",
+      "spec_file": "docs/prd/07-finance-milk-and-pdf/7.5-canonical-9-auto-creation-financial-triggers.md",
+      "line": 13,
+      "phases": [
+        "P15",
+        "P33"
+      ]
+    },
+    "3": {
+      "id": 3,
+      "source": "Animal Purchase (purchase_price)",
+      "target_category": "Expense: Animal Acquisition > Animal Purchase",
+      "spec_file": "docs/prd/07-finance-milk-and-pdf/7.5-canonical-9-auto-creation-financial-triggers.md",
+      "line": 14,
+      "phases": [
+        "P15",
+        "P33"
+      ]
+    },
+    "4": {
+      "id": 4,
+      "source": "Vaccination (cost)",
+      "target_category": "Expense: Veterinary & Health > Vaccination",
+      "spec_file": "docs/prd/07-finance-milk-and-pdf/7.5-canonical-9-auto-creation-financial-triggers.md",
+      "line": 15,
+      "phases": [
+        "P15",
+        "P33"
+      ]
+    },
+    "5": {
+      "id": 5,
+      "source": "Deworming (cost)",
+      "target_category": "Expense: Veterinary & Health > Deworming",
+      "spec_file": "docs/prd/07-finance-milk-and-pdf/7.5-canonical-9-auto-creation-financial-triggers.md",
+      "line": 16,
+      "phases": [
+        "P15",
+        "P33"
+      ]
+    },
+    "6": {
+      "id": 6,
+      "source": "Health Record (treatment_cost)",
+      "target_category": "Expense: Veterinary & Health > Health Treatment",
+      "spec_file": "docs/prd/07-finance-milk-and-pdf/7.5-canonical-9-auto-creation-financial-triggers.md",
+      "line": 17,
+      "phases": [
+        "P15",
+        "P33"
+      ]
+    },
+    "7": {
+      "id": 7,
+      "source": "AI Record (cost)",
+      "target_category": "Expense: Veterinary & Health > Artificial Insemination",
+      "spec_file": "docs/prd/07-finance-milk-and-pdf/7.5-canonical-9-auto-creation-financial-triggers.md",
+      "line": 18,
+      "phases": [
+        "P15",
+        "P33"
+      ]
+    },
+    "8": {
+      "id": 8,
+      "source": "Calving (cost)",
+      "target_category": "Expense: Veterinary & Health > Calving Assistance",
+      "spec_file": "docs/prd/07-finance-milk-and-pdf/7.5-canonical-9-auto-creation-financial-triggers.md",
+      "line": 19,
+      "phases": [
+        "P15",
+        "P33"
+      ]
+    },
+    "9": {
+      "id": 9,
+      "source": "Dehorning (cost)",
+      "target_category": "Expense: Veterinary & Health > Dehorning",
+      "spec_file": "docs/prd/07-finance-milk-and-pdf/7.5-canonical-9-auto-creation-financial-triggers.md",
+      "line": 20,
+      "phases": [
+        "P15",
+        "P33"
+      ]
+    }
+  },
+  "validation_categories": {
+    "A": {
+      "id": "A",
+      "name": "Biological Impossibilities",
+      "enforcement": "Hard Block (zero override)",
+      "examples": "Male → Heat/AI/PD/Calving/Milk; <13 mo → Breeding/Heat; <24 mo → Milk production; Deceased/Sold → new records; Buffalo → Dehorning; breed mismatch to species; lactation_number > 0 if <24 mo or Born on Farm initial",
+      "spec_file": "docs/prd/04-business-rules-and-validation/4.2-severity-matrix-categories-a-f.md",
+      "line": 10,
+      "phase": "P12",
+      "step": "S069"
+    },
+    "B": {
+      "id": "B",
+      "name": "Date Logic Errors",
+      "enforcement": "Warning + Mandatory Reason (has_date_override: true, max 200 chars)",
+      "examples": "Event < DOB, calving < AI, event < entry_date, treatment end < start, unexpected future date (> server_normalized_at)",
+      "spec_file": "docs/prd/04-business-rules-and-validation/4.2-severity-matrix-categories-a-f.md",
+      "line": 11,
+      "phase": "P12",
+      "step": "S069"
+    },
+    "C": {
+      "id": "C",
+      "name": "Status Conflicts",
+      "enforcement": "2-Step Auto-Correct + Override (status_override: true, max 200 chars)",
+      "examples": "Milk on Dry → prompt Milking; Heat/AI on Pregnant → prompt Open; Heat on Barren → prompt Open; activity on Transferred → prompt Active; AI at 13–14 mo (pre-breeding age)",
+      "spec_file": "docs/prd/04-business-rules-and-validation/4.2-severity-matrix-categories-a-f.md",
+      "line": 12,
+      "phase": "P12",
+      "step": "S069"
+    },
+    "D": {
+      "id": "D",
+      "name": "Missing Prerequisites",
+      "enforcement": "Smart Prompt (orphaned: true if skipped)",
+      "examples": "Calving w/o AI/PD → [Create Placeholder AI] or [Skip & Continue]; PD w/o AI (60–100d) → warn; Purchased already pregnant/calved checkbox",
+      "spec_file": "docs/prd/04-business-rules-and-validation/4.2-severity-matrix-categories-a-f.md",
+      "line": 13,
+      "phase": "P12",
+      "step": "S069"
+    },
+    "E": {
+      "id": "E",
+      "name": "Duplicate Prevention",
+      "enforcement": "Hard Block (exact) / Soft Warn (near)",
+      "examples": "Exact: same animal_id + record_type + date + primary_id → block. Near: 24–48h (vacc 7d, deworm 3d) → warn",
+      "spec_file": "docs/prd/04-business-rules-and-validation/4.2-severity-matrix-categories-a-f.md",
+      "line": 14,
+      "phase": "P12",
+      "step": "S069"
+    },
+    "F": {
+      "id": "F",
+      "name": "Retroactive Changes",
+      "enforcement": "Impact Dialog (Cancel / Update & Flag / Update & Auto-Fix)",
+      "examples": "Safe cascades auto-run (calf DOB, lactation #, alert reschedule); broken invariants flagged in Data Health. 24-hour undo via edit_history.",
+      "spec_file": "docs/prd/04-business-rules-and-validation/4.2-severity-matrix-categories-a-f.md",
+      "line": 15,
+      "phase": "P12",
+      "step": "S069"
+    }
+  },
+  "workmanager_jobs": {
+    "AlertPollWorker": {
+      "name": "AlertPollWorker",
+      "schedule": "15-min interval",
+      "actions": "Checks due/overdue alerts & critical SMS escalation fallback (replaces paid FCM server)",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.4-nightly-background-automation-android-workmanager.md",
+      "line": 13,
+      "steps": [
+        {
+          "phase": "P38",
+          "step": "S226",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 165,
+          "end_line": 169
+        }
+      ]
+    },
+    "ArchiveAndAiWorker": {
+      "name": "ArchiveAndAiWorker",
+      "schedule": "02:00–04:00 AM",
+      "actions": "Moves >2 yr records to archived_* (batches of 500); drains deferred_requests off-peak AI queue (notifications delivered at 06:00 AM)",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.4-nightly-background-automation-android-workmanager.md",
+      "line": 11,
+      "steps": [
+        {
+          "phase": "P38",
+          "step": "S224",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 153,
+          "end_line": 157
+        }
+      ]
+    },
+    "AutoBackupWorker": {
+      "name": "AutoBackupWorker",
+      "schedule": "Phase 38",
+      "actions": "Implement SyncWorker.kt, ByosMediaWorker.kt, AutoBackupWorker.kt & NameBankRefreshWorker.kt",
+      "spec_file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+      "line": 171,
+      "steps": [
+        {
+          "phase": "P38",
+          "step": "S227",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 171,
+          "end_line": 175
+        }
+      ]
+    },
+    "ByosMediaWorker": {
+      "name": "ByosMediaWorker",
+      "schedule": "Phase 38",
+      "actions": "Implement SyncWorker.kt, ByosMediaWorker.kt, AutoBackupWorker.kt & NameBankRefreshWorker.kt",
+      "spec_file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+      "line": 171,
+      "steps": [
+        {
+          "phase": "P38",
+          "step": "S227",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 171,
+          "end_line": 175
+        }
+      ]
+    },
+    "CacheCleanupWorker": {
+      "name": "CacheCleanupWorker",
+      "schedule": "03:00 AM",
+      "actions": "Cleans expired query_cache + LRU media trim (>500 MB → <400 MB); cleans expired AI caches; rebuilds FTS5 index if stale >24h",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.4-nightly-background-automation-android-workmanager.md",
+      "line": 12,
+      "steps": [
+        {
+          "phase": "P38",
+          "step": "S225",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 159,
+          "end_line": 163
+        }
+      ]
+    },
+    "NameBankRefreshWorker": {
+      "name": "NameBankRefreshWorker",
+      "schedule": "Phase 38",
+      "actions": "Implement SyncWorker.kt, ByosMediaWorker.kt, AutoBackupWorker.kt & NameBankRefreshWorker.kt",
+      "spec_file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+      "line": 171,
+      "steps": [
+        {
+          "phase": "P38",
+          "step": "S227",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 171,
+          "end_line": 175
+        }
+      ]
+    },
+    "NightlyAuditWorker": {
+      "name": "NightlyAuditWorker",
+      "schedule": "02:00 AM",
+      "actions": "Orphan scan, negative weights, future DOBs, status mismatches, expired form_drafts (>7d), local \"Other – Specify\" >10× category promotion, logs to data_integrity_log",
+      "spec_file": "docs/prd/06-alerts-and-automation/6.4-nightly-background-automation-android-workmanager.md",
+      "line": 10,
+      "steps": [
+        {
+          "phase": "P38",
+          "step": "S223",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 147,
+          "end_line": 151
+        }
+      ]
+    },
+    "SyncWorker": {
+      "name": "SyncWorker",
+      "schedule": "Phase 38",
+      "actions": "Implement SyncWorker.kt, ByosMediaWorker.kt, AutoBackupWorker.kt & NameBankRefreshWorker.kt",
+      "spec_file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+      "line": 171,
+      "steps": [
+        {
+          "phase": "P38",
+          "step": "S227",
+          "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
+          "start_line": 171,
+          "end_line": 175
+        }
+      ]
+    }
+  },
+  "fsms": {
+    "dry_period_state_machine": {
+      "name": "DryPeriodStateMachine",
+      "phase": "P14",
+      "step": "S079",
+      "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+      "start_line": 182,
+      "end_line": 186,
+      "prd_specs": [
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.6",
+        "6.3",
+        "7.3",
+        "10.3"
+      ],
+      "target_paths": [
+        "app/src/main/java/com/dairysathi/app/domain/statemachine/DryPeriodStateMachine.kt"
+      ]
+    },
+    "close_up_state_machine": {
+      "name": "CloseUpStateMachine",
+      "phase": "P14",
+      "step": "S080",
+      "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+      "start_line": 188,
+      "end_line": 192,
+      "prd_specs": [
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.6",
+        "6.3",
+        "7.3",
+        "10.3"
+      ],
+      "target_paths": [
+        "app/src/main/java/com/dairysathi/app/domain/statemachine/CloseUpStateMachine.kt"
+      ]
+    },
+    "insurance_claim_fsm": {
+      "name": "InsuranceClaimFsm",
+      "phase": "P14",
+      "step": "S081",
+      "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+      "start_line": 194,
+      "end_line": 198,
+      "prd_specs": [
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.6",
+        "6.3",
+        "7.3",
+        "10.3"
+      ],
+      "target_paths": [
+        "app/src/main/java/com/dairysathi/app/domain/statemachine/InsuranceClaimFsm.kt"
+      ]
+    },
+    "finance_transaction_fsm": {
+      "name": "FinanceTransactionFsm",
+      "phase": "P14",
+      "step": "S082",
+      "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+      "start_line": 200,
+      "end_line": 204,
+      "prd_specs": [
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.6",
+        "6.3",
+        "7.3",
+        "10.3"
+      ],
+      "target_paths": [
+        "app/src/main/java/com/dairysathi/app/domain/statemachine/FinanceTransactionFsm.kt"
+      ]
+    },
+    "reproductive_stage_machine": {
+      "name": "ReproductiveStageMachine",
+      "phase": "P14",
+      "step": "S083",
+      "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+      "start_line": 206,
+      "end_line": 210,
+      "prd_specs": [
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.6",
+        "6.3",
+        "7.3",
+        "10.3"
+      ],
+      "target_paths": [
+        "app/src/main/java/com/dairysathi/app/domain/statemachine/ReproductiveStageMachine.kt",
+        "app/src/main/java/com/dairysathi/app/domain/statemachine/ConflictCourtroomMachine.kt"
+      ]
+    },
+    "conflict_courtroom_machine": {
+      "name": "ConflictCourtroomMachine",
+      "phase": "P14",
+      "step": "S083",
+      "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
+      "start_line": 206,
+      "end_line": 210,
+      "prd_specs": [
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.6",
+        "6.3",
+        "7.3",
+        "10.3"
+      ],
+      "target_paths": [
+        "app/src/main/java/com/dairysathi/app/domain/statemachine/ReproductiveStageMachine.kt",
+        "app/src/main/java/com/dairysathi/app/domain/statemachine/ConflictCourtroomMachine.kt"
+      ]
+    }
+  },
+  "conflicts": {
+    "1": {
+      "id": 1,
+      "area": "Frontend Stack",
+      "positions": "V11.4.6 (React 18.2 / Vite 5 / TW 3.4 / JS-only / Context API) vs Arch Spec (React 19 / Vite 8 / TW v4 / TS 5.9 strict / Zustand v5 / Dexie v4.4 / Zod v4.4)",
+      "resolution": "Modern PWA Stack: React 19, TS 5.9 strict, Vite 8+Rolldown+SWC, TW v4 stable, Zustand v5, Dexie v4.4+ (ADR-01)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 174
+    },
+    "2": {
+      "id": 2,
+      "area": "TW v4 Version Label",
+      "positions": "Arch Spec labels tailwindcss v4.0.0-alpha.1 as 'Stable'",
+      "resolution": "Pin actual stable Tailwind CSS v4 release at build time (ADR-01)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 175
+    },
+    "3": {
+      "id": 3,
+      "area": "Schema Version v3.3.0 Collision",
+      "positions": "Insurance (INS) vs Transition Tracker V11.5 both declare v3.3.0",
+      "resolution": "Sequential chain: v3.3.0 = INS + Transition V11.10 fields; v3.4.0 = PLM + Milk Audit + Individual Milk + Drafts + Categories; v3.5.0 = BYOS + AI Telemetry + Extended V12 (ADR-02)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 176
+    },
+    "4": {
+      "id": 4,
+      "area": "Schema Version v3.4.0 Collision",
+      "positions": "Pregnancy Loss/Prolapse (PLM) vs Milk PDF Import (MILK-COMP-AUDIT) both declare v3.4.0",
+      "resolution": "Both cleanly merged into unified v3.4.0 migration (ADR-02)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 177
+    },
+    "5": {
+      "id": 5,
+      "area": "Primary Key ID Format",
+      "positions": "20-char base62 pushID (v3.2.0/INS/Mock Gen) vs UUIDv4/UUIDv7 (Milk Audit/Financial Ingestion)",
+      "resolution": "generateId('push') for core synced tables; UUIDv7 for time-ordered append-only log tables (ADR-03)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 178
+    },
+    "6": {
+      "id": 6,
+      "area": "Client-Side Search Engine",
+      "positions": "MiniSearch (V11.4.6, Arch Spec, INS) vs @orama/orama v3.x (Incomplete Items.md, Financial Core)",
+      "resolution": "@orama/orama v3.x in Web Worker (search.worker.ts) with EN/HI/GU transliteration (ADR-04)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 179
+    },
+    "7": {
+      "id": 7,
+      "area": "Alert IDs 15 & 16 Collision",
+      "positions": "Insurance claims 15–16 (Premium Due, Policy Expiring) vs Transition V11.5 claims 15–16 (Pre-Calving Risk, Fresh Cow)",
+      "resolution": "Unique 1–23 taxonomy: 1–14 baseline, 15–16 Insurance, 17–21 PLM, 22–23 Transition V11.10 (ADR-05)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 180
+    },
+    "8": {
+      "id": 8,
+      "area": "Design System & WCAG",
+      "positions": "DESIGN_SYSTEM.md (#2E7D32 green, #FF6D00 CTA, WCAG AAA, 18sp) vs Arch Spec (#2563EB, AA) vs V11.4.6 (#2563EB, #000000, 16sp)",
+      "resolution": "DESIGN_SYSTEM.md v1.0: Forest Green + Safety Orange, WCAG AAA, 60–72dp targets, amber #D97706 (no pure yellow) (ADR-06)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 181
+    },
+    "9": {
+      "id": 9,
+      "area": "Financial Category Save Rule",
+      "positions": "Strict Leaf-Node-only lock vs v12.0 Quick Save Rule (save at any level)",
+      "resolution": "v12.0 Quick Save Rule: parent save maps to hidden virtual leaf General (ADR-07)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 182
+    },
+    "10": {
+      "id": 10,
+      "area": "Milk Withdrawal Lock",
+      "positions": "Hard block (5. Rules.md) vs Confirm override (5. Rules.md L6334) vs Trust-based badge (V11.4.6)",
+      "resolution": "Hard warning + mandatory Farmer Override checkbox & reason, audit-logged (ADR-08)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 183
+    },
+    "11": {
+      "id": 11,
+      "area": "Minimum Breeding Age",
+      "positions": "15-month hard block vs 13-month Heifer filter (Animal Dropdown Design.md)",
+      "resolution": "13 mo allowed for Heat observation; 15 mo recommended for AI (13–14 mo Cat C warn; <13 mo hard block) (ADR-08)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 184
+    },
+    "12": {
+      "id": 12,
+      "area": "Deworming Alert Dismissibility",
+      "positions": "Legacy non-dismissible for females vs V11.4.6 universal dismissible",
+      "resolution": "Universally dismissible w/ mandatory reason, 1-yr archive (only Alerts 15 & 17 non-dismissible) (ADR-08)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 185
+    },
+    "13": {
+      "id": 13,
+      "area": "Dehorning Window",
+      "positions": "6–12 wks vs 6–16 wks vs <4/>12 wk warn vs >5 mo (150d) overdue",
+      "resolution": "Optimal 6–12 wk, warn 12–16 wk, overdue >150d (Cow calves only) (ADR-08)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 186
+    },
+    "14": {
+      "id": 14,
+      "area": "Gemini Free Tier RPM",
+      "positions": "15 RPM (Optimization.md L370/758) vs erroneous 60 RPM (V11.4.6 L96 / Optimization.md L51)",
+      "resolution": "15 RPM / 1,500 RPD / 1M TPM + opt-in WebAuthn BYOK & WebGPU fallback (ADR-09)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 187
+    },
+    "15": {
+      "id": 15,
+      "area": "Media Storage Architecture",
+      "positions": "Firebase Storage (95% compression) vs BYOS Google Drive (drive.file)",
+      "resolution": "BYOS v3.5.0: Firestore JSON + 1.5 KB thumb; Google Drive 300 KB WebP (0 B Firebase Storage) (ADR-09)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 188
+    },
+    "16": {
+      "id": 16,
+      "area": "Mock Data sync_status Enum",
+      "positions": "Synced",
+      "resolution": "Pending",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 189
+    },
+    "17": {
+      "id": 17,
+      "area": "Transition Tracker Model",
+      "positions": "V11.5 daily log table (transition_monitoring_logs) vs V11.10 exception-based",
+      "resolution": "V11.10 exception-based (drops log table; uses 2 columns + Day -26/-21 gate) (ADR-02 / Part V)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 190
+    },
+    "18": {
+      "id": 18,
+      "area": "Development Roadmap Count",
+      "positions": "50 phases (250 steps) vs 60 phases (120 prompts) vs 6 phases / 40 weeks (V11.4.6 internal)",
+      "resolution": "Unified 50 Phases / 250 Steps PWA roadmap (ADR-10)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 191
+    },
+    "19": {
+      "id": 19,
+      "area": "Firestore Rules Collection Name",
+      "positions": "V11.4.6 §9.4/§9.6 match stale /milk_records/ instead of /production_records/",
+      "resolution": "Corrected to /production_records/ + v3.3–3.5 collections (Part X)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 192
+    },
+    "20": {
+      "id": 20,
+      "area": "FAB Size & Badge Cap",
+      "positions": "FAB 72dp vs 60dp/64px; Badge '99+' vs actual number",
+      "resolution": "64dp standard FAB (72dp critical option); '99+' Android badge cap (Part IX / VI)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 193
+    },
+    "21": {
+      "id": 21,
+      "area": "Gujarati Script Typo",
+      "positions": "V11.4.6 L1748 labels Gujarati as 'Devanagari script rendering'",
+      "resolution": "Corrected: Gujarati uses Gujarati script (\\u0A80-\\u0AFF); Hindi uses Devanagari (\\u0900-\\u097F) (Part IX)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 194
+    },
+    "22": {
+      "id": 22,
+      "area": "V11.4.6 Table Count & Missing Enum Values",
+      "positions": "Header says '20' tables, defines 21, references 14 more; omits Anthrax, Oxfendazole, Bolus, Skin Problems, Heat Stress, Partially Paid",
+      "resolution": "All tables and missing enum values consolidated in Master PRD Part III (ADR-02)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 195
+    },
+    "23": {
+      "id": 23,
+      "area": "AnimalFormPreset TS Union Gap",
+      "positions": "Omits 'dehorning' despite table defining it",
+      "resolution": "Added 'dehorning' to AnimalFormPreset union (Part IX)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 196
+    },
+    "24": {
+      "id": 24,
+      "area": "Archive Duplicate Zip Files",
+      "positions": "docs/sources/ contains 2 byte-identical 5.9 MB zip archives (SHA-256 8d0e202e...)",
+      "resolution": "Flagged for optional user cleanup (left untouched per safety rule)",
+      "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
+      "line": 197
+    }
+  }
+}
