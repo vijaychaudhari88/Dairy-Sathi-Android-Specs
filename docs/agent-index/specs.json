@@ -234,7 +234,7 @@
       "path": "docs/prd/01-product-and-adrs/1.4-product-scope-boundaries.md",
       "title": "1.4 Product Scope Boundaries",
       "lines": 32,
-      "words": 426,
+      "words": 454,
       "headings": [
         {
           "level": 1,
@@ -299,7 +299,7 @@
       "path": "docs/prd/01-product-and-adrs/1.6-success-metrics-product-kpis-farmer-roi-targets.md",
       "title": "1.6 Success Metrics, Product KPIs & Farmer ROI Targets",
       "lines": 26,
-      "words": 261,
+      "words": 266,
       "headings": [
         {
           "level": 1,
@@ -414,7 +414,7 @@
       "path": "docs/prd/02-architecture-and-stack/2.4-16-layer-dependency-sorted-build-order.md",
       "title": "2.4 16-Layer Dependency-Sorted Build Order",
       "lines": 29,
-      "words": 524,
+      "words": 538,
       "headings": [
         {
           "level": 1,
@@ -435,7 +435,7 @@
       "path": "docs/prd/02-architecture-and-stack/2.5-dual-timestamp-clock-drift-architecture.md",
       "title": "2.5 Dual-Timestamp & Clock Drift Architecture",
       "lines": 19,
-      "words": 173,
+      "words": 195,
       "headings": [
         {
           "level": 1,
@@ -457,14 +457,14 @@
       "module": "02",
       "path": "docs/prd/02-architecture-and-stack/2.6-android-manifest-permissions-room-configuration.md",
       "title": "2.6 Android Manifest Permissions & Room Configuration",
-      "lines": 33,
-      "words": 391,
+      "lines": 34,
+      "words": 414,
       "headings": [
         {
           "level": 1,
           "text": "2.6 Android Manifest Permissions & Room Configuration",
           "start_line": 1,
-          "end_line": 33
+          "end_line": 34
         }
       ],
       "adrs": [],
@@ -550,7 +550,7 @@
       "path": "docs/prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md",
       "title": "3.3 Core Entity Tables (21 Baseline Tables)",
       "lines": 62,
-      "words": 1481,
+      "words": 1492,
       "headings": [
         {
           "level": 1,
@@ -687,14 +687,14 @@
       "module": "03",
       "path": "docs/prd/03-database-schema/3.5-byosmediaobject-embedded-descriptor-v3-5-0.md",
       "title": "3.5 ByosMediaObject Embedded Descriptor (v3.5.0)",
-      "lines": 25,
-      "words": 167,
+      "lines": 28,
+      "words": 210,
       "headings": [
         {
           "level": 1,
           "text": "3.5 ByosMediaObject Embedded Descriptor (v3.5.0)",
           "start_line": 1,
-          "end_line": 25
+          "end_line": 28
         }
       ],
       "adrs": [],
@@ -732,7 +732,7 @@
       "path": "docs/prd/03-database-schema/3.7-search-query-cache-eviction-targets.md",
       "title": "3.7 Search, Query Cache & Eviction Targets",
       "lines": 17,
-      "words": 192,
+      "words": 214,
       "headings": [
         {
           "level": 1,
@@ -780,7 +780,7 @@
       "path": "docs/prd/04-business-rules-and-validation/4.1-4-layer-validation-architecture.md",
       "title": "4.1 4-Layer Validation Architecture",
       "lines": 17,
-      "words": 179,
+      "words": 191,
       "headings": [
         {
           "level": 1,
@@ -901,7 +901,7 @@
       "path": "docs/prd/04-business-rules-and-validation/4.6-lifecycle-retention-soft-delete-archiving.md",
       "title": "4.6 Lifecycle Retention, Soft-Delete & Archiving",
       "lines": 17,
-      "words": 151,
+      "words": 188,
       "headings": [
         {
           "level": 1,
@@ -1019,7 +1019,7 @@
       "path": "docs/prd/05-operational-modules/5.4-close-up-transition-period-tracker-module-105-105-3.md",
       "title": "5.4 Close-Up Transition Period Tracker (Module 105 / 105.3 — V11.10 Authoritative)",
       "lines": 21,
-      "words": 254,
+      "words": 299,
       "headings": [
         {
           "level": 1,
@@ -1088,7 +1088,7 @@
       "path": "docs/prd/05-operational-modules/5.7-extended-farm-modules-master-prd-2-v3-5-0.md",
       "title": "5.7 Extended Farm Modules (Master PRD 2 — v3.5.0)",
       "lines": 21,
-      "words": 319,
+      "words": 358,
       "headings": [
         {
           "level": 1,
@@ -1160,19 +1160,17 @@
       "module": "06",
       "path": "docs/prd/06-alerts-and-automation/6.1-universal-alert-design-rules.md",
       "title": "6.1 Universal Alert Design Rules",
-      "lines": 19,
-      "words": 198,
+      "lines": 22,
+      "words": 221,
       "headings": [
         {
           "level": 1,
           "text": "6.1 Universal Alert Design Rules",
           "start_line": 1,
-          "end_line": 19
+          "end_line": 22
         }
       ],
-      "adrs": [
-        "ADR-08"
-      ],
+      "adrs": [],
       "implementing_phases": [
         "P36"
       ]
@@ -1229,14 +1227,14 @@
       "module": "06",
       "path": "docs/prd/06-alerts-and-automation/6.4-nightly-background-automation-android-workmanager.md",
       "title": "6.4 Nightly Background Automation (Android WorkManager)",
-      "lines": 19,
-      "words": 197,
+      "lines": 21,
+      "words": 261,
       "headings": [
         {
           "level": 1,
           "text": "6.4 Nightly Background Automation (Android WorkManager)",
           "start_line": 1,
-          "end_line": 19
+          "end_line": 21
         }
       ],
       "adrs": [],
@@ -1349,7 +1347,7 @@
       "path": "docs/prd/07-finance-milk-and-pdf/7.4-complete-financial-category-taxonomy-12-expense-7-in.md",
       "title": "7.4 Complete Financial Category Taxonomy (12 Expense / 7 Income / 5 Debt-Loan)",
       "lines": 18,
-      "words": 358,
+      "words": 364,
       "headings": [
         {
           "level": 1,
@@ -1571,7 +1569,7 @@
       "path": "docs/prd/09-design-system-ux-i18n/9.2-typography-spacing-ergonomics-motion.md",
       "title": "9.2 Typography, Spacing, Ergonomics & Motion",
       "lines": 21,
-      "words": 321,
+      "words": 338,
       "headings": [
         {
           "level": 1,
@@ -1985,7 +1983,7 @@
       "path": "docs/prd/12-android-nfrs-qa-and-release/12.4-distribution-signing-monitoring-scaling-support-slas.md",
       "title": "12.4 Distribution, Signing, Monitoring, Scaling & Support SLAs",
       "lines": 22,
-      "words": 297,
+      "words": 311,
       "headings": [
         {
           "level": 1,
@@ -2029,14 +2027,14 @@
       "module": "12",
       "path": "docs/prd/12-android-nfrs-qa-and-release/12.6-domain-glossary.md",
       "title": "12.6 Domain Glossary",
-      "lines": 32,
-      "words": 392,
+      "lines": 37,
+      "words": 489,
       "headings": [
         {
           "level": 1,
           "text": "12.6 Domain Glossary",
           "start_line": 1,
-          "end_line": 32
+          "end_line": 37
         }
       ],
       "adrs": [],

@@ -1,15 +1,14 @@
 {
-  "0": "Spec 3.4: Module & Infrastructure Tables",
-  "1": "Phase 25: Animal Master",
-  "2": "Phase 16: Media Pipeline",
+  "0": "Phase 15: Offline-First Repository Layer",
+  "1": "Phase 20: BYOS Google Drive Media Vault",
+  "2": "Spec 3.4: Module & Infrastructure Tables",
   "3": "Phase 46: R8 Shrinking",
-  "4": "Phase 38: Nightly",
-  "5": "Phase 14: Kotlin Sealed-Class State Machines",
+  "4": "Phase 41: Bento Dashboard",
+  "5": "Phase 16: Media Pipeline",
   "6": "Spec 6.2: Canonical 23-Alert Taxonomy",
-  "7": "Phase 41: Bento Dashboard",
-  "8": "Phase 11: UserPreferencesStore",
-  "9": "Phase 15: Offline-First Repository Layer",
-  "10": "Phase 42: Complete 20-Report Catalog",
-  "11": "Phase 43: Complete 18 Universal Settings",
-  "12": "Phase 39: Zero-Cost Gemini AI Core"
+  "7": "Phase 14: Kotlin Sealed-Class State Machines",
+  "8": "Spec 11.1: Reports Catalog, Formulas",
+  "9": "Phase 39: Zero-Cost Gemini AI Core",
+  "10": "Spec 3.3: Core Entity Tables",
+  "11": "Phase 43: Complete 18 Universal Settings"
 }
