@@ -269,7 +269,7 @@
             "gradlew",
             "gradle/wrapper/gradle-wrapper.properties"
           ],
-          "target_raw": "`settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradlew`, `gradle/wrapper/gradle-wrapper.properties`",
+          "target_raw": "*Create:* `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradlew`, `gradle/wrapper/gradle-wrapper.properties`",
           "depends_on": [],
           "acceptance": "./gradlew --version resolves cleanly and reports Kotlin/Gradle compatibility without network drift warnings.",
           "prd_specs": [
@@ -292,7 +292,7 @@
           "start_line": 26,
           "end_line": 30,
           "title": "Author canonical gradle/libs.versions.toml Version Catalog",
-          "action_preview": "Declare all versions, libraries, and plugins in one catalog per 2.2: Kotlin 2.5.0 (built-in AGP 9.5.3 / Gradle 9.6, JDK 21 min required by Robolectric 4.16.0 API 36), Compose BOM 2026.11.00 + Material 3 1.5.0 + ui-too...",
+          "action_preview": "Declare all versions, libraries, and plugins in one catalog per 2.2 (single source of truth): Kotlin 2.5.0 (built-in AGP 9.5.3 / Gradle 9.6, JDK 21 min required by Robolectric 4.16.0 API 36), Compose BOM 2026.11.00 +...",
           "target_paths": [
             "gradle/libs.versions.toml"
           ],
@@ -360,7 +360,7 @@
           "depends_on": [
             3
           ],
-          "acceptance": "Release configuration validates ProGuard syntax; verifyApkSizeBudget executes cleanly against a release build artifact.",
+          "acceptance": "Release configuration validates ProGuard syntax and verifyApkSizeBudget task is registered via ./gradlew :app:tasks (first release artifact execution runs in Phase 46 Step 271).",
           "prd_specs": [
             "1.1",
             "1.2",
@@ -410,14 +410,15 @@
           "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
           "start_line": 50,
           "end_line": 54,
-          "title": "Configure static quality checks, .gitignore & CI pre-commit hooks",
-          "action_preview": "Add Android-specific .gitignore entries (local.properties, *.jks, google-services.json if unencrypted or provide google-services.json.template, build/, .gradle/), keeping app/schemas/ tracked in Git. Wire Gradle task...",
+          "title": "Configure static quality checks, create root .gitignore & CI template",
+          "action_preview": "Create root .gitignore (local.properties, *.jks, *.keystore, google-services.json, build/, .gradle/), keeping app/schemas/ tracked in Git. Provide app/google-services.json.template for clean CI/PR checkouts (cp placeh...",
           "target_paths": [
             ".gitignore",
             "scripts/check-strings-parity.py",
-            "app/google-services.json.template"
+            "app/google-services.json.template",
+            "scripts/check-stubs.sh"
           ],
-          "target_raw": "`.gitignore`, `scripts/check-strings-parity.py`, `app/google-services.json.template`",
+          "target_raw": "*Create:* `.gitignore`, `scripts/check-strings-parity.py`, `app/google-services.json.template` · *Reference:* `scripts/check-stubs.sh`",
           "depends_on": [
             3,
             5
@@ -1438,8 +1439,7 @@
           "title": "Add Override & Edit History Audit Columns (Cat B/C/F)",
           "action_preview": "Add reusable embedded @Embedded validation override metadata (has_date_override, date_override_reason, status_override, status_override_reason, orphaned, edit_history_json supporting 24-hour Category F undo) on breedi...",
           "target_paths": [
-            "app/src/main/java/com/dairysathi/app/data/local/entity/common/ValidationOverrideMeta.kt",
-            "3–10"
+            "app/src/main/java/com/dairysathi/app/data/local/entity/common/ValidationOverrideMeta.kt"
           ],
           "target_raw": "`data/local/entity/common/ValidationOverrideMeta.kt`, updates to Tables `3–10`",
           "depends_on": [
@@ -1712,7 +1712,7 @@
           "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
           "start_line": 124,
           "end_line": 128,
-          "title": "Apply all 20 compound @Index definitions & 3 auxiliary indexes",
+          "title": "Apply all 20 compound @Index definitions & 4 auxiliary indexes",
           "action_preview": "Annotate Room @Entity(indices = [...]) matching 3.6 exactly: (1) [farmer_id, created_at] on core ops, (2) [farmer_id, animal_id, record_type] on activities, (3) [farmer_id, alert_type, due_date] on alerts, (4) [animal...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/local/entity/",
@@ -1845,7 +1845,7 @@
           "start_line": 154,
           "end_line": 158,
           "title": "Author AppDatabase Schema Integrity & Migration Smoke Test",
-          "action_preview": "Create MigrationTestHelper android/Robolectric (4.16.0, Java 21) test walking v100 → v200 → v210 → v300 → v310 → v320 → v330 → v340 → v350 validating row preservation (especially milk_records → production_records spli...",
+          "action_preview": "Create MigrationTestHelper android/Robolectric (4.16.0, Java 21) test walking v100 → v200 → v210 → v300 → v310 → v320 → v330 → v340 → v350 after seeding synthetic 100.json–340.json schema fixtures from 3.2 *(or start...",
           "target_paths": [
             "app/src/androidTest/java/com/dairysathi/app/data/local/MigrationTest.kt"
           ],
@@ -3916,7 +3916,7 @@
           "start_line": 130,
           "end_line": 134,
           "title": "Implement FirestoreSyncDataSource.kt (JSON Ledger + 1.5 KB Thumb ONLY)",
-          "action_preview": "Configure FirebaseFirestore instance targeting asia-south1 with local Firestore disk persistence disabled (or bounded, since Room SQLite WAL is our authoritative SSOT — prevents double storage bloat on ₹8k phones!). I...",
+          "action_preview": "Configure FirebaseFirestore instance targeting asia-south1 with local Firestore disk persistence disabled (PersistentCacheSettings omitted / memory cache only, since Room SQLite WAL is our authoritative SSOT — prevent...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/remote/firebase/FirestoreSyncDataSource.kt"
           ],
@@ -3944,7 +3944,7 @@
           "start_line": 136,
           "end_line": 140,
           "title": "Implement ByosDriveApi.kt & DriveAuthTokenProvider.kt (Retrofit drive.file)",
-          "action_preview": "Define Retrofit interface for Google Drive REST v3 strictly scoped to https://www.googleapis.com/auth/drive.file, obtaining OAuth access tokens via Google Identity Identity.getAuthorizationClient() + HttpCredentialsAd...",
+          "action_preview": "Define Retrofit interface for Google Drive REST v3 strictly scoped to https://www.googleapis.com/auth/drive.file, obtaining OAuth access tokens via Google Identity Identity.getAuthorizationClient() passed as a lightwe...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/remote/drive/ByosDriveApi.kt",
             "app/src/main/java/com/dairysathi/app/data/remote/drive/DriveAuthTokenProvider.kt"

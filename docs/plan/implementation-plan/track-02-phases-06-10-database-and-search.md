@@ -121,14 +121,14 @@
 
 ### Steps 043–048
 
-- **Step 043 — Apply all 20 compound `@Index` definitions & 3 auxiliary indexes**
+- **Step 043 — Apply all 20 compound `@Index` definitions & 4 auxiliary indexes**
   - **Action:** Annotate Room `@Entity(indices = [...])` matching `3.6` exactly: (1) `[farmer_id, created_at]` on core ops, (2) `[farmer_id, animal_id, record_type]` on `activities`, (3) `[farmer_id, alert_type, due_date]` on `alerts`, (4) `[animal_id, health_record_type, date]` on health summary/records, (5) `[farmer_id, transaction_type, transaction_date]` on `financial_transactions`, (6) `[animal_id, status, production_stage]` on `animals`, (7) `[farmer_id, species, breed, status]` on `animals`, (8) `[heat_date, animal_id]`, (9) `[ai_date, pd_test_result]`, (10) `[vaccination_date, next_due_date, farmer_id]`, (11) unique `[farmer_id, query_key]` on `query_cache`, (12) `[farmer_id, expires_at]` on `query_cache`, (13) `[farmer_id, animal_id, status]` on `insurance_policies`, (14) `[farmer_id, status, policy_end_date]`, (15) `[farmer_id, next_premium_due_date, status]`, (16) `[farmer_id, policy_id]` on `insurance_claims`, (17) `[farmer_id, animal_id, claim_status]`, (18) `[farmer_id, animal_id, loss_date]` on `pregnancy_loss_records`, (19) `[farmer_id, loss_date, loss_type]`, (20) `[farmer_id, brucellosis_test_result, loss_date]`. Plus auxiliary: `financial_categories [type, parent_id]`, `milk_coop_ledger [farmer_id, pour_date, pour_shift]`, `individual_milk_logs [farmer_id, log_date, shift]`, and duplicate guard `[category_id, amount, transaction_date]` (`7.3`).
   - **Target Path(s):** Entity files updated in `data/local/entity/`, `data/local/IndexAuditNotes.kt` (optional SQL test fixture)
   - **Depends On:** Phase 07
   - **Acceptance Check:** `EXPLAIN QUERY PLAN` tests against exported schema prove index hits (`USING INDEX ...`) on all 20 queries with zero full-table scans.
 
 - **Step 044 — Implement `@Relation` POJO `AnimalWithLineage` (`getAnimalWithLineage`)**
-  - **Action:** Per `2.6`, define `AnimalWithLineage` joining `animals.mother_id` and `animals.father_id` (plus active shed/group) using `@Relation` so parentage survives sale/death of dam/sire cleanly without circular FK drops. Add `@Transaction` DAO query signature stub in `AnimalRelationQuery`.
+  - **Action:** Per `2.6`, define `AnimalWithLineage` joining `animals.mother_id` and `animals.father_id` (plus active shed/group) using `@Relation` so parentage survives sale/death of dam/sire cleanly without circular FK drops. Add `@Transaction` DAO query interface contract in `AnimalRelationQuery`.
   - **Target Path(s):** `data/local/relation/AnimalWithLineage.kt`
   - **Depends On:** Step 032
   - **Acceptance Check:** In-memory Room test verifies dam marked `Sold`/`Deceased` still resolves inside calf's `getAnimalWithLineage()`.
@@ -152,7 +152,7 @@
   - **Acceptance Check:** Opening `AppDatabase` validates `PRAGMA journal_mode` returns `"wal"` and `PRAGMA foreign_keys` returns `1`.
 
 - **Step 048 — Author `AppDatabase` Schema Integrity & Migration Smoke Test**
-  - **Action:** Create `MigrationTestHelper` android/Robolectric (`4.16.0`, Java 21) test walking `v100 → v200 → v210 → v300 → v310 → v320 → v330 → v340 → v350` validating row preservation (especially `milk_records → production_records` split and `alerts` computed column removal saving 46,500 writes/mo). Complements — does not replace — the standalone API 26 emulator/USB migration run in Phase 45 Step 266.
+  - **Action:** Create `MigrationTestHelper` android/Robolectric (`4.16.0`, Java 21) test walking `v100 → v200 → v210 → v300 → v310 → v320 → v330 → v340 → v350` **after seeding synthetic `100.json`–`340.json` schema fixtures from `3.2`** *(or start greenfield Room at `version = 1` representing `v3.5.0` and test forward migrations only, keeping zero legacy PWA baggage)*. Complements — does not replace — the standalone API 26 emulator/USB migration run in Phase 45 Step 266.
   - **Target Path(s):** `app/src/androidTest/java/com/dairysathi/app/data/local/MigrationTest.kt`
   - **Depends On:** Step 047
   - **Acceptance Check:** All 8 sequential hops pass with zero `IllegalStateException: Migration didn't properly handle` errors.

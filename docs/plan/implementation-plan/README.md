@@ -56,12 +56,12 @@ flowchart TB
 | :-: | :--- | :-: | :-: | :--- | :--- | ---: | ---: |
 | **01** | [track-01-phases-01-05-foundation-and-design.md](track-01-phases-01-05-foundation-and-design.md) | 01–05 | 001–030 | Layers 1–2 | Gradle, Hilt, Manifest, Common, Keystore/Biometric/PIN, Design System v1.0 | 265 | 4,016 |
 | **02** | [track-02-phases-06-10-database-and-search.md](track-02-phases-06-10-database-and-search.md) | 06–10 | 031–060 | Layer 3 | Room `v3.5.0` entities, 20 compound `@Index`, Migrations, **FTS5**, DAOs, `query_cache` | 265 | 3,786 |
-| **03** | [track-03-phases-11-15-data-and-domain-core.md](track-03-phases-11-15-data-and-domain-core.md) | 11–15 | 061–090 | Layer 4 (Data) + Domain | DataStore, i18n, Audit, Cat A–F Firewall, Math, 6 FSMs, Repositories & Seed | 272 | 3,987 |
-| **04** | [track-04-phases-16-20-services-auth-sync-backup.md](track-04-phases-16-20-services-auth-sync-backup.md) | 16–20 | 091–120 | Layer 6 + Hardware | Media/QR/RFID/Voice, Auth/Guest/OTP, Firestore Rules, Sync, BYOS & 4-Layer Backup | 266 | 3,754 |
-| **05** | [track-05-phases-21-25-shell-ui-onboarding-animals.md](track-05-phases-21-25-shell-ui-onboarding-animals.md) | 21–25 | 121–150 | Layers 4 (UI), 5 & 7 | UI Kit, Triadic Shell, 12-Tile FAB, `<AnimalSelectSheet />`, Onboarding & Animal Master | 266 | 3,992 |
-| **06** | [track-06-phases-26-30-breeding-plm-closeup-health.md](track-06-phases-26-30-breeding-plm-closeup-health.md) | 26–30 | 151–180 | Layers 8–9 | Heat/AI (`36h`, `v4.2.2`), PD/Calving Tx, PLM, Close-Up V11.10, Health, Culling & EVP | 276 | 4,314 |
-| **07** | [track-07-phases-31-35-milk-finance-ins-extended.md](track-07-phases-31-35-milk-finance-ins-extended.md) | 31–35 | 181–210 | Layers 10–12 + Mock | Sold-First Milk, SMS/OCR/Amul PDF (`±₹0.05`), Finance v12, `INS`, Ext V12 & Mock Gen | 270 | 4,039 |
-| **08** | [track-08-phases-36-40-alerts-workers-ai-byok.md](track-08-phases-36-40-alerts-workers-ai-byok.md) | 36–40 | 211–240 | Layers 13–14 | 23 Unique Alerts, Dry Period FSM, WorkManager Suite, Firebase AI Logic/RAG/BYOK/Gemma 3 | 294 | 4,076 |
+| **03** | [track-03-phases-11-15-data-and-domain-core.md](track-03-phases-11-15-data-and-domain-core.md) | 11–15 | 061–090 | Layer 4 (Data) + Domain | DataStore, i18n, Audit, Cat A–F Firewall, Math, 6 FSMs, Repositories & Seed | 271 | 3,988 |
+| **04** | [track-04-phases-16-20-services-auth-sync-backup.md](track-04-phases-16-20-services-auth-sync-backup.md) | 16–20 | 091–120 | Layer 6 + Hardware | Media/QR/RFID/Voice, Auth/Guest/OTP, Firestore Rules, Sync, BYOS & 4-Layer Backup | 265 | 3,786 |
+| **05** | [track-05-phases-21-25-shell-ui-onboarding-animals.md](track-05-phases-21-25-shell-ui-onboarding-animals.md) | 21–25 | 121–150 | Layers 4 (UI), 5 & 7 | UI Kit, Triadic Shell, 12-Tile FAB, `<AnimalSelectSheet />`, Onboarding & Animal Master | 265 | 3,992 |
+| **06** | [track-06-phases-26-30-breeding-plm-closeup-health.md](track-06-phases-26-30-breeding-plm-closeup-health.md) | 26–30 | 151–180 | Layers 8–9 | Heat/AI (`36h`, `v4.2.2`), PD/Calving Tx, PLM, Close-Up V11.10, Health, Culling & EVP | 275 | 4,314 |
+| **07** | [track-07-phases-31-35-milk-finance-ins-extended.md](track-07-phases-31-35-milk-finance-ins-extended.md) | 31–35 | 181–210 | Layers 10–12 + Mock | Sold-First Milk, SMS/OCR/Amul PDF (`±₹0.05`), Finance v12, `INS`, Ext V12 & Mock Gen | 269 | 4,039 |
+| **08** | [track-08-phases-36-40-alerts-workers-ai-byok.md](track-08-phases-36-40-alerts-workers-ai-byok.md) | 36–40 | 211–240 | Layers 13–14 | 23 Unique Alerts, Dry Period FSM, WorkManager Suite, Firebase AI Logic/RAG/BYOK/Gemma 3 | 293 | 4,161 |
 | **09** | [track-09-phases-41-45-settings-i18n-qa-perf.md](track-09-phases-41-45-settings-i18n-qa-perf.md) | 41–45 | 241–270 | Layer 15 + QA | Dashboard, Charts, 20 Reports (`PdfDocument`), 18 Settings, i18n/A11y & Automated CI | 285 | 4,104 |
 | **10** | [track-10-phases-46-50-beta-release-launch.md](track-10-phases-46-50-beta-release-launch.md) | 46–50 | 271–300 | Layer 16 | R8 `<15 MB`, Baseline Profiles, Chaos, Play/OTA, Banaskantha Beta & Gujarat Launch | 282 | 3,909 |
 | | **Total (10 Tracks · 50 Phases · 300 Steps)** | **01–50** | **001–300** | **Layers 1–16** | **100% Native Android · Zero Stubs · 0 Forward Deps** | **2,735** | **40,095** |
@@ -240,14 +240,14 @@ flowchart TB
 
 ---
 
-## 7. Mandatory Global Verification Gates (Every Phase)
+## 7. Mandatory Global Verification Gates (Activation-Phased)
 
-1. `bash scripts/check-stubs.sh` → **`0`** stub / TODO / FIXME markers.
-2. `python3 scripts/check-strings-parity.py` → **`0`** missing keys or format mismatches across `values`, `values-gu`, `values-hi`.
-3. `bash scripts/check-security-invariants.sh` → **`0`** hardcoded `AIza` keys, `0` `firebase-storage` deps, `0` location permissions, `0` `fallbackToDestructiveMigration`, `0` main-classpath test-dep leaks.
-4. `./gradlew testDebugUnitTest lintDebug` → **`0`** failing tests, **`0`** critical lint errors.
-5. Mock Data isolation check: `sync_queue` contains **`0`** rows where `is_mock_data = 1` or `skip_sync = 1`.
-6. Release gates (Track 10): APK **`< 15 MB`**, Cold Start **`< 2.0 s`** (worst-case `< 3.0 s`), Warm **`< 1.0 s`**, **`60 fps`** (`<=5%` jank), Battery **`< 5% / hr`**.
+1. `bash scripts/check-stubs.sh` *(active now; pass `app/src` once code exists)* → **`0`** stub / TODO / FIXME markers.
+2. `python3 scripts/check-strings-parity.py` *(activates at **Phase 01 Step 006**)* → **`0`** missing keys or format mismatches across `values`, `values-gu`, `values-hi`.
+3. `bash scripts/check-security-invariants.sh` *(activates at **Phase 45 Step 268**)* → **`0`** hardcoded `AIza` keys, `0` `firebase-storage` deps, `0` location permissions, `0` `fallbackToDestructiveMigration`, `0` main-classpath test-dep leaks.
+4. `./gradlew testDebugUnitTest lintDebug` *(activates after **Phase 01 Steps 001–003**)* → **`0`** failing tests, **`0`** critical lint errors.
+5. Mock Data isolation check: `sync_queue` contains **`0`** rows where `sync_status = 'excluded'` *(canonical barrier; see `10.2`)*.
+6. Release gates (Track 10): APK **`< 15 MB`** target, Cold Start **`< 2.0 s`** Macrobenchmark (`< 3.0 s` field worst-case), Warm **`< 1.0 s`**, **`60 fps`** target (`<=5%` jank), Battery **`< 5% / hr`** (50% indoor brightness).
 
 ---
 

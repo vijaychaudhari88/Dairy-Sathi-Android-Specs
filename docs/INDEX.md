@@ -30,7 +30,7 @@
 
 1. **Structured Exact Indexes — [`docs/agent-index/`](agent-index/README.md)**
    - Zero-dependency Python CLI (`lookup.py`) + deterministic generator (`rebuild.py`).
-   - Exact JSON maps: `specs.json`, `phases.json`, `files-to-spec.json` (`490` target paths), `symbols.json` (ADRs, Alerts, Reports, Settings, Room Tables, Compound Indexes, Triggers, Validation Cats, Workers, FSMs, Conflicts), `manifest.json` (SHA-256 freshness).
+   - Exact JSON maps: `specs.json`, `phases.json`, `files-to-spec.json`, `symbols.json` (ADRs, Alerts, Reports, Settings, Room Tables, Compound Indexes, Triggers, Validation Cats, Workers, FSMs, Conflicts), `manifest.json` (SHA-256 freshness).
 2. **Project-Local Full-Text BM25 — `.qmd/`**
    - Collections: `dairy-sathi-prd` (`77` files) and `dairy-sathi-plan` (`13` files).
    - Auto-discovered by `qmd` whenever `cwd` is inside this project; does not touch global `second-brain-*` collections.

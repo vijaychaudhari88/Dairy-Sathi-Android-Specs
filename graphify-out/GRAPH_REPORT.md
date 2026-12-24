@@ -1,7 +1,7 @@
 # Graph Report - dairy Sathi app prd and specs  (2026-12-24)
 
 ## Corpus Check
-- 90 files · ~35,880 words
+- 90 files · ~36,129 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -51,7 +51,7 @@
 
 ### Community 0 - "Spec 3.4: Module & Infrastructure Tables"
 Cohesion: 0.06
-Nodes (98): Track 02 (P06–P10), 3.1 — 3.1 Naming, Common Fields & ID Conventions, 3.2 — 3.2 Complete Schema History (v1.0.0 → v3.5.0), 3.3 — 3.3 Core Entity Tables (21 Baseline Tables), 3.4 — 3.4 Module & Infrastructure Tables Added in v3.3.0–v3.5.0, 3.6 — 3.6 Compound Indexes (20 Total — Room SQLite @Index), 3.7 — 3.7 Search, Query Cache & Eviction Targets, Phase 06: Common Sync Mixin, ByosMediaObject & Core Entities (Tables 1–10) (+90 more)
+Nodes (97): Track 02 (P06–P10), 3.1 — 3.1 Naming, Common Fields & ID Conventions, 3.2 — 3.2 Complete Schema History (v1.0.0 → v3.5.0), 3.3 — 3.3 Core Entity Tables (21 Baseline Tables), 3.4 — 3.4 Module & Infrastructure Tables Added in v3.3.0–v3.5.0, 3.6 — 3.6 Compound Indexes (20 Total — Room SQLite @Index), 3.7 — 3.7 Search, Query Cache & Eviction Targets, Phase 06: Common Sync Mixin, ByosMediaObject & Core Entities (Tables 1–10) (+89 more)
 
 ### Community 1 - "Phase 15: Offline-First Repository Layer"
 Cohesion: 0.07
@@ -63,7 +63,7 @@ Nodes (73): Track 01 (P01–P05), Track 04 (P16–P20), 1.5 — 1.5 Canonical Ar
 
 ### Community 3 - "Phase 46: R8 Shrinking"
 Cohesion: 0.07
-Nodes (58): Track 10 (P46–P50), synthesis-plan — Dairy Sathi — Master PRD & Technical Specification Synthesis Plan, 1.1 — 1.1 Product Identity & Mission, 1.2 — 1.2 Core Value Propositions, 1.3 — 1.3 Target Personas, 1.4 — 1.4 Product Scope Boundaries, 1.6 — 1.6 Success Metrics, Product KPIs & Farmer ROI Targets, 12.2 — 12.2 Non-Functional Requirements & Performance SLAs (+50 more)
+Nodes (59): Track 10 (P46–P50), synthesis-plan — Dairy Sathi — Master PRD & Technical Specification Synthesis Plan, 1.1 — 1.1 Product Identity & Mission, 1.2 — 1.2 Core Value Propositions, 1.3 — 1.3 Target Personas, 1.4 — 1.4 Product Scope Boundaries, 1.6 — 1.6 Success Metrics, Product KPIs & Farmer ROI Targets, 12.2 — 12.2 Non-Functional Requirements & Performance SLAs (+51 more)
 
 ### Community 4 - "Phase 41: Bento Dashboard"
 Cohesion: 0.08
@@ -109,7 +109,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `conflict-matrix — Source Coverage & Conflict Resolution Matrix`, `roadmap — Dairy Sathi — Native Android Implementation Roadmap (50 Phases / 300 Steps)`, `synthesis-plan — Dairy Sathi — Master PRD & Technical Specification Synthesis Plan` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Spec 3.4: Module & Infrastructure Tables` be split into smaller, more focused modules?**
-  _Cohesion score 0.05659583420997265 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.057345360824742266 - nodes in this community are weakly interconnected._
 - **Why does `Phase 43: Complete 18 Universal Settings Categories, Data Health & Help Center` connect `Phase 43: Complete 18 Universal Settings` to `Spec 3.4: Module & Infrastructure Tables`, `Phase 16: Media Pipeline`, `Phase 41: Bento Dashboard`, `Spec 6.2: Canonical 23-Alert Taxonomy`, `Phase 38: Nightly`, `Phase 39: Zero-Cost Gemini AI Core`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `Phase 15: Offline-First Repository Layer` be split into smaller, more focused modules?**

@@ -84,6 +84,8 @@ def normalize_target_path(raw: str) -> str | None:
     s = re.sub(r"^all\s+.*$", "", s, flags=re.IGNORECASE).strip()
     if not s or " " in s and not s.startswith("app/"):
         return None
+    if re.fullmatch(r"[\d–\-]+", s):
+        return None
     s = s.rstrip(".,;")
     if SOURCE_PREFIX_RE.match(s):
         return f"app/src/main/java/com/dairysathi/app/{s}"

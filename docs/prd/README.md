@@ -108,7 +108,7 @@ Each domain module lives in its own folder with a sub-index (`README.md`) and on
 - `10.4` — [Zero-Cost Firebase Optimization & BYOS v3.5.0 Media Vault](10-security-sync-and-backup/10.4-zero-cost-firebase-optimization-byos-v3-5-0-media-va.md)
 - `10.5` — [India DPDP Act & GDPR Compliance](10-security-sync-and-backup/10.5-india-dpdp-act-gdpr-compliance.md)
 
-### [11. Reports Catalog (20 Reports), Formulas & Exports](11-reports-and-exports/README.md) (1 specs)
+### [11. Reports Catalog (20 Reports), Formulas & Exports](11-reports-and-exports/README.md) (1 spec)
 - `11.1` — [Reports Catalog (20 Reports), Formulas & Exports](11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md)
 
 ### [12. Android Lifecycle, NFRs, QA, Release & Glossary](12-android-nfrs-qa-and-release/README.md) (6 specs)
@@ -136,3 +136,4 @@ Each domain module lives in its own folder with a sub-index (`README.md`) and on
 - **[IMPLEMENTATION_ROADMAP.md](../plan/IMPLEMENTATION_ROADMAP.md)** — Unified 50-Phase / 300-Step Native Android roadmap (incl. Phases 13–25).
 - **[PRD_TSD_SYNTHESIS_PLAN.md](../plan/PRD_TSD_SYNTHESIS_PLAN.md)** — Synthesis execution record.
 - **[CONTEXT_LEDGER.md](../../CONTEXT_LEDGER.md)** — Anchored invariants ledger for agent sessions.
+- **Known Source PRD Errata (normalized in plan):** See [`implementation-plan/README.md` §8](../plan/implementation-plan/README.md#8-source-prd-errata-noted-during-plan-synthesis--open-v11-items) (`"JS/TS"` in `1.2`, `"250 Steps"` in `1.5` ADR-10, `"Zod + RHF"` in `4.1`).

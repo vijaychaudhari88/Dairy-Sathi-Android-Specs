@@ -163,8 +163,8 @@
   "adrs": {
     "ADR-01": {
       "area": "Native Android Stack",
-      "choice": "Kotlin 2.5.0 (built-in AGP 9.5.3 / Gradle 9.6, min JDK 17 / JDK 21 rec.), KSP matching Kotlin (2.5.0-[ver]), Compose BOM 2026.11.00, Material 3 1.5.0, Hilt 2.61 (hilt-work/hilt-navigation-compose 1.4.0), Coroutines 1.11.0/StateFlow, Room 2.8.5 SQLite (no -ktx; optional sqlcipher-android:4.22.0@aar + sqlite:2.7.0), DataStore 1.3.0 + Tink 1.24.0, WorkManager 2.12.0 (no -ktx), CameraX 1.7.0 + ML Kit 17.3.0, Retrofit 3.0.0/OkHttp 5.5.1, Vico 3.4.0, Android PdfDocument, Firebase BoM 35.3.0 (asia-south1, no -ktx), Firebase AI Logic (firebase-ai 18.3.0), R8 + Baseline Profiles (SDK 26–36, 16 KB aligned, sub-15 MB APK)",
-      "superseded": "PWA (React 18/19, Vite, Tailwind, Dexie.js, Workbox, Appilix wrapper); SDK 35 target; deprecated security-crypto / play-services-auth / GoogleAccountCredential / generativeai / ShortcutBadger / MPAndroidChart / -ktx stubs",
+      "choice": "Native Android (com.dairysathi.app, Kotlin/Compose/Room/Hilt/WorkManager/Firebase Spark + AI Logic, SDK 26–36, JDK 21 min, 16 KB aligned, target <15 MB APK) — exact pinned coordinates live solely in 2.2 (single source of truth)",
+      "superseded": "PWA (React 18/19, Vite, Tailwind, Dexie.js, Workbox, Appilix wrapper); SDK 35 target; JDK 17; deprecated security-crypto / play-services-auth / GoogleAccountCredential / generativeai / ShortcutBadger / MPAndroidChart / -ktx stubs",
       "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
       "line": 12,
       "phases": [
@@ -247,8 +247,8 @@
     },
     "ADR-09": {
       "area": "Zero-Cost Storage & AI",
-      "choice": "BYOS v3.5.0 (Firestore JSON + 1.5 KB thumb; Google Drive drive.file 300 KB WebP, 0 B Firebase Storage — Cloud Storage requires Blaze). Gemini Free Tier via Firebase AI Logic + App Check (gemini-3.5-flash-lite default / gemini-3.8-flash; dynamic per-project AI Studio limits), 97% Kotlin token crush, local semantic cache, opt-in BYOK (BiometricPrompt + Android Keystore AES-256-GCM, 100 req/day & 500K tokens/day breaker), optional on-device LiteRT-LM (Gemma 3 1B-IT / Gemma 3n)",
-      "superseded": "Deprecated gemini-1.5-flash / gemini-2.5-flash; deprecated standalone generativeai SDK; erroneous \"60 RPM\" typo; unrestricted client-side central keys ($14k risk)",
+      "choice": "BYOS v3.5.0 (Firestore JSON + 1.5 KB thumb; Google Drive drive.file 300 KB WebP, 0 B Firebase Storage — Cloud Storage requires Blaze). Gemini Free Tier via Firebase AI Logic + App Check (gemini-3.5-flash-lite default / gemini-3.8-flash; dynamic per-project AI Studio limits), 97% target Kotlin token reduction, local semantic cache, opt-in BYOK (BiometricPrompt + Android Keystore AES-256-GCM, 100 req/day & 500K tokens/day UX breaker), optional on-device LiteRT-LM (Gemma 3 1B-IT / Gemma 3n)",
+      "superseded": "Deprecated gemini-1.5-flash / gemini-2.5-flash; deprecated standalone generativeai SDK; \"60 RPM\" typo; unrestricted client-side central keys ($14k risk)",
       "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
       "line": 20,
       "phases": [
@@ -314,8 +314,8 @@
       "id": 3,
       "category": "Breeding",
       "name": "Calving Overdue",
-      "trigger": "today > ECD (persistent; ECD+7d mummification check)",
-      "dismissible": "Yes (reason)",
+      "trigger": "today > ECD (ECD+7d mummification check; re-surfaces daily if snoozed)",
+      "dismissible": "Snooze w/ reason",
       "priority": "Red",
       "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
       "line": 12,
@@ -601,7 +601,7 @@
       "id": 17,
       "category": "PLM",
       "name": "Retained Placenta",
-      "trigger": "18h post loss_time if RP unresolved",
+      "trigger": "18h post loss_time (fallback loss_date 00:00 local if null) if RP unresolved",
       "dismissible": "No",
       "priority": "Red",
       "spec_file": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
@@ -1073,7 +1073,7 @@
     },
     "10": {
       "id": 10,
-      "name": "Insurance Alerts (Sec 18)",
+      "name": "Insurance Alerts (5.6 / 6.2 Alert 15–16)",
       "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
       "line": 8,
       "phase": "P43"
@@ -1108,7 +1108,7 @@
     },
     "15": {
       "id": 15,
-      "name": "AI Assistant, BYOK Vault (Biometric) & MediaPipe Edge",
+      "name": "AI Assistant, BYOK Vault (Biometric) & LiteRT-LM (Gemma 3)",
       "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
       "line": 8,
       "phase": "P43"
@@ -1122,7 +1122,7 @@
     },
     "17": {
       "id": 17,
-      "name": "Developer Options & Mock Data Generator (7-tap)",
+      "name": "Developer Options & Mock Data Generator (7-tap, src/debug/ only)",
       "spec_file": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
       "line": 8,
       "phase": "P43"
@@ -1328,11 +1328,11 @@
           "end_line": 140
         },
         {
-          "phase": "P08",
-          "step": "S048",
+          "phase": "P10",
+          "step": "S056",
           "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
-          "start_line": 154,
-          "end_line": 158
+          "start_line": 234,
+          "end_line": 238
         }
       ]
     },
@@ -1536,6 +1536,13 @@
           "end_line": 88
         },
         {
+          "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
           "phase": "P19",
           "step": "S112",
           "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
@@ -1548,13 +1555,6 @@
           "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
           "start_line": 154,
           "end_line": 158
-        },
-        {
-          "phase": "P35",
-          "step": "S209",
-          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
-          "start_line": 256,
-          "end_line": 260
         }
       ]
     },
@@ -2772,13 +2772,6 @@
           "end_line": 76
         },
         {
-          "phase": "P08",
-          "step": "S048",
-          "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
-          "start_line": 154,
-          "end_line": 158
-        },
-        {
           "phase": "P12",
           "step": "S072",
           "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
@@ -2819,6 +2812,13 @@
           "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
           "start_line": 94,
           "end_line": 98
+        },
+        {
+          "phase": "P32",
+          "step": "S191",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 100,
+          "end_line": 104
         }
       ]
     },
@@ -3857,17 +3857,17 @@
   "conflicts": {
     "1": {
       "id": 1,
-      "area": "Frontend Stack",
-      "positions": "V11.4.6 (React 18.2 / Vite 5 / TW 3.4 / JS-only / Context API) vs Arch Spec (React 19 / Vite 8 / TW v4 / TS 5.9 strict / Zustand v5 / Dexie v4.4 / Zod v4.4)",
-      "resolution": "Modern PWA Stack: React 19, TS 5.9 strict, Vite 8+Rolldown+SWC, TW v4 stable, Zustand v5, Dexie v4.4+ (ADR-01)",
+      "area": "Platform & Stack",
+      "positions": "V11.4.6 (React 18.2 / Vite 5 / TW 3.4 / JS-only) vs Arch Spec (React 19 / Vite 8 / TW v4 / TS / Dexie)",
+      "resolution": "Native Android (com.dairysathi.app): Kotlin 2.5.0, Jetpack Compose BOM 2026.11.00, Material 3 1.5.0, Room 2.8.5 SQLite + FTS5, Hilt 2.61, WorkManager 2.12.0, JDK 21 min (ADR-01, see 2.2)",
       "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
       "line": 174
     },
     "2": {
       "id": 2,
-      "area": "TW v4 Version Label",
+      "area": "Legacy TW v4 Version Label",
       "positions": "Arch Spec labels tailwindcss v4.0.0-alpha.1 as 'Stable'",
-      "resolution": "Pin actual stable Tailwind CSS v4 release at build time (ADR-01)",
+      "resolution": "Superseded by Native Android Jetpack Compose + Material 3 1.5.0 (ADR-01)",
       "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
       "line": 175
     },
@@ -3899,7 +3899,7 @@
       "id": 6,
       "area": "Client-Side Search Engine",
       "positions": "MiniSearch (V11.4.6, Arch Spec, INS) vs @orama/orama v3.x (Incomplete Items.md, Financial Core)",
-      "resolution": "@orama/orama v3.x in Web Worker (search.worker.ts) with EN/HI/GU transliteration (ADR-04)",
+      "resolution": "SQLite FTS5 virtual tables + Room triggers with Kotlin EN/HI/GU phonetic transliteration (ADR-04)",
       "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
       "line": 179
     },
@@ -3978,8 +3978,8 @@
     "16": {
       "id": 16,
       "area": "Mock Data sync_status Enum",
-      "positions": "Synced",
-      "resolution": "Pending",
+      "positions": "Synced / Pending / Conflict vs Mock Gen requiring excluded",
+      "resolution": "Added 'excluded' to sync_status enum as the single canonical mock-isolation barrier (ADR-09 / 10.2)",
       "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
       "line": 189
     },
@@ -4033,9 +4033,9 @@
     },
     "23": {
       "id": 23,
-      "area": "AnimalFormPreset TS Union Gap",
-      "positions": "Omits 'dehorning' despite table defining it",
-      "resolution": "Added 'dehorning' to AnimalFormPreset union (Part IX)",
+      "area": "AnimalFormPreset Enum Gap",
+      "positions": "Omits Dehorning despite table defining it",
+      "resolution": "Added Dehorning to Kotlin AnimalFormPreset sealed/enum type (Part IX)",
       "spec_file": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
       "line": 196
     },

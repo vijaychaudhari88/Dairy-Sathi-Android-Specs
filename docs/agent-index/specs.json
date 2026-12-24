@@ -255,7 +255,7 @@
       "path": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
       "title": "1.5 Canonical Architecture Decision Records (ADRs)",
       "lines": 27,
-      "words": 883,
+      "words": 827,
       "headings": [
         {
           "level": 1,
@@ -367,7 +367,7 @@
       "path": "docs/prd/02-architecture-and-stack/2.2-canonical-native-android-technology-stack-matrix.md",
       "title": "2.2 Canonical Native Android Technology Stack Matrix",
       "lines": 38,
-      "words": 743,
+      "words": 759,
       "headings": [
         {
           "level": 1,
@@ -659,7 +659,7 @@
       "path": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
       "title": "3.4 Module & Infrastructure Tables Added in v3.3.0–v3.5.0",
       "lines": 40,
-      "words": 650,
+      "words": 662,
       "headings": [
         {
           "level": 1,
@@ -1184,7 +1184,7 @@
       "path": "docs/prd/06-alerts-and-automation/6.2-canonical-23-alert-taxonomy-zero-id-collisions.md",
       "title": "6.2 Canonical 23-Alert Taxonomy (Zero ID Collisions)",
       "lines": 38,
-      "words": 633,
+      "words": 643,
       "headings": [
         {
           "level": 1,
@@ -1370,14 +1370,14 @@
       "module": "07",
       "path": "docs/prd/07-finance-milk-and-pdf/7.5-canonical-9-auto-creation-financial-triggers.md",
       "title": "7.5 Canonical 9 Auto-Creation Financial Triggers",
-      "lines": 26,
-      "words": 241,
+      "lines": 28,
+      "words": 297,
       "headings": [
         {
           "level": 1,
           "text": "7.5 Canonical 9 Auto-Creation Financial Triggers",
           "start_line": 1,
-          "end_line": 26
+          "end_line": 28
         }
       ],
       "adrs": [],
@@ -1422,7 +1422,7 @@
       "path": "docs/prd/08-ai-voice-and-safety/8.1-free-tier-reality-quota-guardrails.md",
       "title": "8.1 Free-Tier Reality & Quota Guardrails",
       "lines": 24,
-      "words": 435,
+      "words": 516,
       "headings": [
         {
           "level": 1,
@@ -1724,14 +1724,14 @@
       "module": "10",
       "path": "docs/prd/10-security-sync-and-backup/10.2-encryption-corrected-firestore-storage-rules.md",
       "title": "10.2 Encryption & Corrected Firestore / Storage Rules",
-      "lines": 61,
-      "words": 393,
+      "lines": 77,
+      "words": 479,
       "headings": [
         {
           "level": 1,
           "text": "10.2 Encryption & Corrected Firestore / Storage Rules",
           "start_line": 1,
-          "end_line": 61
+          "end_line": 77
         }
       ],
       "adrs": [],
@@ -1751,7 +1751,7 @@
       "path": "docs/prd/10-security-sync-and-backup/10.3-adaptive-multi-device-sync-engine.md",
       "title": "10.3 Adaptive Multi-Device Sync Engine",
       "lines": 20,
-      "words": 270,
+      "words": 315,
       "headings": [
         {
           "level": 1,
@@ -1774,7 +1774,7 @@
       "path": "docs/prd/10-security-sync-and-backup/10.4-zero-cost-firebase-optimization-byos-v3-5-0-media-va.md",
       "title": "10.4 Zero-Cost Firebase Optimization & BYOS v3.5.0 Media Vault",
       "lines": 25,
-      "words": 337,
+      "words": 405,
       "headings": [
         {
           "level": 1,
@@ -1921,7 +1921,7 @@
       "path": "docs/prd/12-android-nfrs-qa-and-release/12.2-non-functional-requirements-performance-slas.md",
       "title": "12.2 Non-Functional Requirements & Performance SLAs",
       "lines": 27,
-      "words": 286,
+      "words": 306,
       "headings": [
         {
           "level": 1,
@@ -2008,7 +2008,7 @@
       "path": "docs/prd/12-android-nfrs-qa-and-release/12.5-18-universal-settings-categories.md",
       "title": "12.5 18 Universal Settings Categories",
       "lines": 14,
-      "words": 202,
+      "words": 208,
       "headings": [
         {
           "level": 1,
@@ -2075,14 +2075,14 @@
       "module": null,
       "path": "docs/prd/README.md",
       "title": "Dairy Sathi (તમારા ડેરીનો સાથી) — Modular Native Android PRD & Specifications",
-      "lines": 138,
-      "words": 1212,
+      "lines": 139,
+      "words": 1236,
       "headings": [
         {
           "level": 1,
           "text": "Dairy Sathi (તમારા ડેરીનો સાથી) — Modular Native Android PRD & Specifications",
           "start_line": 1,
-          "end_line": 138
+          "end_line": 139
         },
         {
           "level": 2,
@@ -2158,7 +2158,7 @@
         },
         {
           "level": 3,
-          "text": "11. Reports Catalog (20 Reports), Formulas & Exports (1 specs)",
+          "text": "11. Reports Catalog (20 Reports), Formulas & Exports (1 spec)",
           "start_line": 111,
           "end_line": 113
         },
@@ -2178,11 +2178,12 @@
           "level": 2,
           "text": "4. Companion Documents",
           "start_line": 133,
-          "end_line": 138
+          "end_line": 139
         }
       ],
       "adrs": [
-        "ADR-06"
+        "ADR-06",
+        "ADR-10"
       ],
       "implementing_phases": []
     },
@@ -2193,7 +2194,7 @@
       "path": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
       "title": "Source Coverage & Conflict Resolution Matrix",
       "lines": 197,
-      "words": 3535,
+      "words": 3541,
       "headings": [
         {
           "level": 1,
@@ -2283,7 +2284,7 @@
       "path": "docs/plan/IMPLEMENTATION_ROADMAP.md",
       "title": "Dairy Sathi — Native Android Implementation Roadmap (50 Phases / 300 Steps)",
       "lines": 53,
-      "words": 954,
+      "words": 798,
       "headings": [
         {
           "level": 1,
@@ -2293,24 +2294,26 @@
         },
         {
           "level": 2,
-          "text": "1. Execution Track Overview",
+          "text": "1. Execution Track Overview (10 Tracks · 50 Phases · 300 Steps)",
           "start_line": 10,
-          "end_line": 23
+          "end_line": 26
         },
         {
           "level": 2,
-          "text": "2. Phase-by-Phase Milestone Schedule (Native Android — 50 Phases)",
-          "start_line": 24,
+          "text": "2. Track-by-Track Milestone Schedule (1:1 with implementation-plan/README.md)",
+          "start_line": 27,
           "end_line": 45
         },
         {
           "level": 2,
-          "text": "3. Mandatory Verification Gates (Zero Slop Debt)",
+          "text": "3. Verification Gates (Activation-Phased)",
           "start_line": 46,
           "end_line": 53
         }
       ],
-      "adrs": [],
+      "adrs": [
+        "ADR-05"
+      ],
       "implementing_phases": []
     },
     {
@@ -2381,7 +2384,7 @@
       "path": "docs/plan/implementation-plan/README.md",
       "title": "Dairy Sathi — Complete 50-Phase / 300-Step Dependency-Sorted Implementation Plan",
       "lines": 261,
-      "words": 4328,
+      "words": 4359,
       "headings": [
         {
           "level": 1,
@@ -2427,7 +2430,7 @@
         },
         {
           "level": 2,
-          "text": "7. Mandatory Global Verification Gates (Every Phase)",
+          "text": "7. Mandatory Global Verification Gates (Activation-Phased)",
           "start_line": 243,
           "end_line": 253
         },

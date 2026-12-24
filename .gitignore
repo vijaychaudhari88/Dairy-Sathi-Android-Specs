@@ -1,0 +1,31 @@
+# Android / Gradle build & IDE artifacts
+build/
+.gradle/
+.idea/
+*.iml
+captures/
+.cxx/
+*.apk
+*.aab
+*.dex
+*.ap_
+
+# Local machine & secrets (NEVER commit to public repo)
+local.properties
+*.keystore
+*.jks
+google-services.json
+firebase-debug.log
+.env
+.env.*
+
+# Keep Room exported schemas tracked for MigrationTestHelper
+!app/schemas/
+!app/schemas/**
+
+# Local OS / temp / agent scratch
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.egm/

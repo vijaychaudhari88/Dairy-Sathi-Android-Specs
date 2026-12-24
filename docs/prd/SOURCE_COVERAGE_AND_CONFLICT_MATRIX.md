@@ -171,12 +171,12 @@
 
 | # | Conflict Area | Competing Positions | Canonical Resolution (ADR) |
 | :-: | :--- | :--- | :--- |
-| 1 | **Frontend Stack** | V11.4.6 (React 18.2 / Vite 5 / TW 3.4 / JS-only / Context API) vs Arch Spec (React 19 / Vite 8 / TW v4 / TS 5.9 strict / Zustand v5 / Dexie v4.4 / Zod v4.4) | Modern PWA Stack: React 19, TS 5.9 strict, Vite 8+Rolldown+SWC, TW v4 **stable**, Zustand v5, Dexie v4.4+ (**ADR-01**) |
-| 2 | **TW v4 Version Label** | Arch Spec labels `tailwindcss v4.0.0-alpha.1` as 'Stable' | Pin actual stable Tailwind CSS v4 release at build time (**ADR-01**) |
+| 1 | **Platform & Stack** | V11.4.6 (React 18.2 / Vite 5 / TW 3.4 / JS-only) vs Arch Spec (React 19 / Vite 8 / TW v4 / TS / Dexie) | **Native Android (`com.dairysathi.app`)**: Kotlin `2.5.0`, Jetpack Compose BOM `2026.11.00`, Material 3 `1.5.0`, Room `2.8.5` SQLite + FTS5, Hilt `2.61`, WorkManager `2.12.0`, JDK 21 min (**ADR-01**, see `2.2`) |
+| 2 | **Legacy TW v4 Version Label** | Arch Spec labels `tailwindcss v4.0.0-alpha.1` as 'Stable' | Superseded by Native Android Jetpack Compose + Material 3 `1.5.0` (**ADR-01**) |
 | 3 | **Schema Version `v3.3.0` Collision** | Insurance (`INS`) vs Transition Tracker V11.5 both declare `v3.3.0` | Sequential chain: `v3.3.0` = INS + Transition V11.10 fields; `v3.4.0` = PLM + Milk Audit + Individual Milk + Drafts + Categories; `v3.5.0` = BYOS + AI Telemetry + Extended V12 (**ADR-02**) |
 | 4 | **Schema Version `v3.4.0` Collision** | Pregnancy Loss/Prolapse (`PLM`) vs Milk PDF Import (`MILK-COMP-AUDIT`) both declare `v3.4.0` | Both cleanly merged into unified `v3.4.0` migration (**ADR-02**) |
 | 5 | **Primary Key ID Format** | 20-char base62 pushID (`v3.2.0`/INS/Mock Gen) vs UUIDv4/UUIDv7 (Milk Audit/Financial Ingestion) | `generateId('push')` for core synced tables; `UUIDv7` for time-ordered append-only log tables (**ADR-03**) |
-| 6 | **Client-Side Search Engine** | `MiniSearch` (V11.4.6, Arch Spec, INS) vs `@orama/orama` v3.x (`Incomplete Items.md`, Financial Core) | `@orama/orama` v3.x in Web Worker (`search.worker.ts`) with EN/HI/GU transliteration (**ADR-04**) |
+| 6 | **Client-Side Search Engine** | `MiniSearch` (V11.4.6, Arch Spec, INS) vs `@orama/orama` v3.x (`Incomplete Items.md`, Financial Core) | **SQLite FTS5** virtual tables + Room triggers with Kotlin EN/HI/GU phonetic transliteration (**ADR-04**) |
 | 7 | **Alert IDs `15` & `16` Collision** | Insurance claims 15–16 (Premium Due, Policy Expiring) vs Transition V11.5 claims 15–16 (Pre-Calving Risk, Fresh Cow) | Unique 1–23 taxonomy: 1–14 baseline, 15–16 Insurance, 17–21 PLM, 22–23 Transition V11.10 (**ADR-05**) |
 | 8 | **Design System & WCAG** | `DESIGN_SYSTEM.md` (`#2E7D32` green, `#FF6D00` CTA, WCAG AAA, 18sp) vs Arch Spec (`#2563EB`, AA) vs V11.4.6 (`#2563EB`, `#000000`, 16sp) | `DESIGN_SYSTEM.md` v1.0: Forest Green + Safety Orange, WCAG AAA, 60–72dp targets, amber `#D97706` (no pure yellow) (**ADR-06**) |
 | 9 | **Financial Category Save Rule** | Strict Leaf-Node-only lock vs v12.0 Quick Save Rule (save at any level) | v12.0 Quick Save Rule: parent save maps to hidden virtual leaf `General` (**ADR-07**) |
@@ -186,12 +186,12 @@
 | 13 | **Dehorning Window** | 6–12 wks vs 6–16 wks vs `<4/>12` wk warn vs `>5 mo (150d)` overdue | Optimal 6–12 wk, warn 12–16 wk, overdue `>150d` (Cow calves only) (**ADR-08**) |
 | 14 | **Gemini Free Tier RPM** | 15 RPM (`Optimization.md` L370/758) vs erroneous 60 RPM (V11.4.6 L96 / `Optimization.md` L51) | Dynamic per-project AI Studio limits; `gemini-3.5-flash-lite` / `3.8-flash` via Firebase AI Logic + App Check; opt-in Biometric BYOK & LiteRT-LM Gemma 3 fallback (**ADR-09**) |
 | 15 | **Media Storage Architecture** | Firebase Storage (95% compression) vs BYOS Google Drive (`drive.file`) | BYOS v3.5.0: Firestore JSON + 1.5 KB thumb; Google Drive 300 KB WebP (**0 B Firebase Storage**) (**ADR-09**) |
-| 16 | **Mock Data `sync_status` Enum** | `Synced | Pending | Conflict` vs Mock Gen requiring `excluded` | Added `'excluded'` to `sync_status` enum + `skip_sync: true` hard barrier (**ADR-09**) |
+| 16 | **Mock Data `sync_status` Enum** | `Synced / Pending / Conflict` vs Mock Gen requiring `excluded` | Added `'excluded'` to `sync_status` enum as the single canonical mock-isolation barrier (**ADR-09** / `10.2`) |
 | 17 | **Transition Tracker Model** | V11.5 daily log table (`transition_monitoring_logs`) vs V11.10 exception-based | V11.10 exception-based (drops log table; uses 2 columns + Day -26/-21 gate) (**ADR-02 / Part V**) |
 | 18 | **Development Roadmap Count** | 50 phases (250 steps) vs 60 phases (120 prompts) vs 6 phases / 40 weeks (V11.4.6 internal) | Unified **50 Phases / 300 Steps** Native Android roadmap (**ADR-10**) |
 | 19 | **Firestore Rules Collection Name** | V11.4.6 §9.4/§9.6 match stale `/milk_records/` instead of `/production_records/` | Corrected to `/production_records/` + v3.3–3.5 collections (**Part X**) |
 | 20 | **FAB Size & Badge Cap** | FAB 72dp vs 60dp/64px; Badge `'99+'` vs actual number | 64dp standard FAB (72dp critical option); `'99+'` Android badge cap (**Part IX / VI**) |
 | 21 | **Gujarati Script Typo** | V11.4.6 L1748 labels Gujarati as 'Devanagari script rendering' | Corrected: Gujarati uses **Gujarati script** (`\u0A80-\u0AFF`); Hindi uses Devanagari (`\u0900-\u097F`) (**Part IX**) |
 | 22 | **V11.4.6 Table Count & Missing Enum Values** | Header says '20' tables, defines 21, references 14 more; omits `Anthrax`, `Oxfendazole`, `Bolus`, `Skin Problems`, `Heat Stress`, `Partially Paid` | All tables and missing enum values consolidated in Master PRD Part III (**ADR-02**) |
-| 23 | **`AnimalFormPreset` TS Union Gap** | Omits `'dehorning'` despite table defining it | Added `'dehorning'` to `AnimalFormPreset` union (**Part IX**) |
+| 23 | **`AnimalFormPreset` Enum Gap** | Omits `Dehorning` despite table defining it | Added `Dehorning` to Kotlin `AnimalFormPreset` sealed/enum type (**Part IX**) |
 | 24 | **Archive Duplicate Zip Files** | `docs/sources/` contains 2 byte-identical 5.9 MB zip archives (SHA-256 `8d0e202e...`) | Flagged for optional user cleanup (left untouched per safety rule) |
