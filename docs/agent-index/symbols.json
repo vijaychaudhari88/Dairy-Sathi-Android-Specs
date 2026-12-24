@@ -1584,13 +1584,6 @@
           "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
           "start_line": 258,
           "end_line": 262
-        },
-        {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
         }
       ]
     },
@@ -1969,17 +1962,17 @@
         },
         {
           "phase": "P18",
+          "step": "S103",
+          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
+          "start_line": 124,
+          "end_line": 128
+        },
+        {
+          "phase": "P18",
           "step": "S107",
           "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
           "start_line": 148,
           "end_line": 152
-        },
-        {
-          "phase": "P19",
-          "step": "S114",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 206,
-          "end_line": 210
         }
       ]
     },
@@ -2016,13 +2009,6 @@
           "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
           "start_line": 252,
           "end_line": 256
-        },
-        {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
         }
       ]
     },
@@ -2254,6 +2240,13 @@
           "end_line": 42
         },
         {
+          "phase": "P26",
+          "step": "S156",
+          "file": "docs/plan/implementation-plan/track-06-phases-26-30-breeding-plm-closeup-health.md",
+          "start_line": 50,
+          "end_line": 54
+        },
+        {
           "phase": "P35",
           "step": "S209",
           "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
@@ -2376,13 +2369,6 @@
           "end_line": 256
         },
         {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
-        },
-        {
           "phase": "P31",
           "step": "S183",
           "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
@@ -2431,13 +2417,6 @@
           "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
           "start_line": 258,
           "end_line": 262
-        },
-        {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
         }
       ]
     },
@@ -2476,13 +2455,6 @@
           "end_line": 262
         },
         {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
-        },
-        {
           "phase": "P25",
           "step": "S148",
           "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
@@ -2517,13 +2489,6 @@
           "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
           "start_line": 258,
           "end_line": 262
-        },
-        {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
         }
       ]
     },
@@ -2649,13 +2614,6 @@
           "end_line": 256
         },
         {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
-        },
-        {
           "phase": "P32",
           "step": "S190",
           "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
@@ -2726,13 +2684,6 @@
           "file": "docs/plan/implementation-plan/track-02-phases-06-10-database-and-search.md",
           "start_line": 124,
           "end_line": 128
-        },
-        {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
         }
       ]
     },
@@ -2786,13 +2737,6 @@
           "end_line": 256
         },
         {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
-        },
-        {
           "phase": "P31",
           "step": "S184",
           "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
@@ -2819,6 +2763,13 @@
           "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
           "start_line": 100,
           "end_line": 104
+        },
+        {
+          "phase": "P35",
+          "step": "S209",
+          "file": "docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md",
+          "start_line": 256,
+          "end_line": 260
         }
       ]
     },
@@ -2912,13 +2863,6 @@
           "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
           "start_line": 258,
           "end_line": 262
-        },
-        {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
         }
       ]
     },
@@ -3007,11 +2951,11 @@
           "end_line": 268
         },
         {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
+          "phase": "P22",
+          "step": "S127",
+          "file": "docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md",
+          "start_line": 72,
+          "end_line": 76
         }
       ]
     },
@@ -3228,13 +3172,6 @@
           "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
           "start_line": 258,
           "end_line": 262
-        },
-        {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
         }
       ]
     },
@@ -3264,13 +3201,6 @@
           "file": "docs/plan/implementation-plan/track-03-phases-11-15-data-and-domain-core.md",
           "start_line": 258,
           "end_line": 262
-        },
-        {
-          "phase": "P18",
-          "step": "S103",
-          "file": "docs/plan/implementation-plan/track-04-phases-16-20-services-auth-sync-backup.md",
-          "start_line": 124,
-          "end_line": 128
         }
       ]
     }
@@ -3543,7 +3473,7 @@
       "id": "A",
       "name": "Biological Impossibilities",
       "enforcement": "Hard Block (zero override)",
-      "examples": "Male → Heat/AI/PD/Calving/Milk; <13 mo → Breeding/Heat; <24 mo → Milk production; Deceased/Sold → new records; Buffalo → Dehorning; breed mismatch to species; lactation_number > 0 if <24 mo or Born on Farm initial",
+      "examples": "Male → Heat/AI/PD/Calving/Milk; Deceased/Sold → new records; Buffalo → Dehorning; breed mismatch to species; lactation_number > 0 on Born on Farm initial. *(Age thresholds <13 mo Breeding/Heat and <24 mo Milk/lactation downgrade to Cat B/C overrideable warnings when dob_source != 'actual' or is_grandfathered = true for crossbred/purchased animals.)*",
       "spec_file": "docs/prd/04-business-rules-and-validation/4.2-severity-matrix-categories-a-f.md",
       "line": 10,
       "phase": "P12",
@@ -3593,7 +3523,7 @@
       "id": "F",
       "name": "Retroactive Changes",
       "enforcement": "Impact Dialog (Cancel / Update & Flag / Update & Auto-Fix)",
-      "examples": "Safe cascades auto-run (calf DOB, lactation #, alert reschedule); broken invariants flagged in Data Health. 24-hour undo via edit_history.",
+      "examples": "Safe cascades auto-run (calf DOB, lactation #, alert reschedule); broken invariants flagged in Data Health. 24-hour undo via audit_log pre-image snapshots (3.4 / 10.1).",
       "spec_file": "docs/prd/04-business-rules-and-validation/4.2-severity-matrix-categories-a-f.md",
       "line": 15,
       "phase": "P12",

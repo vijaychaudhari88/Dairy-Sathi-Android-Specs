@@ -82,7 +82,7 @@
   - **Acceptance Check:** Unit test asserts 4th OTP request within 5 min returns `RateLimited(waitSec)` and 4th request in 24h locks until next UTC/IST window.
 
 - **Step 099 — Implement Guest Mode (`"Continue Offline"`) & Zero-Loss Account Merge**
-  - **Action:** Create deterministic local-only `guest_<pushId>` `farmer_id` when user skips login (`5.1`). Write `MergeGuestToCloudAccountUseCase` that runs inside a Room `@Transaction` rewriting `farmer_id` across all operational tables from `guest_*` → real Firebase `uid`, enqueues non-mock rows into `sync_queue` (strictly skipping `is_mock_data = 1`), updates `farmers` root doc, creates pre-merge `Auto_` safety backup, and writes `audit_log`.
+  - **Action:** Create deterministic local-only `guest_<pushId>` `farmer_id` when user skips login (`5.1`). Write `MergeGuestToCloudAccountUseCase` that runs inside a Room `@Transaction` rewriting `farmer_id` across all operational tables from `guest_*` → real Firebase `uid`, enqueues non-mock rows into `sync_queue` (strictly skipping `sync_status = 'excluded'` mock rows), updates `farmers` root doc, creates pre-merge `Auto_` safety backup, and writes `audit_log`.
   - **Target Path(s):** `domain/usecase/auth/MergeGuestToCloudAccountUseCase.kt`
   - **Depends On:** Step 085, Step 097
   - **Acceptance Check:** Test seeds 15 real records + 5 mock records under `guest_x`, merges to `uid_123`: asserts 20 rows reparented, 15 queued in `sync_queue`, 0 mock rows queued.
@@ -117,21 +117,21 @@
 - **PRD Specs:** [`2.6`](../../prd/02-architecture-and-stack/2.6-android-manifest-permissions-room-configuration.md), [`10.2`](../../prd/10-security-sync-and-backup/10.2-encryption-corrected-firestore-storage-rules.md), [`10.4`](../../prd/10-security-sync-and-backup/10.4-zero-cost-firebase-optimization-byos-v3-5-0-media-va.md), [`10.5`](../../prd/10-security-sync-and-backup/10.5-india-dpdp-act-gdpr-compliance.md)  
 - **Primary Packages:** `data/remote/firebase/`, `data/remote/drive/`, `data/remote/ota/`, `firebase/firestore.rules`
 
-**Objective:** Build Firestore (`asia-south1`) JSON-only data source, Retrofit `ByosDriveApi` (`drive.file`), OTA version check Retrofit interface, author and verify the **corrected `firestore.rules`** (`/production_records/`, `v3.3–3.5` collections, `is_mock_data != true`, zero admin bypass), and implement DPDP Act/GDPR Right-to-Erasure (`30d`), Portability (`JSON/CSV`), Remote Lockout, and Support `7-day` read-only consent.
+**Objective:** Build Firestore (`asia-south1`) JSON-only data source, Retrofit `ByosDriveApi` (`drive.file`), OTA version check Retrofit interface, author and verify the **corrected `firestore.rules`** (`/production_records/`, `v3.3–3.5` collections, `sync_status != 'excluded'`, zero admin bypass), and implement DPDP Act/GDPR Right-to-Erasure (`30d`), Portability (`JSON/CSV`), Remote Lockout, and Support `7-day` read-only consent.
 
 ### Steps 103–108
 
 - **Step 103 — Author Corrected `firebase/firestore.rules` & Emulator Security Test Spec**
-  - **Action:** Create `firebase/firestore.rules` verbatim from `10.2`: `isOwner(farmerId)` tenant isolation, explicit `is_mock_data != true` create barrier, corrected `/production_records/{id}` (replacing legacy `/milk_records/`!), `/insurance_policies/`, `/insurance_claims/`, `/pregnancy_loss_records/`, `/milk_coop_ledger/`, `/individual_milk_logs/`, `/financial_categories/`, `/inventory_items/`, `/sheds/`, `/water_troughs/`, `/ration_profiles/`, `/weight_logs/`, `/bcs_logs/`, read-only `/evp_protocols/` & `/best_practices/` (`allow write: if false`). Explicitly verify `{admin: true}` custom claim **cannot** bypass `isOwner()`. Author executable Firebase Emulator rule tests (`firebase/firestore.rules.test.mjs`) verifying explicit allowlist, default-deny, immutable `farmer_id`, append-only `audit_log`, and `sync_status != 'excluded'`.
+  - **Action:** Create `firebase/firestore.rules` verbatim from `10.2`: `isOwner(farmerId)` tenant isolation, canonical `request.resource.data.get('sync_status', '') != 'excluded'` barrier across all creates/updates, explicit rules for all 31 synced farm-owned collections + `/farmers/{uid}/devices/{deviceId}`, default-deny `match /{document=**}`, append-only `audit_log`, read-only `/evp_protocols/` & `/best_practices/` (`allow write: if false`). Explicitly verify `{admin: true}` custom claim **cannot** bypass `isOwner()`. Author executable Firebase Emulator rule tests (`firebase/firestore.rules.test.mjs`) verifying explicit allowlist, default-deny, immutable `farmer_id`, append-only `audit_log`, and `sync_status != 'excluded'`.
   - **Target Path(s):** `firebase/firestore.rules`, `firebase/firebase.json` (region `asia-south1`)
   - **Depends On:** Step 005
-  - **Acceptance Check:** Every single collection from `3.3`–`3.4` has explicit owner rule; `is_mock_data: true` write denied; zero `storage.rules` allowing photo uploads (ADR-09).
+  - **Acceptance Check:** All 31 synced collections from `3.3`–`3.4` + `/farmers/{uid}/devices/{deviceId}` have explicit owner rules; `sync_status: 'excluded'` write denied; zero `storage.rules` allowing photo uploads (ADR-09).
 
 - **Step 104 — Implement `FirestoreSyncDataSource.kt` (JSON Ledger + 1.5 KB Thumb ONLY)**
-  - **Action:** Configure `FirebaseFirestore` instance targeting `asia-south1` with local Firestore disk persistence **disabled** (`PersistentCacheSettings` omitted / memory cache only, since **Room SQLite WAL** is our authoritative SSOT — prevents double storage bloat on `₹8k` phones!). Implement batched `pushBatch(ops)` (chunked `<= 500` ops, **hard assertion blocking `is_mock_data == true` or `fileSizeBytes > 10_000` thumbnails**), `pullChangesSince(farmerId, cursorUtc)` using compound `(farmer_id, updated_at)` query, and server-time ping for `DualTimestampProvider.recordOffset()`.
+  - **Action:** Configure `FirebaseFirestore` instance targeting `asia-south1` with local Firestore disk persistence explicitly **disabled** via **`MemoryCacheSettings.newBuilder().build()`** (omitting `localCacheSettings` leaves persistent disk cache ON by default; **Room SQLite WAL** is our authoritative SSOT — prevents double storage bloat on `₹8k` phones!). Implement batched `pushBatch(ops)` (chunked `<= 500` ops, **hard assertion blocking `sync_status == 'excluded'` or `fileSizeBytes > 10_000` thumbnails**), `pullChangesSince(farmerId, cursorUtc)` using compound `(farmer_id, updated_at)` query, and server-time ping for `DualTimestampProvider.recordOffset()`.
   - **Target Path(s):** `data/remote/firebase/FirestoreSyncDataSource.kt`
   - **Depends On:** Step 014, Step 097, Step 103
-  - **Acceptance Check:** Unit test confirms calling `pushBatch()` with a `is_mock_data = true` payload throws `MockSyncBlockedException` before touching Firebase SDK.
+  - **Acceptance Check:** Unit test confirms calling `pushBatch()` with a `sync_status = 'excluded'` payload throws `MockSyncBlockedException` before touching Firebase SDK.
 
 - **Step 105 — Implement `ByosDriveApi.kt` & `DriveAuthTokenProvider.kt` (Retrofit `drive.file`)**
   - **Action:** Define Retrofit interface for Google Drive REST v3 strictly scoped to `https://www.googleapis.com/auth/drive.file`, obtaining OAuth access tokens via **Google Identity `Identity.getAuthorizationClient()`** passed as a lightweight OkHttp `Authorization: Bearer` header interceptor (avoiding heavy `google-auth-library-oauth2-http` transitive bloat and replacing deprecated `GoogleAccountCredential`): find/create root folder `"Dairy Sathi Farm Data"`, subfolders `"Media"` and `"Dairy Sathi Backups"`, multipart upload (`application/json` backups, `image/webp` media), list backups sorted newest-first, download (`?alt=media`), and delete oldest beyond retention count (`10` default).
@@ -198,7 +198,7 @@
   - **Acceptance Check:** Unit tests validate Day-6 unfrozen, Day-7 record-only freeze (other animals still sync!), and Day-30 auto-resolve using `user_recorded_at`.
 
 - **Step 113 — Implement `SyncExecutor.kt` (4-Tier Priority Drain + Pull + Header State Flow)**
-  - **Action:** Orchestrate outbound push sorted strictly `T1 (status/finance) → T2 (health/breeding) → T3 (milk/photos) → T4 (notes/prefs)` skipping frozen `record_id`s and `is_mock_data = 1`, followed by incremental pull + `LwwConflictMerger` + `DualTimestampProvider` offset calibration + `query_cache` invalidation. Emit `StateFlow<HeaderSyncState>` (`AllSynced`, `Syncing(count)`, `SyncFailed(error)`, `OtherDeviceSyncing`, `OfflineBanner`, `BatteryPaused`, `SlowNetwork2G`) plus pending badge tier (`Green <10`, `Amber 10–50`, `Red >50`).
+  - **Action:** Orchestrate outbound push sorted strictly `T1 (status/finance) → T2 (health/breeding) → T3 (milk/photos) → T4 (notes/prefs)` skipping frozen `record_id`s and `sync_status = 'excluded'` rows, followed by incremental pull + `LwwConflictMerger` + `DualTimestampProvider` offset calibration + `query_cache` invalidation. Emit `StateFlow<HeaderSyncState>` (`AllSynced`, `Syncing(count)`, `SyncFailed(error)`, `OtherDeviceSyncing`, `OfflineBanner`, `BatteryPaused`, `SlowNetwork2G`) plus pending badge tier (`Green <10`, `Amber 10–50`, `Red >50`).
   - **Target Path(s):** `data/sync/SyncExecutor.kt`, `domain/model/HeaderSyncState.kt`
   - **Depends On:** Step 104, Step 109, Step 110, Step 112
   - **Acceptance Check:** End-to-end fake-remote test verifies `T1` drains before `T4`, badge turns Amber at `10` pending / Red at `51`, and clock drift `>1h` fires drift event.
@@ -232,7 +232,7 @@
   - **Acceptance Check:** MockWebServer test confirms failed Drive upload retries strictly in `media_sync_queue` without stalling Firestore JSON `sync_queue`.
 
 - **Step 116 — Implement `BackupSerializer.kt` & Checksum Validator**
-  - **Action:** Stream all Room operational + preference + category + insurance + PLM + extended tables (excluding ephemeral `query_cache`, with toggle to exclude `is_mock_data`) to versioned JSON containing `schema_version = "3.5.0"`, `created_at_utc`, `row_counts` map, and SHA-256 digest. Optional AES-256 encryption via `BackupCipher` (`min 8 chars`).
+  - **Action:** Stream all Room operational + preference + category + insurance + PLM + extended tables (excluding ephemeral `query_cache`, with toggle to exclude `sync_status = 'excluded'` mock rows) to versioned JSON containing `schema_version = "3.5.0"`, `created_at_utc`, `row_counts` map, and SHA-256 digest. Optional AES-256 encryption via `BackupCipher` (`min 8 chars`).
   - **Target Path(s):** `data/backup/BackupSerializer.kt`
   - **Depends On:** Step 023, Step 058
   - **Acceptance Check:** Serializer round-trips seeded DB deterministically; tampering 1 byte fails SHA-256 verification before touching Room.

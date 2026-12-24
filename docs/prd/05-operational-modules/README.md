@@ -9,6 +9,7 @@
 Every major operational form supports **Quick Entry** (minimum required fields for `<10 s` rural entry) and **Detailed Entry** (full veterinary/traceability fields), controlled globally via `user_preferences.form_entry_mode` and locally via a segmented toggle. Unsaved forms auto-save to `form_drafts` (`1,000 ms` debounce + `30 s` interval, 7-day TTL).
 
 ---
+
 ## Section / Feature Index
 
 | Section | Specification File | Lines | Words |

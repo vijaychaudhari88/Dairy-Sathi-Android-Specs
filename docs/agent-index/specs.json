@@ -659,7 +659,7 @@
       "path": "docs/prd/03-database-schema/3.4-module-infrastructure-tables-added-in-v3-3-0-v3-5-0.md",
       "title": "3.4 Module & Infrastructure Tables Added in v3.3.0–v3.5.0",
       "lines": 40,
-      "words": 662,
+      "words": 670,
       "headings": [
         {
           "level": 1,
@@ -803,7 +803,7 @@
       "path": "docs/prd/04-business-rules-and-validation/4.2-severity-matrix-categories-a-f.md",
       "title": "4.2 Severity Matrix (Categories A–F)",
       "lines": 21,
-      "words": 331,
+      "words": 350,
       "headings": [
         {
           "level": 1,
@@ -876,7 +876,7 @@
       "path": "docs/prd/04-business-rules-and-validation/4.5-purchased-animal-grace-period-grandfathered-records.md",
       "title": "4.5 Purchased Animal Grace Period & Grandfathered Records",
       "lines": 20,
-      "words": 231,
+      "words": 259,
       "headings": [
         {
           "level": 1,
@@ -949,7 +949,7 @@
       "path": "docs/prd/05-operational-modules/5.1-animal-master-lifecycle-module.md",
       "title": "5.1 Animal Master & Lifecycle Module",
       "lines": 34,
-      "words": 523,
+      "words": 542,
       "headings": [
         {
           "level": 1,
@@ -973,7 +973,7 @@
       "path": "docs/prd/05-operational-modules/5.2-breeding-reproduction-engine.md",
       "title": "5.2 Breeding & Reproduction Engine",
       "lines": 40,
-      "words": 640,
+      "words": 683,
       "headings": [
         {
           "level": 1,
@@ -997,7 +997,7 @@
       "path": "docs/prd/05-operational-modules/5.3-pregnancy-loss-prolapse-management-plm.md",
       "title": "5.3 Pregnancy Loss & Prolapse Management (PLM)",
       "lines": 21,
-      "words": 342,
+      "words": 385,
       "headings": [
         {
           "level": 1,
@@ -1066,7 +1066,7 @@
       "path": "docs/prd/05-operational-modules/5.6-animal-insurance-module-ins.md",
       "title": "5.6 Animal Insurance Module (INS)",
       "lines": 19,
-      "words": 227,
+      "words": 266,
       "headings": [
         {
           "level": 1,
@@ -1135,20 +1135,20 @@
       "module": "05",
       "path": "docs/prd/05-operational-modules/README.md",
       "title": "Module 05 — Core Operational Modules & Workflows",
-      "lines": 29,
+      "lines": 30,
       "words": 246,
       "headings": [
         {
           "level": 1,
           "text": "Module 05 — Core Operational Modules & Workflows",
           "start_line": 1,
-          "end_line": 29
+          "end_line": 30
         },
         {
           "level": 2,
           "text": "Section / Feature Index",
-          "start_line": 12,
-          "end_line": 29
+          "start_line": 13,
+          "end_line": 30
         }
       ],
       "adrs": [],
@@ -1298,7 +1298,7 @@
       "path": "docs/prd/07-finance-milk-and-pdf/7.2-three-milk-entry-channels-cooperative-pdf-audit-milk.md",
       "title": "7.2 Three Milk Entry Channels + Cooperative PDF Audit (MILK-PDF-IMP)",
       "lines": 27,
-      "words": 430,
+      "words": 455,
       "headings": [
         {
           "level": 1,
@@ -1322,7 +1322,7 @@
       "path": "docs/prd/07-finance-milk-and-pdf/7.3-no-wallet-financial-core-dynamic-categories-v12-0-fi.md",
       "title": "7.3 \"No-Wallet\" Financial Core & Dynamic Categories (v12.0 + FIN-CAT-DYNAMIC-INGESTION)",
       "lines": 30,
-      "words": 513,
+      "words": 548,
       "headings": [
         {
           "level": 1,
@@ -1445,7 +1445,7 @@
       "path": "docs/prd/08-ai-voice-and-safety/8.2-4-tier-priority-queue-fair-share-scheduler.md",
       "title": "8.2 4-Tier Priority Queue & Fair-Share Scheduler",
       "lines": 23,
-      "words": 244,
+      "words": 268,
       "headings": [
         {
           "level": 1,
@@ -1466,7 +1466,7 @@
       "path": "docs/prd/08-ai-voice-and-safety/8.3-context-pre-processing-97-token-reduction-rag.md",
       "title": "8.3 Context Pre-Processing (97% Token Reduction) & RAG",
       "lines": 18,
-      "words": 218,
+      "words": 241,
       "headings": [
         {
           "level": 1,
@@ -1487,7 +1487,7 @@
       "path": "docs/prd/08-ai-voice-and-safety/8.4-native-multilingual-privacy-anonymization-medical-li.md",
       "title": "8.4 Native Multilingual, Privacy Anonymization & Medical Liability",
       "lines": 22,
-      "words": 319,
+      "words": 356,
       "headings": [
         {
           "level": 1,
@@ -1535,7 +1535,7 @@
       "path": "docs/prd/09-design-system-ux-i18n/9.1-color-tokens-dual-theme-modes-design-system-md-v1-0.md",
       "title": "9.1 Color Tokens & Dual Theme Modes (DESIGN_SYSTEM.md v1.0 — ADR-06)",
       "lines": 28,
-      "words": 332,
+      "words": 381,
       "headings": [
         {
           "level": 1,
@@ -1544,14 +1544,14 @@
           "end_line": 28
         },
         {
-          "level": 4,
+          "level": 2,
           "text": "Sunlight Mode (Default 06:00–20:00, WCAG AAA 7:1 body contrast)",
           "start_line": 8,
           "end_line": 19
         },
         {
-          "level": 4,
-          "text": "Night Vision Mode (Auto 04:00–06:00 or manual dairy_sathi_night_mode)",
+          "level": 2,
+          "text": "Night Vision Mode (Auto 04:00–06:00, optional 20:00–04:00 Warm Dim, or manual dairy_sathi_night_mode)",
           "start_line": 20,
           "end_line": 28
         }
@@ -1624,7 +1624,7 @@
       "path": "docs/prd/09-design-system-ux-i18n/9.4-ux-state-machines-sync-indicators-toasts-empty-state.md",
       "title": "9.4 UX State Machines, Sync Indicators, Toasts & Empty States",
       "lines": 20,
-      "words": 395,
+      "words": 415,
       "headings": [
         {
           "level": 1,
@@ -1650,7 +1650,7 @@
       "path": "docs/prd/09-design-system-ux-i18n/9.5-internationalization-i18n-architecture.md",
       "title": "9.5 Internationalization (i18n) Architecture",
       "lines": 19,
-      "words": 207,
+      "words": 226,
       "headings": [
         {
           "level": 1,
@@ -1701,7 +1701,7 @@
       "path": "docs/prd/10-security-sync-and-backup/10.1-access-model-sessions-critical-action-protection.md",
       "title": "10.1 Access Model, Sessions & Critical Action Protection",
       "lines": 20,
-      "words": 297,
+      "words": 319,
       "headings": [
         {
           "level": 1,
@@ -1724,14 +1724,14 @@
       "module": "10",
       "path": "docs/prd/10-security-sync-and-backup/10.2-encryption-corrected-firestore-storage-rules.md",
       "title": "10.2 Encryption & Corrected Firestore / Storage Rules",
-      "lines": 77,
-      "words": 479,
+      "lines": 110,
+      "words": 942,
       "headings": [
         {
           "level": 1,
           "text": "10.2 Encryption & Corrected Firestore / Storage Rules",
           "start_line": 1,
-          "end_line": 77
+          "end_line": 110
         }
       ],
       "adrs": [],
@@ -1774,7 +1774,7 @@
       "path": "docs/prd/10-security-sync-and-backup/10.4-zero-cost-firebase-optimization-byos-v3-5-0-media-va.md",
       "title": "10.4 Zero-Cost Firebase Optimization & BYOS v3.5.0 Media Vault",
       "lines": 25,
-      "words": 405,
+      "words": 435,
       "headings": [
         {
           "level": 1,
@@ -1798,7 +1798,7 @@
       "path": "docs/prd/10-security-sync-and-backup/10.5-india-dpdp-act-gdpr-compliance.md",
       "title": "10.5 India DPDP Act & GDPR Compliance",
       "lines": 22,
-      "words": 325,
+      "words": 343,
       "headings": [
         {
           "level": 1,
@@ -1849,7 +1849,7 @@
       "path": "docs/prd/11-reports-and-exports/11.1-reports-catalog-20-reports-formulas-exports.md",
       "title": "11.1 Reports Catalog (20 Reports), Formulas & Exports",
       "lines": 39,
-      "words": 628,
+      "words": 644,
       "headings": [
         {
           "level": 1,
@@ -1895,14 +1895,14 @@
       "module": "12",
       "path": "docs/prd/12-android-nfrs-qa-and-release/12.1-android-app-lifecycle-shortcuts-ota-update-strategy.md",
       "title": "12.1 Android App Lifecycle, Shortcuts & OTA Update Strategy",
-      "lines": 25,
-      "words": 268,
+      "lines": 27,
+      "words": 303,
       "headings": [
         {
           "level": 1,
           "text": "12.1 Android App Lifecycle, Shortcuts & OTA Update Strategy",
           "start_line": 1,
-          "end_line": 25
+          "end_line": 27
         }
       ],
       "adrs": [],

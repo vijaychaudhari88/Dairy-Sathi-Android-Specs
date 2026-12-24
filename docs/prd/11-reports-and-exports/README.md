@@ -1,7 +1,7 @@
 # Module 11 — Reports Catalog (20 Reports), Formulas & Exports
 
 > **Breadcrumb:** [Master Index](../README.md) / **Module 11**  
-> **Sections:** **1** feature specs · **Lines:** 39 · **Words:** 628  
+> **Sections:** **1** feature spec · **Lines:** 39 · **Words:** 628  
 > **Companion:** [Source Coverage Matrix](../SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md) · [Roadmap](../../plan/IMPLEMENTATION_ROADMAP.md)
 
 ---

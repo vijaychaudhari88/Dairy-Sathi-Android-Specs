@@ -48,7 +48,7 @@
   - **Acceptance Check:** Out-of-hours AI (`21:00`) displays non-blocking rural hours warning; `cost` shows checked/locked auto-expense indicator.
 
 - **Step 156 — Implement `UniversalAiAutoFailMigrationV422.kt` (Backfill Historical False Fails)**
-  - **Action:** Implement idempotent data-repair job (`5.2`: migration `v4.2.2`) scanning existing `ai_records` for historical false auto-fails where `ΔT` between subsequent event and prior AI was **`24–35.9h`**, reverting `pd_result_method`, `outcome → Pending`, and decrementing `consecutive_ai_failures` safely in **`<100 ms`** inside one transaction + logging to `migration_log`.
+  - **Action:** Implement idempotent data-repair job (`5.2`: migration `v4.2.2`) scanning existing `ai_records` where `outcome = 'Failed_Heat_Return'` joined against `heat_records`/`ai_records` where `ΔT` between subsequent event and prior AI was **`24–35.9h`**, reverting `pd_result_method = null`, `outcome = 'Pending'`, and decrementing `consecutive_ai_failures` safely in **`<100 ms`** inside one transaction + logging to `migration_log`.
   - **Target Path(s):** `data/local/migrations/UniversalAiAutoFailMigrationV422.kt`
   - **Depends On:** Step 046, Step 153
   - **Acceptance Check:** Test seeds 100 synthetic AIs (`28h` false fail + `36h` true fail): asserts `28h` rows revert cleanly in `<100ms`, `36h` rows stay failed, re-run is a no-op.
@@ -70,7 +70,7 @@
 ### Steps 157–162
 
 - **Step 157 — Implement `RecordPregnancyTestUseCase.kt`**
-  - **Action:** Validate Cat D (linked AI; warn `<60d` or `>100d` post-AI). On `Pregnant`: set `reproductive_status = 'Pregnant'`, compute `expected_calving_date` (override allowed within `250–320d` Cow / `280–350d` Buf), schedule dry-off & close-up evaluation. On `Not Pregnant`: if animal was previously `Pregnant` (PD override), route to **PLM trigger pathway #1** (`5.3`)! Otherwise clear dry alerts & set `Open`. On `Inconclusive`: snooze Alert 5 re-check without clearing pending AI. Auto-create Expense (`Veterinary & Health > ...` if `cost > 0`, optional link).
+  - **Action:** Validate Cat D (linked AI; warn `<60d` or `>100d` post-AI). On `Pregnant`: set `reproductive_status = 'Pregnant'`, compute `expected_calving_date` (override allowed within `250–320d` Cow / `280–350d` Buf), schedule dry-off & close-up evaluation. On `Not Pregnant`: if animal was previously `Pregnant` (PD override), route to **PLM trigger pathway #1** (`5.3`)! Otherwise clear dry alerts & set `Open`. On `Inconclusive`: snooze Alert 5 re-check without clearing pending AI. *(Optional manual Expense link to `Veterinary & Health > Health Treatment` if `cost > 0` — PD is **not** a 10th auto-trigger in `7.5`.)*
   - **Target Path(s):** `domain/usecase/breeding/RecordPregnancyTestUseCase.kt`
   - **Depends On:** Step 087, Step 153
   - **Acceptance Check:** Tests verify `55d` PD warns, `Inconclusive` snoozes PD alert, and `Not Pregnant` on confirmed-pregnant animal returns `TriggerPlmOverride`.

@@ -1,7 +1,7 @@
 # Track 03 — DataStore, Domain Rules, Deterministic Math, FSMs & Repositories (Phases 11–15 · Steps 061–090)
 
 > **Master Plan:** [Implementation Plan Index](README.md) · **Previous:** [← Track 02](track-02-phases-06-10-database-and-search.md) · **Next:** [Track 04: Device Services, Auth, Cloud Sync, BYOS & Backup →](track-04-phases-16-20-services-auth-sync-backup.md)  
-> **Architecture Layers (`2.4`):** Layer 4 (Data/Prefs side) + Pure Domain Core · **Specs Covered:** `4.1`–`4.6`, `5.2`–`5.7` (formulas/FSMs), `6.3`, `7.1`–`7.3`, `9.5`, `10.1`, `10.3`  
+> **Architecture Layers (`2.4`):** Layer 4 (Data/Prefs side) + Pure Domain Core · **Specs Covered:** `4.1`–`4.6`, `5.2`–`5.7` (formulas/FSMs), `6.3`, `7.1`–`7.5`, `9.5`, `10.1`, `10.3`  
 > **Exit Milestone:** Pure Kotlin, zero-Android-UI domain engine covering every biological constant, 4-layer Cat A–F validation firewall, deterministic math formula (Sold-First, Wood's, Schaeffer's, Health Score, Open Days, DOB estimation), 6 sealed-class state machines, DataStore prefs, and offline-first SSOT repositories.
 
 ---
@@ -192,7 +192,7 @@
   - **Acceptance Check:** Unit test asserts `PauseRequested` is rejected, slide at `84%` stays in `RationSwitchGate`, slide at `85%` writes `transition_diet_started_at`, and `LossRecorded` exits cleanly.
 
 - **Step 081 — Implement `InsuranceClaimFsm.kt` (`INS` Forward-Only + Locked Fields)**
-  - **Action:** Model `5.6`: `Draft → Filed → Under_Review → Approved | Partially_Approved | Rejected → Paid`. Only permitted backward transition: **`Filed → Draft`**. Terminal states: `Paid` (read-only) and `Rejected` (requires `rejection_reason`). Enforce `lockedFields` once state `>= Filed` (`incident_date`, `claim_type`, `claim_amount_requested`). Emit `AutoPostIncomeSettlement` effect on transition to `Paid`.
+  - **Action:** Model `5.6`: `Draft → Filed → Under_Review → Approved | Partially_Approved | Rejected` and `Approved | Partially_Approved → Paid`. Only permitted backward transition: **`Filed → Draft`**. Terminal states: `Paid` (read-only) and `Rejected` (requires `rejection_reason`; resubmit creates new linked claim). Enforce `lockedFields` once state `>= Filed` (`incident_date`, `claim_type`, `claim_amount_requested`). Emit `AutoPostIncomeSettlement` effect on transition to `Paid` using **`claim_amount_received`** (fallback `claim_amount_approved`), guarded idempotently by `linked_transaction_id`.
   - **Target Path(s):** `domain/statemachine/InsuranceClaimFsm.kt`
   - **Depends On:** Step 011
   - **Acceptance Check:** Unit test walks every illegal backward edge (e.g., `Paid → Approved`, `Under_Review → Draft`, `Rejected → Filed`) and asserts rejection.

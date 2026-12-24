@@ -3050,7 +3050,7 @@
           "start_line": 194,
           "end_line": 198,
           "title": "Implement InsuranceClaimFsm.kt (INS Forward-Only + Locked Fields)",
-          "action_preview": "Model 5.6: Draft → Filed → Under_Review → Approved | Partially_Approved | Rejected → Paid. Only permitted backward transition: Filed → Draft. Terminal states: Paid (read-only) and Rejected (requires rejection_reason)....",
+          "action_preview": "Model 5.6: Draft → Filed → Under_Review → Approved | Partially_Approved | Rejected and Approved | Partially_Approved → Paid. Only permitted backward transition: Filed → Draft. Terminal states: Paid (read-only) and Rej...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/domain/statemachine/InsuranceClaimFsm.kt"
           ],
@@ -3870,7 +3870,7 @@
         "ADR-09"
       ],
       "primary_packages": "data/remote/firebase/, data/remote/drive/, data/remote/ota/, firebase/firestore.rules",
-      "objective": "Build Firestore (asia-south1) JSON-only data source, Retrofit ByosDriveApi (drive.file), OTA version check Retrofit interface, author and verify the corrected firestore.rules (/production_records/, v3.3–3.5 collections, is_mock_data != true, zero admin bypass), and implement DPDP Act/GDPR Right-to-Erasure (30d), Portability (JSON/CSV), Remote Lockout, and Support 7-day read-only consent.",
+      "objective": "Build Firestore (asia-south1) JSON-only data source, Retrofit ByosDriveApi (drive.file), OTA version check Retrofit interface, author and verify the corrected firestore.rules (/production_records/, v3.3–3.5 collections, sync_status != 'excluded', zero admin bypass), and implement DPDP Act/GDPR Right-to-Erasure (30d), Portability (JSON/CSV), Remote Lockout, and Support 7-day read-only consent.",
       "exit_gate": "Corrected firestore.rules authored; FirestoreSyncDataSource, ByosDriveApi, OtaVersionApi, and DPDP use cases tested with MockWebServer/fakes.",
       "guardrails": "Zero Aadhaar/PAN storage; zero admin override in Firestore rules; zero Firebase Storage SDK calls; disable redundant Firestore disk cache bloat.",
       "step_range": [
@@ -3888,7 +3888,7 @@
           "start_line": 124,
           "end_line": 128,
           "title": "Author Corrected firebase/firestore.rules & Emulator Security Test Spec",
-          "action_preview": "Create firebase/firestore.rules verbatim from 10.2: isOwner(farmerId) tenant isolation, explicit is_mock_data != true create barrier, corrected /production_records/{id} (replacing legacy /milk_records/!), /insurance_p...",
+          "action_preview": "Create firebase/firestore.rules verbatim from 10.2: isOwner(farmerId) tenant isolation, canonical request.resource.data.get('sync_status', '') != 'excluded' barrier across all creates/updates, explicit rules for all 3...",
           "target_paths": [
             "firebase/firestore.rules",
             "firebase/firebase.json",
@@ -3898,7 +3898,7 @@
           "depends_on": [
             5
           ],
-          "acceptance": "Every single collection from 3.3–3.4 has explicit owner rule; is_mock_data: true write denied; zero storage.rules allowing photo uploads (ADR-09).",
+          "acceptance": "All 31 synced collections from 3.3–3.4 + /farmers/{uid}/devices/{deviceId} have explicit owner rules; sync_status: 'excluded' write denied; zero storage.rules allowing photo uploads (ADR-09).",
           "prd_specs": [
             "2.6",
             "10.2",
@@ -3916,7 +3916,7 @@
           "start_line": 130,
           "end_line": 134,
           "title": "Implement FirestoreSyncDataSource.kt (JSON Ledger + 1.5 KB Thumb ONLY)",
-          "action_preview": "Configure FirebaseFirestore instance targeting asia-south1 with local Firestore disk persistence disabled (PersistentCacheSettings omitted / memory cache only, since Room SQLite WAL is our authoritative SSOT — prevent...",
+          "action_preview": "Configure FirebaseFirestore instance targeting asia-south1 with local Firestore disk persistence explicitly disabled via MemoryCacheSettings.newBuilder().build() (omitting localCacheSettings leaves persistent disk cac...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/remote/firebase/FirestoreSyncDataSource.kt"
           ],
@@ -3926,7 +3926,7 @@
             97,
             103
           ],
-          "acceptance": "Unit test confirms calling pushBatch() with a is_mock_data = true payload throws MockSyncBlockedException before touching Firebase SDK.",
+          "acceptance": "Unit test confirms calling pushBatch() with a sync_status = 'excluded' payload throws MockSyncBlockedException before touching Firebase SDK.",
           "prd_specs": [
             "2.6",
             "10.2",
@@ -4210,7 +4210,7 @@
           "start_line": 200,
           "end_line": 204,
           "title": "Implement SyncExecutor.kt (4-Tier Priority Drain + Pull + Header State Flow)",
-          "action_preview": "Orchestrate outbound push sorted strictly T1 (status/finance) → T2 (health/breeding) → T3 (milk/photos) → T4 (notes/prefs) skipping frozen record_ids and is_mock_data = 1, followed by incremental pull + LwwConflictMer...",
+          "action_preview": "Orchestrate outbound push sorted strictly T1 (status/finance) → T2 (health/breeding) → T3 (milk/photos) → T4 (notes/prefs) skipping frozen record_ids and sync_status = 'excluded' rows, followed by incremental pull + L...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/sync/SyncExecutor.kt",
             "app/src/main/java/com/dairysathi/app/domain/model/HeaderSyncState.kt"
@@ -4346,7 +4346,7 @@
           "start_line": 234,
           "end_line": 238,
           "title": "Implement BackupSerializer.kt & Checksum Validator",
-          "action_preview": "Stream all Room operational + preference + category + insurance + PLM + extended tables (excluding ephemeral query_cache, with toggle to exclude is_mock_data) to versioned JSON containing schema_version = \"3.5.0\", cre...",
+          "action_preview": "Stream all Room operational + preference + category + insurance + PLM + extended tables (excluding ephemeral query_cache, with toggle to exclude sync_status = 'excluded' mock rows) to versioned JSON containing schema_...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/backup/BackupSerializer.kt"
           ],
@@ -5754,7 +5754,7 @@
           "start_line": 50,
           "end_line": 54,
           "title": "Implement UniversalAiAutoFailMigrationV422.kt (Backfill Historical False Fails)",
-          "action_preview": "Implement idempotent data-repair job (5.2: migration v4.2.2) scanning existing ai_records for historical false auto-fails where ΔT between subsequent event and prior AI was 24–35.9h, reverting pd_result_method, outcom...",
+          "action_preview": "Implement idempotent data-repair job (5.2: migration v4.2.2) scanning existing ai_records where outcome = 'Failed_Heat_Return' joined against heat_records/ai_records where ΔT between subsequent event and prior AI was...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/local/migrations/UniversalAiAutoFailMigrationV422.kt"
           ],
@@ -8363,7 +8363,7 @@
             11,
             58
           ],
-          "acceptance": "Test confirms T1 preempts queued T3/T4, central daily count 1201 blocks T2/T3/T4 while preserving remaining 300 exclusively for T1, and 16th call in same minute waits.",
+          "acceptance": "Test confirms T1 preempts local queued T3/T4, hitting the Remote Config dynamic 80% T2–T4 UX cap preserves remaining 20% headroom exclusively for T1, and 16th call in same minute waits. *(Per-device UX caps reset midnight IST locally; AI Studio resets midnight PT.)*",
           "prd_specs": [
             "1.2",
             "1.5",
@@ -8623,7 +8623,7 @@
           "start_line": 268,
           "end_line": 272,
           "title": "Implement Opt-In BYOK Manager, Live Probe (400/403/429) & Circuit Breaker",
-          "action_preview": "Wire BiometricByokVault (Phase 04) with Live Validation Probe (POST .../gemini-3.5-flash-lite:generateContent?key=... body {\"contents\":[{\"parts\":[{\"text\":\"OK\"}]}]} per 8.1), mapping exact HTTP errors: 400 (Invalid key...",
+          "action_preview": "Wire BiometricByokVault (Phase 04) with Live Validation Probe (POST .../gemini-3.5-flash-lite:generateContent with x-goog-api-key HTTP header — never URL ?key=..., plus OkHttp header redaction, body {\"contents\":[{\"par...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/remote/gemini/byok/ByokManager.kt",
             "app/src/main/java/com/dairysathi/app/data/remote/gemini/byok/ByokCircuitBreaker.kt"
@@ -8634,7 +8634,7 @@
             58,
             232
           ],
-          "acceptance": "MockWebServer tests verify 400, 403, 429 messages; telemetry sum 100 reqs or 500,001 tokens trips circuit breaker until 00:00 IST.",
+          "acceptance": "MockWebServer tests verify 400, 403, 429 messages and assert the request URL contains no key= query param; telemetry sum 100 reqs or 500,001 tokens trips circuit breaker until 00:00 IST.",
           "prd_specs": [
             "8.1",
             "8.4",
@@ -8651,7 +8651,7 @@
           "start_line": 274,
           "end_line": 278,
           "title": "Implement Optional On-Device Edge AI Adapter (LiteRT-LM + Gemma 3 / 3n)",
-          "action_preview": "Behind opt-in Settings toggle (default OFF, hidden/disabled on <4 GB RAM or API <28 budget phones — never bloats base <15 MB APK!). Use com.google.ai.edge.litertlm:litertlm-android with GPU/NPU delegation and lazy Wi-...",
+          "action_preview": "Behind opt-in Settings toggle (default OFF, hidden/disabled on <4 GB RAM or API <28 budget phones — never bloats base <15 MB APK!). Use com.google.ai.edge.litertlm:litertlm-android *(version pinned via libs.versions.t...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/local/edge/LocalGemmaEngine.kt"
           ],

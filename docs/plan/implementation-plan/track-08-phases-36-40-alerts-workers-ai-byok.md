@@ -205,7 +205,7 @@
     Enforce token-bucket **`15 RPM`** limiter + `5 scans/day/farmer` OCR cap under central key (`8.1`). Emit wait UX states (`<10s` spinner, `10–60s` countdown, `>60s` queue pos + Cancel + Defer).
   - **Target Path(s):** `data/remote/gemini/AiPriorityQueue.kt`, `domain/ai/AiQuotaTracker.kt`
   - **Depends On:** Step 058, Step 011
-  - **Acceptance Check:** Test confirms `T1` preempts queued `T3`/`T4`, central daily count `1201` blocks `T2/T3/T4` while preserving remaining `300` exclusively for `T1`, and `16th` call in same minute waits.
+  - **Acceptance Check:** Test confirms `T1` preempts local queued `T3`/`T4`, hitting the Remote Config dynamic `80%` T2–T4 UX cap preserves remaining `20%` headroom exclusively for `T1`, and `16th` call in same minute waits. *(Per-device UX caps reset `midnight IST` locally; AI Studio resets `midnight PT`.)*
 
 - **Step 230 — Implement `KotlinContextCompressor.kt` (97% Token Crush) & `LocalPendingRag.kt`**
   - **Action:** Enforce **Kotlin-Before-LLM** (`8.3` — zero `AI_MATH_ERROR`!): aggregate herd totals, averages, and anomaly tags in pure Kotlin SQL/math BEFORE prompt assembly. Cap header block **`<= 200 tokens`**, hard prompt guard **`<= 8,000 tokens`**, batch analyzer **`<= 10 animals/batch`** with **`5 s` gap**. Inject **unsynced Room mutations** via `SyncQueueDao.getPendingForRag()` so AI never gives stale answers about animals just updated offline!
@@ -266,13 +266,13 @@
   - **Acceptance Check:** Unit test confirms every health AI reply logs full disclaimer & `+730d` retention; non-health calf-name prompt skips liability table.
 
 - **Step 237 — Implement Opt-In BYOK Manager, Live Probe (`400/403/429`) & Circuit Breaker**
-  - **Action:** Wire `BiometricByokVault` (Phase 04) with **Live Validation Probe** (`POST .../gemini-3.5-flash-lite:generateContent?key=...` body `{"contents":[{"parts":[{"text":"OK"}]}]}` per `8.1`), mapping exact HTTP errors: **`400`** (Invalid key), **`403`** (Restricted/billing disabled), **`429`** (Quota → `CircuitBreakerError`). Enforce daily client-side breaker from `ai_telemetry_logs` (`date_ist`): **`100 req / 24h` OR `500,000 tokens / day`** hard-stop falling back to Offline Assistant!
+  - **Action:** Wire `BiometricByokVault` (Phase 04) with **Live Validation Probe** (`POST .../gemini-3.5-flash-lite:generateContent` with **`x-goog-api-key` HTTP header — never URL `?key=...`**, plus OkHttp header redaction, body `{"contents":[{"parts":[{"text":"OK"}]}]}` per `8.1`), mapping exact HTTP errors: **`400`** (Invalid key), **`403`** (Restricted/billing disabled), **`429`** (Quota → `CircuitBreakerError`). Enforce daily client-side UX breaker from `ai_telemetry_logs` (`date_ist`): **`100 req / 24h` OR `500,000 tokens / day`** soft-stop falling back to Offline Assistant!
   - **Target Path(s):** `data/remote/gemini/byok/ByokManager.kt`, `data/remote/gemini/byok/ByokCircuitBreaker.kt`
   - **Depends On:** Step 022, Step 058, Step 232
-  - **Acceptance Check:** MockWebServer tests verify `400`, `403`, `429` messages; telemetry sum `100` reqs or `500,001` tokens trips circuit breaker until `00:00 IST`.
+  - **Acceptance Check:** MockWebServer tests verify `400`, `403`, `429` messages and assert the request URL contains **no `key=` query param**; telemetry sum `100` reqs or `500,001` tokens trips circuit breaker until `00:00 IST`.
 
 - **Step 238 — Implement Optional On-Device Edge AI Adapter (LiteRT-LM + Gemma 3 / 3n)**
-  - **Action:** Behind opt-in Settings toggle (`default OFF`, hidden/disabled on `<4 GB` RAM or API `<28` budget phones — never bloats base `<15 MB` APK!). Use **`com.google.ai.edge.litertlm:litertlm-android`** with GPU/NPU delegation and lazy **Wi-Fi** download of **Gemma 3 1B-IT** (`~500–980 MB` INT4 `.litertlm`) or **Gemma 3n E2B/E4B** with SHA-256 verification and free-space guard, offloading 60–80% of Tier 3/4 chat queries completely offline (`8.1`).
+  - **Action:** Behind opt-in Settings toggle (`default OFF`, hidden/disabled on `<4 GB` RAM or API `<28` budget phones — never bloats base `<15 MB` APK!). Use **`com.google.ai.edge.litertlm:litertlm-android`** *(version pinned via `libs.versions.toml` when Phase 40 opt-in lands; model URL + SHA-256 fetched from Remote Config)* with GPU/NPU delegation and lazy **Wi-Fi** download of **Gemma 3 1B-IT** (`~500–980 MB` INT4 `.litertlm`) or **Gemma 3n E2B/E4B** with SHA-256 verification and free-space guard, offloading 60–80% of Tier 3/4 chat queries completely offline (`8.1`).
   - **Target Path(s):** `data/local/edge/LocalGemmaEngine.kt`
   - **Depends On:** Step 106, Step 232
   - **Acceptance Check:** RAM check cleanly reports `UnsupportedDevice` on 3 GB emulator without crashing; metered cell network blocks download unless overridden.
