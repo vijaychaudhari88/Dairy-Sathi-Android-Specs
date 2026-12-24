@@ -2,9 +2,9 @@
 
 > **Platform:** **Native Android** (`com.dairysathi.app`, Kotlin `2.5.0` + AGP `9.5.3` + Jetpack Compose BOM `2026.11.00` + Material 3 `1.5.0` + Room `2.8.5` SQLite + FTS5 + Hilt `2.61` + WorkManager `2.12.0`, SDK `26–36`, 16 KB aligned, sub-15 MB APK)  
 > **Specification Version:** `v12.0-consolidated` · **Target Schema:** `v3.5.0`  
-> **Structure:** **12 Domain Modules** · **63 Atomic Section/Feature Specs** · **1,654 lines** · **21,784 words**  
+> **Structure:** **12 Domain Modules** · **63 Atomic Section/Feature Specs** · **1,688 lines** · **22,890 words** *(actual `wc -lw` across all 63 specs: `1,709` / `23,299`; untouched modules `03–06, 08, 10` carry minor pre-existing drift from `dbd6c01`)*  
 > **Source Corpus:** 106 Markdown documents (`docs/sources/`, 19.48 MB / 371,721 lines, 3 full extraction sweeps)  
-> **Last Updated:** 2026-12-23
+> **Last Updated:** 2026-12-24
 
 Each domain module lives in its own folder with a sub-index (`README.md`) and one focused Markdown file per section/feature so engineers and AI agents load **only the exact spec they need**.
 
@@ -14,8 +14,8 @@ Each domain module lives in its own folder with a sub-index (`README.md`) and on
 
 | # | Module Folder | Specs | Lines | Words |
 | :-: | :--- | ---: | ---: | ---: |
-| **01** | [Product Vision, Personas, Scope & ADRs](01-product-and-adrs/README.md) | 6 | 138 | 2,121 |
-| **02** | [System Architecture & Native Android Stack](02-architecture-and-stack/README.md) | 6 | 214 | 2,178 |
+| **01** | [Product Vision, Personas, Scope & ADRs](01-product-and-adrs/README.md) | 6 | 139 | 2,283 |
+| **02** | [System Architecture & Native Android Stack](02-architecture-and-stack/README.md) | 6 | 223 | 2,474 |
 | **03** | [Database Schema v3.5.0, Indexing & Search](03-database-schema/README.md) | 7 | 240 | 3,322 |
 | **04** | [Business Rules, Constants & Validation Firewall](04-business-rules-and-validation/README.md) | 6 | 127 | 1,357 |
 | **05** | [Core Operational Modules & Workflows](05-operational-modules/README.md) | 8 | 203 | 3,354 |
@@ -25,8 +25,8 @@ Each domain module lives in its own folder with a sub-index (`README.md`) and on
 | **09** | [Design System, UI/UX, Wireframes & i18n](09-design-system-ux-i18n/README.md) | 5 | 118 | 1,740 |
 | **10** | [Security, Sync, BYOS Storage, Backup & DPDP](10-security-sync-and-backup/README.md) | 5 | 127 | 1,365 |
 | **11** | [Reports Catalog (20 Reports), Formulas & Exports](11-reports-and-exports/README.md) | 1 | 39 | 628 |
-| **12** | [Android Lifecycle, NFRs, QA, Release & Glossary](12-android-nfrs-qa-and-release/README.md) | 6 | 135 | 1,482 |
-| | **Total (12 Modules / 63 Feature Specs)** | **63** | **1,654** | **21,784** |
+| **12** | [Android Lifecycle, NFRs, QA, Release & Glossary](12-android-nfrs-qa-and-release/README.md) | 6 | 159 | 2,130 |
+| | **Total (12 Modules / 63 Feature Specs)** | **63** | **1,688** | **22,890** |
 
 ---
 

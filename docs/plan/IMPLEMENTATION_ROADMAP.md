@@ -14,9 +14,9 @@ flowchart LR
     T1["Ph 1–6\nGradle, Hilt, Theme & Room v3.5"] --> T2["Ph 7–12\nDAOs, FTS5, Repos & DataStore"]
     T2 --> T3["Ph 13–25\nViewModels, Shell & Core Modules\n(Fills Export Gap)"]
     T3 --> T4["Ph 26–32\nCameraX, Voice, Alerts & AI"]
-    T4 --> T5["Ph 33–38\nCharts, PDF, Sync, Audits & QA"]
-    T5 --> T6["Ph 39–41\nR8, Chaos & Security"]
-    T6 --> T7["Ph 42–50\nPlay Console, Beta & Launch"]
+    T4 --> T5["Ph 33–45\nCharts, PDF, Settings, i18n & QA"]
+    T5 --> T6["Ph 46\nR8, Chaos & Security"]
+    T6 --> T7["Ph 47–50\nPlay, OTA, Beta & Launch"]
 ```
 
 ---
@@ -34,11 +34,12 @@ flowchart LR
 | **22–25** *(Gap filled)* | 127–150 | Health, Milk PDF Audit, Finance & Insurance | Vaccination (PPR Buf-only, Brucellosis `<8 mo`), Deworming (withdrawal override), Dehorning (cow calves only), EVP + disclaimer, Sold-First + `pdfbox-android` Amul import (`±₹0.05`), v12.0 Quick Save Finance + keypad + `#hashtags`, **Insurance (`INS`)** 5 screens & Claim FSM, **Mock Data Generator** (`sync_status: 'excluded'`). |
 | **26–28** | 151–168 | CameraX, Voice & 23-Alert Engine | CameraX `1.7.0` + ML Kit `17.3.0` QR/Ear Tag scan, WebP `~300 KB` + `1.5 KB` thumb, `SpeechRecognizer` (honest offline lock) + `TextToSpeech`, 23-type computed Alert Engine, Boomerang snooze, universal dismiss (except 15 & 17), native `NotificationCompat.setNumber()`. |
 | **29–32** | 169–192 | Gemini AI, BYOK Vault & Local RAG | Firebase AI Logic (`gemini-3.5-flash-lite` / `3.8-flash` + App Check), Coroutines Channel Priority Queue (T1 300 RPD reserved), 97% Kotlin token crush + `SyncQueueDao` RAG, medical waiver filter, **BiometricPrompt + Keystore BYOK** (`100 req/d`, `500K tok/d` breaker), optional **LiteRT-LM Gemma 3**, 2 AM proactive insights. |
-| **33–36** | 193–216 | Charts, `PdfDocument`, Settings & WorkManager | **Vico `3.4.0`**, offline `PdfDocument` (Base64/font *Noto Sans Gujarati*) + WhatsApp `ACTION_SEND`, 18 Settings categories, BYOS Google Drive (`drive.file`), `NightlyAuditWorker` (02:00 AM), `CacheCleanupWorker` (03:00 AM), Conflict Courtroom modal, `"DELETE"` Fresh Start. |
-| **37–38** | 217–228 | Automated Unit & Compose UI Tests | JUnit4/5 + MockK + Turbine + in-memory Room DB tests, Compose `ui-test-junit4` (`60dp` target & WCAG AAA assertions, offline mic lock, Mock zero-sync check), CI `strings.xml` parity check. |
-| **39–41** | 229–246 | R8, Performance, Chaos & Security | R8 minify + resource shrink + **Baseline Profiles** (**sub-15 MB APK**, `<2.0s` cold start), 2G/100% loss & mid-migration kill chaos QA, `<5%/hr` battery test, Firestore rules + optional SQLCipher + Keystore SHA-1/SHA-256. |
-| **42–46** | 247–276 | Play Console, Sideload OTA & Village Beta | Fastlane/GitHub Actions signed AAB (`com.dairysathi.app`), direct APK sideload + 15-min OTA check, Banaskantha Village Beta (20–50 farmers, `$100` phones), Crashlytics/Performance tuning. |
-| **47–50** | 277–300 | Gold Master & Gujarat Launch | Lock `libs.versions.toml` & disclaimers, Gujarat soft launch → national scale monitoring (`60/75/85/95%` thresholds), P0 `<24h` / P1 `<1 wk` SLA runbooks, 14-day post-launch audit. |
+| **33–36** | 193–216 | Finance, `INS`, Extended V12 & Alerts Core | "No-Wallet" Finance Core + Quick Save, Animal Insurance (`INS`), Extended V12 & Mock Data Generator, Universal Alert Engine core. |
+| **37–43** | 217–258 | Alerts, AI/BYOK, Charts, PDF & Settings | 23 unique alerts, Dry Period FSM, WorkManager suite (8 jobs), Firebase AI Logic/RAG/BYOK/Gemma 3, **Vico `3.4.0`**, offline `PdfDocument` (*Noto Sans Gujarati*) + WhatsApp `ACTION_SEND`, 18 Settings categories. |
+| **44–45** | 259–270 | i18n/A11y & Automated QA Pyramid | `strings.xml` parity (`~2,000+` keys), **JUnit 4** + MockK + Turbine, **Roborazzi `1.82.0` + Robolectric `4.16.0`** (Java 21, `<= 60` PNGs), Compose `ui-test-junit4` (7 flows + `TouchTargetAuditTest`), **Maestro CLI `v2.14.0`** (3–5 OS flows), CI Fast Gate + Device Tier. |
+| **46** | 271–276 | R8, Performance, Chaos & Security | R8 minify + resource shrink + **Baseline Profiles** (**sub-15 MB APK**, `<2.0s` cold start), 2G/100% loss & mid-migration kill chaos QA, `<5%/hr` battery test, Firestore rules + optional SQLCipher + Keystore SHA-1/SHA-256. |
+| **47–48** | 277–288 | Play Console, Sideload OTA & Village Beta | Fastlane/GitHub Actions signed AAB (`com.dairysathi.app`), direct APK sideload + 15-min OTA check, Banaskantha Village Beta (20–50 farmers, `$100` phones), Crashlytics/Performance tuning. |
+| **49–50** | 289–300 | Gold Master & Gujarat Launch | Lock `libs.versions.toml` & disclaimers, Gujarat soft launch → national scale monitoring (`60/75/85/95%` thresholds), P0 `<24h` / P1 `<1 wk` SLA runbooks, 14-day post-launch audit. |
 
 ---
 

@@ -233,14 +233,14 @@
       "module": "01",
       "path": "docs/prd/01-product-and-adrs/1.4-product-scope-boundaries.md",
       "title": "1.4 Product Scope Boundaries",
-      "lines": 31,
-      "words": 399,
+      "lines": 32,
+      "words": 426,
       "headings": [
         {
           "level": 1,
           "text": "1.4 Product Scope Boundaries",
           "start_line": 1,
-          "end_line": 31
+          "end_line": 32
         }
       ],
       "adrs": [],
@@ -367,7 +367,7 @@
       "path": "docs/prd/02-architecture-and-stack/2.2-canonical-native-android-technology-stack-matrix.md",
       "title": "2.2 Canonical Native Android Technology Stack Matrix",
       "lines": 38,
-      "words": 700,
+      "words": 743,
       "headings": [
         {
           "level": 1,
@@ -1943,14 +1943,32 @@
       "module": "12",
       "path": "docs/prd/12-android-nfrs-qa-and-release/12.3-automated-qa-chaos-engineering-village-beta-gates.md",
       "title": "12.3 Automated QA, Chaos Engineering & Village Beta Gates",
-      "lines": 17,
-      "words": 220,
+      "lines": 39,
+      "words": 685,
       "headings": [
         {
           "level": 1,
           "text": "12.3 Automated QA, Chaos Engineering & Village Beta Gates",
           "start_line": 1,
-          "end_line": 17
+          "end_line": 39
+        },
+        {
+          "level": 2,
+          "text": "1. Automated Pyramid & Distinct Ownership",
+          "start_line": 8,
+          "end_line": 22
+        },
+        {
+          "level": 2,
+          "text": "2. Visual Matrix, Baseline Cap & Flake Policy",
+          "start_line": 23,
+          "end_line": 29
+        },
+        {
+          "level": 2,
+          "text": "3. Chaos Matrix & Village Beta Gates",
+          "start_line": 30,
+          "end_line": 39
         }
       ],
       "adrs": [],
@@ -1966,14 +1984,14 @@
       "module": "12",
       "path": "docs/prd/12-android-nfrs-qa-and-release/12.4-distribution-signing-monitoring-scaling-support-slas.md",
       "title": "12.4 Distribution, Signing, Monitoring, Scaling & Support SLAs",
-      "lines": 21,
-      "words": 255,
+      "lines": 22,
+      "words": 297,
       "headings": [
         {
           "level": 1,
           "text": "12.4 Distribution, Signing, Monitoring, Scaling & Support SLAs",
           "start_line": 1,
-          "end_line": 21
+          "end_line": 22
         }
       ],
       "adrs": [],
@@ -2011,14 +2029,14 @@
       "module": "12",
       "path": "docs/prd/12-android-nfrs-qa-and-release/12.6-domain-glossary.md",
       "title": "12.6 Domain Glossary",
-      "lines": 31,
-      "words": 357,
+      "lines": 32,
+      "words": 392,
       "headings": [
         {
           "level": 1,
           "text": "12.6 Domain Glossary",
           "start_line": 1,
-          "end_line": 31
+          "end_line": 32
         }
       ],
       "adrs": [],
@@ -2058,7 +2076,7 @@
       "path": "docs/prd/README.md",
       "title": "Dairy Sathi (તમારા ડેરીનો સાથી) — Modular Native Android PRD & Specifications",
       "lines": 138,
-      "words": 1191,
+      "words": 1212,
       "headings": [
         {
           "level": 1,
@@ -2264,14 +2282,14 @@
       "module": null,
       "path": "docs/plan/IMPLEMENTATION_ROADMAP.md",
       "title": "Dairy Sathi — Native Android Implementation Roadmap (50 Phases / 300 Steps)",
-      "lines": 52,
-      "words": 914,
+      "lines": 53,
+      "words": 954,
       "headings": [
         {
           "level": 1,
           "text": "Dairy Sathi — Native Android Implementation Roadmap (50 Phases / 300 Steps)",
           "start_line": 1,
-          "end_line": 52
+          "end_line": 53
         },
         {
           "level": 2,
@@ -2283,13 +2301,13 @@
           "level": 2,
           "text": "2. Phase-by-Phase Milestone Schedule (Native Android — 50 Phases)",
           "start_line": 24,
-          "end_line": 44
+          "end_line": 45
         },
         {
           "level": 2,
           "text": "3. Mandatory Verification Gates (Zero Slop Debt)",
-          "start_line": 45,
-          "end_line": 52
+          "start_line": 46,
+          "end_line": 53
         }
       ],
       "adrs": [],
@@ -2363,7 +2381,7 @@
       "path": "docs/plan/implementation-plan/README.md",
       "title": "Dairy Sathi — Complete 50-Phase / 300-Step Dependency-Sorted Implementation Plan",
       "lines": 261,
-      "words": 4324,
+      "words": 4328,
       "headings": [
         {
           "level": 1,

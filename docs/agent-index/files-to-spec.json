@@ -6,7 +6,7 @@
       "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
       "start_line": 272,
       "end_line": 276,
-      "title": "Author .github/workflows/android-ci.yml PR Gate",
+      "title": "Author .github/workflows/android-ci.yml PR Gate & Device Tier",
       "prd_specs": [
         "12.3",
         "12.2"
@@ -43,6 +43,20 @@
         "2.3",
         "2.4",
         "12.1"
+      ]
+    }
+  ],
+  ".maestro/**": [
+    {
+      "phase": "P45",
+      "step": "S267",
+      "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+      "start_line": 260,
+      "end_line": 264,
+      "title": "Author Critical Compose ui-test-junit4 & Maestro OS-Boundary Flows",
+      "prd_specs": [
+        "12.3",
+        "12.2"
       ]
     }
   ],
@@ -303,7 +317,7 @@
       "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
       "start_line": 266,
       "end_line": 270,
-      "title": "Run Android Lint, Detekt/Ktlint & Zero-Stub Audit",
+      "title": "Run Android Lint, Security Invariants & Zero-Stub Audit",
       "prd_specs": [
         "12.3",
         "12.2"
@@ -377,22 +391,6 @@
       ]
     }
   ],
-  "app/src/androidTest/java/com/dairysathi/app/ResponsiveLayoutTest.kt": [
-    {
-      "phase": "P44",
-      "step": "S264",
-      "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
-      "start_line": 226,
-      "end_line": 230,
-      "title": "Responsive WindowSizeClass Audit (320dp Small Phone → 960dp Tablet)",
-      "prd_specs": [
-        "9.1",
-        "9.2",
-        "9.5",
-        "12.6"
-      ]
-    }
-  ],
   "app/src/androidTest/java/com/dairysathi/app/a11y/TouchTargetAuditTest.kt": [
     {
       "phase": "P44",
@@ -446,7 +444,7 @@
       "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
       "start_line": 260,
       "end_line": 264,
-      "title": "Author Critical Compose ui-test-junit4 End-to-End Scenarios",
+      "title": "Author Critical Compose ui-test-junit4 & Maestro OS-Boundary Flows",
       "prd_specs": [
         "12.3",
         "12.2"
@@ -7159,6 +7157,22 @@
       ]
     }
   ],
+  "app/src/test/java/com/dairysathi/app/ResponsiveLayoutScreenshotTest.kt": [
+    {
+      "phase": "P44",
+      "step": "S264",
+      "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+      "start_line": 226,
+      "end_line": 230,
+      "title": "Responsive WindowSizeClass Audit (320dp Small Phone → 960dp Tablet)",
+      "prd_specs": [
+        "9.1",
+        "9.2",
+        "9.5",
+        "12.6"
+      ]
+    }
+  ],
   "app/src/test/java/com/dairysathi/app/data/AuthLayerTest.kt": [
     {
       "phase": "P17",
@@ -7241,6 +7255,35 @@
     }
   ],
   "app/src/test/java/com/dairysathi/app/designsystem/ContrastAuditTest.kt": [
+    {
+      "phase": "P44",
+      "step": "S261",
+      "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+      "start_line": 208,
+      "end_line": 212,
+      "title": "Automated WCAG AAA Contrast & Night Vision Zero-Shadow Audit",
+      "prd_specs": [
+        "9.1",
+        "9.2",
+        "9.5",
+        "12.6"
+      ]
+    }
+  ],
+  "app/src/test/java/com/dairysathi/app/designsystem/ThemeScreenshotTest.kt": [
+    {
+      "phase": "P05",
+      "step": "S030",
+      "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
+      "start_line": 258,
+      "end_line": 262,
+      "title": "Build Theme.kt (DairySathiTheme), Auto-Time Resolver & Zero-Shadow Surface",
+      "prd_specs": [
+        "1.5",
+        "9.1",
+        "9.2"
+      ]
+    },
     {
       "phase": "P44",
       "step": "S261",
@@ -7427,6 +7470,36 @@
         "6.3",
         "7.3",
         "10.3"
+      ]
+    }
+  ],
+  "app/src/test/java/com/dairysathi/app/i18n/TypographyScreenshotTest.kt": [
+    {
+      "phase": "P44",
+      "step": "S260",
+      "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+      "start_line": 202,
+      "end_line": 206,
+      "title": "Audit 200% Dynamic Type, 150% Button Non-Wrap & Gujarati Conjunct Buffers",
+      "prd_specs": [
+        "9.1",
+        "9.2",
+        "9.5",
+        "12.6"
+      ]
+    }
+  ],
+  "app/src/test/screenshots/": [
+    {
+      "phase": "P45",
+      "step": "S269",
+      "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+      "start_line": 272,
+      "end_line": 276,
+      "title": "Author .github/workflows/android-ci.yml PR Gate & Device Tier",
+      "prd_specs": [
+        "12.3",
+        "12.2"
       ]
     }
   ],
@@ -8037,7 +8110,7 @@
       "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
       "start_line": 266,
       "end_line": 270,
-      "title": "Run Android Lint, Detekt/Ktlint & Zero-Stub Audit",
+      "title": "Run Android Lint, Security Invariants & Zero-Stub Audit",
       "prd_specs": [
         "12.3",
         "12.2"
@@ -8074,6 +8147,20 @@
         "3.1",
         "9.5",
         "1.5"
+      ]
+    }
+  ],
+  "scripts/setup-emulator-determinism.sh": [
+    {
+      "phase": "P45",
+      "step": "S267",
+      "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+      "start_line": 260,
+      "end_line": 264,
+      "title": "Author Critical Compose ui-test-junit4 & Maestro OS-Boundary Flows",
+      "prd_specs": [
+        "12.3",
+        "12.2"
       ]
     }
   ],

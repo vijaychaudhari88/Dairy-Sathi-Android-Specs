@@ -152,7 +152,7 @@
   - **Acceptance Check:** Opening `AppDatabase` validates `PRAGMA journal_mode` returns `"wal"` and `PRAGMA foreign_keys` returns `1`.
 
 - **Step 048 — Author `AppDatabase` Schema Integrity & Migration Smoke Test**
-  - **Action:** Create `MigrationTestHelper` android/Robolectric test walking `v100 → v200 → v210 → v300 → v310 → v320 → v330 → v340 → v350` validating row preservation (especially `milk_records → production_records` split and `alerts` computed column removal saving 46,500 writes/mo).
+  - **Action:** Create `MigrationTestHelper` android/Robolectric (`4.16.0`, Java 21) test walking `v100 → v200 → v210 → v300 → v310 → v320 → v330 → v340 → v350` validating row preservation (especially `milk_records → production_records` split and `alerts` computed column removal saving 46,500 writes/mo). Complements — does not replace — the standalone API 26 emulator/USB migration run in Phase 45 Step 266.
   - **Target Path(s):** `app/src/androidTest/java/com/dairysathi/app/data/local/MigrationTest.kt`
   - **Depends On:** Step 047
   - **Acceptance Check:** All 8 sequential hops pass with zero `IllegalStateException: Migration didn't properly handle` errors.

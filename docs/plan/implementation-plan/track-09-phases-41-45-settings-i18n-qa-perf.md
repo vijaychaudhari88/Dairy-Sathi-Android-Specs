@@ -200,19 +200,19 @@
   - **Acceptance Check:** `python3 scripts/check-strings-parity.py` exits `0` with identical key sets & placeholder signatures across all 3 locales and zero Devanagari leak inside `values-gu/`.
 
 - **Step 260 — Audit 200% Dynamic Type, 150% Button Non-Wrap & Gujarati Conjunct Buffers**
-  - **Action:** Render key screens (Dashboard, Animal List, Add Animal, Heat/AI, Milk, Finance, Insurance, Alerts, AI Chat) under `fontScale = 1.5f` and `2.0f` in `gu`/`hi`/`en`. Fix any vertical matra clipping (`+20%` line-height), horizontal overflow (`+30%` buffer), or truncated 12-digit NDDB ear tags.
-  - **Target Path(s):** Targeted adjustments in `presentation/**`
+  - **Action:** Render key screens (Dashboard, Animal List, Add Animal, Heat/AI, Milk, Finance, Insurance, Alerts, AI Chat) under `fontScale = 1.5f` and `2.0f` in `gu` Sunlight (`<= 18` Roborazzi PNGs) plus `<= 8` `en`/`hi` component checks (`<= 0.1%` tolerance on cropped Gujarati *matra* headers). Fix any vertical matra clipping (`+20%` line-height), horizontal overflow (`+30%` buffer), or truncated 12-digit NDDB ear tags.
+  - **Target Path(s):** Targeted adjustments in `presentation/**`, `app/src/test/java/com/dairysathi/app/i18n/TypographyScreenshotTest.kt`
   - **Depends On:** Step 259
   - **Acceptance Check:** Zero clipped Gujarati glyphs and zero wrapped button labels at `1.5f` scale; readable scrollable layouts at `2.0f`.
 
 - **Step 261 — Automated WCAG AAA Contrast & Night Vision Zero-Shadow Audit**
-  - **Action:** Audit every foreground/background color pairing across Sunlight Mode (`>=7:1` body `18sp+`, zero `#9CA3AF` text, zero white-on-light, zero pure yellow warning) and Night Vision Mode (`#000000`/`#FF0000` only, **zero drop shadows** / `elevation = 0.dp` check!).
-  - **Target Path(s):** `app/src/test/java/com/dairysathi/app/designsystem/ContrastAuditTest.kt`
+  - **Action:** Keep `ContrastAuditTest.kt` (`src/test/`) strictly for WCAG relative luminance math across Sunlight Mode (`>=7:1` body `18sp+`, zero `#9CA3AF` text, zero white-on-light, zero pure yellow warning). Move rendered Night Vision Mode (`#000000`/`#FF0000` only, **zero drop shadows** / `elevation = 0.dp`, `<= 6` PNGs, `<= 0.1%` tolerance) assertions into `ThemeScreenshotTest.kt` (Roborazzi, `src/test/`).
+  - **Target Path(s):** `app/src/test/java/com/dairysathi/app/designsystem/ContrastAuditTest.kt`, `app/src/test/java/com/dairysathi/app/designsystem/ThemeScreenshotTest.kt`
   - **Depends On:** Step 026, Step 259
-  - **Acceptance Check:** Contrast audit test passes for every semantic token pair; Night Vision screenshot sweep reveals zero bright white pixels or shadows.
+  - **Acceptance Check:** Luminance audit passes for every semantic token pair; Roborazzi Night Vision captures show zero bright white pixels or shadows.
 
 - **Step 262 — Audit `60dp`/`72dp` Touch Targets, `16dp` Buffers & `2dp` Focus Rings**
-  - **Action:** Run Compose UI semantics bounds checker across core workflows confirming interactive controls meet `>=60.dp` (`72.dp` critical), `48.dp` mini-FAB, `80.dp` Close-Up slide & Quick Action tiles, `16.dp` buffers, and `2.dp` solid keyboard/switch-access focus outlines.
+  - **Action:** Run Compose UI semantics bounds checker strictly on-device in `src/androidTest/` (Compose ATF is unusable under Robolectric `#8660`) across core workflows confirming interactive controls meet `>=60.dp` (`72.dp` critical), `48.dp` mini-FAB, `80.dp` Close-Up slide & Quick Action tiles, `16.dp` buffers, and `2.dp` solid keyboard/switch-access focus outlines.
   - **Target Path(s):** `app/src/androidTest/java/com/dairysathi/app/a11y/TouchTargetAuditTest.kt`
   - **Depends On:** Step 259
   - **Acceptance Check:** Zero failing nodes below `60.dp` on primary farm-entry screens.
@@ -224,8 +224,8 @@
   - **Acceptance Check:** Android Accessibility Scanner / Lint `RtlHardcoded` + `ContentDescription` report `0` critical issues.
 
 - **Step 264 — Responsive `WindowSizeClass` Audit (`320dp` Small Phone → `960dp` Tablet)**
-  - **Action:** Test Compact (`320dp`, `360dp`), Medium (`600–839dp`), and Expanded (`>=840dp` tablet + landscape) checking 1/2/3-col grids, bottom bar ↔ nav rail swap, `<AnimalSelectSheet />` sheet ↔ dropdown swap, and Quick Actions `3×4` ↔ `4×3` grid.
-  - **Target Path(s):** `app/src/androidTest/java/com/dairysathi/app/ResponsiveLayoutTest.kt`
+  - **Action:** Run Roborazzi JVM width matrix (`gu` Sunlight, `<= 8` PNGs) across Compact (`320dp`, `360dp`), Medium (`600–839dp`), and Expanded (`>=840dp` tablet + landscape) checking 1/2/3-col grids, bottom bar ↔ nav rail swap, `<AnimalSelectSheet />` sheet ↔ dropdown swap, and Quick Actions `3×4` ↔ `4×3` grid.
+  - **Target Path(s):** `app/src/test/java/com/dairysathi/app/ResponsiveLayoutScreenshotTest.kt`
   - **Depends On:** Step 260, Step 262
   - **Acceptance Check:** Zero overlapping elements or horizontal scroll crashes across `320dp`, `360dp`, `720dp`, and `1024dp` widths.
 
@@ -237,11 +237,11 @@
 ## Phase 45 — Automated Unit, Migration, Integration, Compose UI & CI Pipeline
 
 - **Track:** 09 · **Layer:** Layer 16 (QA) · **Depends On:** Phase 08, Phase 35, Phase 40, Phase 44 · **Unlocks:** Phases 46–47  
-- **Parallelizable With:** None (full regression gate) · **Effort Band:** 2.0 dev days  
+- **Parallelizable With:** None (full regression gate) · **Effort Band:** 3.0 dev days  
 - **PRD Specs:** [`12.3`](../../prd/12-android-nfrs-qa-and-release/12.3-automated-qa-chaos-engineering-village-beta-gates.md), [`12.2`](../../prd/12-android-nfrs-qa-and-release/12.2-non-functional-requirements-performance-slas.md)  
-- **Primary Packages:** `app/src/test/`, `app/src/androidTest/`, `.github/workflows/android-ci.yml`
+- **Primary Packages:** `app/src/test/`, `app/src/androidTest/`, `.maestro/`, `.github/workflows/android-ci.yml`
 
-**Objective:** Consolidate and execute the complete automated QA pyramid (`JUnit4/5`, `MockK`, `Turbine`, in-memory Room migration/rollback, Compose `ui-test-junit4`, Android Lint, `strings.xml` parity, zero-stub check) inside a deterministic **GitHub Actions CI** workflow.
+**Objective:** Consolidate and execute the complete automated QA pyramid (`JUnit 4`, `MockK`, `Turbine`, Roborazzi `1.82.0` + Robolectric `4.16.0`, in-memory Room migration/rollback, Compose `ui-test-junit4`, Maestro CLI `v2.14.0`, Android Lint, `strings.xml` parity, zero-stub check) inside a deterministic **GitHub Actions CI** workflow.
 
 ### Steps 265–270
 
@@ -252,31 +252,31 @@
   - **Acceptance Check:** `./gradlew testDebugUnitTest` passes `100%` with zero ignored/skipped tests.
 
 - **Step 266 — Complete In-Memory Room Migration, Rollback & Index Plan Suite**
-  - **Action:** Expand `MigrationTest.kt` to test corrupt/mid-hop rollback (`MigrationSafetyRunner`), `20` compound indexes (`EXPLAIN QUERY PLAN`), FTS5 cross-script queries, `SyncQueueDao` zero-mock barrier, and `BackupSerializer`/`RestoreEngine` Replace vs Merge LWW round-trip.
+  - **Action:** Expand `MigrationTest.kt` to test corrupt/mid-hop rollback (`MigrationSafetyRunner`), `20` compound indexes (`EXPLAIN QUERY PLAN`), FTS5 cross-script queries, `SyncQueueDao` zero-mock barrier, and `BackupSerializer`/`RestoreEngine` Replace vs Merge LWW round-trip. Run API 26 on a **standalone headless emulator or USB phone** (not GMD, which requires API 27+) on weekly/release/`data/local/**` PR cadence.
   - **Target Path(s):** `app/src/androidTest/java/com/dairysathi/app/data/local/*Test.kt`
   - **Depends On:** Step 048, Step 265
-  - **Acceptance Check:** All DB migration, rollback, and index tests pass on API 26 and API 36 emulators.
+  - **Acceptance Check:** All DB migration, rollback, and index tests pass on standalone API 26 and API 36 emulators.
 
-- **Step 267 — Author Critical Compose `ui-test-junit4` End-to-End Scenarios**
-  - **Action:** Automate the exact mandatory UI flows from `12.3`: (1) Offline CRUD Animal → Heat → AI → PD → Calving, (2) Amul PDF import (`±₹0.05` variance tab routing), (3) Insurance Claim FSM (`Filed → Draft` allowed, `Paid` locked), (4) Finance **v12.0 Quick Save** & `MOD-FIN-CAT-SELECT-032` sort, (5) **Mock Data Generator** seeding + **`0` sync_queue rows** assertion, (6) **Honest offline mic lock** + keyboard still usable, (7) Alert 15/17 non-dismissible locks, (8) `60.dp` target & WCAG AAA assertions.
-  - **Target Path(s):** `app/src/androidTest/java/com/dairysathi/app/ui/*Test.kt`
+- **Step 267 — Author Critical Compose `ui-test-junit4` & Maestro OS-Boundary Flows**
+  - **Action:** Automate the **7 in-process UI flows** in `ui-test-junit4` (`12.3`; duplicate flow `8` `60dp`/WCAG AAA lives in Steps 261–262): (1) Offline CRUD Animal → Heat → AI → PD → Calving, (2) Amul PDF import (`±₹0.05` variance tab routing), (3) Insurance Claim FSM (`Filed → Draft` allowed, `Paid` locked), (4) Finance **v12.0 Quick Save** & `MOD-FIN-CAT-SELECT-032` sort, (5) **Mock Data Generator** seeding + **`0` sync_queue rows** assertion, (6) **Honest offline mic lock** + keyboard still usable, (7) Alert 15/17 non-dismissible locks. Add **3–5 Maestro CLI `v2.14.0` YAML flows** (no pixel diffing in v1; `appId` parameterized for `.staging`/release; root-shell `testTagsAsResourceId = true` with generic non-PII tags; `extendedWaitUntil` timeouts; `~/.maestro/` failure capture) for Photo Picker, runtime permissions, PDF `ACTION_SEND`, and R8/upgrade smoke. Document `scripts/setup-emulator-determinism.sh` (Demo Mode, animation scales `0`, `-gpu swiftshader_indirect`, `-memory 2048`, never `atd`).
+  - **Target Path(s):** `app/src/androidTest/java/com/dairysathi/app/ui/*Test.kt`, `.maestro/**`, `scripts/setup-emulator-determinism.sh`
   - **Depends On:** Step 265
-  - **Acceptance Check:** All 8 Compose E2E scenarios run green in airplane/offline mode without flaky sleeps (`IdlingResource` / virtual clock!).
+  - **Acceptance Check:** All 7 Compose flows and 3–5 Maestro flows pass in airplane/offline mode without flaky sleeps (`IdlingResource` / virtual clock / `extendedWaitUntil`); `maestro check-syntax` exits `0`.
 
-- **Step 268 — Run Android Lint, Detekt/Ktlint & Zero-Stub Audit**
-  - **Action:** Run `./gradlew lintDebug` fixing every critical security, API 26 compatibility (`NewApi`), RTL, and accessibility issue. Run `bash scripts/check-stubs.sh` and `python3 scripts/check-strings-parity.py`. Scan codebase verifying `0` `AIza` keys, `0` `firebase-storage` deps, `0` `ACCESS_FINE_LOCATION` permissions, `0` `fallbackToDestructiveMigration`.
+- **Step 268 — Run Android Lint, Security Invariants & Zero-Stub Audit**
+  - **Action:** Create `scripts/check-security-invariants.sh` verifying `0` `AIza` keys, `0` `firebase-storage` deps, `0` `ACCESS_FINE_LOCATION` permissions, `0` `fallbackToDestructiveMigration`, and `0` main-classpath test-dep leaks (no Roborazzi/Robolectric/Orchestrator in `implementation`). Run `./gradlew lintDebug` fixing every critical security, API 26 compatibility (`NewApi`), RTL, and accessibility issue. Run `bash scripts/check-stubs.sh` and `python3 scripts/check-strings-parity.py`.
   - **Target Path(s):** `app/lint.xml` (only justified suppressions), `scripts/check-security-invariants.sh`
   - **Depends On:** Step 265
-  - **Acceptance Check:** `lintDebug` reports `0` errors; stub, parity, and invariant shell scripts all exit `0`.
+  - **Acceptance Check:** `lintDebug` reports `0` errors; stub, parity, and security-invariant scripts all exit `0`.
 
-- **Step 269 — Author `.github/workflows/android-ci.yml` PR Gate**
-  - **Action:** Build CI workflow running on every push/PR: JDK + Gradle cache → `check-stubs.sh` → `check-strings-parity.py` → `check-security-invariants.sh` → `testDebugUnitTest` → `lintDebug` → `assembleDebug` → upload test reports & APKs as artifacts.
-  - **Target Path(s):** `.github/workflows/android-ci.yml`
+- **Step 269 — Author `.github/workflows/android-ci.yml` PR Gate & Device Tier**
+  - **Action:** Build CI workflow retaining `check-stubs.sh`, `check-strings-parity.py`, `check-security-invariants.sh`, `lintDebug`, and `assembleDebug`, split into: (1) **PR Fast Gate** (`ubuntu-24.04`, `permissions: contents: read`, no `pull_request_target` with secrets, no emulator, `<= 8 min`, baseline guard `<= 60` PNGs / `<= 20 MB` in `app/src/test/screenshots/` and zero PNGs in `app/src/main/assets/`, zero `gcloud firebase test`, zero `com.android.compose.screenshot`, zero `\|\| true` scoped to `.github/workflows/**` & Gradle test scripts — not `scripts/check-stubs.sh:9,12`, `maestro check-syntax`, Roborazzi, parsed JUnit XML with per-lane min count, **pass-on-retry blocks merge**, `if: always()` `7d` artifacts); (2) **Device Tier** (nightly cron, path-filtered slices for `data/local/**`, `proguard-rules.pro`, `build.gradle.kts`, `ui/**`, `run-device-tests` label, or release tags; `max-parallel: 1`, `-Xmx2g`, Maestro JUnit XML, `if: always()` `7d` PR/nightly / `30d` release artifacts).
+  - **Target Path(s):** `.github/workflows/android-ci.yml`, `app/src/test/screenshots/`
   - **Depends On:** Step 268
-  - **Acceptance Check:** YAML validates cleanly; CI dry-run/first workflow run turns green on all checks.
+  - **Acceptance Check:** YAML validates cleanly; PR Fast Gate completes `<= 8 min` without booting an emulator; all checks pass on parsed JUnit XML.
 
 - **Step 270 — Compile Pre-Release QA Sign-Off Report**
-  - **Action:** Generate structured internal test summary recording exact counts (unit tests, DB tests, UI tests, lint warnings, strings parity keys, coverage on `domain/` & `data/sync/`).
+  - **Action:** Generate structured internal test summary recording exact counts (unit tests, DB tests, UI/Maestro tests, lint warnings, strings parity keys, coverage on `domain/` & `data/sync/`, baseline PNG count/MB in `app/src/test/screenshots/`, and pass-on-retry flake observations).
   - **Target Path(s):** `docs/qa/PRE_RELEASE_QA_REPORT.md`
   - **Depends On:** Step 266, Step 267, Step 269
   - **Acceptance Check:** Zero P0/P1 open defects prior to entering Track 10 hardening & Village Beta.
