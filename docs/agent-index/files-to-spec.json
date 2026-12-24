@@ -1261,7 +1261,7 @@
       "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
       "start_line": 182,
       "end_line": 186,
-      "title": "Implement SecurePrefsStore.kt (EncryptedSharedPreferences)",
+      "title": "Implement SecurePrefsStore.kt (DataStore 1.3.0 + Google Tink 1.24.0)",
       "prd_specs": [
         "1.5",
         "2.2",
@@ -1811,7 +1811,7 @@
       "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
       "start_line": 274,
       "end_line": 278,
-      "title": "Implement Optional On-Device Edge AI Adapter (MediaPipe Gemma-2B-IT)",
+      "title": "Implement Optional On-Device Edge AI Adapter (LiteRT-LM + Gemma 3 / 3n)",
       "prd_specs": [
         "8.1",
         "8.4",
@@ -6369,7 +6369,7 @@
       "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
       "start_line": 162,
       "end_line": 166,
-      "title": "Build Categories 15–16 (AI / Biometric BYOK / Gemma-2B & A11y / FAB / Haptics)",
+      "title": "Build Categories 15–16 (AI / Biometric BYOK / LiteRT-LM Gemma 3 & A11y / FAB / Haptics)",
       "prd_specs": [
         "12.5",
         "3.4",
@@ -6385,7 +6385,7 @@
       "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
       "start_line": 162,
       "end_line": 166,
-      "title": "Build Categories 15–16 (AI / Biometric BYOK / Gemma-2B & A11y / FAB / Haptics)",
+      "title": "Build Categories 15–16 (AI / Biometric BYOK / LiteRT-LM Gemma 3 & A11y / FAB / Haptics)",
       "prd_specs": [
         "12.5",
         "3.4",

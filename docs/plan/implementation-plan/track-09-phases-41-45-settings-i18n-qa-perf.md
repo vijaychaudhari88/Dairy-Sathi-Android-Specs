@@ -42,7 +42,7 @@
   - **Acceptance Check:** Attempting to hide the 2nd-to-last visible section disables toggle with clear hint; Compact Mode reduces spacer height by exact `30%`.
 
 - **Step 245 — Build Reusable Vico Chart Components (Night Vision Safe!)**
-  - **Action:** Build 4 Compose chart cards using **Vico** (with MPAndroidChart fallback documented if API 26 render quirk appears): (1) **6-Month Income vs Expense Bar Chart**, (2) **Category Cost Breakdown Donut/Bar** (color-blind-safe + labels), (3) **Lactation Yield Curve** (reused by Phase 31 w/ 3 overlays!), (4) **Health Score / Compliance Trend Line**. Ensure **Night Vision mode** switches chart strokes/fills to `#FF0000` / `#CC0000` / `#660000` on `#000000` (`9.1`).
+  - **Action:** Build 4 Compose chart cards using **Vico `3.4.0`** (Compose-first; pure Compose `Canvas` fallback if API 26 render quirk appears — avoiding unmaintained `MPAndroidChart`): (1) **6-Month Income vs Expense Bar Chart**, (2) **Category Cost Breakdown Donut/Bar** (color-blind-safe + labels), (3) **Lactation Yield Curve** (reused by Phase 31 w/ 3 overlays!), (4) **Health Score / Compliance Trend Line**. Ensure **Night Vision mode** switches chart strokes/fills to `#FF0000` / `#CC0000` / `#660000` on `#000000` (`9.1`).
   - **Target Path(s):** `presentation/components/charts/DairyCharts.kt`
   - **Depends On:** Step 030, Step 185
   - **Acceptance Check:** Charts render offline with zero jank (`60fps`), show `"--"`/empty state when 0 rows, and pass Night Vision contrast review.
@@ -159,8 +159,8 @@
   - **Depends On:** Step 113, Step 117, Step 118, Step 119, Step 138, Step 223
   - **Acceptance Check:** Clearing cached WebP copies frees disk while leaving `driveFileId` intact for `?alt=media` re-fetch; Data Health displays last audit timestamp & auto-fix items.
 
-- **Step 256 — Build Categories 15–16 (AI / Biometric BYOK / Gemma-2B & A11y / FAB / Haptics)**
-  - **Action:** **(15) AI Assistant, BYOK Vault & MediaPipe Edge** (`financial_ai_consent` toggle, `"View What AI Sees"` preview, `ai_service_start/end_hour = 7..19`, opt-in **Biometric BYOK setup** w/ live probe & daily telemetry meter `X/100 req · Y/500K tok`, optional **Gemma-2B Wi-Fi download**, `analytics_opt_out` toggle), **(16) Accessibility, FAB & Haptics** (`fab_size Normal/Large`, `fab_position Right/Left`, `fab_context_awareness`, `reduced_motion`, `pull_to_refresh_enabled`, **Quick Actions Customization** enforcing `min 3` tiles, optional **SQLCipher encryption toggle**, BLE RFID stick pairing button requesting BT permissions strictly here!).
+- **Step 256 — Build Categories 15–16 (AI / Biometric BYOK / LiteRT-LM Gemma 3 & A11y / FAB / Haptics)**
+  - **Action:** **(15) AI Assistant, BYOK Vault & LiteRT-LM Edge** (`financial_ai_consent` toggle, `"View What AI Sees"` preview, `ai_service_start/end_hour = 7..19`, opt-in **Biometric BYOK setup** w/ live probe & daily telemetry meter `X/100 req · Y/500K tok`, optional **Gemma 3 Wi-Fi download**, `analytics_opt_out` toggle), **(16) Accessibility, FAB & Haptics** (`fab_size Normal/Large`, `fab_position Right/Left`, `fab_context_awareness`, `reduced_motion`, `pull_to_refresh_enabled`, **Quick Actions Customization** enforcing `min 3` tiles, optional **SQLCipher encryption toggle**, BLE RFID stick pairing button requesting BT permissions strictly here!).
   - **Target Path(s):** `presentation/features/settings/AiByokSettingsScreen.kt`, `presentation/features/settings/AccessibilityFabSettingsScreen.kt`
   - **Depends On:** Step 094, Step 120, Step 130, Step 237, Step 238, Step 239
   - **Acceptance Check:** Attempting to remove tile #3 in Quick Actions blocks removal (`min 3`); BYOK key input triggers Biometric/DeviceCredential prompt before saving.
@@ -255,7 +255,7 @@
   - **Action:** Expand `MigrationTest.kt` to test corrupt/mid-hop rollback (`MigrationSafetyRunner`), `20` compound indexes (`EXPLAIN QUERY PLAN`), FTS5 cross-script queries, `SyncQueueDao` zero-mock barrier, and `BackupSerializer`/`RestoreEngine` Replace vs Merge LWW round-trip.
   - **Target Path(s):** `app/src/androidTest/java/com/dairysathi/app/data/local/*Test.kt`
   - **Depends On:** Step 048, Step 265
-  - **Acceptance Check:** All DB migration, rollback, and index tests pass on API 26 and API 35 emulators.
+  - **Acceptance Check:** All DB migration, rollback, and index tests pass on API 26 and API 36 emulators.
 
 - **Step 267 — Author Critical Compose `ui-test-junit4` End-to-End Scenarios**
   - **Action:** Automate the exact mandatory UI flows from `12.3`: (1) Offline CRUD Animal → Heat → AI → PD → Calving, (2) Amul PDF import (`±₹0.05` variance tab routing), (3) Insurance Claim FSM (`Filed → Draft` allowed, `Paid` locked), (4) Finance **v12.0 Quick Save** & `MOD-FIN-CAT-SELECT-032` sort, (5) **Mock Data Generator** seeding + **`0` sync_queue rows** assertion, (6) **Honest offline mic lock** + keyboard still usable, (7) Alert 15/17 non-dismissible locks, (8) `60.dp` target & WCAG AAA assertions.

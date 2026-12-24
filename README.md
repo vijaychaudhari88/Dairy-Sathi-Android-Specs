@@ -72,15 +72,15 @@ bash scripts/check-stubs.sh
 
 | Concern | Decision (ADR) | Contract |
 | :--- | :--- | :--- |
-| **Platform & Target** | `ADR-01` | `com.dairysathi.app` · Kotlin 2.x · Jetpack Compose · Material 3 · Dagger-Hilt · Coroutines/StateFlow · SDK `26–35` · **sub-15 MB R8 APK** |
-| **Local Database** | `ADR-02` | Room SQLite **schema `v3.5.0`** (WAL mode, optional `net.zetetic:sqlcipher-android`) · `52` tables · `20` compound `@Index` annotations |
+| **Platform & Target** | `ADR-01` | `com.dairysathi.app` · Kotlin `2.5.0` · AGP `9.5.3` / Gradle `9.6` · JDK 17 min (21 rec.) · Compose BOM `2026.11.00` · Material 3 `1.5.0` · Hilt `2.61` · SDK `26–36` · 16 KB aligned · **sub-15 MB R8 APK** |
+| **Local Database** | `ADR-02` | Room `2.8.5` SQLite **schema `v3.5.0`** (WAL mode, no `room-ktx`, optional `net.zetetic:sqlcipher-android:4.22.0@aar`, 16 KB aligned) · `52` tables · `20` compound `@Index` annotations |
 | **Timestamps & IDs** | `ADR-03` | Dual-timestamp & clock-drift architecture (`2.5`, `3.1`) |
 | **Search** | `ADR-04` | SQLite **FTS5** virtual tables + Room triggers + Kotlin EN/HI/GU transliteration |
 | **Alerts** | `ADR-05` | **23 unique Alert IDs (`1–23`)** — 1–14 baseline, 15–16 Insurance, 17–21 PLM, 22–23 Transition V11.10; zero stored derived fields |
 | **Design System** | `ADR-06` | `DESIGN_SYSTEM.md` v1.0 · `#2E7D32` Forest Green · `#FF6D00` Safety Orange CTA · WCAG AAA (7:1) · Night Vision `#000000`/`#FF0000` · `60dp`/`72dp` targets · `Roboto Mono` · `Noto Sans Gujarati` |
 | **Finance** | `ADR-07` | "No-Wallet" ledger + `v12.0` Quick Save rule (parent save → `General` virtual leaf) |
 | **Bio & Safety** | `ADR-08` | Milk withdrawal warning + audit-logged override · 13 mo Heat / 15 mo AI · Cow 280d/75d dry, Buffalo 310d/90d dry · Dehorning cow calves only (`6–12 wk` optimal, `>150d` overdue) |
-| **Storage & AI** | `ADR-09` | BYOS Google Drive (`drive.file`, 300 KB WebP, **0 B Firebase Storage**) · Gemini `15 RPM / 1,500 RPD` · opt-in BiometricPrompt + Keystore BYOK (`100 req/d`, `500K tok/d` breaker) · optional MediaPipe Gemma-2B · Mock Data `sync_status: 'excluded'` |
+| **Storage & AI** | `ADR-09` | BYOS Google Drive (`drive.file`, 300 KB WebP, **0 B Firebase Storage** — Storage & Phone OTP require Blaze) · **Firebase AI Logic + App Check** (`gemini-3.5-flash-lite` / `3.8-flash`, dynamic AI Studio limits) · opt-in BiometricPrompt + Keystore BYOK (`100 req/d`, `500K tok/d` breaker) · optional **LiteRT-LM Gemma 3** · Mock Data `sync_status: 'excluded'` |
 | **Distribution & Plan** | `ADR-10` | Google Play Store + direct signed APK sideload OTA · **50 Phases / 300 Steps** |
 
 *(Full rationale lives in [1.5 Canonical ADRs](docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md).)*
@@ -146,7 +146,7 @@ Master index & full 50-phase DAG: [docs/plan/implementation-plan/README.md](docs
 | **05** | [Shell UI, Onboarding & Animals](docs/plan/implementation-plan/track-05-phases-21-25-shell-ui-onboarding-animals.md) | 21–25 | 121–150 | UI kit, Triadic shell, 12-tile FAB, `<AnimalSelectSheet />`, Onboarding & Animal Master |
 | **06** | [Breeding, PLM, Close-Up & Health](docs/plan/implementation-plan/track-06-phases-26-30-breeding-plm-closeup-health.md) | 26–30 | 151–180 | Heat/AI (`36h`), PD/Calving Tx, PLM, Close-Up V11.10, Health, Culling & EVP |
 | **07** | [Milk, Finance, INS & Extended](docs/plan/implementation-plan/track-07-phases-31-35-milk-finance-ins-extended.md) | 31–35 | 181–210 | Sold-First milk, SMS/OCR/Amul PDF (`±₹0.05`), Finance v12, `INS`, Extended V12 & Mock Gen |
-| **08** | [Alerts, Workers, AI & BYOK](docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md) | 36–40 | 211–240 | 23 Alerts, Alert 12 Dry FSM, WorkManager suite, Gemini AI/RAG/BYOK/Gemma |
+| **08** | [Alerts, Workers, AI & BYOK](docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md) | 36–40 | 211–240 | 23 Alerts, Alert 12 Dry FSM, WorkManager suite, Firebase AI Logic/RAG/BYOK/Gemma 3 |
 | **09** | [Settings, i18n, QA & Perf](docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md) | 41–45 | 241–270 | Bento dashboard, charts, 20 reports (`PdfDocument`), 18 settings, i18n/A11y & CI |
 | **10** | [Beta, Release & Launch](docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md) | 46–50 | 271–300 | R8 `<15 MB`, Baseline Profiles, chaos tests, Play/OTA, Banaskantha beta & Gujarat launch |
 

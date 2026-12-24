@@ -243,9 +243,9 @@
         "ADR-09"
       ],
       "primary_packages": "Root Gradle project, gradle/libs.versions.toml, app/build.gradle.kts, app/proguard-rules.pro",
-      "objective": "Establish a clean, deterministic, reproducible Gradle Kotlin DSL workspace targeting minSdk = 26, targetSdk = 35, compileSdk = 35 for com.dairysathi.app, pinning every dependency in a single Version Catalog and enforcing KSP, Compose compiler, R8 shrink readiness, and Room schema export from Day 1.",
+      "objective": "Establish a clean, deterministic, reproducible Gradle Kotlin DSL workspace targeting minSdk = 26, targetSdk = 36, compileSdk = 36 for com.dairysathi.app, pinning every dependency in a single Version Catalog and enforcing KSP, Compose compiler, R8 shrink readiness, 16 KB native library alignment, and Room schema export from Day 1.",
       "exit_gate": "./gradlew :app:compileDebugKotlin succeeds; libs.versions.toml excludes firebase-storage; room.schemaLocation configured.",
-      "guardrails": "Never commit release keystores or unrestricted Gemini API keys; never enable Firebase Storage SDK (ADR-09); lock SDK at 26–35 for 97%+ rural Gujarat phone coverage.",
+      "guardrails": "Never commit release keystores or unrestricted Gemini API keys; never enable Firebase Storage SDK (ADR-09); lock SDK at 26–36 (Play Store mandates targetSdk 36, Aug 31, 2026) with 16 KB ELF page-size alignment.",
       "step_range": [
         1,
         6
@@ -292,7 +292,7 @@
           "start_line": 26,
           "end_line": 30,
           "title": "Author canonical gradle/libs.versions.toml Version Catalog",
-          "action_preview": "Declare all versions, libraries, and plugins in one catalog per 2.2: Kotlin 2.x, Compose BOM + Material 3 + ui-tooling + material3-window-size-class, Navigation Compose (with Kotlinx Serialization type-safe routes), D...",
+          "action_preview": "Declare all versions, libraries, and plugins in one catalog per 2.2: Kotlin 2.5.0 (built-in AGP 9.5.3 / Gradle 9.6, min JDK 17 / 21 rec.), Compose BOM 2026.11.00 + Material 3 1.5.0 + ui-tooling + material3-window-size...",
           "target_paths": [
             "gradle/libs.versions.toml"
           ],
@@ -321,7 +321,7 @@
           "start_line": 32,
           "end_line": 36,
           "title": "Configure app/build.gradle.kts SDK, Compose, KSP & Build Types",
-          "action_preview": "Set namespace = \"com.dairysathi.app\", applicationId = \"com.dairysathi.app\", minSdk = 26, targetSdk = 35, compileSdk = 35, versionCode = 1, versionName = \"1.0.0\". Enable buildFeatures { compose = true; buildConfig = tr...",
+          "action_preview": "Set namespace = \"com.dairysathi.app\", applicationId = \"com.dairysathi.app\", minSdk = 26, targetSdk = 36, compileSdk = 36, versionCode = 1, versionName = \"1.0.0\". Enable buildFeatures { compose = true; buildConfig = tr...",
           "target_paths": [
             "app/build.gradle.kts",
             "app/schemas/"
@@ -577,7 +577,7 @@
           "depends_on": [
             9
           ],
-          "acceptance": "Launches cleanly on API 26 emulator and API 35 emulator with zero ActivityNotFoundException and proper status bar tinting.",
+          "acceptance": "Launches cleanly on API 26 emulator and API 36 emulator with zero ActivityNotFoundException and proper status bar tinting.",
           "prd_specs": [
             "2.2",
             "2.3",
@@ -884,7 +884,7 @@
         "ADR-09"
       ],
       "primary_packages": "core/security/",
-      "objective": "Build hardware-backed Android Keystore encryption (AES-256-GCM), EncryptedSharedPreferences wrapper for auth/session metadata, hashed salted offline 4-digit PIN Manager (15-min inactivity lock), BiometricPrompt vault strictly gating opt-in BYOK Gemini API keys, and AES-256 ZIP password encryption helper for financial exports & Drive backups.",
+      "objective": "Build hardware-backed Android Keystore encryption (AES-256-GCM), Jetpack DataStore + Google Tink wrapper (datastore-tink:1.3.0, replacing deprecated EncryptedSharedPreferences) for auth/session metadata, hashed salted offline 4-digit PIN Manager (15-min inactivity lock), BiometricPrompt vault strictly gating opt-in BYOK Gemini API keys, and AES-256 ZIP password encryption helper for financial exports & Drive backups.",
       "exit_gate": "Security unit tests pass; KeystoreCrypto, PinManager, BiometricByokVault, BackupCipher, and ActionProtectionPolicy ready for Auth, Backup, and BYOK phases.",
       "guardrails": "Zero central hardcoded keys (ADR-09); never store raw Aadhaar/PAN/IMEI; always validate min 8 chars on encrypted export passwords.",
       "step_range": [
@@ -928,8 +928,8 @@
           "file": "docs/plan/implementation-plan/track-01-phases-01-05-foundation-and-design.md",
           "start_line": 182,
           "end_line": 186,
-          "title": "Implement SecurePrefsStore.kt (EncryptedSharedPreferences)",
-          "action_preview": "Wrap EncryptedSharedPreferences (AES256_SIV keys, AES256_GCM values) storing device_id, auth_token_last_refresh, last_active_epoch_ms, pin_hash, pin_salt, pin_failed_attempts, pin_lockout_until_ms, sqlcipher_enabled,...",
+          "title": "Implement SecurePrefsStore.kt (DataStore 1.3.0 + Google Tink 1.24.0)",
+          "action_preview": "Use Jetpack DataStore encrypted via Google Tink (AndroidKeysetManager + Android Keystore AES-256-GCM master key; replaces deprecated EncryptedSharedPreferences / security-crypto) storing device_id, auth_token_last_ref...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/core/security/SecurePrefsStore.kt"
           ],
@@ -3445,7 +3445,7 @@
       ],
       "adrs": [],
       "primary_packages": "core/media/, core/hardware/, core/voice/",
-      "objective": "Build all device-level capture and I/O engines as clean DI-injected services with proper runtime permission handling and graceful degradation on budget Android phones (API 26–35), so every downstream UI feature (<AnimalSelectSheet />, Animal Form, Milk OCR, AI Chat) plugs straight in without placeholders.",
+      "objective": "Build all device-level capture and I/O engines as clean DI-injected services with proper runtime permission handling and graceful degradation on budget Android phones (API 26–36), so every downstream UI feature (<AnimalSelectSheet />, Animal Form, Milk OCR, AI Chat) plugs straight in without placeholders.",
       "exit_gate": "All 6 device services compile, handle missing permissions/hardware gracefully, and pass unit tests.",
       "guardrails": "Zero Firebase Storage usage; zero background camera/BT leaks; NEVER fake offline Gujarati/Hindi voice recognition.",
       "step_range": [
@@ -3662,7 +3662,7 @@
       ],
       "adrs": [],
       "primary_packages": "data/remote/firebase/AuthDataSource.kt, domain/usecase/auth/",
-      "objective": "Implement single-farmer multi-device authentication promoting Google Sign-In first (unlocks Drive BYOS), Email/Password, Phone OTP secondary fallback strictly capped (3/5m, 3/d, invisible reCAPTCHA + SMS Retriever to protect 10,000/mo free quota), Tier-3 Offline Guest Mode with zero-loss account merge, 90-day inactivity re-auth (local Room DB intact!), 24h online token refresh, and 5-minute concurrent-device edit warning.",
+      "objective": "Implement single-farmer multi-device authentication promoting Google Sign-In first (Credential Manager, unlocks Drive BYOS), Email/Password, Phone OTP secondary fallback (requires Firebase Blaze plan — first 10 SMS/day free; strictly capped 3/5m, 3/d, invisible reCAPTCHA + SMS Retriever), Tier-3 Offline Guest Mode with zero-loss account merge, 90-day inactivity re-auth (local Room DB intact!), 24h online token refresh, and 5-minute concurrent-device edit warning.",
       "exit_gate": "Auth, Guest Mode zero-loss merge, OTP rate limiter, 90-day session guard, and PIN lock coordinator verified.",
       "guardrails": "Always promote Google Sign-In above Phone OTP; never drop local Room DB on auth expiry; never sync mock rows during guest merge.",
       "step_range": [
@@ -3943,7 +3943,7 @@
           "start_line": 136,
           "end_line": 140,
           "title": "Implement ByosDriveApi.kt & DriveAuthTokenProvider.kt (Retrofit drive.file)",
-          "action_preview": "Define Retrofit interface for Google Drive REST v3 strictly scoped to https://www.googleapis.com/auth/drive.file: find/create root folder \"Dairy Sathi Farm Data\", subfolders \"Media\" and \"Dairy Sathi Backups\", multipar...",
+          "action_preview": "Define Retrofit interface for Google Drive REST v3 strictly scoped to https://www.googleapis.com/auth/drive.file, obtaining OAuth access tokens via Google Identity Identity.getAuthorizationClient() + HttpCredentialsAd...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/remote/drive/ByosDriveApi.kt",
             "app/src/main/java/com/dairysathi/app/data/remote/drive/DriveAuthTokenProvider.kt"
@@ -7681,7 +7681,7 @@
         "ADR-08"
       ],
       "primary_packages": "domain/alerts/, presentation/features/alerts/, core/notifications/",
-      "objective": "Build the client-side computed Alert Engine (zero stored derived fields, saving 46,500 Firestore writes/mo vs V11.0!), traffic-light escalation, universal dismiss-with-reason (except Alert 15 & Alert 17!), Boomerang snooze, 1-yr dismissed_alerts_archive, Android Notification Channels, ShortcutBadger (99+), and Alerts screens.",
+      "objective": "Build the client-side computed Alert Engine (zero stored derived fields, saving 46,500 Firestore writes/mo vs V11.0!), traffic-light escalation, universal dismiss-with-reason (except Alert 15 & Alert 17!), Boomerang snooze, 1-yr dismissed_alerts_archive, Android Notification Channels, native NotificationCompat.setNumber() (99+), and Alerts screens.",
       "exit_gate": "Alert core projection, dismiss/snooze, Notification Channels, 99+ badge, and Alerts UI green.",
       "guardrails": "Never persist days_overdue/is_overdue/priority_color; Alert 15 = snooze-only, Alert 17 = non-dismissible.",
       "step_range": [
@@ -8334,7 +8334,7 @@
         "ADR-09"
       ],
       "primary_packages": "data/remote/gemini/, domain/ai/, res/raw/offline_knowledge_pack.json",
-      "objective": "Implement the free-tier-resilient AI brain (15 RPM / 1,500 RPD / 1M TPM, $0.00 billing protection!), Coroutines Channel 4-Tier Priority Queue (T1 300 RPD reserved!), 97% Kotlin Token Crush (200-token header, 8,000-token prompt guard, 10 animals/batch 5s gap), Local Pending RAG (SyncQueueDao), Semantic Cache (>0.92 cosine + SWR TTLs), 4-Pillar Offline Fallback (2–3 MB pack), and optional Backup Free REST Adapters (Groq/Cerebras/OpenRouter).",
+      "objective": "Implement the free-tier-resilient AI brain (Firebase AI Logic + App Check, dynamic per-project AI Studio limits with conservative 15 RPM safety limiter, $0.00 billing protection!), Coroutines Channel 4-Tier Priority Queue (T1 300 RPD reserved!), 97% Kotlin Token Crush (200-token header, 8,000-token prompt guard, 10 animals/batch 5s gap), Local Pending RAG (SyncQueueDao), Semantic Cache (>0.92 cosine + SWR TTLs), 4-Pillar Offline Fallback (2–3 MB pack), and optional Backup Free REST Adapters (Groq/Cerebras/OpenRouter).",
       "exit_gate": "4-tier queue (T1 300 RPD), 97% token crush, Local RAG, Semantic Cache (>0.92), Gemini client (0 hardcoded keys), and 4-pillar offline fallback green.",
       "guardrails": "Never hardcode unrestricted central AIza... keys in APK; never let AI bypass T1 reservation or perform arithmetic.",
       "step_range": [
@@ -8438,7 +8438,7 @@
           "start_line": 222,
           "end_line": 226,
           "title": "Implement GeminiClient.kt & Wire GeminiSlipOcrProvider.kt (Phase 32 Slot)",
-          "action_preview": "Wrap Google GenAI Android SDK (gemini-1.5-flash / Vision) supporting central proxy-endpoint contract (never hardcoding an unrestricted central API key inside APK! $0.00 billing protection 8.1) + farmer's own decrypted...",
+          "action_preview": "Wrap Firebase AI Logic (com.google.firebase:firebase-ai:18.3.0 + App Check Play Integrity, replacing deprecated com.google.ai.client.generativeai) defaulting to gemini-3.5-flash-lite (high-volume) / gemini-3.8-flash (...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/remote/gemini/GeminiClient.kt",
             "app/src/main/java/com/dairysathi/app/data/remote/gemini/GeminiSlipOcrProvider.kt"
@@ -8469,7 +8469,7 @@
           "start_line": 228,
           "end_line": 232,
           "title": "Implement Backup Free REST Adapters (Groq, Cerebras, OpenRouter :free)",
-          "action_preview": "Define clean AiCompletionProvider interface with optional Retrofit adapters (8.1 benchmarked fallbacks: Groq 14,400 RPD, Cerebras ~1M TPD, OpenRouter :free 50–200 RPD), disabled by default unless configured via Remote...",
+          "action_preview": "Define clean AiCompletionProvider interface with optional Retrofit adapters (8.1 benchmarked Dec 2026 fallbacks: Groq 30 RPM / 1,000 RPD / 8K TPM / 200K TPD, Cerebras free *trial* 5 RPM / 30K uncached TPM, OpenRouter...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/remote/gemini/BackupFreeAiAdapters.kt"
           ],
@@ -8526,7 +8526,7 @@
       "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
       "start_line": 245,
       "end_line": 293,
-      "title": "Privacy Anonymization, Liability Log, Biometric BYOK, Gemma-2B & AI Chat UI",
+      "title": "Privacy Anonymization, Liability Log, Biometric BYOK, LiteRT-LM Gemma 3 & AI Chat UI",
       "layer": "Layer 14",
       "depends_on": [
         4,
@@ -8549,8 +8549,8 @@
       ],
       "adrs": [],
       "primary_packages": "domain/ai/safety/, data/remote/gemini/byok/, data/local/edge/, presentation/features/ai/",
-      "objective": "Close the AI vertical with native gu/hi/en prompts, 3-step Financial PII Anonymization + \"View What AI Sees\" preview, Pre-Flight Safety Blocklist, 2-yr Medical Liability Log, Opt-in Biometric BYOK Vault (live 400/403/429 probe + 100 req/d & 500K tok/d circuit breaker), optional MediaPipe Gemma-2B-IT (50–150 MB Wi-Fi download), and the full AI Sathi Chat UI.",
-      "exit_gate": "Full zero-cost AI vertical verified — PII anonymization, \"View What AI Sees\", blocklist, 2-yr liability log, Biometric BYOK breaker, Gemma-2B option, and AI Chat UI.",
+      "objective": "Close the AI vertical with native gu/hi/en prompts, 3-step Financial PII Anonymization + \"View What AI Sees\" preview, Pre-Flight Safety Blocklist, 2-yr Medical Liability Log, Opt-in Biometric BYOK Vault (live 400/403/429 probe + 100 req/d & 500K tok/d circuit breaker), optional LiteRT-LM Gemma 3 1B-IT / Gemma 3n (~500–980 MB INT4 Wi-Fi download), and the full AI Sathi Chat UI.",
+      "exit_gate": "Full zero-cost AI vertical verified — PII anonymization, \"View What AI Sees\", blocklist, 2-yr liability log, Biometric BYOK breaker, LiteRT-LM Gemma 3 option, and AI Chat UI.",
       "guardrails": "Never include Gemma weights inside base APK (<15 MB limit); never allow AI to skip safety blocklist or drop medical disclaimer.",
       "step_range": [
         235,
@@ -8622,7 +8622,7 @@
           "start_line": 268,
           "end_line": 272,
           "title": "Implement Opt-In BYOK Manager, Live Probe (400/403/429) & Circuit Breaker",
-          "action_preview": "Wire BiometricByokVault (Phase 04) with Live Validation Probe (POST .../gemini-1.5-flash:generateContent?key=... body {\"contents\":[{\"parts\":[{\"text\":\"OK\"}]}]} per 8.1), mapping exact HTTP errors: 400 (Invalid key), 40...",
+          "action_preview": "Wire BiometricByokVault (Phase 04) with Live Validation Probe (POST .../gemini-3.5-flash-lite:generateContent?key=... body {\"contents\":[{\"parts\":[{\"text\":\"OK\"}]}]} per 8.1), mapping exact HTTP errors: 400 (Invalid key...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/remote/gemini/byok/ByokManager.kt",
             "app/src/main/java/com/dairysathi/app/data/remote/gemini/byok/ByokCircuitBreaker.kt"
@@ -8649,8 +8649,8 @@
           "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
           "start_line": 274,
           "end_line": 278,
-          "title": "Implement Optional On-Device Edge AI Adapter (MediaPipe Gemma-2B-IT)",
-          "action_preview": "Behind opt-in Settings toggle (default OFF, hidden/disabled on <4 GB RAM or API <28 budget phones — never bloats base <15 MB APK!). Lazy download model (50–150 MB quantized pack) strictly over Wi-Fi with SHA-256 verif...",
+          "title": "Implement Optional On-Device Edge AI Adapter (LiteRT-LM + Gemma 3 / 3n)",
+          "action_preview": "Behind opt-in Settings toggle (default OFF, hidden/disabled on <4 GB RAM or API <28 budget phones — never bloats base <15 MB APK!). Use com.google.ai.edge.litertlm:litertlm-android with GPU/NPU delegation and lazy Wi-...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/local/edge/LocalGemmaEngine.kt"
           ],
@@ -8893,7 +8893,7 @@
           "start_line": 44,
           "end_line": 48,
           "title": "Build Reusable Vico Chart Components (Night Vision Safe!)",
-          "action_preview": "Build 4 Compose chart cards using Vico (with MPAndroidChart fallback documented if API 26 render quirk appears): (1) 6-Month Income vs Expense Bar Chart, (2) Category Cost Breakdown Donut/Bar (color-blind-safe + label...",
+          "action_preview": "Build 4 Compose chart cards using Vico 3.4.0 (Compose-first; pure Compose Canvas fallback if API 26 render quirk appears — avoiding unmaintained MPAndroidChart): (1) 6-Month Income vs Expense Bar Chart, (2) Category C...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/presentation/components/charts/DairyCharts.kt"
           ],
@@ -9295,8 +9295,8 @@
           "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
           "start_line": 162,
           "end_line": 166,
-          "title": "Build Categories 15–16 (AI / Biometric BYOK / Gemma-2B & A11y / FAB / Haptics)",
-          "action_preview": "(15) AI Assistant, BYOK Vault & MediaPipe Edge (financial_ai_consent toggle, \"View What AI Sees\" preview, ai_service_start/end_hour = 7..19, opt-in Biometric BYOK setup w/ live probe & daily telemetry meter X/100 req...",
+          "title": "Build Categories 15–16 (AI / Biometric BYOK / LiteRT-LM Gemma 3 & A11y / FAB / Haptics)",
+          "action_preview": "(15) AI Assistant, BYOK Vault & LiteRT-LM Edge (financial_ai_consent toggle, \"View What AI Sees\" preview, ai_service_start/end_hour = 7..19, opt-in Biometric BYOK setup w/ live probe & daily telemetry meter X/100 req...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/presentation/features/settings/AiByokSettingsScreen.kt",
             "app/src/main/java/com/dairysathi/app/presentation/features/settings/AccessibilityFabSettingsScreen.kt"
@@ -9646,7 +9646,7 @@
             48,
             265
           ],
-          "acceptance": "All DB migration, rollback, and index tests pass on API 26 and API 35 emulators.",
+          "acceptance": "All DB migration, rollback, and index tests pass on API 26 and API 36 emulators.",
           "prd_specs": [
             "12.3",
             "12.2"
@@ -10124,7 +10124,7 @@
           "start_line": 111,
           "end_line": 115,
           "title": "Configure Firebase Hosting Sideload Download Page (Trilingual)",
-          "action_preview": "Ship tiny mobile-first trilingual (gu/hi/en) static landing page serving the latest signed APK, SHA-256 checksum, Android \"Install unknown apps\" 3-step illustrated help, Play Store link, and privacy policy URL.",
+          "action_preview": "Ship tiny mobile-first trilingual (gu/hi/en) static landing page serving the latest signed APK, SHA-256 checksum, Android Developer Verification compliance check (com.dairysathi.app signing keys registered so 2026–202...",
           "target_paths": [
             "firebase/hosting/index.html"
           ],
@@ -10422,7 +10422,7 @@
           "start_line": 197,
           "end_line": 201,
           "title": "Complete Play Console Data Safety, Health Disclaimer & Content Rating Forms",
-          "action_preview": "Accurately declare: zero fine/coarse GPS collected, optional Drive backup (drive.file), optional Phone/Google/Email auth, encrypted in transit (TLS 1.3), user-controlled Delete Account (30d erasure flow URL + in-app b...",
+          "action_preview": "Accurately declare: zero fine/coarse GPS collected, zero READ_MEDIA_IMAGES/READ_SMS permissions (Photo Picker + SMS Retriever), optional Drive backup (drive.file), optional Phone/Google/Email auth, encrypted in transi...",
           "target_paths": [
             "docs/release/PLAY_DATA_SAFETY_DECLARATION.md"
           ],
@@ -10557,7 +10557,7 @@
           "start_line": 237,
           "end_line": 245,
           "title": "Configure Free-Tier Scaling Alerts (60% / 75% / 85% / 95%)",
-          "action_preview": "Set up Google Cloud / Firebase Spark quota budget & read/write/egress + Gemini RPD + Phone Auth 10,000/mo monitors with automated escalation (12.4): - 60%: Review + alert email. - 75%: Enable aggressive caching & defe...",
+          "action_preview": "Set up Google Cloud / Firebase Spark quota budget & read/write/egress + Gemini AI Studio quota + Phone Auth Blaze SMS (first 10/day free) monitors with automated escalation (12.4): - 60%: Review + alert email. - 75%:...",
           "target_paths": [
             "docs/ops/SCALING_THRESHOLDS_PLAYBOOK.md"
           ],

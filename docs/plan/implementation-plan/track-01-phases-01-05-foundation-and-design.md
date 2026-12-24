@@ -2,7 +2,7 @@
 
 > **Master Plan:** [Implementation Plan Index](README.md) · **Next Track:** [Track 02: Room Schema v3.5.0, Migrations, FTS5 & DAOs →](track-02-phases-06-10-database-and-search.md)  
 > **Architecture Layers (`2.4`):** Layers 1–2 · **Specs Covered:** `1.1`, `1.2`, `1.5` (`ADR-01`, `ADR-03`, `ADR-06`, `ADR-10`), `2.1`–`2.6`, `3.1`, `9.1`, `9.2`, `9.5`, `10.2` (device crypto/TLS)  
-> **Exit Milestone:** Compilable Hilt + Compose + Material 3 Android app skeleton (`com.dairysathi.app`, `SDK 26–35`), dual-timestamp & ID utilities, hardware Keystore enclave, and `DESIGN_SYSTEM.md` v1.0 dual-theme tokens verified on unit tests and Compose Preview.
+> **Exit Milestone:** Compilable Hilt + Compose + Material 3 Android app skeleton (`com.dairysathi.app`, `SDK 26–36`, 16 KB aligned), dual-timestamp & ID utilities, hardware Keystore enclave, and `DESIGN_SYSTEM.md` v1.0 dual-theme tokens verified on unit tests and Compose Preview.
 
 ---
 
@@ -13,7 +13,7 @@
 - **PRD Specs:** [`1.1`](../../prd/01-product-and-adrs/1.1-product-identity-mission.md), [`1.2`](../../prd/01-product-and-adrs/1.2-core-value-propositions.md), [`1.5`](../../prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md), [`2.2`](../../prd/02-architecture-and-stack/2.2-canonical-native-android-technology-stack-matrix.md), [`2.3`](../../prd/02-architecture-and-stack/2.3-clean-architecture-module-package-layout.md), [`2.4`](../../prd/02-architecture-and-stack/2.4-16-layer-dependency-sorted-build-order.md), [`12.1`](../../prd/12-android-nfrs-qa-and-release/12.1-android-app-lifecycle-shortcuts-ota-update-strategy.md)  
 - **Primary Packages:** Root Gradle project, `gradle/libs.versions.toml`, `app/build.gradle.kts`, `app/proguard-rules.pro`
 
-**Objective:** Establish a clean, deterministic, reproducible Gradle Kotlin DSL workspace targeting `minSdk = 26`, `targetSdk = 35`, `compileSdk = 35` for `com.dairysathi.app`, pinning every dependency in a single Version Catalog and enforcing KSP, Compose compiler, R8 shrink readiness, and Room schema export from Day 1.
+**Objective:** Establish a clean, deterministic, reproducible Gradle Kotlin DSL workspace targeting `minSdk = 26`, `targetSdk = 36`, `compileSdk = 36` for `com.dairysathi.app`, pinning every dependency in a single Version Catalog and enforcing KSP, Compose compiler, R8 shrink readiness, 16 KB native library alignment, and Room schema export from Day 1.
 
 ### Steps 001–006
 
@@ -24,13 +24,13 @@
   - **Acceptance Check:** `./gradlew --version` resolves cleanly and reports Kotlin/Gradle compatibility without network drift warnings.
 
 - **Step 002 — Author canonical `gradle/libs.versions.toml` Version Catalog**
-  - **Action:** Declare all versions, libraries, and plugins in one catalog per `2.2`: Kotlin `2.x`, Compose BOM + Material 3 + `ui-tooling` + `material3-window-size-class`, Navigation Compose (with Kotlinx Serialization type-safe routes), Dagger-Hilt + `hilt-navigation-compose` + `hilt-work`, KSP, Room (`runtime`, `ktx`, `testing`, `compiler`), optional SQLCipher (`net.zetetic:sqlcipher-android` — 16 KB page-aligned replacement for deprecated `android-database-sqlcipher`), Jetpack DataStore (`preferences`), WorkManager (`work-runtime-ktx`), Security Crypto (`security-crypto`), Biometric (`androidx.biometric`), Retrofit + OkHttp + Kotlinx Serialization converter, Firebase BOM (Auth, Firestore, Crashlytics, Analytics — **no Firebase Storage SDK** to enforce ADR-09), CameraX + ML Kit Barcode Scanning, Vico (charts), `pdfbox-android`, Google GenAI Android SDK, MediaPipe LLM (optional dynamic/feature-flagged artifact), Coroutines + Turbine + MockK + JUnit, Compose `ui-test-junit4`, Macrobenchmark + ProfileInstaller.
+  - **Action:** Declare all versions, libraries, and plugins in one catalog per `2.2`: Kotlin `2.5.0` (built-in AGP `9.5.3` / Gradle `9.6`, min JDK 17 / 21 rec.), Compose BOM `2026.11.00` + Material 3 `1.5.0` + `ui-tooling` + `material3-window-size-class`, Navigation Compose `2.10.2` (or Navigation 3 `1.2.2`), Hilt `2.61` + `hilt-navigation-compose:1.4.0` + `hilt-work:1.4.0`, KSP matching Kotlin (`2.5.0-[ver]`; or `2.3.16` for Kotlin `2.3–2.4`), `kotlinx-coroutines-android:1.11.0`, `kotlinx-serialization-json:1.13.0`, Room `2.8.5` (`room-runtime`, `testing`, `compiler` — **no redundant `room-ktx`**), optional SQLCipher (`net.zetetic:sqlcipher-android:4.22.0@aar` + `androidx.sqlite:sqlite:2.7.0` — 16 KB page-aligned since `4.6.1`; replaces deprecated `android-database-sqlcipher`), Jetpack DataStore `1.3.0` (`preferences` + `datastore-tink:1.3.0`) + Google Tink `1.24.0` (replaces deprecated `security-crypto` / `EncryptedSharedPreferences`), WorkManager `2.12.0` (`work-runtime` — **no redundant `work-runtime-ktx`**), Biometric (`androidx.biometric:biometric:1.4.0` + `biometric-compose:1.4.0`), Retrofit `3.0.0` + OkHttp `5.5.1` + Kotlinx Serialization converter, Firebase BoM `35.3.0` (Auth, Firestore, Crashlytics, Analytics, `firebase-ai:18.3.0`, App Check — **no `-ktx` modules** and **no Firebase Storage SDK** to enforce ADR-09), Credential Manager (`androidx.credentials:1.6.0` + `credentials-play-services-auth:1.6.0` + `googleid:1.2.1`), Drive Auth (`play-services-auth:22.0.0` `Identity.getAuthorizationClient` + `google-auth-library-oauth2-http:1.61.0`), SMS Retriever (`play-services-auth-api-phone:18.3.1`), CameraX `1.7.0` + ML Kit Barcode Scanning (`com.google.mlkit:barcode-scanning:17.3.0`), Play App Update (`com.google.android.play:app-update:2.1.0` + `app-update-ktx`), Vico `3.4.0` (charts), `pdfbox-android:2.0.27.0`, LiteRT-LM (`com.google.ai.edge.litertlm:litertlm-android`, optional dynamic/feature-flagged artifact), `mockk:1.14.13` + `turbine:1.2.1` + JUnit, Compose `ui-test-junit4`, Macrobenchmark (`androidx.benchmark:benchmark-macro-junit4:1.5.0`) + ProfileInstaller (`1.4.1`).
   - **Target Path(s):** `gradle/libs.versions.toml`
   - **Depends On:** Step 001
   - **Acceptance Check:** Gradle sync succeeds with zero unresolved coordinates and zero references to `firebase-storage` or WebView/PWA libraries.
 
 - **Step 003 — Configure `app/build.gradle.kts` SDK, Compose, KSP & Build Types**
-  - **Action:** Set `namespace = "com.dairysathi.app"`, `applicationId = "com.dairysathi.app"`, `minSdk = 26`, `targetSdk = 35`, `compileSdk = 35`, `versionCode = 1`, `versionName = "1.0.0"`. Enable `buildFeatures { compose = true; buildConfig = true }`, Java 17/desugaring if needed for `java.time` consistency on API 26 (`isCoreLibraryDesugaringEnabled = false` since API 26 natively includes `java.time`, verified explicitly), and define `debug`, `staging` (with `.staging` `applicationIdSuffix` and mock-data menu unlocked), and `release` (`isMinifyEnabled = true`, `isShrinkResources = true`). Configure `ksp { arg("room.schemaLocation", "$projectDir/schemas") }` and `room.incremental = true`, `room.expandProjection = true`.
+  - **Action:** Set `namespace = "com.dairysathi.app"`, `applicationId = "com.dairysathi.app"`, `minSdk = 26`, `targetSdk = 36`, `compileSdk = 36`, `versionCode = 1`, `versionName = "1.0.0"`. Enable `buildFeatures { compose = true; buildConfig = true }`, Java 17 min (JDK 21 recommended for Gradle `9.6` / AGP `9.5.3`; `isCoreLibraryDesugaringEnabled = false` since API 26 natively includes `java.time`, verified explicitly), and define `debug`, `staging` (with `.staging` `applicationIdSuffix` and mock-data menu unlocked), and `release` (`isMinifyEnabled = true`, `isShrinkResources = true`). Configure `ksp { arg("room.schemaLocation", "$projectDir/schemas") }` and `room.incremental = true`, `room.expandProjection = true`. Enforce Android 16 mandatory Edge-to-Edge, Predictive Back, and `sw >= 600dp` adaptive resizing (`2.6`).
   - **Target Path(s):** `app/build.gradle.kts`, `app/schemas/` (empty version-controlled dir)
   - **Depends On:** Step 002
   - **Acceptance Check:** `./gradlew :app:tasks` lists `assembleDebug`, `assembleStaging`, `assembleRelease`, and `kspDebugKotlin`; `app/schemas` path is wired into `androidTest.assets.srcDirs`.
@@ -54,7 +54,7 @@
   - **Acceptance Check:** `bash scripts/check-stubs.sh` exits `0`; `python3 scripts/check-strings-parity.py` exits `0` on empty/matching baseline XML files.
 
 **Phase 01 Exit Gate:** `./gradlew :app:compileDebugKotlin` succeeds; `libs.versions.toml` excludes `firebase-storage`; `room.schemaLocation` configured.  
-**Key Guardrails:** Never commit release keystores or unrestricted Gemini API keys; never enable Firebase Storage SDK (`ADR-09`); lock SDK at `26–35` for 97%+ rural Gujarat phone coverage.
+**Key Guardrails:** Never commit release keystores or unrestricted Gemini API keys; never enable Firebase Storage SDK (`ADR-09`); lock SDK at `26–36` (Play Store mandates `targetSdk 36`, Aug 31, 2026) with 16 KB ELF page-size alignment.
 
 ---
 
@@ -91,7 +91,7 @@
   - **Action:** Extend `AppCompatActivity` (required for `AppCompatDelegate.setApplicationLocales()` seamless API 26–32 + 33+ per-app locale switching). Enable edge-to-edge system bars, handle incoming `dairysathi://` shortcut intents into a `MutableStateFlow<Uri?>`, apply `WindowSizeClass` calculation (`calculateWindowSizeClass`), and install splash screen (`androidx.core.splashscreen`). Keep `MainActivity` thin — delegates UI rendering to root Composable.
   - **Target Path(s):** `app/src/main/java/com/dairysathi/app/MainActivity.kt`
   - **Depends On:** Step 009
-  - **Acceptance Check:** Launches cleanly on API 26 emulator and API 35 emulator with zero `ActivityNotFoundException` and proper status bar tinting.
+  - **Acceptance Check:** Launches cleanly on API 26 emulator and API 36 emulator with zero `ActivityNotFoundException` and proper status bar tinting.
 
 - **Step 011 — Create `core/di/AppModule.kt` & `core/common/AppDispatchers.kt`**
   - **Action:** Define injectable `AppDispatchers` interface (`io`, `default`, `main`, `unconfined`) with `DefaultAppDispatchers` singleton bound in `AppModule` so unit tests swap in `TestDispatcher`. Provide `ApplicationScope` (`SupervisorJob() + dispatchers.default`), `Clock` (`java.time.Clock.systemUTC()`), `SecureRandom`, and `Json` (`kotlinx.serialization.json.Json { ignoreUnknownKeys = true; encodeDefaults = true }`).
@@ -169,7 +169,7 @@
 - **PRD Specs:** [`1.5` (ADR-09)](../../prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md), [`2.2`](../../prd/02-architecture-and-stack/2.2-canonical-native-android-technology-stack-matrix.md), [`8.1`](../../prd/08-ai-voice-and-safety/8.1-free-tier-reality-quota-guardrails.md), [`10.1`](../../prd/10-security-sync-and-backup/10.1-access-model-sessions-critical-action-protection.md), [`10.2`](../../prd/10-security-sync-and-backup/10.2-encryption-corrected-firestore-storage-rules.md)  
 - **Primary Packages:** `core/security/`
 
-**Objective:** Build hardware-backed Android Keystore encryption (`AES-256-GCM`), `EncryptedSharedPreferences` wrapper for auth/session metadata, hashed salted offline **4-digit PIN Manager** (`15-min` inactivity lock), **BiometricPrompt** vault strictly gating opt-in BYOK Gemini API keys, and AES-256 ZIP password encryption helper for financial exports & Drive backups.
+**Objective:** Build hardware-backed Android Keystore encryption (`AES-256-GCM`), **Jetpack DataStore + Google Tink** wrapper (`datastore-tink:1.3.0`, replacing deprecated `EncryptedSharedPreferences`) for auth/session metadata, hashed salted offline **4-digit PIN Manager** (`15-min` inactivity lock), **BiometricPrompt** vault strictly gating opt-in BYOK Gemini API keys, and AES-256 ZIP password encryption helper for financial exports & Drive backups.
 
 ### Steps 019–024
 
@@ -179,8 +179,8 @@
   - **Depends On:** Step 011
   - **Acceptance Check:** Instrumented test (or Robolectric/fake keystore test + emulator check) confirms encrypt → decrypt round-trip and tamper rejection via GCM auth tag.
 
-- **Step 020 — Implement `SecurePrefsStore.kt` (`EncryptedSharedPreferences`)**
-  - **Action:** Wrap `EncryptedSharedPreferences` (`AES256_SIV` keys, `AES256_GCM` values) storing `device_id`, `auth_token_last_refresh`, `last_active_epoch_ms`, `pin_hash`, `pin_salt`, `pin_failed_attempts`, `pin_lockout_until_ms`, `sqlcipher_enabled`, and `rolling_clock_offsets_json`. Handle `KeyStoreException` corruption safely by recreating encrypted prefs while preserving Room DB intact.
+- **Step 020 — Implement `SecurePrefsStore.kt` (DataStore `1.3.0` + Google Tink `1.24.0`)**
+  - **Action:** Use Jetpack DataStore encrypted via Google Tink (`AndroidKeysetManager` + Android Keystore AES-256-GCM master key; replaces deprecated `EncryptedSharedPreferences` / `security-crypto`) storing `device_id`, `auth_token_last_refresh`, `last_active_epoch_ms`, `pin_hash`, `pin_salt`, `pin_failed_attempts`, `pin_lockout_until_ms`, `sqlcipher_enabled`, and `rolling_clock_offsets_json`. Handle `KeyStoreException` corruption safely by recreating encrypted prefs while preserving Room DB intact.
   - **Target Path(s):** `core/security/SecurePrefsStore.kt`
   - **Depends On:** Step 019
   - **Acceptance Check:** Values stored in prefs are unreadable plaintext in app-data XML dump; corrupted-key recovery path doesn't crash launch.

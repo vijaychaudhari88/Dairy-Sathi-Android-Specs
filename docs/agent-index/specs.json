@@ -168,7 +168,7 @@
       "path": "docs/prd/01-product-and-adrs/1.1-product-identity-mission.md",
       "title": "1.1 Product Identity & Mission",
       "lines": 16,
-      "words": 181,
+      "words": 184,
       "headings": [
         {
           "level": 1,
@@ -189,7 +189,7 @@
       "path": "docs/prd/01-product-and-adrs/1.2-core-value-propositions.md",
       "title": "1.2 Core Value Propositions",
       "lines": 22,
-      "words": 332,
+      "words": 348,
       "headings": [
         {
           "level": 1,
@@ -234,7 +234,7 @@
       "path": "docs/prd/01-product-and-adrs/1.4-product-scope-boundaries.md",
       "title": "1.4 Product Scope Boundaries",
       "lines": 31,
-      "words": 396,
+      "words": 399,
       "headings": [
         {
           "level": 1,
@@ -255,7 +255,7 @@
       "path": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
       "title": "1.5 Canonical Architecture Decision Records (ADRs)",
       "lines": 27,
-      "words": 770,
+      "words": 883,
       "headings": [
         {
           "level": 1,
@@ -346,7 +346,7 @@
       "path": "docs/prd/02-architecture-and-stack/2.1-high-level-offline-first-native-android-architecture.md",
       "title": "2.1 High-Level Offline-First Native Android Architecture",
       "lines": 52,
-      "words": 306,
+      "words": 305,
       "headings": [
         {
           "level": 1,
@@ -367,7 +367,7 @@
       "path": "docs/prd/02-architecture-and-stack/2.2-canonical-native-android-technology-stack-matrix.md",
       "title": "2.2 Canonical Native Android Technology Stack Matrix",
       "lines": 38,
-      "words": 597,
+      "words": 700,
       "headings": [
         {
           "level": 1,
@@ -414,7 +414,7 @@
       "path": "docs/prd/02-architecture-and-stack/2.4-16-layer-dependency-sorted-build-order.md",
       "title": "2.4 16-Layer Dependency-Sorted Build Order",
       "lines": 29,
-      "words": 499,
+      "words": 524,
       "headings": [
         {
           "level": 1,
@@ -457,14 +457,14 @@
       "module": "02",
       "path": "docs/prd/02-architecture-and-stack/2.6-android-manifest-permissions-room-configuration.md",
       "title": "2.6 Android Manifest Permissions & Room Configuration",
-      "lines": 24,
-      "words": 265,
+      "lines": 33,
+      "words": 391,
       "headings": [
         {
           "level": 1,
           "text": "2.6 Android Manifest Permissions & Room Configuration",
           "start_line": 1,
-          "end_line": 24
+          "end_line": 33
         }
       ],
       "adrs": [],
@@ -780,7 +780,7 @@
       "path": "docs/prd/04-business-rules-and-validation/4.1-4-layer-validation-architecture.md",
       "title": "4.1 4-Layer Validation Architecture",
       "lines": 17,
-      "words": 173,
+      "words": 179,
       "headings": [
         {
           "level": 1,
@@ -1041,7 +1041,7 @@
       "path": "docs/prd/05-operational-modules/5.5-health-vaccination-deworming-dehorning-evp.md",
       "title": "5.5 Health, Vaccination, Deworming, Dehorning & EVP",
       "lines": 29,
-      "words": 749,
+      "words": 772,
       "headings": [
         {
           "level": 1,
@@ -1161,7 +1161,7 @@
       "path": "docs/prd/06-alerts-and-automation/6.1-universal-alert-design-rules.md",
       "title": "6.1 Universal Alert Design Rules",
       "lines": 19,
-      "words": 194,
+      "words": 198,
       "headings": [
         {
           "level": 1,
@@ -1422,7 +1422,7 @@
       "path": "docs/prd/08-ai-voice-and-safety/8.1-free-tier-reality-quota-guardrails.md",
       "title": "8.1 Free-Tier Reality & Quota Guardrails",
       "lines": 24,
-      "words": 342,
+      "words": 435,
       "headings": [
         {
           "level": 1,
@@ -1487,7 +1487,7 @@
       "path": "docs/prd/08-ai-voice-and-safety/8.4-native-multilingual-privacy-anonymization-medical-li.md",
       "title": "8.4 Native Multilingual, Privacy Anonymization & Medical Liability",
       "lines": 22,
-      "words": 295,
+      "words": 319,
       "headings": [
         {
           "level": 1,
@@ -1701,7 +1701,7 @@
       "path": "docs/prd/10-security-sync-and-backup/10.1-access-model-sessions-critical-action-protection.md",
       "title": "10.1 Access Model, Sessions & Critical Action Protection",
       "lines": 20,
-      "words": 280,
+      "words": 297,
       "headings": [
         {
           "level": 1,
@@ -1724,14 +1724,14 @@
       "module": "10",
       "path": "docs/prd/10-security-sync-and-backup/10.2-encryption-corrected-firestore-storage-rules.md",
       "title": "10.2 Encryption & Corrected Firestore / Storage Rules",
-      "lines": 44,
-      "words": 295,
+      "lines": 61,
+      "words": 393,
       "headings": [
         {
           "level": 1,
           "text": "10.2 Encryption & Corrected Firestore / Storage Rules",
           "start_line": 1,
-          "end_line": 44
+          "end_line": 61
         }
       ],
       "adrs": [],
@@ -1797,14 +1797,14 @@
       "module": "10",
       "path": "docs/prd/10-security-sync-and-backup/10.5-india-dpdp-act-gdpr-compliance.md",
       "title": "10.5 India DPDP Act & GDPR Compliance",
-      "lines": 18,
-      "words": 183,
+      "lines": 22,
+      "words": 325,
       "headings": [
         {
           "level": 1,
           "text": "10.5 India DPDP Act & GDPR Compliance",
           "start_line": 1,
-          "end_line": 18
+          "end_line": 22
         }
       ],
       "adrs": [],
@@ -1896,7 +1896,7 @@
       "path": "docs/prd/12-android-nfrs-qa-and-release/12.1-android-app-lifecycle-shortcuts-ota-update-strategy.md",
       "title": "12.1 Android App Lifecycle, Shortcuts & OTA Update Strategy",
       "lines": 25,
-      "words": 221,
+      "words": 268,
       "headings": [
         {
           "level": 1,
@@ -1967,7 +1967,7 @@
       "path": "docs/prd/12-android-nfrs-qa-and-release/12.4-distribution-signing-monitoring-scaling-support-slas.md",
       "title": "12.4 Distribution, Signing, Monitoring, Scaling & Support SLAs",
       "lines": 21,
-      "words": 211,
+      "words": 255,
       "headings": [
         {
           "level": 1,
@@ -2012,7 +2012,7 @@
       "path": "docs/prd/12-android-nfrs-qa-and-release/12.6-domain-glossary.md",
       "title": "12.6 Domain Glossary",
       "lines": 31,
-      "words": 342,
+      "words": 357,
       "headings": [
         {
           "level": 1,
@@ -2058,7 +2058,7 @@
       "path": "docs/prd/README.md",
       "title": "Dairy Sathi (તમારા ડેરીનો સાથી) — Modular Native Android PRD & Specifications",
       "lines": 138,
-      "words": 1179,
+      "words": 1191,
       "headings": [
         {
           "level": 1,
@@ -2175,7 +2175,7 @@
       "path": "docs/prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md",
       "title": "Source Coverage & Conflict Resolution Matrix",
       "lines": 197,
-      "words": 3526,
+      "words": 3535,
       "headings": [
         {
           "level": 1,
@@ -2265,7 +2265,7 @@
       "path": "docs/plan/IMPLEMENTATION_ROADMAP.md",
       "title": "Dairy Sathi — Native Android Implementation Roadmap (50 Phases / 300 Steps)",
       "lines": 52,
-      "words": 876,
+      "words": 914,
       "headings": [
         {
           "level": 1,
@@ -2363,7 +2363,7 @@
       "path": "docs/plan/implementation-plan/README.md",
       "title": "Dairy Sathi — Complete 50-Phase / 300-Step Dependency-Sorted Implementation Plan",
       "lines": 261,
-      "words": 4305,
+      "words": 4324,
       "headings": [
         {
           "level": 1,

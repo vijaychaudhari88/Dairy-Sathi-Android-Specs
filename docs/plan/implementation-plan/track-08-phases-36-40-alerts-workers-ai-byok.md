@@ -2,7 +2,7 @@
 
 > **Master Plan:** [Implementation Plan Index](README.md) · **Previous:** [← Track 07](track-07-phases-31-35-milk-finance-ins-extended.md) · **Next:** [Track 09: Dashboard, 20 Reports, 18 Settings, i18n/A11y & Tests →](track-09-phases-41-45-settings-i18n-qa-perf.md)  
 > **Architecture Layers (`2.4`):** Layers 13–14 · **Specs Covered:** `6.1`–`6.4`, `8.1`–`8.4`, `12.1` (channels/badges)  
-> **Exit Milestone:** Zero-stored-derived-fields Alert Engine covering ALL **23 unique Alert IDs (`1–23`)** + 3-Phase Dry Period FSM, complete **WorkManager** background suite (`02:00`, `02–04:00`, `03:00`, `15m`, `Sync`, `BYOS`, `Backup`, `15d NameBank`), Gemini Free-Tier `15 RPM/1,500 RPD` + 4-Tier Coroutines Channel queue + **97% Kotlin token crush** + Local RAG + Semantic Cache + 4-pillar offline pack + **3-step PII anonymization** + `"View What AI Sees"` + blocklist + 2-yr liability log + **Biometric BYOK vault** + optional **MediaPipe Gemma-2B-IT** + **AI Chat UI**.
+> **Exit Milestone:** Zero-stored-derived-fields Alert Engine covering ALL **23 unique Alert IDs (`1–23`)** + 3-Phase Dry Period FSM, complete **WorkManager** background suite (`02:00`, `02–04:00`, `03:00`, `15m`, `Sync`, `BYOS`, `Backup`, `15d NameBank`), **Firebase AI Logic + App Check** (dynamic AI Studio limits, `15 RPM` safety limiter) + 4-Tier Coroutines Channel queue + **97% Kotlin token crush** + Local RAG + Semantic Cache + 4-pillar offline pack + **3-step PII anonymization** + `"View What AI Sees"` + blocklist + 2-yr liability log + **Biometric BYOK vault** + optional **LiteRT-LM Gemma 3** + **AI Chat UI**.
 
 ---
 
@@ -13,7 +13,7 @@
 - **PRD Specs:** [`6.1`](../../prd/06-alerts-and-automation/6.1-universal-alert-design-rules.md), [`3.3` §13](../../prd/03-database-schema/3.3-core-entity-tables-21-baseline-tables.md), [`9.4`](../../prd/09-design-system-ux-i18n/9.4-ux-state-machines-sync-indicators-toasts-empty-state.md), [`12.1`](../../prd/12-android-nfrs-qa-and-release/12.1-android-app-lifecycle-shortcuts-ota-update-strategy.md)  
 - **Primary Packages:** `domain/alerts/`, `presentation/features/alerts/`, `core/notifications/`
 
-**Objective:** Build the client-side computed Alert Engine (**zero stored derived fields**, saving **46,500 Firestore writes/mo** vs V11.0!), traffic-light escalation, universal dismiss-with-reason (except **Alert 15** & **Alert 17**!), Boomerang snooze, 1-yr `dismissed_alerts_archive`, Android Notification Channels, `ShortcutBadger` (`99+`), and Alerts screens.
+**Objective:** Build the client-side computed Alert Engine (**zero stored derived fields**, saving **46,500 Firestore writes/mo** vs V11.0!), traffic-light escalation, universal dismiss-with-reason (except **Alert 15** & **Alert 17**!), Boomerang snooze, 1-yr `dismissed_alerts_archive`, Android Notification Channels, native `NotificationCompat.setNumber()` (`99+`), and Alerts screens.
 
 ### Steps 211–216
 
@@ -30,7 +30,7 @@
   - **Acceptance Check:** Tests verify Alert 15 rejects dismiss (allows snooze), Alert 17 rejects both dismiss and snooze, and Alert 6 dismisses with reason + archives `+365d`.
 
 - **Step 213 — Build `NotificationChannelsManager.kt` & `BadgeCountManager.kt`**
-  - **Action:** Create 3 Android Notification Channels (API 26+): `emergency_red` (`IMPORTANCE_HIGH`, vibration/sound for Alerts 3/14/17/19/23 & Uterine Prolapse), `action_orange` (`IMPORTANCE_DEFAULT`), `info_yellow` (`IMPORTANCE_LOW`), plus `ai_offpeak` (`06:00 AM` deferred AI delivery). Compute active badge count (`dismissed == 0 && snoozed == 0`), cap display at **`"99+"`**, update TopAppBar bell & launcher badge via `NotificationManager` / `ShortcutBadger` compatible API, and clear dot on app focus (`6.1`).
+  - **Action:** Create 3 Android Notification Channels (API 26+): `emergency_red` (`IMPORTANCE_HIGH`, vibration/sound for Alerts 3/14/17/19/23 & Uterine Prolapse), `action_orange` (`IMPORTANCE_DEFAULT`), `info_yellow` (`IMPORTANCE_LOW`), plus `ai_offpeak` (`06:00 AM` deferred AI delivery). Compute active badge count (`dismissed == 0 && snoozed == 0`), cap display at **`"99+"`**, update TopAppBar bell & launcher badge via `NotificationManager` / native `NotificationCompat.Builder.setNumber()` (replaces abandoned `ShortcutBadger`), and clear dot on app focus (`6.1`).
   - **Target Path(s):** `core/notifications/NotificationChannelsManager.kt`, `core/notifications/BadgeCountManager.kt`
   - **Depends On:** Step 009, Step 058
   - **Acceptance Check:** Unit test asserts `105` un-dismissed alerts format badge `"99+"` and `10` snoozed alerts are excluded from count.
@@ -192,7 +192,7 @@
 - **PRD Specs:** [`1.2`](../../prd/01-product-and-adrs/1.2-core-value-propositions.md), [`1.5` (ADR-09)](../../prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md), [`8.1`](../../prd/08-ai-voice-and-safety/8.1-free-tier-reality-quota-guardrails.md), [`8.2`](../../prd/08-ai-voice-and-safety/8.2-4-tier-priority-queue-fair-share-scheduler.md), [`8.3`](../../prd/08-ai-voice-and-safety/8.3-context-pre-processing-97-token-reduction-rag.md)  
 - **Primary Packages:** `data/remote/gemini/`, `domain/ai/`, `res/raw/offline_knowledge_pack.json`
 
-**Objective:** Implement the free-tier-resilient AI brain (`15 RPM / 1,500 RPD / 1M TPM`, `$0.00` billing protection!), **Coroutines Channel 4-Tier Priority Queue** (`T1` **300 RPD** reserved!), **97% Kotlin Token Crush** (`200`-token header, `8,000`-token prompt guard, `10 animals/batch` `5s` gap), **Local Pending RAG** (`SyncQueueDao`), **Semantic Cache (`>0.92` cosine + SWR TTLs)**, **4-Pillar Offline Fallback (`2–3 MB` pack)**, and optional **Backup Free REST Adapters** (Groq/Cerebras/OpenRouter).
+**Objective:** Implement the free-tier-resilient AI brain (**Firebase AI Logic + App Check**, dynamic per-project AI Studio limits with conservative `15 RPM` safety limiter, `$0.00` billing protection!), **Coroutines Channel 4-Tier Priority Queue** (`T1` **300 RPD** reserved!), **97% Kotlin Token Crush** (`200`-token header, `8,000`-token prompt guard, `10 animals/batch` `5s` gap), **Local Pending RAG** (`SyncQueueDao`), **Semantic Cache (`>0.92` cosine + SWR TTLs)**, **4-Pillar Offline Fallback (`2–3 MB` pack)**, and optional **Backup Free REST Adapters** (Groq/Cerebras/OpenRouter).
 
 ### Steps 229–234
 
@@ -220,13 +220,13 @@
   - **Acceptance Check:** Near-identical Gujarati/English query scoring `0.94` returns cached response with `cache_hit = true` in `ai_telemetry_logs` (`0` network calls).
 
 - **Step 232 — Implement `GeminiClient.kt` & Wire `GeminiSlipOcrProvider.kt` (Phase 32 Slot)**
-  - **Action:** Wrap **Google GenAI Android SDK** (`gemini-1.5-flash` / Vision) supporting central proxy-endpoint contract (never hardcoding an unrestricted central API key inside APK! `$0.00` billing protection `8.1`) + farmer's own decrypted BYOK key passed in-memory only when unlocked. Implement `SlipOcrProvider` from Phase 32 returning field values + confidence scores (`>=95%`/`80–95%`/`<80%`). Record every call in `ai_telemetry_logs` (`UUIDv7`, tokens in/out, latency ms, provider, tier, `date_ist`).
+  - **Action:** Wrap **Firebase AI Logic** (`com.google.firebase:firebase-ai:18.3.0` + **App Check Play Integrity**, replacing deprecated `com.google.ai.client.generativeai`) defaulting to **`gemini-3.5-flash-lite`** (high-volume) / **`gemini-3.8-flash`** (Vision/complex) — never hardcoding an unrestricted central API key inside APK (`$0.00` billing protection `8.1`) — plus farmer's own decrypted BYOK key passed in-memory only when unlocked. Implement `SlipOcrProvider` from Phase 32 returning field values + confidence scores (`>=95%`/`80–95%`/`<80%`). Record every call in `ai_telemetry_logs` (`UUIDv7`, tokens in/out, latency ms, provider, tier, `date_ist`).
   - **Target Path(s):** `data/remote/gemini/GeminiClient.kt`, `data/remote/gemini/GeminiSlipOcrProvider.kt`
   - **Depends On:** Step 188, Step 229, Step 230, Step 231
   - **Acceptance Check:** APK binary scan confirms **zero** hardcoded `AIza` keys; OCR parser handles `429` cleanly returning `QuotaExceeded` fallback.
 
 - **Step 233 — Implement Backup Free REST Adapters (Groq, Cerebras, OpenRouter `:free`)**
-  - **Action:** Define clean `AiCompletionProvider` interface with optional Retrofit adapters (`8.1` benchmarked fallbacks: Groq `14,400 RPD`, Cerebras `~1M TPD`, OpenRouter `:free` `50–200 RPD`), disabled by default unless configured via Remote/Settings flag so zero unused network noise ships.
+  - **Action:** Define clean `AiCompletionProvider` interface with optional Retrofit adapters (`8.1` benchmarked Dec 2026 fallbacks: Groq `30 RPM / 1,000 RPD / 8K TPM / 200K TPD`, Cerebras free *trial* `5 RPM / 30K uncached TPM`, OpenRouter `:free` `20 RPM / 50 RPD` `<$10` or `1,000 RPD` `>=$10` credit), disabled by default unless configured via Remote/Settings flag so zero unused network noise ships.
   - **Target Path(s):** `data/remote/gemini/BackupFreeAiAdapters.kt`
   - **Depends On:** Step 012, Step 232
   - **Acceptance Check:** MockWebServer test validates provider failover from primary → fallback adapter returning unified `AiResponse`.
@@ -242,14 +242,14 @@
 
 ---
 
-## Phase 40 — Privacy Anonymization, Liability Log, Biometric BYOK, Gemma-2B & AI Chat UI
+## Phase 40 — Privacy Anonymization, Liability Log, Biometric BYOK, LiteRT-LM Gemma 3 & AI Chat UI
 
 - **Track:** 08 · **Layer:** Layer 14 · **Depends On:** Phase 04, Phase 16, Phase 18, Phase 21, Phase 22, Phase 39 · **Unlocks:** Phases 43, 45  
 - **Parallelizable With:** None (completes AI vertical) · **Effort Band:** 1.5 dev days  
 - **PRD Specs:** [`8.1`](../../prd/08-ai-voice-and-safety/8.1-free-tier-reality-quota-guardrails.md), [`8.4`](../../prd/08-ai-voice-and-safety/8.4-native-multilingual-privacy-anonymization-medical-li.md), [`10.5`](../../prd/10-security-sync-and-backup/10.5-india-dpdp-act-gdpr-compliance.md)  
 - **Primary Packages:** `domain/ai/safety/`, `data/remote/gemini/byok/`, `data/local/edge/`, `presentation/features/ai/`
 
-**Objective:** Close the AI vertical with **native `gu`/`hi`/`en` prompts**, **3-step Financial PII Anonymization + `"View What AI Sees"` preview**, **Pre-Flight Safety Blocklist**, **2-yr Medical Liability Log**, **Opt-in Biometric BYOK Vault** (live `400/403/429` probe + `100 req/d` & `500K tok/d` circuit breaker), optional **MediaPipe Gemma-2B-IT (`50–150 MB` Wi-Fi download)**, and the full **AI Sathi Chat UI**.
+**Objective:** Close the AI vertical with **native `gu`/`hi`/`en` prompts**, **3-step Financial PII Anonymization + `"View What AI Sees"` preview**, **Pre-Flight Safety Blocklist**, **2-yr Medical Liability Log**, **Opt-in Biometric BYOK Vault** (live `400/403/429` probe + `100 req/d` & `500K tok/d` circuit breaker), optional **LiteRT-LM Gemma 3 1B-IT / Gemma 3n (`~500–980 MB` INT4 Wi-Fi download)**, and the full **AI Sathi Chat UI**.
 
 ### Steps 235–240
 
@@ -266,13 +266,13 @@
   - **Acceptance Check:** Unit test confirms every health AI reply logs full disclaimer & `+730d` retention; non-health calf-name prompt skips liability table.
 
 - **Step 237 — Implement Opt-In BYOK Manager, Live Probe (`400/403/429`) & Circuit Breaker**
-  - **Action:** Wire `BiometricByokVault` (Phase 04) with **Live Validation Probe** (`POST .../gemini-1.5-flash:generateContent?key=...` body `{"contents":[{"parts":[{"text":"OK"}]}]}` per `8.1`), mapping exact HTTP errors: **`400`** (Invalid key), **`403`** (Restricted/billing disabled), **`429`** (Quota → `CircuitBreakerError`). Enforce daily client-side breaker from `ai_telemetry_logs` (`date_ist`): **`100 req / 24h` OR `500,000 tokens / day`** hard-stop falling back to Offline Assistant!
+  - **Action:** Wire `BiometricByokVault` (Phase 04) with **Live Validation Probe** (`POST .../gemini-3.5-flash-lite:generateContent?key=...` body `{"contents":[{"parts":[{"text":"OK"}]}]}` per `8.1`), mapping exact HTTP errors: **`400`** (Invalid key), **`403`** (Restricted/billing disabled), **`429`** (Quota → `CircuitBreakerError`). Enforce daily client-side breaker from `ai_telemetry_logs` (`date_ist`): **`100 req / 24h` OR `500,000 tokens / day`** hard-stop falling back to Offline Assistant!
   - **Target Path(s):** `data/remote/gemini/byok/ByokManager.kt`, `data/remote/gemini/byok/ByokCircuitBreaker.kt`
   - **Depends On:** Step 022, Step 058, Step 232
   - **Acceptance Check:** MockWebServer tests verify `400`, `403`, `429` messages; telemetry sum `100` reqs or `500,001` tokens trips circuit breaker until `00:00 IST`.
 
-- **Step 238 — Implement Optional On-Device Edge AI Adapter (MediaPipe Gemma-2B-IT)**
-  - **Action:** Behind opt-in Settings toggle (`default OFF`, hidden/disabled on `<4 GB` RAM or API `<28` budget phones — never bloats base `<15 MB` APK!). Lazy download model (`50–150 MB` quantized pack) strictly over **Wi-Fi** with SHA-256 verification and free-space guard, offloading 60–80% of Tier 3/4 chat queries completely offline (`8.1`).
+- **Step 238 — Implement Optional On-Device Edge AI Adapter (LiteRT-LM + Gemma 3 / 3n)**
+  - **Action:** Behind opt-in Settings toggle (`default OFF`, hidden/disabled on `<4 GB` RAM or API `<28` budget phones — never bloats base `<15 MB` APK!). Use **`com.google.ai.edge.litertlm:litertlm-android`** with GPU/NPU delegation and lazy **Wi-Fi** download of **Gemma 3 1B-IT** (`~500–980 MB` INT4 `.litertlm`) or **Gemma 3n E2B/E4B** with SHA-256 verification and free-space guard, offloading 60–80% of Tier 3/4 chat queries completely offline (`8.1`).
   - **Target Path(s):** `data/local/edge/LocalGemmaEngine.kt`
   - **Depends On:** Step 106, Step 232
   - **Acceptance Check:** RAM check cleanly reports `UnsupportedDevice` on 3 GB emulator without crashing; metered cell network blocks download unless overridden.
@@ -289,5 +289,5 @@
   - **Depends On:** Step 096, Step 125, Step 234, Step 236, Step 237, Step 239
   - **Acceptance Check:** Compose test confirms health response renders persistent disclaimer, `[v] EXACT SYSTEM CALCULATION` renders in `Roboto Mono`, and offline mic locks gracefully.
 
-**Phase 40 Exit Gate:** Full zero-cost AI vertical verified — PII anonymization, `"View What AI Sees"`, blocklist, 2-yr liability log, Biometric BYOK breaker, Gemma-2B option, and AI Chat UI.  
+**Phase 40 Exit Gate:** Full zero-cost AI vertical verified — PII anonymization, `"View What AI Sees"`, blocklist, 2-yr liability log, Biometric BYOK breaker, LiteRT-LM Gemma 3 option, and AI Chat UI.  
 **Key Guardrails:** Never include Gemma weights inside base APK (`<15 MB` limit); never allow AI to skip safety blocklist or drop medical disclaimer.

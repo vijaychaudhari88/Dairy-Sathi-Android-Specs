@@ -1,7 +1,7 @@
 # Graph Report - dairy Sathi app prd and specs  (2026-12-24)
 
 ## Corpus Check
-- 90 files · ~34,224 words
+- 90 files · ~35,203 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary

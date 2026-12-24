@@ -18,7 +18,7 @@
 ### Steps 271–276
 
 - **Step 271 — Tune R8 Minification, Resource Shrinking, 16 KB Page Alignment & ABI/Font Budget (`<15 MB` APK)**
-  - **Action:** Run `./gradlew assembleRelease` + Android Studio APK Analyzer. Strip unused locales via `resourceConfigurations += listOf("en", "gu", "hi")`, trim unused font weights/vector PNGs, tighten R8 rules (ensure Kotlinx Serialization, Room, `pdfbox-android`, Firestore, and `ByosMediaObject` survive full shrinking!). Verify **Android 15+ 16 KB native library page-size alignment** (`zipalign -c -P 16 -v 4`) across `sqlcipher-android`, ML Kit, and CameraX `.so` binaries. Keep optional Gemma-2B weights strictly excluded from APK (on-demand Wi-Fi DL). Run `verifyApkSizeBudget`.
+  - **Action:** Run `./gradlew assembleRelease` + Android Studio APK Analyzer. Strip unused locales via `resourceConfigurations += listOf("en", "gu", "hi")`, trim unused font weights/vector PNGs, tighten R8 rules (ensure Kotlinx Serialization, Room, `pdfbox-android`, Firestore, and `ByosMediaObject` survive full shrinking!). Verify **Android 15+/16 16 KB native library page-size alignment** (`zipalign -c -P 16 -v 4` — enforced by Google Play **Feb 1, 2027**) across `sqlcipher-android >= 4.6.1`, ML Kit, and CameraX `.so` binaries built with AGP `8.5.1+`/`9.5.3` + NDK `r28+`. Keep optional Gemma 3 weights strictly excluded from APK (on-demand Wi-Fi DL). Run `verifyApkSizeBudget`.
   - **Target Path(s):** `app/build.gradle.kts`, `app/proguard-rules.pro`
   - **Depends On:** Step 004, Step 270
   - **Acceptance Check:** Signed release APK **`< 15 MB`** (escalation trigger `> 20 MB`); smoke-testing shrunk APK verifies PDF export, FTS5 search, and JSON serialization work identically to debug.
@@ -47,7 +47,7 @@
     2. **Mid-Migration Process Kill:** `kill -9` mid-Room migration → verify pre-migration `Auto_` snapshot auto-rolls back cleanly (`max 3` retries, `0` data loss).
     3. **Concurrent Two-Device LWW Conflict:** edit same animal's `amount`/`status` offline on 2 devices → verify Conflict Courtroom modal, Day-7 record-only freeze, Day-30 auto-resolve.
     4. **Offline AI & Voice Degradation:** airplane mode → verify honest mic lock (keyboard open!), 4-pillar Offline Assistant Modal, `"Remind Me When Online"` queue.
-    5. **Quota Exhaustion (`429` / BYOK Breaker):** simulate `1,500 RPD` exhaustion & BYOK `100 req`/`500K tok` breach → verify `T1` reservation holds and breaker halts calls cleanly with `CircuitBreakerError`.
+    5. **Quota Exhaustion (`429` / BYOK Breaker):** simulate central daily AI Studio quota exhaustion & BYOK `100 req`/`500K tok` breach → verify `T1` reservation holds and breaker halts calls cleanly with `CircuitBreakerError`.
   - **Target Path(s):** `docs/qa/CHAOS_TEST_LOG.md`
   - **Depends On:** Step 271
   - **Acceptance Check:** All 5 chaos scenarios recover with **zero** data loss, **zero** crashes, and clean user feedback.
@@ -109,7 +109,7 @@
   - **Acceptance Check:** 100% of seeded records, drafts, PIN, and Drive link survive in-place upgrade cleanly.
 
 - **Step 282 — Configure Firebase Hosting Sideload Download Page (Trilingual)**
-  - **Action:** Ship tiny mobile-first trilingual (`gu`/`hi`/`en`) static landing page serving the latest signed APK, SHA-256 checksum, Android "Install unknown apps" 3-step illustrated help, Play Store link, and privacy policy URL.
+  - **Action:** Ship tiny mobile-first trilingual (`gu`/`hi`/`en`) static landing page serving the latest signed APK, SHA-256 checksum, **Android Developer Verification** compliance check (`com.dairysathi.app` signing keys registered so 2026–2027 certified Android devices permit sideloading without block), Android "Install unknown apps" 3-step illustrated help, Play Store link, and privacy policy + account deletion URLs.
   - **Target Path(s):** `firebase/hosting/index.html`
   - **Depends On:** Step 278
   - **Acceptance Check:** Renders fast on simulated 2G (`<15 KB` HTML/CSS) with working APK checksum display.
@@ -195,7 +195,7 @@
   - **Acceptance Check:** Play Console metadata passes character limits and visual inspection across all 3 locales.
 
 - **Step 291 — Complete Play Console Data Safety, Health Disclaimer & Content Rating Forms**
-  - **Action:** Accurately declare: zero fine/coarse GPS collected, optional Drive backup (`drive.file`), optional Phone/Google/Email auth, encrypted in transit (TLS 1.3), user-controlled Delete Account (30d erasure flow URL + in-app button!), opt-out hashed analytics/Crashlytics, and veterinary-informational-only disclaimer (not licensed medical advice).
+  - **Action:** Accurately declare: zero fine/coarse GPS collected, zero `READ_MEDIA_IMAGES`/`READ_SMS` permissions (Photo Picker + SMS Retriever), optional Drive backup (`drive.file`), optional Phone/Google/Email auth, encrypted in transit (TLS 1.3), user-controlled Delete Account (in-app button + public HTTPS `200 OK` web deletion URL, no re-download/CAPTCHA wall, names `Dairy Sathi`), opt-out hashed analytics/Crashlytics, and veterinary-informational-only disclaimer (not licensed medical advice).
   - **Target Path(s):** `docs/release/PLAY_DATA_SAFETY_DECLARATION.md`
   - **Depends On:** Step 289
   - **Acceptance Check:** Play Console Pre-Launch Report shows `0` policy rejections or missing Data Safety disclosures.
@@ -235,7 +235,7 @@
 ### Steps 295–300
 
 - **Step 295 — Configure Free-Tier Scaling Alerts (`60% / 75% / 85% / 95%`)**
-  - **Action:** Set up Google Cloud / Firebase Spark quota budget & read/write/egress + Gemini RPD + Phone Auth `10,000/mo` monitors with automated escalation (`12.4`):
+  - **Action:** Set up Google Cloud / Firebase Spark quota budget & read/write/egress + Gemini AI Studio quota + Phone Auth **Blaze SMS** (first 10/day free) monitors with automated escalation (`12.4`):
     - **`60%`:** Review + alert email.
     - **`75%`:** Enable aggressive caching & defer low-priority WorkManager jobs.
     - **`85%`:** Throttle non-critical cloud traffic (`T3`/`T4`).

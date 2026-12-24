@@ -1,6 +1,6 @@
 # Dairy Sathi — Complete 50-Phase / 300-Step Dependency-Sorted Implementation Plan
 
-> **Platform:** Native Android (`com.dairysathi.app`, Kotlin 2.x + Jetpack Compose + Material 3 + Dagger-Hilt + Room SQLite `v3.5.0` + FTS5 + WorkManager + CameraX/ML Kit + `PdfDocument`/`pdfbox-android` + Firebase Spark `asia-south1` + Google GenAI SDK, `SDK 26–35`, **sub-15 MB R8 APK**)  
+> **Platform:** Native Android (`com.dairysathi.app`, Kotlin `2.5.0` + AGP `9.5.3` + Compose BOM `2026.11.00` + Material 3 `1.5.0` + Hilt `2.61` + Room `2.8.5` SQLite `v3.5.0` + FTS5 + WorkManager `2.12.0` + CameraX `1.7.0`/ML Kit `17.3.0` + `PdfDocument`/`pdfbox-android:2.0.27.0` + Firebase BoM `35.3.0` (`asia-south1`, no `-ktx`) + **Firebase AI Logic (`firebase-ai:18.3.0`)**, `SDK 26–36`, 16 KB aligned, **sub-15 MB R8 APK**)  
 > **Source Specifications:** [12 PRD Modules · 63/63 Atomic Specs](../../prd/README.md) (`v12.0-consolidated` · Schema `v3.5.0`)  
 > **Plan Structure:** **10 Modular Tracks** · **50 Phases (`01–50`)** · **300 Atomic Steps (`001–300`, exactly 6 per phase)** · **Strict Acyclic DAG (0 forward phase or step dependencies)**  
 > **Companion Summary:** [IMPLEMENTATION_ROADMAP.md](../IMPLEMENTATION_ROADMAP.md) · **Conflicts:** [SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md](../../prd/SOURCE_COVERAGE_AND_CONFLICT_MATRIX.md) · **Ledger:** [CONTEXT_LEDGER.md](../../../CONTEXT_LEDGER.md)  
@@ -61,7 +61,7 @@ flowchart TB
 | **05** | [track-05-phases-21-25-shell-ui-onboarding-animals.md](track-05-phases-21-25-shell-ui-onboarding-animals.md) | 21–25 | 121–150 | Layers 4 (UI), 5 & 7 | UI Kit, Triadic Shell, 12-Tile FAB, `<AnimalSelectSheet />`, Onboarding & Animal Master | 266 | 3,992 |
 | **06** | [track-06-phases-26-30-breeding-plm-closeup-health.md](track-06-phases-26-30-breeding-plm-closeup-health.md) | 26–30 | 151–180 | Layers 8–9 | Heat/AI (`36h`, `v4.2.2`), PD/Calving Tx, PLM, Close-Up V11.10, Health, Culling & EVP | 276 | 4,314 |
 | **07** | [track-07-phases-31-35-milk-finance-ins-extended.md](track-07-phases-31-35-milk-finance-ins-extended.md) | 31–35 | 181–210 | Layers 10–12 + Mock | Sold-First Milk, SMS/OCR/Amul PDF (`±₹0.05`), Finance v12, `INS`, Ext V12 & Mock Gen | 270 | 4,039 |
-| **08** | [track-08-phases-36-40-alerts-workers-ai-byok.md](track-08-phases-36-40-alerts-workers-ai-byok.md) | 36–40 | 211–240 | Layers 13–14 | 23 Unique Alerts, Dry Period FSM, WorkManager Suite, Gemini AI/RAG/BYOK/Gemma | 294 | 4,076 |
+| **08** | [track-08-phases-36-40-alerts-workers-ai-byok.md](track-08-phases-36-40-alerts-workers-ai-byok.md) | 36–40 | 211–240 | Layers 13–14 | 23 Unique Alerts, Dry Period FSM, WorkManager Suite, Firebase AI Logic/RAG/BYOK/Gemma 3 | 294 | 4,076 |
 | **09** | [track-09-phases-41-45-settings-i18n-qa-perf.md](track-09-phases-41-45-settings-i18n-qa-perf.md) | 41–45 | 241–270 | Layer 15 + QA | Dashboard, Charts, 20 Reports (`PdfDocument`), 18 Settings, i18n/A11y & Automated CI | 286 | 3,828 |
 | **10** | [track-10-phases-46-50-beta-release-launch.md](track-10-phases-46-50-beta-release-launch.md) | 46–50 | 271–300 | Layer 16 | R8 `<15 MB`, Baseline Profiles, Chaos, Play/OTA, Banaskantha Beta & Gujarat Launch | 283 | 3,760 |
 | | **Total (10 Tracks · 50 Phases · 300 Steps)** | **01–50** | **001–300** | **Layers 1–16** | **100% Native Android · Zero Stubs · 0 Forward Deps** | **2,745** | **39,299** |

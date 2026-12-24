@@ -13,7 +13,7 @@
 - **PRD Specs:** [`2.2`](../../prd/02-architecture-and-stack/2.2-canonical-native-android-technology-stack-matrix.md), [`2.6`](../../prd/02-architecture-and-stack/2.6-android-manifest-permissions-room-configuration.md), [`3.5`](../../prd/03-database-schema/3.5-byosmediaobject-embedded-descriptor-v3-5-0.md), [`5.1`](../../prd/05-operational-modules/5.1-animal-master-lifecycle-module.md), [`7.2`](../../prd/07-finance-milk-and-pdf/7.2-three-milk-entry-channels-cooperative-pdf-audit-milk.md), [`8.4`](../../prd/08-ai-voice-and-safety/8.4-native-multilingual-privacy-anonymization-medical-li.md), [`10.4`](../../prd/10-security-sync-and-backup/10.4-zero-cost-firebase-optimization-byos-v3-5-0-media-va.md)  
 - **Primary Packages:** `core/media/`, `core/hardware/`, `core/voice/`
 
-**Objective:** Build all device-level capture and I/O engines as clean DI-injected services with proper runtime permission handling and graceful degradation on budget Android phones (`API 26–35`), so every downstream UI feature (`<AnimalSelectSheet />`, Animal Form, Milk OCR, AI Chat) plugs straight in without placeholders.
+**Objective:** Build all device-level capture and I/O engines as clean DI-injected services with proper runtime permission handling and graceful degradation on budget Android phones (`API 26–36`), so every downstream UI feature (`<AnimalSelectSheet />`, Animal Form, Milk OCR, AI Chat) plugs straight in without placeholders.
 
 ### Steps 091–096
 
@@ -65,7 +65,7 @@
 - **PRD Specs:** [`5.1`](../../prd/05-operational-modules/5.1-animal-master-lifecycle-module.md), [`10.1`](../../prd/10-security-sync-and-backup/10.1-access-model-sessions-critical-action-protection.md), [`10.5`](../../prd/10-security-sync-and-backup/10.5-india-dpdp-act-gdpr-compliance.md)  
 - **Primary Packages:** `data/remote/firebase/AuthDataSource.kt`, `domain/usecase/auth/`
 
-**Objective:** Implement single-farmer multi-device authentication promoting **Google Sign-In first** (unlocks Drive BYOS), Email/Password, **Phone OTP secondary fallback** strictly capped (`3/5m`, `3/d`, invisible reCAPTCHA + SMS Retriever to protect `10,000/mo` free quota), **Tier-3 Offline Guest Mode** with zero-loss account merge, 90-day inactivity re-auth (local Room DB intact!), 24h online token refresh, and 5-minute concurrent-device edit warning.
+**Objective:** Implement single-farmer multi-device authentication promoting **Google Sign-In first** (Credential Manager, unlocks Drive BYOS), Email/Password, **Phone OTP secondary fallback** (requires **Firebase Blaze** plan — first 10 SMS/day free; strictly capped `3/5m`, `3/d`, invisible reCAPTCHA + SMS Retriever), **Tier-3 Offline Guest Mode** with zero-loss account merge, 90-day inactivity re-auth (local Room DB intact!), 24h online token refresh, and 5-minute concurrent-device edit warning.
 
 ### Steps 097–102
 
@@ -76,7 +76,7 @@
   - **Acceptance Check:** Mocked auth flow handles offline start seamlessly without signing user out or blocking local DB access.
 
 - **Step 098 — Implement `PhoneOtpRateLimiter.kt` & SMS Retriever Auto-Read**
-  - **Action:** Wrap Firebase `PhoneAuthProvider` with invisible reCAPTCHA + Play Services SMS Retriever auto-read (`10.1`). Enforce client-side persisted rate limits in `SecurePrefsStore`: **max `3 requests / 5 min / phone`** AND **max `3 requests / 24h / phone`** (protects Spark `10,000 free verifications/month` limit). Emit UI notice `"SMS may take 2–5 minutes"` and nudge Google Sign-In above OTP button.
+  - **Action:** Wrap Firebase `PhoneAuthProvider` with invisible reCAPTCHA + Play Services SMS Retriever auto-read (`10.1`). Enforce client-side persisted rate limits in `SecurePrefsStore`: **max `3 requests / 5 min / phone`** AND **max `3 requests / 24h / phone`** (SMS OTP requires **Blaze** plan; first 10 SMS/day free, then per-SMS country rate). Emit UI notice `"SMS may take 2–5 minutes"` and nudge Google Sign-In above OTP button.
   - **Target Path(s):** `data/remote/firebase/PhoneOtpRateLimiter.kt`, `data/remote/firebase/SmsRetrieverHelper.kt`
   - **Depends On:** Step 020, Step 097
   - **Acceptance Check:** Unit test asserts 4th OTP request within 5 min returns `RateLimited(waitSec)` and 4th request in 24h locks until next UTC/IST window.
@@ -134,7 +134,7 @@
   - **Acceptance Check:** Unit test confirms calling `pushBatch()` with a `is_mock_data = true` payload throws `MockSyncBlockedException` before touching Firebase SDK.
 
 - **Step 105 — Implement `ByosDriveApi.kt` & `DriveAuthTokenProvider.kt` (Retrofit `drive.file`)**
-  - **Action:** Define Retrofit interface for Google Drive REST v3 strictly scoped to `https://www.googleapis.com/auth/drive.file`: find/create root folder `"Dairy Sathi Farm Data"`, subfolders `"Media"` and `"Dairy Sathi Backups"`, multipart upload (`application/json` backups, `image/webp` media), list backups sorted newest-first, download (`?alt=media`), and delete oldest beyond retention count (`10` default).
+  - **Action:** Define Retrofit interface for Google Drive REST v3 strictly scoped to `https://www.googleapis.com/auth/drive.file`, obtaining OAuth access tokens via **Google Identity `Identity.getAuthorizationClient()`** + **`HttpCredentialsAdapter`** (replacing deprecated `GoogleAccountCredential`, decoupled from Credential Manager sign-in): find/create root folder `"Dairy Sathi Farm Data"`, subfolders `"Media"` and `"Dairy Sathi Backups"`, multipart upload (`application/json` backups, `image/webp` media), list backups sorted newest-first, download (`?alt=media`), and delete oldest beyond retention count (`10` default).
   - **Target Path(s):** `data/remote/drive/ByosDriveApi.kt`, `data/remote/drive/DriveAuthTokenProvider.kt`
   - **Depends On:** Step 012, Step 097
   - **Acceptance Check:** MockWebServer test validates multipart headers, `drive.file` scope constant, folder idempotency, and `?alt=media` streaming download.

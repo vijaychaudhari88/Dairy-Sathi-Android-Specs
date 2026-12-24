@@ -4,15 +4,15 @@ Update before compacting (at 50–60% context usage) so non-negotiable invariant
 
 ## Architectural & Domain Constraints
 - Project: **Dairy Sathi (તમારા ડેરીનો સાથી)** — offline-first, zero-cost-forever **Native Android app** for rural Gujarat dairy farmers (5–50 animals; scales to 300+).
-- Package Name: `com.dairysathi.app` | SDK: **`26–35`** | Release target: **sub-15 MB R8 APK**
-- Canonical Stack (**ADR-01**): Kotlin 2.x, Jetpack Compose, Material 3, Dagger-Hilt, Coroutines/StateFlow, Room SQLite (WAL, optional SQLCipher), SQLite **FTS5**, Jetpack DataStore, WorkManager, CameraX + ML Kit, Retrofit/OkHttp, Vico/MPAndroidChart, Android `PdfDocument` + `pdfbox-android`, Firebase BoM (`asia-south1`), Google GenAI SDK.
+- Package Name: `com.dairysathi.app` | SDK: **`26–36`** (16 KB aligned) | Release target: **sub-15 MB R8 APK**
+- Canonical Stack (**ADR-01**): Kotlin `2.5.0`, AGP `9.5.3` / Gradle `9.6` (JDK 17 min / 21 rec.), KSP matching Kotlin (`2.5.0-[ver]`), Compose BOM `2026.11.00`, Material 3 `1.5.0`, Hilt `2.61` (`hilt-work`/`hilt-navigation-compose` `1.4.0`), Coroutines `1.11.0`/StateFlow, Serialization `1.13.0`, Room `2.8.5` (WAL, no `room-ktx`, optional `sqlcipher-android:4.22.0@aar` + `sqlite:2.7.0`), SQLite **FTS5**, DataStore `1.3.0` + Tink `1.24.0`, Biometric `1.4.0` (`biometric-compose`), WorkManager `2.12.0` (no `work-runtime-ktx`), CameraX `1.7.0` + ML Kit `17.3.0`, Retrofit `3.0.0`/OkHttp `5.5.1`, Vico `3.4.0`, Android `PdfDocument` + `pdfbox-android:2.0.27.0`, Firebase BoM `35.3.0` (`asia-south1`, no `-ktx`), Credential Manager `1.6.0` (`googleid:1.2.1`), Identity `AuthorizationClient` (Drive OAuth), SMS Retriever `18.3.1`, Play App Update `2.1.0`, `mockk:1.14.13`, `turbine:1.2.1`, Macrobenchmark `1.5.0`, ProfileInstaller `1.4.1`, Firebase AI Logic (`firebase-ai:18.3.0` + App Check; Spark free tier OK, Blaze only if paid/SMS OTP).
 - Canonical Schema (**ADR-02**): **`v3.5.0`** (sequentially reconciled from `v1.0.0` → `v3.5.0`).
 - Search (**ADR-04**): **SQLite FTS5** virtual tables + Room triggers + Kotlin EN/HI/GU transliteration.
 - Alerts (**ADR-05**): **23 unique Alert IDs (`1–23`)** — 1–14 baseline, 15–16 Insurance, 17–21 PLM, 22–23 Transition V11.10. Zero stored derived fields.
 - Design System (**ADR-06**): `DESIGN_SYSTEM.md` v1.0 — `#2E7D32` Forest Green, `#FF6D00` Safety Orange CTA, WCAG AAA (7:1), Night Vision `#000000`/`#FF0000`, `60dp`/`72dp` targets, `Roboto Mono`, `Noto Sans Gujarati`.
 - Finance (**ADR-07**): "No-Wallet" ledger + v12.0 **Quick Save Rule** (parent save → `General` virtual leaf).
 - Safety/Bio (**ADR-08**): Milk withdrawal warning + audit-logged override; 13 mo Heat / 15 mo AI; Cow 280d/75d dry, Buffalo 310d/90d dry; Dehorning cow calves only (`6–12 wk` opt, `>150d` overdue).
-- Storage & AI (**ADR-09**): BYOS Google Drive (`drive.file`, 300 KB WebP, 0 B Firebase Storage) + Gemini `15 RPM / 1,500 RPD` + opt-in **BiometricPrompt + Keystore BYOK** (`100 req/d`, `500K tok/d` breaker) + optional MediaPipe Gemma-2B + Mock Data `sync_status: 'excluded'`.
+- Storage & AI (**ADR-09**): BYOS Google Drive (`drive.file`, 300 KB WebP, 0 B Firebase Storage — Storage & Phone OTP require Blaze) + **Firebase AI Logic + App Check** (`gemini-3.5-flash-lite` / `3.8-flash`, dynamic AI Studio limits) + opt-in **BiometricPrompt + Keystore BYOK** (`100 req/d`, `500K tok/d` breaker) + optional **LiteRT-LM Gemma 3** + Mock Data `sync_status: 'excluded'`.
 - Distribution & Roadmap (**ADR-10**): Play Store + direct signed APK sideload OTA; **50 Phases / 300 Steps** (middle Phases 13–25 explicitly filled).
 
 ## Active / Modified Files
