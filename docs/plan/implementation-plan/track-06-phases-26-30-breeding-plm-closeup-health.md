@@ -196,7 +196,7 @@
   - **Acceptance Check:** Compose touch test dragging to `80%` snaps back (`confirmed = false`); dragging to `86%` fires `confirmed = true` and heavy haptic.
 
 - **Step 171 — Build Day −26 Procurement Banner & Day −21 Ration Switch Overlay**
-  - **Action:** Day −26 Yellow Alert 22 banner (*Buy transition feed & anionic salts*) with `[Log Feed Purchase]` (deep-links Finance Expense `Feed & Minerals`) and `[Already in stock]`. Day −21 Mandatory Alert 23 dimmed profile overlay hosting `SlideToConfirm80` until `transition_diet_started_at != null`.
+  - **Action:** Day −26 Yellow Alert 22 banner (*Buy transition feed & anionic salts*) with `[Log Feed Purchase]` (deep-links Finance Expense `Feed & Fodder > Supplements`) and `[Already in stock]`. Day −21 Mandatory Alert 23 dimmed profile overlay hosting `SlideToConfirm80` until `transition_diet_started_at != null`.
   - **Target Path(s):** `presentation/features/transition/CloseUpGates.kt`
   - **Depends On:** Step 169, Step 170
   - **Acceptance Check:** Tapping `[Log Feed Purchase]` navigates to Finance Add pre-selected to `Expense > Feed & Fodder`; sliding `>=85%` removes dimmed gate permanently.

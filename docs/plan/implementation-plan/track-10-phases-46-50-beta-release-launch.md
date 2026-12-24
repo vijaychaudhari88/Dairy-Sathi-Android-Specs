@@ -80,14 +80,14 @@
   - **Depends On:** Step 271
   - **Acceptance Check:** Signed release APK installs and completes Google Sign-In + `drive.file` consent without `ApiException: 10` (DEVELOPER_ERROR).
 
-- **Step 278 — Build Fastlane / GitHub Actions Release Workflow (`AAB` + Sideload `APK`)**
-  - **Action:** Create `.github/workflows/release.yml` (triggered by semver tag `v*.*.*`, not PR forks) + `fastlane/Fastfile`: runs full CI gate (zero `gcloud firebase test`, parsed JUnit XML gate) → builds signed **AAB** (uploads to Play Console Internal Track) → builds signed **APK** + generates SHA-256 + updates `version_manifest.json` deployed to **Firebase Hosting** (`asia-south1`/CDN) for direct Gujarat sideload users (`ADR-10`).
-  - **Target Path(s):** `.github/workflows/release.yml`, `fastlane/Fastfile`, `firebase/hosting/version_manifest.template.json`
+- **Step 278 — Build Fastlane / GitHub Actions Release Workflow (`play` AAB + `sideload` APK)**
+  - **Action:** Configure **`productFlavors`: `play` (zero `REQUEST_INSTALL_PACKAGES`) vs `sideload` (`src/sideload/AndroidManifest.xml` declares `REQUEST_INSTALL_PACKAGES`, `12.1`)**. Create `.github/workflows/release.yml` (triggered by semver tag `v*.*.*`, not PR forks) + `fastlane/Fastfile`: runs full CI gate (zero `gcloud firebase test`, parsed JUnit XML gate, merged-manifest check confirming `0` `REQUEST_INSTALL_PACKAGES` in `play`) → builds signed **`play` AAB** (Play Console Internal Track) → builds signed **`sideload` APK** + generates SHA-256 + `version_manifest.json` (`{version_code, version_name, update_type, min_supported_version_code, apk_url, sha256, signing_cert_sha256, changelog_{gu,hi,en}}`) deployed to **Firebase Hosting**.
+  - **Target Path(s):** `.github/workflows/release.yml`, `fastlane/Fastfile`, `firebase/hosting/version_manifest.template.json`, `app/src/sideload/AndroidManifest.xml`
   - **Depends On:** Step 269, Step 277
   - **Acceptance Check:** Dry-run tag build emits both signed AAB & signed APK (`<15 MB`) with matching SHA-256 manifest.
 
 - **Step 279 — Implement 3-Tier Update Policy (`Play In-App Updates` + `OtaCheckWorker`)**
-  - **Action:** Implement exact `12.1` tiers for BOTH Play Store (`AppUpdateManager`) and sideload builds (`OtaVersionApi`):
+  - **Action:** Implement exact `12.1` tiers for `play` (`AppUpdateManager`, no self-install permission) and `sideload` (`OtaVersionApi` + **mandatory SHA-256 & signing-certificate verification** before launching installer):
     - **Type A (Optional):** Flexible update / `10 s` snackbar; auto-prompts after `3d`.
     - **Type B (Recommended):** Dismissible modal (`remind 1h / 4h / 12h / 1 wk`).
     - **Type C (Critical / Room Schema Migration):** Play Immediate / blocking full-screen update; **flushes open form state into `form_drafts`** and guarantees Room DB + `sync_queue` preservation across install!
@@ -110,9 +110,9 @@
 
 - **Step 282 — Configure Firebase Hosting Sideload Download Page (Trilingual)**
   - **Action:** Ship tiny mobile-first trilingual (`gu`/`hi`/`en`) static landing page serving the latest signed APK, SHA-256 checksum, **Android Developer Verification** compliance check (`com.dairysathi.app` signing keys registered so 2026–2027 certified Android devices permit sideloading without block), Android "Install unknown apps" 3-step illustrated help, Play Store link, and privacy policy + account deletion URLs.
-  - **Target Path(s):** `firebase/hosting/index.html`
+  - **Target Path(s):** `firebase/hosting/index.html`, `firebase/hosting/delete-account.html`, `firebase/hosting/privacy.html`, `docs/ops/SPARK_DELETION_PURGE_RUNBOOK.md`
   - **Depends On:** Step 278
-  - **Acceptance Check:** Renders fast on simulated 2G (`<15 KB` HTML/CSS) with working APK checksum display.
+  - **Acceptance Check:** All static pages return HTTPS `200 OK`, render fast on simulated 2G (`<15 KB` HTML/CSS), expose public account-deletion form/instructions naming `Dairy Sathi` (no CAPTCHA/re-download wall, `10.5`), and document the manual/scripted `30-day` Spark purge runbook.
 
 **Phase 47 Exit Gate:** Signed AAB & `<15 MB` APK automated, SHA fingerprints wired, Type A/B/C updates & OTA verified, hashed telemetry live.  
 **Key Guardrails:** Never commit keystores/secrets; never emit raw phone/farm names/ear tags into Firebase Analytics; always flush drafts before Type C updates.
@@ -210,7 +210,7 @@
   - **Action:** Document operational incident playbooks matching `12.4`: **P0** (data loss, outage, emergency alert failure — **`<24h`** response, Type C hotfix + farmer comms in Gujarati), **P1** (broken core workflow — **`<1wk`**), **P2** (minor bug — **`<1mo`**), **P3** (enhancement backlog). Include **7-day read-only Support Access** protocol (explicit farmer approval, zero admin bypass!) and WhatsApp/email triage template.
   - **Target Path(s):** `docs/ops/SUPPORT_SLA_RUNBOOKS.md`
   - **Depends On:** Step 289
-  - **Acceptance Check:** Runbook includes exact step-by-step recovery for: Firestore outage, broken migration, Quota `429` surge, and lost-phone remote lockout.
+  - **Acceptance Check:** Runbook includes exact step-by-step recovery for: Firestore outage, broken migration, Quota `429` surge, lost-phone remote lockout, and **DPDP Rules 2025 Phase 3** (`72-hr` DPBI breach intimation, `1-yr` log retention check, `<=90d` grievance SLA).
 
 - **Step 294 — Prepare Rollback & Critical Hotfix Drill**
   - **Action:** Execute tabletop drill verifying Play Console Halt Rollout, Firebase Hosting revert of `version_manifest.json`, and pushing a simulated `v1.0.1` Type C hotfix tag through GitHub Actions dry-run (`<30 min` turnaround).
@@ -249,7 +249,7 @@
     - **Adoption/Retention:** `100–200` active farms (6 mo), `>60%` DAU, `>90%` MAU, `>70%` 30-day / `>50%` 90-day retention.
     - **Farmer ROI:** weekly record-keeping `2–3 hrs → <1 hr/wk`, heat detection `60–70% → 70–80%`, calving interval `12–13 mo`, `>90%` Vaccination / `>85%` Deworming compliance.
     - **Feature Usage:** `>90%` offline actions, `>80%` alert interaction, `>50%` first-month backup, `30–40%` individual-milk opt-in.
-    - **Quality/Reliability:** `>95%` sync success, `>99.9%` integrity, `<0.5%` crash rate, `4+` Play rating, NPS `>50`, `<24h` avg support (`<48h` critical).
+    - **Quality/Reliability:** `>95%` sync success, `>99.9%` integrity, `<0.5%` crash rate, `4+` Play rating, NPS `>50`, **P0 critical `<24h` / P1 `<1 wk`**.
   - **Target Path(s):** `docs/ops/KPI_SCORECARD.md`
   - **Depends On:** Step 280, Step 292
   - **Acceptance Check:** Day-1 live dashboard populates every automated metric (`app_launch`, `sync_*`, `crash`, `offline ratio`) cleanly with zero PII exposure.

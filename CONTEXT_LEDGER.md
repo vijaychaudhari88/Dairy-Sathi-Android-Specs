@@ -24,7 +24,7 @@ Update before compacting (at 50–60% context usage) so non-negotiable invariant
 - `docs/INDEX.md` — **AI Agent Index Hub** (1-call lookup cheat sheet across all 3 index layers; excludes `docs/sources/`)
 - `docs/agent-index/` — **structured exact index + zero-dep CLI** (`rebuild.py`, `lookup.py`, `README.md`, `specs.json`, `phases.json`, `files-to-spec.json`, `symbols.json` [0-ref tables: 0, all 10 ADRs mapped], `manifest.json` [SHA-256 of 90 canonical docs])
 - `.qmd/` — **project-local QMD BM25 index** (`index.yml`, `index.sqlite` 2.4 MB; collections `dairy-sathi-prd` [77] + `dairy-sathi-plan` [13]; BM25 only on Android; isolated from global `second-brain-*`)
-- `graphify-out/` — **project-local Graphify knowledge graph** (`graph.json`, `GRAPH_REPORT.md`, `graph.html`; 592 nodes, 1,987 directed `EXTRACTED` edges, 12 hub-labeled communities, 0 isolates, 0 dangling/missing/self-loop/collapsed)
+- `graphify-out/` — **project-local Graphify knowledge graph** (`graph.json`, `GRAPH_REPORT.md`, `graph.html`; 592 nodes, 1,980 directed `EXTRACTED` edges, 13 communities, 0 isolates, 0 dangling/missing/self-loop/collapsed)
 - `docs/plan/PRD_TSD_SYNTHESIS_PLAN.md` — synthesis execution plan
 - `docs/plan/IMPLEMENTATION_ROADMAP.md` — high-level milestone summary linking to elaborated plan
 - `docs/plan/implementation-plan/README.md` — master index, DAG, 50-phase schedule & 63/63 PRD traceability matrix

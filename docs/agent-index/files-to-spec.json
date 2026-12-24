@@ -20,7 +20,7 @@
       "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
       "start_line": 83,
       "end_line": 87,
-      "title": "Build Fastlane / GitHub Actions Release Workflow (AAB + Sideload APK)",
+      "title": "Build Fastlane / GitHub Actions Release Workflow (play AAB + sideload APK)",
       "prd_specs": [
         "12.1",
         "12.4"
@@ -2480,7 +2480,7 @@
       "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
       "start_line": 199,
       "end_line": 208,
-      "title": "Implement AiPriorityQueue.kt (T1 300 RPD Reserved + Fair-Share Scheduler)",
+      "title": "Implement AiPriorityQueue.kt (T1 20% Headroom + Fair-Share Scheduler)",
       "prd_specs": [
         "1.2",
         "1.5",
@@ -3100,7 +3100,7 @@
       "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
       "start_line": 199,
       "end_line": 208,
-      "title": "Implement AiPriorityQueue.kt (T1 300 RPD Reserved + Fair-Share Scheduler)",
+      "title": "Implement AiPriorityQueue.kt (T1 20% Headroom + Fair-Share Scheduler)",
       "prd_specs": [
         "1.2",
         "1.5",
@@ -6416,7 +6416,7 @@
       "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
       "start_line": 168,
       "end_line": 172,
-      "title": "Build Category 17 (7-Tap Developer Options & Mock Data Generator)",
+      "title": "Build Category 17 (Developer Options & Mock Data Generator — src/debug/ / staging Only)",
       "prd_specs": [
         "12.5",
         "3.4",
@@ -7128,6 +7128,20 @@
       ]
     }
   ],
+  "app/src/sideload/AndroidManifest.xml": [
+    {
+      "phase": "P47",
+      "step": "S278",
+      "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
+      "start_line": 83,
+      "end_line": 87,
+      "title": "Build Fastlane / GitHub Actions Release Workflow (play AAB + sideload APK)",
+      "prd_specs": [
+        "12.1",
+        "12.4"
+      ]
+    }
+  ],
   "app/src/test/java/com/dairysathi/app/**": [
     {
       "phase": "P45",
@@ -7718,6 +7732,20 @@
       ]
     }
   ],
+  "docs/ops/SPARK_DELETION_PURGE_RUNBOOK.md": [
+    {
+      "phase": "P47",
+      "step": "S282",
+      "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
+      "start_line": 111,
+      "end_line": 115,
+      "title": "Configure Firebase Hosting Sideload Download Page (Trilingual)",
+      "prd_specs": [
+        "12.1",
+        "12.4"
+      ]
+    }
+  ],
   "docs/ops/SUPPORT_SLA_RUNBOOKS.md": [
     {
       "phase": "P49",
@@ -7902,7 +7930,7 @@
       "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
       "start_line": 83,
       "end_line": 87,
-      "title": "Build Fastlane / GitHub Actions Release Workflow (AAB + Sideload APK)",
+      "title": "Build Fastlane / GitHub Actions Release Workflow (play AAB + sideload APK)",
       "prd_specs": [
         "12.1",
         "12.4"
@@ -7956,7 +7984,35 @@
       ]
     }
   ],
+  "firebase/hosting/delete-account.html": [
+    {
+      "phase": "P47",
+      "step": "S282",
+      "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
+      "start_line": 111,
+      "end_line": 115,
+      "title": "Configure Firebase Hosting Sideload Download Page (Trilingual)",
+      "prd_specs": [
+        "12.1",
+        "12.4"
+      ]
+    }
+  ],
   "firebase/hosting/index.html": [
+    {
+      "phase": "P47",
+      "step": "S282",
+      "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
+      "start_line": 111,
+      "end_line": 115,
+      "title": "Configure Firebase Hosting Sideload Download Page (Trilingual)",
+      "prd_specs": [
+        "12.1",
+        "12.4"
+      ]
+    }
+  ],
+  "firebase/hosting/privacy.html": [
     {
       "phase": "P47",
       "step": "S282",
@@ -7977,7 +8033,7 @@
       "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
       "start_line": 83,
       "end_line": 87,
-      "title": "Build Fastlane / GitHub Actions Release Workflow (AAB + Sideload APK)",
+      "title": "Build Fastlane / GitHub Actions Release Workflow (play AAB + sideload APK)",
       "prd_specs": [
         "12.1",
         "12.4"
@@ -8184,6 +8240,38 @@
         "2.3",
         "2.4",
         "12.1"
+      ]
+    }
+  ],
+  "src/debug/": [
+    {
+      "phase": "P43",
+      "step": "S257",
+      "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+      "start_line": 168,
+      "end_line": 172,
+      "title": "Build Category 17 (Developer Options & Mock Data Generator — src/debug/ / staging Only)",
+      "prd_specs": [
+        "12.5",
+        "3.4",
+        "10.5",
+        "5.8"
+      ]
+    }
+  ],
+  "staging": [
+    {
+      "phase": "P43",
+      "step": "S257",
+      "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
+      "start_line": 168,
+      "end_line": 172,
+      "title": "Build Category 17 (Developer Options & Mock Data Generator — src/debug/ / staging Only)",
+      "prd_specs": [
+        "12.5",
+        "3.4",
+        "10.5",
+        "5.8"
       ]
     }
   ]

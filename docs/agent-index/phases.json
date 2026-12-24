@@ -6288,7 +6288,7 @@
           "start_line": 198,
           "end_line": 202,
           "title": "Build Day −26 Procurement Banner & Day −21 Ration Switch Overlay",
-          "action_preview": "Day −26 Yellow Alert 22 banner (*Buy transition feed & anionic salts*) with [Log Feed Purchase] (deep-links Finance Expense Feed & Minerals) and [Already in stock]. Day −21 Mandatory Alert 23 dimmed profile overlay ho...",
+          "action_preview": "Day −26 Yellow Alert 22 banner (*Buy transition feed & anionic salts*) with [Log Feed Purchase] (deep-links Finance Expense Feed & Fodder > Supplements) and [Already in stock]. Day −21 Mandatory Alert 23 dimmed profil...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/presentation/features/transition/CloseUpGates.kt"
           ],
@@ -8335,8 +8335,8 @@
         "ADR-09"
       ],
       "primary_packages": "data/remote/gemini/, domain/ai/, res/raw/offline_knowledge_pack.json",
-      "objective": "Implement the free-tier-resilient AI brain (Firebase AI Logic + App Check, dynamic per-project AI Studio limits with conservative 15 RPM safety limiter, $0.00 billing protection!), Coroutines Channel 4-Tier Priority Queue (T1 300 RPD reserved!), 97% Kotlin Token Crush (200-token header, 8,000-token prompt guard, 10 animals/batch 5s gap), Local Pending RAG (SyncQueueDao), Semantic Cache (>0.92 cosine + SWR TTLs), 4-Pillar Offline Fallback (2–3 MB pack), and optional Backup Free REST Adapters (Groq/Cerebras/OpenRouter).",
-      "exit_gate": "4-tier queue (T1 300 RPD), 97% token crush, Local RAG, Semantic Cache (>0.92), Gemini client (0 hardcoded keys), and 4-pillar offline fallback green.",
+      "objective": "Implement the free-tier-resilient AI brain (Firebase AI Logic + App Check, dynamic per-project AI Studio limits with conservative 15 RPM safety limiter, $0.00 billing protection!), Coroutines Channel 4-Tier Priority Queue (T1 20% Remote Config headroom reserved!), 97% Kotlin Token Crush (200-token header, 8,000-token prompt guard, 10 animals/batch 5s gap), Local Pending RAG (SyncQueueDao), Semantic Cache (>0.92 cosine + SWR TTLs), 4-Pillar Offline Fallback (2–3 MB pack), and optional Backup Free REST Adapters (Groq/Cerebras/OpenRouter).",
+      "exit_gate": "4-tier queue (T1 20% Remote Config headroom), 97% token crush, Local RAG, Semantic Cache (>0.92), Gemini client (0 hardcoded keys), and 4-pillar offline fallback green.",
       "guardrails": "Never hardcode unrestricted central AIza... keys in APK; never let AI bypass T1 reservation or perform arithmetic.",
       "step_range": [
         229,
@@ -8352,8 +8352,8 @@
           "file": "docs/plan/implementation-plan/track-08-phases-36-40-alerts-workers-ai-byok.md",
           "start_line": 199,
           "end_line": 208,
-          "title": "Implement AiPriorityQueue.kt (T1 300 RPD Reserved + Fair-Share Scheduler)",
-          "action_preview": "Build Coroutines Channel scheduler honoring service hours (07:00–19:00 IST, peak 70% / 1,050 req, off-peak 30% / 450 req) and exact 4 tiers (8.2): - T1 Critical Health (emergency/prolapse/toxicity): 0 s wait, preempts...",
+          "title": "Implement AiPriorityQueue.kt (T1 20% Headroom + Fair-Share Scheduler)",
+          "action_preview": "Build Coroutines Channel scheduler honoring service hours (07:00–19:00 IST) via Remote Config percentage caps (8.2 — no hardcoded global 1,500 RPD pool on Spark!) and exact 4 tiers: - T1 Critical Health (emergency/pro...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/data/remote/gemini/AiPriorityQueue.kt",
             "app/src/main/java/com/dairysathi/app/domain/ai/AiQuotaTracker.kt"
@@ -9328,17 +9328,19 @@
           "file": "docs/plan/implementation-plan/track-09-phases-41-45-settings-i18n-qa-perf.md",
           "start_line": 168,
           "end_line": 172,
-          "title": "Build Category 17 (7-Tap Developer Options & Mock Data Generator)",
-          "action_preview": "Tapping App Version in Category 18 7 times unlocks hidden Category 17 (dev_options_unlocked = true persisted in DataStore, unlocked by default in staging builds): hosts Mock Data Generator (Phase 35), FTS5 rebuild tri...",
+          "title": "Build Category 17 (Developer Options & Mock Data Generator — src/debug/ / staging Only)",
+          "action_preview": "Per 12.5, restrict Category 17 & Mock Data Generator strictly to src/debug/ and staging builds (excluded from production release APKs). In debug/staging, tapping App Version in Category 18 7 times toggles visibility (...",
           "target_paths": [
-            "app/src/main/java/com/dairysathi/app/presentation/features/settings/DeveloperOptionsScreen.kt"
+            "app/src/main/java/com/dairysathi/app/presentation/features/settings/DeveloperOptionsScreen.kt",
+            "src/debug/",
+            "staging"
           ],
-          "target_raw": "`presentation/features/settings/DeveloperOptionsScreen.kt`",
+          "target_raw": "`presentation/features/settings/DeveloperOptionsScreen.kt` (`src/debug/` & `staging` wiring)",
           "depends_on": [
             53,
             210
           ],
-          "acceptance": "Fresh release-mode install hides Category 17; 7 rapid taps reveal toast + Category 17 item.",
+          "acceptance": "Production release APK excludes Category 17 & Mock Data Generator; debug/staging supports 7-tap toggle.",
           "prd_specs": [
             "12.5",
             "3.4",
@@ -9700,7 +9702,7 @@
           "depends_on": [
             265
           ],
-          "acceptance": "lintDebug reports 0 errors; stub, parity, and security-invariant scripts all exit 0.",
+          "acceptance": "lintDebug reports 0 errors; stub, parity, and security-invariant scripts all exit 0 (incl. ANDROIDX_TEST_ORCHESTRATOR + manifest-level telemetry disablement on debug/staging).",
           "prd_specs": [
             "12.3",
             "12.2"
@@ -9977,9 +9979,7 @@
         "12.1",
         "12.4"
       ],
-      "adrs": [
-        "ADR-10"
-      ],
+      "adrs": [],
       "primary_packages": "fastlane/, .github/workflows/release.yml, data/worker/OtaCheckWorker.kt, core/telemetry/",
       "objective": "Automate signed AAB (Play Console) + signed APK (direct rural sideload on Firebase Hosting) builds with Keystore SHA-1/SHA-256 registered for Google Sign-In & Phone Auth, wire the 3-Tier Update Policy (Type A/B/C via Play In-App Updates + 24h / 15-min hotfix OTA Worker), and finalize Crashlytics / Performance / Hashed Analytics telemetry.",
       "exit_gate": "Signed AAB & <15 MB APK automated, SHA fingerprints wired, Type A/B/C updates & OTA verified, hashed telemetry live.",
@@ -10023,14 +10023,15 @@
           "file": "docs/plan/implementation-plan/track-10-phases-46-50-beta-release-launch.md",
           "start_line": 83,
           "end_line": 87,
-          "title": "Build Fastlane / GitHub Actions Release Workflow (AAB + Sideload APK)",
-          "action_preview": "Create .github/workflows/release.yml (triggered by semver tag v*.*.*, not PR forks) + fastlane/Fastfile: runs full CI gate (zero gcloud firebase test, parsed JUnit XML gate) → builds signed AAB (uploads to Play Consol...",
+          "title": "Build Fastlane / GitHub Actions Release Workflow (play AAB + sideload APK)",
+          "action_preview": "Configure productFlavors: play (zero REQUEST_INSTALL_PACKAGES) vs sideload (src/sideload/AndroidManifest.xml declares REQUEST_INSTALL_PACKAGES, 12.1). Create .github/workflows/release.yml (triggered by semver tag v*.*...",
           "target_paths": [
             ".github/workflows/release.yml",
             "fastlane/Fastfile",
-            "firebase/hosting/version_manifest.template.json"
+            "firebase/hosting/version_manifest.template.json",
+            "app/src/sideload/AndroidManifest.xml"
           ],
-          "target_raw": "`.github/workflows/release.yml`, `fastlane/Fastfile`, `firebase/hosting/version_manifest.template.json`",
+          "target_raw": "`.github/workflows/release.yml`, `fastlane/Fastfile`, `firebase/hosting/version_manifest.template.json`, `app/src/sideload/AndroidManifest.xml`",
           "depends_on": [
             269,
             277
@@ -10051,7 +10052,7 @@
           "start_line": 89,
           "end_line": 97,
           "title": "Implement 3-Tier Update Policy (Play In-App Updates + OtaCheckWorker)",
-          "action_preview": "Implement exact 12.1 tiers for BOTH Play Store (AppUpdateManager) and sideload builds (OtaVersionApi): - Type A (Optional): Flexible update / 10 s snackbar; auto-prompts after 3d. - Type B (Recommended): Dismissible m...",
+          "action_preview": "Implement exact 12.1 tiers for play (AppUpdateManager, no self-install permission) and sideload (OtaVersionApi + mandatory SHA-256 & signing-certificate verification before launching installer): - Type A (Optional): F...",
           "target_paths": [
             "app/src/main/java/com/dairysathi/app/core/update/AppUpdateCoordinator.kt",
             "app/src/main/java/com/dairysathi/app/data/worker/OtaCheckWorker.kt",
@@ -10132,13 +10133,16 @@
           "title": "Configure Firebase Hosting Sideload Download Page (Trilingual)",
           "action_preview": "Ship tiny mobile-first trilingual (gu/hi/en) static landing page serving the latest signed APK, SHA-256 checksum, Android Developer Verification compliance check (com.dairysathi.app signing keys registered so 2026–202...",
           "target_paths": [
-            "firebase/hosting/index.html"
+            "firebase/hosting/index.html",
+            "firebase/hosting/delete-account.html",
+            "firebase/hosting/privacy.html",
+            "docs/ops/SPARK_DELETION_PURGE_RUNBOOK.md"
           ],
-          "target_raw": "`firebase/hosting/index.html`",
+          "target_raw": "`firebase/hosting/index.html`, `firebase/hosting/delete-account.html`, `firebase/hosting/privacy.html`, `docs/ops/SPARK_DELETION_PURGE_RUNBOOK.md`",
           "depends_on": [
             278
           ],
-          "acceptance": "Renders fast on simulated 2G (<15 KB HTML/CSS) with working APK checksum display.",
+          "acceptance": "All static pages return HTTPS 200 OK, render fast on simulated 2G (<15 KB HTML/CSS), expose public account-deletion form/instructions naming Dairy Sathi (no CAPTCHA/re-download wall, 10.5), and document the manual/scripted 30-day Spark purge runbook.",
           "prd_specs": [
             "12.1",
             "12.4"
@@ -10488,7 +10492,7 @@
           "depends_on": [
             289
           ],
-          "acceptance": "Runbook includes exact step-by-step recovery for: Firestore outage, broken migration, Quota 429 surge, and lost-phone remote lockout.",
+          "acceptance": "Runbook includes exact step-by-step recovery for: Firestore outage, broken migration, Quota 429 surge, lost-phone remote lockout, and DPDP Rules 2025 Phase 3 (72-hr DPBI breach intimation, 1-yr log retention check, <=90d grievance SLA).",
           "prd_specs": [
             "1.5",
             "12.4",

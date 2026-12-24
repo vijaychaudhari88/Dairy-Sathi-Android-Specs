@@ -15,9 +15,9 @@ Offline-first, zero-cost-forever **Native Android** specification suite, depende
 | **Canonical Corpus** | `90` Markdown files (`77` in `docs/prd/` · `13` in `docs/plan/`) |
 | **PRD & Technical Specs** | `12` domain modules · `63` atomic feature specs · `10` ADRs (`v12.0-consolidated`) |
 | **Implementation Plan** | `10` tracks · `50` phases · `300` steps (`6`/phase) · `32`-phase critical path · `0` forward deps |
-| **Indexed Code Targets** | `490` normalized file paths mapped to phase, step, line range & PRD specs |
+| **Indexed Code Targets** | `501` normalized file paths mapped to phase, step, line range & PRD specs |
 | **Canonical Registries** | `23` Alerts · `20` Reports · `18` Settings · `52` Room/cache tables · `20` compound indexes · `9` auto-triggers · `6` validation categories (`A–F`) · `8` WorkManager jobs · `6` FSMs · `24` resolved conflicts |
-| **Knowledge Graph** | `592` nodes · `1,987` directed `EXTRACTED` edges · `12` communities (`0` isolates) |
+| **Knowledge Graph** | `592` nodes · `1,980` directed `EXTRACTED` edges · `13` communities (`0` isolates) |
 
 ---
 
@@ -72,7 +72,7 @@ bash scripts/check-stubs.sh
 
 | Concern | Decision (ADR) | Contract |
 | :--- | :--- | :--- |
-| **Platform & Target** | `ADR-01` | `com.dairysathi.app` · Kotlin `2.5.0` · AGP `9.5.3` / Gradle `9.6` · JDK 17 min (21 rec.) · Compose BOM `2026.11.00` · Material 3 `1.5.0` · Hilt `2.61` · SDK `26–36` · 16 KB aligned · **sub-15 MB R8 APK** |
+| **Platform & Target** | `ADR-01` | `com.dairysathi.app` · Kotlin `2.5.0` · AGP `9.5.3` / Gradle `9.6` · **JDK 21 min** · Compose BOM `2026.11.00` · Material 3 `1.5.0` · Hilt `2.61` · SDK `26–36` · 16 KB aligned · **target `<15 MB` R8 APK** |
 | **Local Database** | `ADR-02` | Room `2.8.5` SQLite **schema `v3.5.0`** (WAL mode, no `room-ktx`, optional `net.zetetic:sqlcipher-android:4.22.0@aar`, 16 KB aligned) · `52` tables · `20` compound `@Index` annotations |
 | **Timestamps & IDs** | `ADR-03` | Dual-timestamp & clock-drift architecture (`2.5`, `3.1`) |
 | **Search** | `ADR-04` | SQLite **FTS5** virtual tables + Room triggers + Kotlin EN/HI/GU transliteration |

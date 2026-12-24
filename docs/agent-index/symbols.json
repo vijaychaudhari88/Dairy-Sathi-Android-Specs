@@ -266,8 +266,7 @@
       "spec_file": "docs/prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md",
       "line": 21,
       "phases": [
-        "P01",
-        "P47"
+        "P01"
       ]
     }
   },
@@ -3658,14 +3657,6 @@
           "end_line": 175
         }
       ]
-    },
-    "Worker (Chained / Idempotent)": {
-      "name": "Worker (Chained / Idempotent)",
-      "schedule": "Local Window (Doze-Safe Flex)",
-      "actions": "Key Actions",
-      "spec_file": "docs/prd/06-alerts-and-automation/6.4-nightly-background-automation-android-workmanager.md",
-      "line": 8,
-      "steps": []
     }
   },
   "fsms": {

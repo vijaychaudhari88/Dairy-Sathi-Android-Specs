@@ -192,14 +192,14 @@
 - **PRD Specs:** [`1.2`](../../prd/01-product-and-adrs/1.2-core-value-propositions.md), [`1.5` (ADR-09)](../../prd/01-product-and-adrs/1.5-canonical-architecture-decision-records-adrs.md), [`8.1`](../../prd/08-ai-voice-and-safety/8.1-free-tier-reality-quota-guardrails.md), [`8.2`](../../prd/08-ai-voice-and-safety/8.2-4-tier-priority-queue-fair-share-scheduler.md), [`8.3`](../../prd/08-ai-voice-and-safety/8.3-context-pre-processing-97-token-reduction-rag.md)  
 - **Primary Packages:** `data/remote/gemini/`, `domain/ai/`, `res/raw/offline_knowledge_pack.json`
 
-**Objective:** Implement the free-tier-resilient AI brain (**Firebase AI Logic + App Check**, dynamic per-project AI Studio limits with conservative `15 RPM` safety limiter, `$0.00` billing protection!), **Coroutines Channel 4-Tier Priority Queue** (`T1` **300 RPD** reserved!), **97% Kotlin Token Crush** (`200`-token header, `8,000`-token prompt guard, `10 animals/batch` `5s` gap), **Local Pending RAG** (`SyncQueueDao`), **Semantic Cache (`>0.92` cosine + SWR TTLs)**, **4-Pillar Offline Fallback (`2–3 MB` pack)**, and optional **Backup Free REST Adapters** (Groq/Cerebras/OpenRouter).
+**Objective:** Implement the free-tier-resilient AI brain (**Firebase AI Logic + App Check**, dynamic per-project AI Studio limits with conservative `15 RPM` safety limiter, `$0.00` billing protection!), **Coroutines Channel 4-Tier Priority Queue** (`T1` **`20%` Remote Config headroom** reserved!), **97% Kotlin Token Crush** (`200`-token header, `8,000`-token prompt guard, `10 animals/batch` `5s` gap), **Local Pending RAG** (`SyncQueueDao`), **Semantic Cache (`>0.92` cosine + SWR TTLs)**, **4-Pillar Offline Fallback (`2–3 MB` pack)**, and optional **Backup Free REST Adapters** (Groq/Cerebras/OpenRouter).
 
 ### Steps 229–234
 
-- **Step 229 — Implement `AiPriorityQueue.kt` (`T1` 300 RPD Reserved + Fair-Share Scheduler)**
-  - **Action:** Build Coroutines Channel scheduler honoring service hours (`07:00–19:00 IST`, peak 70% / 1,050 req, off-peak 30% / 450 req) and **exact 4 tiers (`8.2`)**:
-    - **T1 Critical Health** (emergency/prolapse/toxicity): **`0 s` wait**, preempts queue, **`300 RPD (20%)` reserved**, never throttled.
-    - **T2 High** (EVP/breeding/anomalies): `<=30 s` SLA, dynamic `1,200 RPD` pool.
+- **Step 229 — Implement `AiPriorityQueue.kt` (`T1` 20% Headroom + Fair-Share Scheduler)**
+  - **Action:** Build Coroutines Channel scheduler honoring service hours (`07:00–19:00 IST`) via **Remote Config percentage caps** (`8.2` — no hardcoded global `1,500 RPD` pool on Spark!) and **exact 4 tiers**:
+    - **T1 Critical Health** (emergency/prolapse/toxicity): **`0 s` wait**, preempts local queue, **`20%` reserved headroom**, never locally throttled.
+    - **T2 High** (EVP/breeding/anomalies): `<=30 s` SLA, shared **`80%`** dynamic pool (T2–T4).
     - **T3 Medium** (anonymized finance/reports): `<=2 min` SLA, fair-share throttle `>20 req/day/farmer`.
     - **T4 Low** (calf names/how-to/chat): `<=5 min` SLA, deferrable to `deferred_requests` (`02:00–04:00 AM`, notify `06:00 AM`).
     Enforce token-bucket **`15 RPM`** limiter + `5 scans/day/farmer` OCR cap under central key (`8.1`). Emit wait UX states (`<10s` spinner, `10–60s` countdown, `>60s` queue pos + Cancel + Defer).
@@ -237,7 +237,7 @@
   - **Depends On:** Step 074, Step 077, Step 180
   - **Acceptance Check:** Airplane-mode test serves FAQ, all 4 calculators, EVP search, and queues unanswered prompt for online reminder; asset size `<= 3 MB`.
 
-**Phase 39 Exit Gate:** 4-tier queue (`T1` 300 RPD), 97% token crush, Local RAG, Semantic Cache (`>0.92`), Gemini client (0 hardcoded keys), and 4-pillar offline fallback green.  
+**Phase 39 Exit Gate:** 4-tier queue (`T1` `20%` Remote Config headroom), 97% token crush, Local RAG, Semantic Cache (`>0.92`), Gemini client (0 hardcoded keys), and 4-pillar offline fallback green.  
 **Key Guardrails:** Never hardcode unrestricted central `AIza...` keys in APK; never let AI bypass `T1` reservation or perform arithmetic.
 
 ---

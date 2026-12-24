@@ -70,7 +70,7 @@
 ### Steps 247–252
 
 - **Step 247 — Build Offline Gujarati `PdfDocumentRenderer.kt` & `ShareIntentHelper.kt`**
-  - **Action:** Create pagination-aware Android `PdfDocument` builder loading **`res/font/noto_sans_gujarati.ttf`** + `roboto_mono` via `ResourcesCompat.getFont()` so Gujarati conjuncts, rupees (`₹`), and tabular columns render crisply **100% offline** on A4 pages (headers, farm name, generated date, page numbers, disclaimer footer, `"Not recorded"` for missing costs — never `₹0`!). Add CSV (UTF-8 BOM for Excel Gujarati opening!), Excel-compatible TSV/XLSX-lite, JSON, Image bitmap snapshot (Reports 9 & 16), and **Password-protected PDF/ZIP** (`BackupCipher` / PDF encryption `min 8 chars` for Reports 5 & 19!). Share strictly through `FileProvider` URI + `Intent.ACTION_SEND` (`FLAG_GRANT_READ_URI_PERMISSION`, WhatsApp friendly!).
+  - **Action:** Create pagination-aware Android `PdfDocument` builder loading **`res/font/noto_sans_gujarati.ttf`** + `roboto_mono` via `ResourcesCompat.getFont()` so Gujarati conjuncts, rupees (`₹`), and tabular columns render crisply **100% offline** on A4 pages (headers, farm name, generated date, page numbers, disclaimer footer, `"Not recorded"` for missing costs — never `₹0`!). Add **UTF-8 with BOM `.csv`** (strict format for Excel Gujarati opening per `11.1`), JSON, Image bitmap snapshot (Reports 9 & 16), and **Password-protected PDF** via **`pdfbox-android` `StandardProtectionPolicy`** (since native `PdfDocument` has no encryption API; `min 8 chars` for Reports 5 & 19!) + encrypted ZIP bundle (`BackupCipher` AES-256). Share strictly through `FileProvider` URI + `Intent.ACTION_SEND` (`FLAG_GRANT_READ_URI_PERMISSION`, WhatsApp friendly!).
   - **Target Path(s):** `core/export/PdfDocumentRenderer.kt`, `core/export/TabularAndZipExporter.kt`, `core/export/ShareIntentHelper.kt`
   - **Depends On:** Step 008, Step 023, Step 025
   - **Acceptance Check:** Generated Gujarati test PDF opens visually intact in `PdfRenderer` with zero tofu glyphs; CSV opens with UTF-8 BOM intact; WhatsApp share intent grants read permission safely.
@@ -165,11 +165,11 @@
   - **Depends On:** Step 094, Step 120, Step 130, Step 237, Step 238, Step 239
   - **Acceptance Check:** Attempting to remove tile #3 in Quick Actions blocks removal (`min 3`); BYOK key input triggers Biometric/DeviceCredential prompt before saving.
 
-- **Step 257 — Build Category 17 (7-Tap Developer Options & Mock Data Generator)**
-  - **Action:** Tapping App Version in Category 18 **7 times** unlocks hidden Category 17 (`dev_options_unlocked = true` persisted in DataStore, unlocked by default in `staging` builds): hosts **Mock Data Generator** (`Phase 35`), FTS5 rebuild trigger, cache stats inspector, clock-drift simulation info, and `"Hide Developer Options"`.
-  - **Target Path(s):** `presentation/features/settings/DeveloperOptionsScreen.kt`
+- **Step 257 — Build Category 17 (Developer Options & Mock Data Generator — `src/debug/` / `staging` Only)**
+  - **Action:** Per `12.5`, restrict Category 17 & Mock Data Generator strictly to **`src/debug/` and `staging` builds** (excluded from production release APKs). In `debug`/`staging`, tapping App Version in Category 18 **7 times** toggles visibility (`dev_options_unlocked = true` in DataStore): hosts **Mock Data Generator** (`Phase 35`), FTS5 rebuild trigger, cache stats inspector, clock-drift simulation info, and `"Hide Developer Options"`.
+  - **Target Path(s):** `presentation/features/settings/DeveloperOptionsScreen.kt` (`src/debug/` & `staging` wiring)
   - **Depends On:** Step 053, Step 210
-  - **Acceptance Check:** Fresh release-mode install hides Category 17; 7 rapid taps reveal toast + Category 17 item.
+  - **Acceptance Check:** Production `release` APK excludes Category 17 & Mock Data Generator; `debug`/`staging` supports 7-tap toggle.
 
 - **Step 258 — Build Category 18 (About, Changelog, Trilingual Offline Help & DPDP Center)**
   - **Action:** Seed `res/raw/help_content_trilingual.json` into **`help_content_cache`** (`3.4`) with searchable trilingual FAQs, contextual tips, EVP disclaimer, `1962` Emergency Vet Helpline card, feedback/bug-report `ACTION_SEND` email/WhatsApp template, app changelog, Privacy Policy / Terms / DPDP Consent History, Support 7-day Read-Only Consent toggle (`10.2`), and version tap counter (`7×` → Cat 17).
@@ -246,7 +246,7 @@
 ### Steps 265–270
 
 - **Step 265 — Complete Domain Unit Suite Coverage (JUnit + MockK + Turbine)**
-  - **Action:** Consolidate & fill any edge-case gaps across: `BiologicalRules` (Cat A–F), gestation `280/310d`, 36h AI split & auto-fail, `migration_v4.2.2`, Sold-First & calf consumption, `±₹0.05` PDF math, Banas `CSft-30` Jan prior-year SMS, PLM 4-phase & Uterine gate, Dry-Off 3-phase Smart Mode, Close-Up V11.10, Health Score `30/25/25/20`, Culling Drain, Schaeffer's Weight, `>=0.82` dedup, Gujarati STT cleanup, AI token crush & `T1` 300 RPD, PII anonymizer & blocklist, BYOK `400/403/429` breaker, and `PhoneOtpRateLimiter`.
+  - **Action:** Consolidate & fill any edge-case gaps across: `BiologicalRules` (Cat A–F), gestation `280/310d`, 36h AI split & auto-fail, `migration_v4.2.2`, Sold-First & calf consumption, `±₹0.05` PDF math, Banas `CSft-30` Jan prior-year SMS, PLM 4-phase & Uterine gate, Dry-Off 3-phase Smart Mode, Close-Up V11.10, Health Score `30/25/25/20`, Culling Drain, Schaeffer's Weight, `>=0.82` dedup, Gujarati STT cleanup, AI token crush & `T1` `20%` Remote Config headroom, PII anonymizer & blocklist, BYOK `400/403/429` breaker, and `PhoneOtpRateLimiter`.
   - **Target Path(s):** `app/src/test/java/com/dairysathi/app/**`
   - **Depends On:** Phase 44
   - **Acceptance Check:** `./gradlew testDebugUnitTest` passes `100%` with zero ignored/skipped tests.
@@ -267,7 +267,7 @@
   - **Action:** Create `scripts/check-security-invariants.sh` verifying `0` `AIza` keys, `0` `firebase-storage` deps, `0` `ACCESS_FINE_LOCATION` permissions, `0` `fallbackToDestructiveMigration`, and `0` main-classpath test-dep leaks (no Roborazzi/Robolectric/Orchestrator in `implementation`). Run `./gradlew lintDebug` fixing every critical security, API 26 compatibility (`NewApi`), RTL, and accessibility issue. Run `bash scripts/check-stubs.sh` and `python3 scripts/check-strings-parity.py`.
   - **Target Path(s):** `app/lint.xml` (only justified suppressions), `scripts/check-security-invariants.sh`
   - **Depends On:** Step 265
-  - **Acceptance Check:** `lintDebug` reports `0` errors; stub, parity, and security-invariant scripts all exit `0`.
+  - **Acceptance Check:** `lintDebug` reports `0` errors; stub, parity, and security-invariant scripts all exit `0` (incl. `ANDROIDX_TEST_ORCHESTRATOR` + manifest-level telemetry disablement on `debug`/`staging`).
 
 - **Step 269 — Author `.github/workflows/android-ci.yml` PR Gate & Device Tier**
   - **Action:** Build CI workflow retaining `check-stubs.sh`, `check-strings-parity.py`, `check-security-invariants.sh`, `lintDebug`, and `assembleDebug`, split into: (1) **PR Fast Gate** (`ubuntu-24.04`, `permissions: contents: read`, no `pull_request_target` with secrets, no emulator, `<= 8 min`, baseline guard `<= 60` PNGs / `<= 20 MB` in `app/src/test/screenshots/` and zero PNGs in `app/src/main/assets/`, zero `gcloud firebase test`, zero `com.android.compose.screenshot`, zero `\|\| true` scoped to `.github/workflows/**` & Gradle test scripts — not `scripts/check-stubs.sh:9,12`, `maestro check-syntax`, Roborazzi, parsed JUnit XML with per-lane min count, **pass-on-retry blocks merge**, `if: always()` `7d` artifacts); (2) **Device Tier** (nightly cron, path-filtered slices for `data/local/**`, `proguard-rules.pro`, `build.gradle.kts`, `ui/**`, `run-device-tests` label, or release tags; `max-parallel: 1`, `-Xmx2g`, Maestro JUnit XML, `if: always()` `7d` PR/nightly / `30d` release artifacts).
