@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core App Identity -->
+    <string name="app_name">डेयरी साथी</string>
+    <string name="app_tagline">आपके डेयरी का साथी</string>
+
+    <!-- Language Picker -->
+    <string name="label_choose_language">भाषा चुनें</string>
+
+    <!-- Common Actions -->
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+    <string name="action_override">ओवरराइड करें</string>
+    <string name="action_back">वापस जाएं</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+
+    <!-- Validation Severity Titles -->
+    <string name="severity_hard_block">सख्त प्रतिबंध</string>
+    <string name="severity_warning">चेतावनी</string>
+    <string name="severity_auto_correct">स्वतः सुधार</string>
+    <string name="severity_prerequisite">आवश्यक पूर्वशर्त</string>
+    <string name="severity_duplicate">डुप्लीकेट प्रविष्टि</string>
+    <string name="severity_info">जानकारी</string>
+
+    <!-- Empty, Loading & Error States -->
+    <string name="state_empty_title">अभी कोई रिकॉर्ड नहीं है</string>
+    <string name="state_empty_hint">पहली प्रविष्टि जोड़ने के लिए नीचे दिए बटन पर टैप करें।</string>
+    <string name="state_loading">लोड हो रहा है…</string>
+    <string name="state_offline_banner">ऑफलाइन — सभी डेटा इस फोन में सुरक्षित है</string>
+    <string name="state_error_title">कुछ गलत हो गया</string>
+    <string name="state_error_message">कार्य पूरा नहीं हो सका: %1$s</string>
+    <string name="error_invalid_input">कृपया सही मान दर्ज करें।</string>
+    <string name="error_required_field">%1$s आवश्यक है।</string>
+    <string name="error_withdrawal_locked">%1$s तक दूध बिक्री बंद है (दवा निकासी अवधि)।</string>
+    <string name="error_quarantine_locked">%1$s क्वारंटाइन में है। बिक्री और स्थानांतरण बंद है।</string>
+
+    <!-- Shared Formatting Helpers -->
+    <string name="format_currency_inr">₹%1$s</string>
+    <string name="format_count_items">%1$d आइटम</string>
+</resources>

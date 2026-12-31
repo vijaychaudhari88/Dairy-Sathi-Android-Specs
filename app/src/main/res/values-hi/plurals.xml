@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plural_animals">
+        <item quantity="one">%1$d पशु</item>
+        <item quantity="other">%1$d पशु</item>
+    </plurals>
+    <plurals name="plural_days">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <plurals name="plural_alerts">
+        <item quantity="one">%1$d चेतावनी</item>
+        <item quantity="other">%1$d चेतावनियां</item>
+    </plurals>
+    <plurals name="plural_records">
+        <item quantity="one">%1$d रिकॉर्ड</item>
+        <item quantity="other">%1$d रिकॉर्ड</item>
+    </plurals>
+    <plurals name="plural_withdrawal_days">
+        <item quantity="one">दवा निकासी का %1$d दिन शेष</item>
+        <item quantity="other">दवा निकासी के %1$d दिन शेष</item>
+    </plurals>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plural_animals">
+        <item quantity="one">%1$d પશુ</item>
+        <item quantity="other">%1$d પશુઓ</item>
+    </plurals>
+    <plurals name="plural_days">
+        <item quantity="one">%1$d દિવસ</item>
+        <item quantity="other">%1$d દિવસો</item>
+    </plurals>
+    <plurals name="plural_alerts">
+        <item quantity="one">%1$d ચેતવણી</item>
+        <item quantity="other">%1$d ચેતવણીઓ</item>
+    </plurals>
+    <plurals name="plural_records">
+        <item quantity="one">%1$d નોંધ</item>
+        <item quantity="other">%1$d નોંધો</item>
+    </plurals>
+    <plurals name="plural_withdrawal_days">
+        <item quantity="one">દવા પ્રતિબંધના %1$d દિવસ બાકી</item>
+        <item quantity="other">દવા પ્રતિબંધના %1$d દિવસો બાકી</item>
+    </plurals>
+</resources>

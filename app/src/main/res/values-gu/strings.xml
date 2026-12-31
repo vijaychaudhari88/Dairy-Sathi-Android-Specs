@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core App Identity (strictly Gujarati script, U+0A80-U+0AFF) -->
+    <string name="app_name">ડેરી સાથી</string>
+    <string name="app_tagline">તમારા ડેરીનો સાથી</string>
+
+    <!-- Language Picker -->
+    <string name="label_choose_language">ભાષા પસંદ કરો</string>
+
+    <!-- Common Actions -->
+    <string name="action_save">સાચવો</string>
+    <string name="action_cancel">રદ કરો</string>
+    <string name="action_delete">કાઢી નાખો</string>
+    <string name="action_retry">ફરી પ્રયાસ કરો</string>
+    <string name="action_override">ઓવરરાઇડ કરો</string>
+    <string name="action_back">પાછા જાઓ</string>
+    <string name="action_close">બંધ કરો</string>
+    <string name="action_confirm">ખાતરી કરો</string>
+
+    <!-- Validation Severity Titles -->
+    <string name="severity_hard_block">સખત પ્રતિબંધ</string>
+    <string name="severity_warning">ચેતવણી</string>
+    <string name="severity_auto_correct">આપોઆપ સુધારો</string>
+    <string name="severity_prerequisite">જરૂરી પૂર્વશરત</string>
+    <string name="severity_duplicate">ડુપ્લિકેટ નોંધ</string>
+    <string name="severity_info">માહિતી</string>
+
+    <!-- Empty, Loading & Error States -->
+    <string name="state_empty_title">હજુ કોઈ નોંધ નથી</string>
+    <string name="state_empty_hint">પ્રથમ નોંધ ઉમેરવા નીચેના બટન પર ટેપ કરો.</string>
+    <string name="state_loading">લોડ થઈ રહ્યું છે…</string>
+    <string name="state_offline_banner">ઓફલાઇન — બધી માહિતી આ ફોનમાં સુરક્ષિત છે</string>
+    <string name="state_error_title">કંઈક ખોટું થયું</string>
+    <string name="state_error_message">ક્રિયા પૂર્ણ થઈ શકી નથી: %1$s</string>
+    <string name="error_invalid_input">કૃપા કરીને યોગ્ય મૂલ્ય દાખલ કરો.</string>
+    <string name="error_required_field">%1$s જરૂરી છે.</string>
+    <string name="error_withdrawal_locked">%1$s સુધી દૂધ વેચાણ બંધ છે (દવા પ્રતિબંધ અવધિ).</string>
+    <string name="error_quarantine_locked">%1$s ક્વોરેન્ટાઇનમાં છે. વેચાણ અને બદલી બંધ છે.</string>
+
+    <!-- Shared Formatting Helpers -->
+    <string name="format_currency_inr">₹%1$s</string>
+    <string name="format_count_items">%1$d વસ્તુઓ</string>
+</resources>
