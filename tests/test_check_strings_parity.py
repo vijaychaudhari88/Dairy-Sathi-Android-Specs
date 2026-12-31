@@ -111,6 +111,57 @@ class CheckStringsParityTest(unittest.TestCase):
         self.assertIn("malformed strings.xml", r.stdout)
         self.assertEqual(r.stderr, "")
 
+    def test_empty_string_value_fails(self) -> None:
+        res = _copy_res(self._tmp_dir())
+        p = res / "values-hi" / "strings.xml"
+        p.write_text(
+            p.read_text("utf-8").replace(
+                '<string name="action_save">सहेजें</string>',
+                '<string name="action_save">   </string>',
+            ),
+            "utf-8",
+        )
+        r = _run_checker(res)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("empty value in string 'action_save'", r.stdout)
+
+    def test_empty_plural_item_fails(self) -> None:
+        res = _copy_res(self._tmp_dir())
+        p = res / "values-gu" / "plurals.xml"
+        orig = p.read_text("utf-8")
+        target = '<item quantity="other">%1$d પશુઓ</item>'
+        self.assertIn(target, orig)
+        p.write_text(orig.replace(target, '<item quantity="other"></item>'), "utf-8")
+        r = _run_checker(res)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("empty value in plural 'plural_animals[other]'", r.stdout)
+
+    def test_gujarati_in_values_hi_string_fails(self) -> None:
+        res = _copy_res(self._tmp_dir())
+        p = res / "values-hi" / "strings.xml"
+        txt = p.read_text("utf-8").replace(
+            "</resources>",
+            '    <string name="extra_gu_leak">ડેરી</string>\n</resources>',
+        )
+        p.write_text(txt, "utf-8")
+        r = _run_checker(res)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("Gujarati script found in string 'extra_gu_leak'", r.stdout)
+
+    def test_gujarati_in_values_hi_plural_fails(self) -> None:
+        res = _copy_res(self._tmp_dir())
+        p = res / "values-hi" / "plurals.xml"
+        p.write_text(
+            p.read_text("utf-8").replace(
+                '<item quantity="one">%1$d पशु</item>',
+                '<item quantity="one">%1$d પ્રાણી</item>',
+            ),
+            "utf-8",
+        )
+        r = _run_checker(res)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("Gujarati script found in plural 'plural_animals[one]'", r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
