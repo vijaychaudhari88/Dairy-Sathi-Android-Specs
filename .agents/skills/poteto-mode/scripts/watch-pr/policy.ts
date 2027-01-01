@@ -1,11 +1,8 @@
-import { resolveHeadChecks } from "./head-checks.ts";
-import { landingRevision } from "./landing.ts";
 import {
-  ChecksUnavailable,
   WatcherQueryError,
+  resolveChecks,
   resolveReviewThreads,
 } from "./github.ts";
-import { DeadlineExceeded, type WatchDeadline } from "./deadline.ts";
 import type * as T from "./types.ts";
 import { nonEmpty } from "./types.ts";
 export function assessGitHubMerge(args: {
@@ -38,16 +35,12 @@ async function mergeAssessment(
   facts: T.PullRequestFacts
 ) {
   const commits = await reader.commitRollups(facts.context);
-  const head = commits.find((commit) => commit.oid === facts.headRefOid);
-  if (head === undefined)
-    throw new WatcherQueryError({
-      kind: "snapshot-changed",
-      retryable: true,
-      detail: `commit response does not contain expected head ${facts.headRefOid}`,
-    });
-  const headRollupState = head.state;
+  const headRollupState =
+    facts.headRefOid === null
+      ? null
+      : (commits.find((commit) => commit.oid === facts.headRefOid)?.state ??
+        null);
   return {
-    anyCommitReported: commits.some((commit) => commit.state !== null),
     hadPreviousPassingCi: commits.some(
       (commit) => commit.oid !== facts.headRefOid && commit.state === "SUCCESS"
     ),
@@ -57,136 +50,25 @@ async function mergeAssessment(
     }),
   };
 }
-type OpenFacts = Extract<T.PullRequestFacts, { readonly state: "OPEN" }>;
-function hasMergeConflict(facts: OpenFacts): boolean {
-  return (
-    facts.mergeable === "CONFLICTING" ||
-    facts.mergeStateStatus === "DIRTY" ||
-    facts.mergeStateStatus === "CONFLICTING"
-  );
-}
-export type NoChecksConfirmer = (
-  head: Pick<OpenFacts, "context" | "headRefOid">
-) => boolean;
-// GitHub registers a fresh head's checks seconds after the push, during which
-// every read matches a repository with no CI. Across 67 pushes measured in six
-// repositories the first check appeared within 9 seconds.
-export const NO_CHECKS_CONFIRM_SECONDS = 60;
-export function noChecksConfirmer(
-  clock: Pick<WatchClock, "now">
-): NoChecksConfirmer {
-  const firstSeen = new Map<
-    T.PrNumber,
-    { readonly headRefOid: string; readonly at: number }
-  >();
-  return (head) => {
-    const now = clock.now();
-    const prior = firstSeen.get(head.context.number);
-    if (prior?.headRefOid === head.headRefOid)
-      return now - prior.at >= NO_CHECKS_CONFIRM_SECONDS;
-    firstSeen.set(head.context.number, {
-      headRefOid: head.headRefOid,
-      at: now,
-    });
-    return false;
-  };
-}
-const neverConfirms: NoChecksConfirmer = () => false;
-async function noChecksCi(
-  reader: T.GitHubReader,
-  facts: OpenFacts,
-  queuedWithoutRuns: readonly T.SuiteApp[],
-  confirmNoChecks = neverConfirms
-): Promise<T.CiNone | T.CiUnreported> {
-  const merge = await mergeAssessment(reader, facts);
-  const none = {
-    failed: [],
-    pending: [],
-    hadPreviousPassingCi: false,
-  } as const;
-  if (merge.anyCommitReported || merge.github.kind === "refused") {
-    if (merge.github.headRollupState === null && hasMergeConflict(facts))
-      return {
-        ...none,
-        kind: "ci-unreported",
-        hadPreviousPassingCi: merge.hadPreviousPassingCi,
-      };
-    throw new ChecksUnavailable(
-      `no checks reported on head ${facts.headRefOid}, but a commit on this PR has reported checks`
-    );
-  }
-  return confirmNoChecks(facts)
-    ? { ...none, kind: "ci-none", github: merge.github, queuedWithoutRuns }
-    : { ...none, kind: "ci-unreported" };
-}
 const AUTOMATION_TOKENS = [
   "bugbot",
   "security review",
   "pr review automation",
   "review automation",
 ] as const;
-const VERDICT_FACTS: Record<
-  Exclude<keyof T.PullRequestFacts, "context">,
-  true
-> = {
-  state: true,
-  mergedAt: true,
-  isDraft: true,
-  mergeable: true,
-  mergeStateStatus: true,
-  reviewDecision: true,
-  headRefOid: true,
-  headRefName: true,
-  baseRefName: true,
-  baseRefOid: true,
-};
-const mergeabilityUnknown = (facts: T.PullRequestFacts): boolean =>
-  facts.mergeable === "UNKNOWN" || facts.mergeStateStatus === "UNKNOWN";
-// GitHub may compute either field between reads. Ignore only the field
-// whose original value was unknown.
-const COMPUTED_ON_DEMAND: ReadonlySet<string> = new Set([
-  "mergeable",
-  "mergeStateStatus",
-]);
-const changedFacts = (
-  before: T.PullRequestFacts,
-  after: T.PullRequestFacts
-): string[] =>
-  (Object.keys(VERDICT_FACTS) as (keyof typeof VERDICT_FACTS)[])
-    .filter((fact) => before[fact] !== after[fact])
-    .filter(
-      (fact) => !(before[fact] === "UNKNOWN" && COMPUTED_ON_DEMAND.has(fact))
-    )
-    .map((fact) => `${fact} ${before[fact]} -> ${after[fact]}`);
 export async function readSnapshot(args: {
   readonly reader: T.GitHubReader;
   readonly context: T.PrContext;
   readonly pendingHistory: "include" | "omit";
   readonly allowDraft: boolean;
-  readonly confirmNoChecks?: NoChecksConfirmer;
-  readonly expectedApps?: readonly string[];
-  readonly expectedHead?: string;
 }): Promise<T.PrSnapshot> {
   const facts = await args.reader.pullRequest(args.context);
   if (facts.state === "MERGED" || facts.mergedAt !== null)
     return { kind: "merged", context: args.context, facts };
   if (facts.state === "CLOSED")
     return { kind: "closed", context: args.context, facts };
-  // For about 2 s after a push, GitHub still reports the previous head with
-  // that head's merge state and checks.
-  if (
-    args.expectedHead !== undefined &&
-    !facts.headRefOid.startsWith(args.expectedHead)
-  )
-    throw new WatcherQueryError({
-      kind: "snapshot-changed",
-      retryable: true,
-      detail: `GitHub reports head ${facts.headRefOid}, not the expected head ${args.expectedHead}`,
-    });
-  const [threads, checks] = await Promise.all([
-    resolveReviewThreads(args.reader, args.context),
-    resolveHeadChecks(args.reader, facts, args.expectedApps),
-  ]);
+  const threads = await resolveReviewThreads(args.reader, args.context);
+  const checks = await resolveChecks(args.reader, args.context);
   const failed = nonEmpty(
     checks.checks.filter(
       (check): check is T.FailedCheck => check.kind === "failed"
@@ -198,18 +80,7 @@ export async function readSnapshot(args: {
     )
   );
   let ci: T.CiState;
-  if (checks.kind === "no-checks")
-    ci = await noChecksCi(
-      args.reader,
-      facts,
-      checks.queuedWithoutRuns,
-      args.confirmNoChecks
-    );
-  else if (
-    failed === null &&
-    pending !== null &&
-    args.pendingHistory === "omit"
-  )
+  if (failed === null && pending !== null && args.pendingHistory === "omit")
     ci = {
       kind: "ci-pending",
       source: checks.source,
@@ -250,17 +121,8 @@ export async function readSnapshot(args: {
         failed: [],
         pending: [],
         github: merge.github,
-        queuedWithoutRuns: checks.queuedWithoutRuns,
       };
   }
-  const factsAfterChecks = await args.reader.pullRequest(args.context);
-  const changed = changedFacts(facts, factsAfterChecks);
-  if (changed.length > 0)
-    throw new WatcherQueryError({
-      kind: "snapshot-changed",
-      retryable: true,
-      detail: `PR changed while collecting ${facts.headRefOid} against ${facts.baseRefName}: ${changed.join(", ")}`,
-    });
   return {
     kind: "open",
     context: args.context,
@@ -277,7 +139,10 @@ export async function readSnapshot(args: {
   };
 }
 const conflictBlocker = (row: T.PrSnapshot): T.MergeBlocker | null =>
-  row.kind === "open" && hasMergeConflict(row.facts)
+  row.kind === "open" &&
+  (row.facts.mergeable === "CONFLICTING" ||
+    row.facts.mergeStateStatus === "DIRTY" ||
+    row.facts.mergeStateStatus === "CONFLICTING")
     ? { kind: "merge-conflicts", pr: row.context, facts: row.facts }
     : null;
 function threadBlocker(row: T.PrSnapshot): T.MergeBlocker | null {
@@ -299,44 +164,22 @@ function gateReason(
   if (row.kind === "merged") return null;
   if (row.kind === "closed") return "closed-without-merge";
   if (row.facts.isDraft && !allowDraft) return "draft-pr";
-  if (row.facts.reviewDecision === "CHANGES_REQUESTED")
-    return "changes-requested";
-  // BEHIND means the base requires an up-to-date head. Updating the branch
-  // restarts its checks and can dismiss an approval, so this comes before a
-  // required review and does not wait for the current checks.
-  if (row.facts.mergeStateStatus === "BEHIND") return "behind-base";
-  if (row.facts.reviewDecision === "REVIEW_REQUIRED") return "review-required";
-  // BLOCKED with clean CI is some other branch protection rule, such as signed
-  // commits or a required check that never reported. GitHub will not merge it.
-  return row.facts.mergeStateStatus === "BLOCKED" ? "merge-blocked" : null;
-}
-function waitReason(row: T.PrSnapshot): T.WaitReason | null {
-  if (row.kind !== "open") return null;
-  if (row.ci.kind === "ci-pending")
-    return { kind: "pending-checks", pending: row.ci.pending };
-  if (row.ci.kind === "ci-unreported") return { kind: "checks-unreported" };
-  return mergeabilityUnknown(row.facts)
-    ? { kind: "mergeability-unknown" }
+  return row.facts.reviewDecision === "CHANGES_REQUESTED"
+    ? "changes-requested"
     : null;
 }
-const DEFERRED_WHILE_WAITING: ReadonlySet<T.MergeGateReason> = new Set([
-  "draft-pr",
-  "review-required",
-  "merge-blocked",
-]);
 function gateBlocker(
   row: T.PrSnapshot,
   allowDraft: boolean
 ): T.MergeBlocker | null {
   const reason = gateReason(row, allowDraft);
   return reason === null ||
-    (DEFERRED_WHILE_WAITING.has(reason) && waitReason(row) !== null)
+    (reason === "draft-pr" &&
+      row.kind === "open" &&
+      row.ci.kind === "ci-pending")
     ? null
     : { kind: "merge-gate", pr: row.context, reason };
 }
-// Indexed by the fact itself, so a proof compiles only where the guard below
-// has narrowed mergeable to MERGEABLE.
-const CLEAR_ONLY_WHEN = { MERGEABLE: "clear" } as const;
 function readyContribution(
   row: T.PrSnapshot,
   allowDraft: boolean
@@ -349,25 +192,19 @@ function readyContribution(
     };
   if (
     row.kind !== "open" ||
-    (row.ci.kind !== "ci-clean" && row.ci.kind !== "ci-none") ||
+    row.ci.kind !== "ci-clean" ||
     row.threads.length !== 0 ||
-    row.facts.mergeable !== "MERGEABLE" ||
     conflictBlocker(row) !== null ||
     gateReason(row, allowDraft) !== null
   )
     return null;
   const reviewDecision = row.facts.reviewDecision;
-  if (
-    reviewDecision === "CHANGES_REQUESTED" ||
-    reviewDecision === "REVIEW_REQUIRED"
-  )
-    return null;
+  if (reviewDecision === "CHANGES_REQUESTED") return null;
   return {
     kind: "ready-pr",
     context: row.context,
     proof: {
-      revision: landingRevision(row.facts),
-      mergeability: CLEAR_ONLY_WHEN[row.facts.mergeable],
+      mergeability: "clear",
       threads: [],
       ci: row.ci,
       gate: {
@@ -389,9 +226,8 @@ export function classifyPr(
     gateBlocker(row, allowDraft),
   ])
     if (blocker !== null) return { kind: "blocker", blocker };
-  const wait = waitReason(row);
-  if (wait !== null)
-    return { kind: "waiting", frontier: row.context, reason: wait };
+  if (row.kind === "open" && row.ci.kind === "ci-pending")
+    return { kind: "waiting", frontier: row.context, pending: row.ci.pending };
   const ready = readyContribution(row, allowDraft);
   if (ready === null) throw new Error("snapshot has no classified decision");
   return ready.kind === "merged-pr"
@@ -411,11 +247,13 @@ export function selectTierMajorStackDecision(
     const blocker = gateBlocker(row, allowDraft);
     if (blocker !== null) return { kind: "blocker", blocker };
   }
-  for (const row of rows) {
-    const wait = waitReason(row);
-    if (wait !== null)
-      return { kind: "waiting", frontier: row.context, reason: wait };
-  }
+  for (const row of rows)
+    if (row.kind === "open" && row.ci.kind === "ci-pending")
+      return {
+        kind: "waiting",
+        frontier: row.context,
+        pending: row.ci.pending,
+      };
   const prs = nonEmpty(
     rows
       .map((row) => readyContribution(row, allowDraft))
@@ -507,32 +345,21 @@ export interface WatchClock {
   sleep(seconds: number): Promise<void>;
 }
 export interface RunDependencies {
-  readonly deadline: WatchDeadline;
   readonly reader: T.GitHubReader;
   readonly clock: WatchClock;
   readonly emit: (verdict: T.ProgressVerdict) => void;
 }
-export function deadlineVerdict(stamp: VerdictStamp): T.TimeoutVerdict {
-  return stamp({
-    kind: "TIMEOUT",
-    terminal: true,
-    exitCode: 5,
-    reason: {
-      kind: "status-unavailable",
-      failure: {
-        kind: "deadline",
-        retryable: false,
-        detail: "deadline reached before a complete observation",
-      },
-    },
-  });
-}
+const deadlinePassed = (
+  started: number,
+  options: T.PollingOptions,
+  now: number
+): boolean => options.timeout > 0 && now - started >= options.timeout;
 type StepResult<V> =
   | { readonly kind: "terminal"; readonly verdict: V }
   | {
       readonly kind: "sleep";
       readonly seconds: number;
-      readonly onDeadline: () => V;
+      readonly onDeadline?: () => V;
     }
   | { readonly kind: "continue" };
 async function pollUntilTerminal<V>(args: {
@@ -542,30 +369,26 @@ async function pollUntilTerminal<V>(args: {
   readonly step: () => Promise<StepResult<V>>;
 }): Promise<V | T.BlockerVerdict | T.TimeoutVerdict> {
   let failures = 0;
-  const { deadline } = args.dependencies;
-  let onDeadline: () => V | T.TimeoutVerdict = () =>
-    deadlineVerdict(args.stamp);
-  while (deadline.remaining() > 0) {
+  const started = args.dependencies.clock.now();
+  const sleep = async (seconds: number): Promise<void> => {
+    const remaining = args.options.timeout > 0
+      ? Math.max(0, args.options.timeout - (args.dependencies.clock.now() - started))
+      : seconds;
+    await args.dependencies.clock.sleep(Math.min(seconds, remaining));
+  };
+  while (true) {
     let result: StepResult<V>;
     try {
       result = await args.step();
       failures = 0;
     } catch (error) {
-      if (error instanceof DeadlineExceeded) break;
       if (!(error instanceof WatcherQueryError)) throw error;
-      onDeadline = () =>
-        args.stamp({
-          kind: "TIMEOUT",
-          terminal: true,
-          exitCode: 5,
-          reason: { kind: "status-unavailable", failure: error.failure },
-        });
       failures += 1;
       if (!error.failure.retryable || failures >= args.options.maxQueryErrors)
         return statusQueryVerdict(args.stamp, failures, error.failure);
-      const retryInSeconds = Math.min(
-        deadline.remaining(),
-        queryBackoffSeconds(args.options.interval, failures)
+      const retryInSeconds = queryBackoffSeconds(
+        args.options.interval,
+        failures
       );
       args.dependencies.emit(
         args.stamp({
@@ -576,18 +399,26 @@ async function pollUntilTerminal<V>(args: {
           retryInSeconds,
         })
       );
-      await args.dependencies.clock.sleep(retryInSeconds);
+      if (deadlinePassed(started, args.options, args.dependencies.clock.now()))
+        return args.stamp({
+          kind: "TIMEOUT",
+          terminal: true,
+          exitCode: 5,
+          reason: { kind: "status-unavailable", failure: error.failure },
+        });
+      await sleep(retryInSeconds);
       continue;
     }
     if (result.kind === "terminal") return result.verdict;
     if (result.kind === "sleep") {
-      onDeadline = result.onDeadline;
-      await args.dependencies.clock.sleep(
-        Math.min(result.seconds, deadline.remaining())
-      );
+      if (
+        result.onDeadline !== undefined &&
+        deadlinePassed(started, args.options, args.dependencies.clock.now())
+      )
+        return result.onDeadline();
+      await sleep(result.seconds);
     }
   }
-  return onDeadline();
 }
 export async function runSimple(args: {
   readonly dependencies: RunDependencies;
@@ -597,10 +428,6 @@ export async function runSimple(args: {
   readonly options: T.PollingOptions;
 }): Promise<T.TerminalVerdict> {
   const stamp = verdictFactory(args.dependencies.clock, args.mode);
-  const confirmNoChecks = noChecksConfirmer(args.dependencies.clock);
-  // --head waits out GitHub's lag after a push. Once a read has reported that
-  // head, the watch follows the PR, later pushes included.
-  let expectedHead = args.options.expectedHead;
   const step = async (): Promise<StepResult<T.TerminalVerdict>> => {
     const rows: T.PrSnapshot[] = [];
     for (const context of args.contexts)
@@ -610,12 +437,8 @@ export async function runSimple(args: {
           context,
           pendingHistory: "include",
           allowDraft: args.options.allowDraft,
-          confirmNoChecks,
-          expectedApps: args.options.expectedApps,
-          expectedHead,
         })
       );
-    expectedHead = undefined;
     const complete = nonEmpty(rows);
     if (complete === null) throw new Error("watch context cannot be empty");
     if (args.statusOnly)
@@ -678,7 +501,7 @@ export async function runSimple(args: {
         kind: "WAITING",
         terminal: false,
         frontier: decision.frontier,
-        reason: decision.reason,
+        reason: { kind: "pending-checks", pending: decision.pending },
       })
     );
     return {
@@ -689,7 +512,7 @@ export async function runSimple(args: {
           kind: "TIMEOUT",
           terminal: true,
           exitCode: 5,
-          reason: decision.reason,
+          reason: { kind: "pending-checks", pending: decision.pending },
         }),
     };
   };
@@ -713,6 +536,7 @@ export interface QueueState {
   readonly nextSweepAt: number;
   readonly frontier: T.PrContext | null;
   readonly lastWaitKey: string | null;
+  readonly startedAt: number;
 }
 export const createQueueState = (
   queue: T.NonEmpty<T.PrContext>,
@@ -724,6 +548,7 @@ export const createQueueState = (
   nextSweepAt: now,
   frontier: null,
   lastWaitKey: null,
+  startedAt: now,
 });
 const orderedRows = (state: QueueState): T.PrSnapshot[] =>
   state.queue.flatMap((context) => {
@@ -805,16 +630,26 @@ export type QueueEvaluation =
       readonly remaining: number;
     }
   | {
+      readonly kind: "timeout";
+      readonly state: QueueState;
+      readonly frontier: T.PrContext;
+      readonly unmergedCount: number;
+    }
+  | {
       readonly kind: "waiting";
       readonly state: QueueState;
       readonly frontier: T.PrContext;
       readonly reason:
-        | T.WaitReason
+        | {
+            readonly kind: "pending-checks";
+            readonly pending: T.NonEmpty<T.PendingCheck>;
+          }
         | { readonly kind: "merge-queue"; readonly unmergedCount: number };
       readonly emit: boolean;
     };
 export function evaluateQueue(
   state: QueueState,
+  now: number,
   options: T.PollingOptions
 ): QueueEvaluation {
   const active = activeRows(state);
@@ -849,22 +684,30 @@ export function evaluateQueue(
       frontier,
       remaining: active.length,
     };
-  const reason = waitReason(rows[0]) ?? {
-    kind: "merge-queue" as const,
-    unmergedCount: active.length,
-  };
-  const waitKey =
+  if (deadlinePassed(state.startedAt, options, now))
+    return {
+      kind: "timeout",
+      state: { ...state, frontier },
+      frontier,
+      unmergedCount: active.length,
+    };
+  const row = rows[0];
+  const pending =
+    row.kind === "open" && row.ci.kind === "ci-pending" ? row.ci.pending : null;
+  const reason =
+    pending === null
+      ? ({ kind: "merge-queue", unmergedCount: active.length } as const)
+      : ({ kind: "pending-checks", pending } as const);
+  const key =
     reason.kind === "pending-checks"
       ? `pending:${frontier.number}:${reason.pending.length}`
-      : reason.kind === "merge-queue"
-        ? `queue:${frontier.number}:${reason.unmergedCount}`
-        : `${reason.kind}:${frontier.number}`;
+      : `queue:${frontier.number}:${reason.unmergedCount}`;
   return {
     kind: "waiting",
-    state: { ...state, frontier, lastWaitKey: waitKey },
+    state: { ...state, frontier, lastWaitKey: key },
     frontier,
     reason,
-    emit: state.lastWaitKey !== waitKey,
+    emit: state.lastWaitKey !== key,
   };
 }
 export async function runQueued(args: {
@@ -874,14 +717,17 @@ export async function runQueued(args: {
 }): Promise<T.QueueTerminalVerdict> {
   let state = createQueueState(args.contexts, args.dependencies.clock.now());
   const stamp = verdictFactory(args.dependencies.clock, "queued-stack");
-  const confirmNoChecks = noChecksConfirmer(args.dependencies.clock);
   args.dependencies.emit(
     stamp({ kind: "QUEUE", terminal: false, queue: args.contexts })
   );
   const step = async (): Promise<StepResult<T.QueueTerminalVerdict>> => {
     state = planQueue(state, args.dependencies.clock.now());
     if (state.work === null) {
-      const complete = evaluateQueue(state, args.options);
+      const complete = evaluateQueue(
+        state,
+        args.dependencies.clock.now(),
+        args.options
+      );
       if (complete.kind !== "complete")
         throw new Error("queue has no work while active");
       return {
@@ -904,8 +750,6 @@ export async function runQueued(args: {
       context,
       pendingHistory: "omit",
       allowDraft: args.options.allowDraft,
-      confirmNoChecks,
-      expectedApps: args.options.expectedApps,
     });
     const applied = applyQueueSnapshot(
       state,
@@ -924,7 +768,11 @@ export async function runQueued(args: {
         })
       );
     if (state.work !== null) return { kind: "continue" };
-    const evaluation = evaluateQueue(state, args.options);
+    const evaluation = evaluateQueue(
+      state,
+      args.dependencies.clock.now(),
+      args.options
+    );
     state = evaluation.state;
     switch (evaluation.kind) {
       case "complete":
@@ -954,6 +802,20 @@ export async function runQueued(args: {
           })
         );
         return { kind: "continue" };
+      case "timeout":
+        return {
+          kind: "terminal",
+          verdict: stamp({
+            kind: "TIMEOUT",
+            terminal: true,
+            exitCode: 5,
+            reason: {
+              kind: "queued-stack",
+              frontier: evaluation.frontier,
+              unmergedCount: evaluation.unmergedCount,
+            },
+          }),
+        };
       case "waiting":
         if (evaluation.emit)
           args.dependencies.emit(
@@ -964,21 +826,7 @@ export async function runQueued(args: {
               reason: evaluation.reason,
             })
           );
-        return {
-          kind: "sleep",
-          seconds: args.options.interval,
-          onDeadline: () =>
-            stamp({
-              kind: "TIMEOUT",
-              terminal: true,
-              exitCode: 5,
-              reason: {
-                kind: "queued-stack",
-                frontier: evaluation.frontier,
-                unmergedCount: activeRows(state).length,
-              },
-            }),
-        };
+        return { kind: "sleep", seconds: args.options.interval };
       default: {
         const exhaustive: never = evaluation;
         return exhaustive;

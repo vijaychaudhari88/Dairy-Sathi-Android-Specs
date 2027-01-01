@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "pack_sha": "e51a5090258c0a74bdc97214cc94fcae3e694423",
-  "installed_at": "2026-12-31T03:42:26+00:00",
+  "pack_sha": "c2597950f8568b983d941227f6fd7471a66c265c",
+  "installed_at": "2027-01-01T00:22:02+00:00",
   "preset": "full",
   "harness": "opencode,claude,antigravity,dsh",
   "harnesses": [
@@ -1046,7 +1046,7 @@
     ".opencode/skills/sdlc-auto-route/SKILL.md": "d55fb397fc1e3b3be259aae396a98c2aebf0d48b3b232aae4dbe069dd14eaa38",
     ".sdlc-profile.json": "69eb43d3a3ed47c34349c2d58f276baec8c82b9094be431da901e6c3708e60b0",
     "AGENTS.md": "e8a32d275f45ed000cf92ef1bcfdc4ae9c28b92adefd841c4eff4f819822d0a0",
-    "docs/CONTROL_PLANES.md": "e19789a6f0dc1fa253ced8b9e81be3a0c7fc1a1d3b20da6710a41b58a76212c4",
+    "docs/CONTROL_PLANES.md": "e6f7a0f1f10af0487bb9b7c56c79a400fb2a77c1e2b97701e6818f2416815162",
     "docs/checklists/digital-twin.md": "21e659f1c11812f49213bd0c0cef032d7c7bbf78319d06c6d6e375c9ea14e5f1",
     "docs/checklists/review-lean.md": "23211e1e359651f2bb517ed3d25b5bb235a9ed9e5cfe1cd23d9723ab3468b637",
     "docs/checklists/security-gate.md": "ff8c76492ce811b7a50e8e40f78452b1e00d86a06332522a682bf58ad6430ee6",
@@ -1059,7 +1059,7 @@
     "scripts/check_careful.py": "067ecc8f58221652c6951af70b24df77340f6349bb2ac48333608a1d75a8b706",
     "scripts/check_protected_diff.py": "f0b2990c726ca75620102393c768a5162e18da4918eb8353c6394eb7abd16850",
     "scripts/check_verify_drift.py": "eded16d921afa85228a63856cf53270f7fda5702f53efca79570e6cdc6feae1f",
-    "scripts/handoff.py": "c316dec044f90ffad075cdbd4067b2aebf728ee9f716f8b956c290b98ba8e364",
+    "scripts/handoff.py": "414ab6b55103bdb62fb307326a628c70642f1a7c82587e228e7f7634fdf2f07a",
     "scripts/prove_run.py": "ddf7422155742944c1d578ca4b776ec9f6f85c9da5f8ee1e83ca7c7e4b6eeea6",
     "scripts/sanitize_untrusted.py": "08ee80757df03d44a18f1efbf64bb356cf35799ef6950de8d918b231ffa27d40",
     "templates/MERGE_EVIDENCE.md": "72ef60b506e66f0fb9b3662983575a01d72bfe4c70c557976fbc918264a9a82a",

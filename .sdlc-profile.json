@@ -1,0 +1,69 @@
+{
+  "profiles": [
+    "android"
+  ],
+  "name": "Android (Kotlin/Compose, Flutter, RN-Android)",
+  "summary": "Native Android and Android targets of cross-platform mobile apps",
+  "runtime_env": "Local emulator (pinned visual QA AVD) + host JVM; R8 release smoke on device",
+  "verify_stack": {
+    "static": [
+      "Gradle lint / Detekt / ktlint",
+      "maestro check-syntax",
+      "R8 / ProGuard keep-rules check"
+    ],
+    "unit": [
+      "JVM JUnit / Robolectric tests",
+      "Roborazzi and Paparazzi Compose/View snapshots",
+      "AGP 9.5+ Compose Preview screenshot suites"
+    ],
+    "visual": [
+      "Dropshots 0.6.0 instrumented snapshots with Android Test Orchestrator",
+      "pinned AVD -gpu swiftshader_indirect + System UI Demo Mode + animation scales 0",
+      "standard google_apis image (skip aosp-atd/google-atd for visual captures)"
+    ],
+    "e2e": [
+      "Maestro CLI assertScreenshot with cropOn (95% default / 98% cards)",
+      "maestro mcp + DB/restart state persistence check",
+      "R8-minified release binary smoke via standalone UI Automator / Maestro / USB device"
+    ],
+    "release_gate": [
+      "5-tier hybrid pyramid green",
+      "visual QA on pinned standard google_apis AVD",
+      "R8 release smoke passed",
+      "Play Console staged rollout + remote feature-flag kill switch"
+    ]
+  },
+  "release_model": [
+    {
+      "profile": "android",
+      "strategy": "Google Play staged rollout (no rollback button)",
+      "recovery": "halt-and-hotfix",
+      "notes": "Play Console has no rollback button: halt rollout + ship hotfix with a higher versionCode; never reuse a published versionCode. Keep a remote feature-flag kill switch."
+    }
+  ],
+  "manifests": [
+    "build.gradle",
+    "build.gradle.kts",
+    "settings.gradle",
+    "settings.gradle.kts",
+    "gradle/libs.versions.toml",
+    "AndroidManifest.xml"
+  ],
+  "recommended_skills": [
+    "android-dev",
+    "frontend-ui-engineering",
+    "accessibility-engineering",
+    "security-and-hardening",
+    "shipping-and-launch"
+  ],
+  "optional_external_tools": [
+    "maestro",
+    "dropshots",
+    "roborazzi",
+    "paparazzi",
+    "lefthook"
+  ],
+  "docs_guides": [
+    "docs/profiles/android.md"
+  ]
+}

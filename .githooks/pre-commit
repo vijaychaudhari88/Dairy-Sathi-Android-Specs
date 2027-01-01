@@ -1,0 +1,10 @@
+#!/bin/sh
+# Harness-blind pre-commit hook template (opt-in: git config core.hooksPath .githooks).
+set -eu
+if [ -f "scripts/check_protected_diff.py" ] && command -v python3 >/dev/null 2>&1; then
+  if ! python3 scripts/check_protected_diff.py; then
+    echo "HINT: Review staged diffs for protected paths, manifests, or test edits rather than bypassing with --no-verify." >&2
+    exit 1
+  fi
+fi
+exit 0

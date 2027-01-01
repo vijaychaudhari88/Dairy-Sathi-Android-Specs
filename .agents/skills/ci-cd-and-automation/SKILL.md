@@ -1,36 +1,65 @@
 ---
 name: ci-cd-and-automation
-description: >-
-  Use when setting up or improving CI/CD pipelines for Android. Covers
-  sequential quality gates, Gradle caching, emulator testing in CI,
-  feature flags, and automated deployment to Play Store.
+description: Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies.
 ---
 
 # CI/CD and Automation
 
 ## Overview
 
-Shift left: catch problems early through automated checks. A well-structured CI pipeline runs sequential quality gates — from fast checks (lint, compile) to slow checks (instrumented tests, security audit) — so feedback arrives quickly and issues are caught before merging.
+Automate quality gates so that no change reaches production without passing tests, lint, type checking, and build. CI/CD is the enforcement mechanism for every other skill — it catches what humans and agents miss, and it does so consistently on every single change.
+
+**Shift Left:** Catch problems as early in the pipeline as possible. A bug caught in linting costs minutes; the same bug caught in production costs hours. Move checks upstream — static analysis before tests, tests before staging, staging before production.
+
+**Faster is Safer:** Smaller batches and more frequent releases reduce risk, not increase it. A deployment with 3 changes is easier to debug than one with 30. Frequent releases build confidence in the release process itself.
 
 ## When to Use
 
-- Setting up CI for a new Android project
-- Adding quality gates to an existing pipeline
-- CI pipeline exceeds 10 minutes (needs optimization)
-- Automating deployment to Play Store or Firebase App Distribution
-- Feature flag management for staged rollouts
+- Setting up a new project's CI pipeline
+- Adding or modifying automated checks
+- Configuring deployment pipelines
+- When a change should trigger automated verification
+- Debugging CI failures
 
-**Skip when:** The project has no CI (start with `ci-cd-and-automation` first).
+## The Quality Gate Pipeline
 
-## Core Process
+Every change goes through these gates before merge:
 
-### Step 1: Sequential Quality Gates
+```
+Pull Request Opened
+    │
+    ▼
+┌─────────────────┐
+│   LINT CHECK     │  eslint, prettier
+│   ↓ pass         │
+│   TYPE CHECK     │  tsc --noEmit
+│   ↓ pass         │
+│   UNIT TESTS     │  jest/vitest
+│   ↓ pass         │
+│   BUILD          │  npm run build
+│   ↓ pass         │
+│   INTEGRATION    │  API/DB tests
+│   ↓ pass         │
+│   E2E (optional) │  Playwright/Cypress
+│   ↓ pass         │
+│   SECURITY AUDIT │  npm audit
+│   ↓ pass         │
+│   BUNDLE SIZE    │  bundlesize check
+└─────────────────┘
+    │
+    ▼
+  Ready for review
+```
 
-1. **Gate order (fastest to slowest):**
+**No gate can be skipped.** If lint fails, fix lint — don't disable the rule. If a test fails, fix the code — don't skip the test.
+
+## GitHub Actions Configuration
+
+### Basic CI Pipeline
 
 ```yaml
-# .github/workflows/android-ci.yml
-name: Android CI
+# .github/workflows/ci.yml
+name: CI
 
 on:
   pull_request:
@@ -39,308 +68,330 @@ on:
     branches: [main]
 
 jobs:
-  lint-and-compile:
+  quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
         with:
-          distribution: temurin
-          java-version: 17
+          node-version: '22'
+          cache: 'npm'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Install dependencies
+        run: npm ci
 
-      # Gate 1: Format check (~30s)
-      - name: Check formatting
-        run: ./gradlew spotlessCheck
-
-      # Gate 2: Static analysis (~1min)
-      - name: Run detekt
-        run: ./gradlew detekt
-
-      # Gate 3: Compile (~2min)
-      - name: Compile
-        run: ./gradlew assembleDebug
-
-      # Gate 4: Android Lint (~3min)
       - name: Lint
-        run: ./gradlew lint
+        run: npm run lint
 
-  unit-tests:
-    needs: lint-and-compile
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Type check
+        run: npx tsc --noEmit
 
-      # Gate 5: Unit tests (~3min)
-      - name: Unit tests
-        run: ./gradlew test
+      - name: Test
+        run: npm test -- --coverage
 
-      - name: Upload test results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-results
-          path: '**/build/reports/tests/'
+      - name: Build
+        run: npm run build
 
-  instrumented-tests:
-    needs: unit-tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      # Gate 6: Instrumented tests (~10min)
-      - name: Run instrumented tests
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 36   # Play target floor; add API 37 to the matrix for latest-behavior testing
-          arch: x86_64
-          script: ./gradlew connectedAndroidTest
-
-  security-check:
-    needs: unit-tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      # Gate 7: Dependency vulnerability scan
       - name: Security audit
-        run: ./gradlew dependencyCheckAnalyze
+        run: npm audit --audit-level=high
+```
 
-      # Gate 8: Secrets scan
-      - name: Check for secrets
-        uses: trufflesecurity/trufflehog@main
+### With Database Integration Tests
+
+```yaml
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: testdb
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ${{ secrets.CI_DB_PASSWORD }}
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          extra_args: --only-verified
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Run migrations
+        run: npx prisma migrate deploy
+        env:
+          DATABASE_URL: postgresql://ci_user:${{ secrets.CI_DB_PASSWORD }}@localhost:5432/testdb
+      - name: Integration tests
+        run: npm run test:integration
+        env:
+          DATABASE_URL: postgresql://ci_user:${{ secrets.CI_DB_PASSWORD }}@localhost:5432/testdb
 ```
 
-2. **No gate skipping** — fix the code, don't disable the rule:
+> **Note:** Even for CI-only test databases, use GitHub Secrets for credentials rather than hardcoding values. This builds good habits and prevents accidental reuse of test credentials in other contexts.
 
-```kotlin
-// BAD: suppressing lint
-@Suppress("MagicNumber")
-val timeout = 5000
-
-// GOOD: use a named constant
-private const val NETWORK_TIMEOUT_MS = 5_000L
-```
-
-### Step 2: Gradle Caching
-
-3. **Cache Gradle dependencies and build outputs:**
+### E2E Tests
 
 ```yaml
-# Gradle caching is handled by gradle/actions/setup-gradle@v4
-# It automatically caches:
-# - ~/.gradle/caches
-# - ~/.gradle/wrapper
-# - .gradle (project-level)
-# - Build outputs
-
-- uses: gradle/actions/setup-gradle@v4
-  with:
-    cache-read-only: ${{ github.event_name == 'pull_request' }}
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Build
+        run: npm run build
+      - name: Run E2E tests
+        run: npx playwright test
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
 ```
 
-4. **Gradle build optimization:**
+## Feeding CI Failures Back to Agents
 
-```properties
-# gradle.properties
-org.gradle.caching=true
-org.gradle.parallel=true
-org.gradle.configureondemand=true
-org.gradle.jvmargs=-Xmx4g -XX:+UseParallelGC
+The power of CI with AI agents is the feedback loop. When CI fails:
+
+```
+CI fails
+    │
+    ▼
+Copy the failure output
+    │
+    ▼
+Feed it to the agent:
+"The CI pipeline failed with this error:
+[paste specific error]
+Fix the issue and verify locally before pushing again."
+    │
+    ▼
+Agent fixes → pushes → CI runs again
 ```
 
-### Step 3: Emulator Testing in CI
+**Key patterns:**
 
-5. **Use `android-emulator-runner` for instrumented tests:**
+```
+Lint failure → Agent runs `npm run lint -- --fix` and commits
+Type error  → Agent reads the error location and fixes the type
+Test failure → Agent follows debugging-and-error-recovery skill
+Build error → Agent checks config and dependencies
+```
+
+## Deployment Strategies
+
+### Preview Deployments
+
+Every PR gets a preview deployment for manual testing:
 
 ```yaml
-- name: Run instrumented tests
-  uses: reactivecircus/android-emulator-runner@v2
-  with:
-    api-level: 36
-    arch: x86_64
-    target: google_apis
-    profile: pixel_6
-    emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio
-    disable-animations: true
-    script: ./gradlew connectedAndroidTest
-```
-
-If the repo has committed Maestro flows (`.maestro/`), run them in the same emulator job after installing the debug build — `./gradlew installDebug && maestro test .maestro/` — so every shipped acceptance criterion is regression-checked per PR (see `android-e2e-verification`).
-
-When the `android` CLI is present in the runner image, `android sdk install` is a leaner alternative to `setup-android` for declarative platform/build-tools provisioning:
-
-```yaml
-- name: Install Android platforms
-  run: |
-    android sdk install \
-      platforms/android-35 \
-      build-tools/35.0.0 \
-      platform-tools
-```
-
-Stick with `reactivecircus/android-emulator-runner` for the emulator itself — `android emulator` is **disabled on Windows** and the runner action handles snapshot caching, hardware acceleration, and animation disabling that you'd otherwise rebuild by hand. See `../../references/android-cli-reference.md`.
-
-6. **Test sharding for large test suites:**
-
-```yaml
-strategy:
-  matrix:
-    shard: [0, 1, 2, 3]
-steps:
-  - name: Run tests (shard ${{ matrix.shard }})
-    run: |
-      ./gradlew connectedAndroidTest \
-        -Pandroid.testInstrumentationRunnerArguments.numShards=4 \
-        -Pandroid.testInstrumentationRunnerArguments.shardIndex=${{ matrix.shard }}
-```
-
-### Step 4: Feature Flags
-
-7. **Decouple deployment from release:**
-
-```kotlin
-// Build-time flags (for CI/staging)
-// build.gradle.kts
-android {
-    buildTypes {
-        debug {
-            buildConfigField("Boolean", "FEATURE_NEW_UI", "true")
-        }
-        release {
-            buildConfigField("Boolean", "FEATURE_NEW_UI", "false")
-        }
-    }
-}
-
-// Runtime flags (for gradual rollout)
-// Using Firebase Remote Config
-class FeatureFlagRepository @Inject constructor(
-    private val remoteConfig: FirebaseRemoteConfig,
-) {
-    fun isEnabled(key: String): Flow<Boolean> = callbackFlow {
-        val listener = ConfigUpdateListener { trySend(remoteConfig.getBoolean(key)) }
-        remoteConfig.addOnConfigUpdateListener(listener)
-        trySend(remoteConfig.getBoolean(key))
-        awaitClose { /* cleanup */ }
-    }
-}
-```
-
-### Step 5: Deployment Automation
-
-8. **Firebase App Distribution (internal testing):**
-
-```yaml
-deploy-internal:
-  needs: [unit-tests, instrumented-tests, security-check]
-  if: github.ref == 'refs/heads/main'
+# Deploy preview on PR (Vercel/Netlify/etc.)
+deploy-preview:
   runs-on: ubuntu-latest
+  if: github.event_name == 'pull_request'
   steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-java@v4
-      with:
-        distribution: temurin
-        java-version: 17
-
-    - name: Build release APK
-      run: ./gradlew assembleRelease
-
-    - name: Upload to Firebase App Distribution
-      uses: wzieba/Firebase-Distribution-Github-Action@v1
-      with:
-        appId: ${{ secrets.FIREBASE_APP_ID }}
-        serviceCredentialsFileContent: ${{ secrets.FIREBASE_CREDENTIALS }}
-        groups: internal-testers
-        file: app/build/outputs/apk/release/app-release.apk
+    - uses: actions/checkout@v6
+    - name: Deploy preview
+      run: npx vercel --token=${{ secrets.VERCEL_TOKEN }}
 ```
 
-9. **Play Store (production):**
+### Feature Flags
+
+Feature flags decouple deployment from release. Deploy incomplete or risky features behind flags so you can:
+
+- **Ship code without enabling it.** Merge to main early, enable when ready.
+- **Roll back without redeploying.** Disable the flag instead of reverting code.
+- **Canary new features.** Enable for 1% of users, then 10%, then 100%.
+- **Run A/B tests.** Compare behavior with and without the feature.
+
+```typescript
+// Simple feature flag pattern
+if (featureFlags.isEnabled('new-checkout-flow', { userId })) {
+  return renderNewCheckout();
+}
+return renderLegacyCheckout();
+```
+
+**Flag lifecycle:** Create → Enable for testing → Canary → Full rollout → Remove the flag and dead code. Flags that live forever become technical debt — set a cleanup date when you create them.
+
+### Staged Rollouts
+
+```
+PR merged to main
+    │
+    ▼
+  Staging deployment (auto)
+    │ Manual verification
+    ▼
+  Production deployment (manual trigger or auto after staging)
+    │
+    ▼
+  Monitor for errors (15-minute window)
+    │
+    ├── Errors detected → Rollback
+    └── Clean → Done
+```
+
+### Rollback Plan
+
+Every deployment should be reversible:
 
 ```yaml
-deploy-production:
-  needs: [deploy-internal]  # After internal testing
-  if: startsWith(github.ref, 'refs/tags/v')
-  runs-on: ubuntu-latest
-  steps:
-    - name: Upload to Play Store
-      uses: r0adkll/upload-google-play@v1
-      with:
-        serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_CREDENTIALS }}
-        packageName: com.example.app
-        releaseFiles: app/build/outputs/bundle/release/app-release.aab
-        track: internal  # internal → alpha → beta → production
-        status: completed
+# Manual rollback workflow
+name: Rollback
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to rollback to'
+        required: true
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rollback deployment
+        env:
+          VERSION: ${{ inputs.version }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          # Deploy the specified previous version. Pass the input through env,
+          # never interpolate it into the script (shell injection). The runner
+          # has no Vercel login, so the CLI needs the token explicitly.
+          npx vercel rollback "$VERSION" --token "$VERCEL_TOKEN" --yes
 ```
 
-### Step 6: Feedback Loops
+## Environment Management
 
-10. **When CI fails, use the agent feedback loop:**
-    1. Read the failure output
-    2. Identify the gate that failed
-    3. Fix the specific issue (don't disable the gate)
-    4. Re-run the pipeline
-    5. If the fix introduces new failures, revert and investigate
+```
+.env.example       → Committed (template for developers)
+.env                → NOT committed (local development)
+.env.test           → Committed (test environment, no real secrets)
+CI secrets          → Stored in GitHub Secrets / vault
+Production secrets  → Stored in deployment platform / vault
+```
 
-### Step 7: Pipeline Optimization
+CI should never have production secrets. Use separate secrets for CI testing.
 
-11. **If pipeline exceeds 10 minutes:**
-    - **Cache dependencies** (Gradle, SDK components)
-    - **Parallelize independent gates** (lint + unit tests simultaneously)
-    - **Selective testing** (only run affected modules)
-    - **Test sharding** (split instrumented tests across emulators)
-    - **Build cache** (enable Gradle build cache)
+A fresh worktree or CI checkout omits gitignored fixtures (`.env`, seed data, generated demo content). Provision them explicitly before the quality gate runs, or the gate validates a different environment than you think it does.
 
-## Environment Separation
+## Automation Beyond CI
 
-| Environment | Secrets Source | Build Type |
-|------------|---------------|-----------|
-| Local | `local.properties` (gitignored) | Debug |
-| CI | GitHub Secrets / Vault | Debug + Release |
-| Staging | Firebase Remote Config | Release (staging flavor) |
-| Production | Play Store + Firebase | Release |
+### Dependabot / Renovate
+
+```yaml
+# .github/dependabot.yml
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+```
+
+### Build Cop Role
+
+Designate someone responsible for keeping CI green. When the build breaks, the Build Cop's job is to fix or revert — not the person whose change caused the break. This prevents broken builds from accumulating while everyone assumes someone else will fix it.
+
+### PR Checks
+
+- **Required reviews:** At least 1 approval before merge
+- **Required status checks:** CI must pass before merge
+- **Branch protection:** No force-pushes to main
+- **Auto-merge:** If all checks pass and approved, merge automatically
+
+## CI Optimization
+
+When the pipeline exceeds 10 minutes, apply these strategies in order of impact:
+
+```
+Slow CI pipeline?
+├── Cache dependencies
+│   └── Use the setup-node cache option (or actions/cache) for the package manager cache, not node_modules
+├── Run jobs in parallel
+│   └── Split lint, typecheck, test, build into separate parallel jobs
+├── Only run what changed
+│   └── Use path filters to skip unrelated jobs (e.g., skip e2e for docs-only PRs)
+├── Use matrix builds
+│   └── Shard test suites across multiple runners
+├── Optimize the test suite
+│   └── Remove slow tests from the critical path, run them on a schedule instead
+└── Use larger runners
+    └── GitHub-hosted larger runners or self-hosted for CPU-heavy builds
+```
+
+**Example: caching and parallelism**
+```yaml
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: '22', cache: 'npm' }
+      - run: npm ci
+      - run: npm run lint
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: '22', cache: 'npm' }
+      - run: npm ci
+      - run: npx tsc --noEmit
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: '22', cache: 'npm' }
+      - run: npm ci
+      - run: npm test -- --coverage
+```
 
 ## Common Rationalizations
 
-| Shortcut | Why It Fails |
-|----------|-------------|
-| "CI is too slow, I'll push without waiting" | Pushing broken code blocks the team. Optimize the pipeline instead. |
-| "Lint warnings aren't real errors" | Lint catches real bugs (unused resources, API compatibility, security issues). |
-| "Instrumented tests are too flaky for CI" | Flaky tests have root causes. Fix them or isolate them — don't skip them. |
-| "We'll add CI later" | Later means tech debt. Start with lint + compile + unit tests on day one. |
+| Rationalization | Reality |
+|---|---|
+| "CI is too slow" | Optimize the pipeline (see CI Optimization above), don't skip it. A 5-minute pipeline prevents hours of debugging. |
+| "This change is trivial, skip CI" | Trivial changes break builds. CI is fast for trivial changes anyway. |
+| "The test is flaky, just re-run" | Flaky tests mask real bugs and waste everyone's time. Fix the flakiness. |
+| "We'll add CI later" | Projects without CI accumulate broken states. Set it up on day one. |
+| "Manual testing is enough" | Manual testing doesn't scale and isn't repeatable. Automate what you can. |
 
 ## Red Flags
 
-- No CI pipeline
-- CI gates disabled or skipped (`@Suppress`, `-x lint`)
-- No Gradle caching in CI
-- Instrumented tests not running in CI
-- Secrets in repository (use GitHub Secrets)
-- No deployment automation
-- Pipeline exceeds 15 minutes without optimization
-- Feature flags without cleanup plan
+- No CI pipeline in the project
+- CI failures ignored or silenced
+- Tests disabled in CI to make the pipeline pass
+- Production deploys without staging verification
+- No rollback mechanism
+- Secrets stored in code or CI config files (not secrets manager)
+- Long CI times with no optimization effort
 
 ## Verification
 
-- [ ] CI runs on every PR and push to main
-- [ ] Gates run in order: format → lint → compile → unit tests → instrumented tests → security
-- [ ] No gates skipped or disabled
-- [ ] Gradle caching configured
-- [ ] Instrumented tests run on emulator in CI
-- [ ] Secrets stored in CI environment (not in repo)
-- [ ] Deployment automated (Firebase App Distribution and/or Play Store)
-- [ ] Pipeline completes in < 15 minutes
-- [ ] Failed gates produce actionable error messages
+After setting up or modifying CI:
+
+- [ ] All quality gates are present (lint, types, tests, build, audit)
+- [ ] Pipeline runs on every PR and push to main
+- [ ] Failures block merge (branch protection configured)
+- [ ] CI results feed back into the development loop
+- [ ] Secrets are stored in the secrets manager, not in code
+- [ ] Deployment has a rollback mechanism
+- [ ] Pipeline runs in under 10 minutes for the test suite

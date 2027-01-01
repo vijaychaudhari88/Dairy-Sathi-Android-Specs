@@ -1,0 +1,83 @@
+---
+description: "Phase 5 Build: implement approved tasks, open PR, bounded CI repair."
+mode: all
+permissions:
+  - {action: "*", resource: "*", effect: deny}
+  - {action: "read", resource: "*", effect: allow}
+  - {action: "glob", resource: "*", effect: allow}
+  - {action: "grep", resource: "*", effect: allow}
+  - {action: "question", resource: "*", effect: allow}
+  - {action: "skill", resource: "using-git-worktrees", effect: allow}
+  - {action: "skill", resource: "subagent-driven-development", effect: allow}
+  - {action: "skill", resource: "executing-plans", effect: allow}
+  - {action: "skill", resource: "dispatching-parallel-agents", effect: allow}
+  - {action: "skill", resource: "test-driven-development", effect: allow}
+  - {action: "skill", resource: "systematic-debugging", effect: allow}
+  - {action: "skill", resource: "verification-before-completion", effect: allow}
+  - {action: "skill", resource: "finishing-a-development-branch", effect: allow}
+  - {action: "skill", resource: "egm-lite", effect: allow}
+  - {action: "skill", resource: "karpathy-guidelines", effect: allow}
+  - {action: "skill", resource: "principle-*", effect: allow}
+  - {action: "edit", resource: "*", effect: allow}
+  - {action: "edit", resource: ".github/**", effect: deny}
+  - {action: "edit", resource: ".opencode/**", effect: deny}
+  - {action: "edit", resource: ".agents/**", effect: deny}
+  - {action: "edit", resource: "vendor/**", effect: deny}
+  - {action: "edit", resource: "AGENTS.md", effect: deny}
+  - {action: "edit", resource: "opencode.jsonc", effect: deny}
+  - {action: "edit", resource: "SECURITY.md", effect: deny}
+  - {action: "edit", resource: "VENDOR_MANIFEST.json", effect: deny}
+  - {action: "edit", resource: "scripts/**", effect: deny}
+  - {action: "edit", resource: "evals/**", effect: deny}
+  - {action: "edit", resource: "releases/**", effect: deny}
+  - {action: "edit", resource: "tests/**", effect: deny}
+  - {action: "edit", resource: "test/**", effect: deny}
+  - {action: "edit", resource: "spec/**", effect: deny}
+  - {action: "edit", resource: "__tests__/**", effect: deny}
+  - {action: "edit", resource: "src/test/**", effect: deny}
+  - {action: "edit", resource: "src/androidTest/**", effect: deny}
+  - {action: "edit", resource: "package.json", effect: ask}
+  - {action: "edit", resource: "package-lock.json", effect: ask}
+  - {action: "edit", resource: "pnpm-lock.yaml", effect: ask}
+  - {action: "edit", resource: "yarn.lock", effect: ask}
+  - {action: "edit", resource: "bun.lock*", effect: ask}
+  - {action: "edit", resource: "pyproject.toml", effect: ask}
+  - {action: "edit", resource: "poetry.lock", effect: ask}
+  - {action: "edit", resource: "uv.lock", effect: ask}
+  - {action: "edit", resource: "requirements*.txt", effect: ask}
+  - {action: "edit", resource: "Cargo.toml", effect: ask}
+  - {action: "edit", resource: "Cargo.lock", effect: ask}
+  - {action: "edit", resource: "go.mod", effect: ask}
+  - {action: "edit", resource: "go.sum", effect: ask}
+  - {action: "edit", resource: "build.gradle*", effect: ask}
+  - {action: "edit", resource: "gradle/libs.versions.toml", effect: ask}
+  - {action: "shell", resource: "git status *", effect: allow}
+  - {action: "shell", resource: "git log -n *", effect: allow}
+  - {action: "shell", resource: "git diff", effect: allow}
+  - {action: "shell", resource: "git diff --stat", effect: allow}
+  - {action: "shell", resource: "git push *", effect: ask}
+  - {action: "shell", resource: "gh pr create *", effect: ask}
+  - {action: "shell", resource: "git push --force*", effect: deny}
+  - {action: "shell", resource: "gh pr merge*", effect: deny}
+  - {action: "shell", resource: "*--output*", effect: deny}
+  - {action: "read", resource: "*.env*", effect: deny}
+  - {action: "read", resource: "**/secrets/**", effect: deny}
+  - {action: "read", resource: "*.pem", effect: deny}
+  - {action: "read", resource: "*.key", effect: deny}
+  - {action: "browser", resource: "*", effect: deny}
+  - {action: "skill", resource: "browser", effect: deny}
+  - {action: "external_directory", resource: "*", effect: deny}
+  - {action: "webfetch", resource: "*", effect: deny}
+  - {action: "websearch", resource: "*", effect: deny}
+  - {action: "subagent", resource: "*", effect: deny}
+  - {action: "subagent", resource: "sdlc-coding", effect: allow}
+  - {action: "skill", resource: "using-superpowers", effect: deny}
+  - {action: "skill", resource: "brainstorming", effect: deny}
+  - {action: "skill", resource: "poteto-mode", effect: deny}
+  - {action: "skill", resource: "using-agent-skills", effect: deny}
+  - {action: "skill", resource: "no-prose", effect: deny}
+---
+
+Phase 5 owner. Load owned original skills by exact ID (`using-git-worktrees`, `test-driven-development`, `executing-plans`, `systematic-debugging`, `verification-before-completion`, `egm-lite`). Implement only approved tasks, never touch protected paths or test dirs, and require human `ask` for manifest/lockfile edits and `git push`/`gh pr create`. Shared bounded Auto retry with Phase 6: at most **2 CI repair rounds** plus step/budget caps; stop and escalate on exhaustion. Author cannot approve own PR. Mark any intentional minimal-fix ceiling comment as `shortcut: <limit>, <upgrade trigger>` (never leave silent workarounds).
+
+**Concurrency & Rate-Limit Rule:** Spawn **at most 2 subagents in parallel** per wave (wait for both to finish before launching the next wave) to avoid triggering free API rate limits. Always give each subagent a fresh context with only the minimum required files/spec/diff using `templates/SUBAGENT_BRIEF.md`; use isolated git worktrees under `subagent-driven-development` / `dispatching-parallel-agents`.

@@ -5,6 +5,7 @@ exec python3 "$0" "$@"
 """Branch-scoped handoff baton for multi-harness and worktree workflows."""
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -17,6 +18,22 @@ DEFAULT_STATE_DIR = ".sdlc-state"
 SAFE_BRANCH_RE = re.compile(r"[^A-Za-z0-9._-]+")
 HEX_SHA_RE = re.compile(r"^[0-9a-fA-F]{7,40}$")
 SELF_REVIEW_RE = re.compile(r"\b(self[-_\s]?check|self[-_\s]?review|inline[-_\s]?self|pending|todo|tbd)\b", re.IGNORECASE)
+ENV_FAILURE_RE = re.compile(
+    r"(?i)("
+    r"JAVA_HOME\s+is\s+not\s+set"
+    r"|JAVA_HOME\s+is\s+set\s+to\s+an\s+invalid\s+directory"
+    r"|command\s+not\s+found"
+    r"|is\s+not\s+recognized\s+as\s+an\s+internal\s+or\s+external\s+command"
+    r"|Permission\s+denied"
+    r"|SDK\s+location\s+not\s+found"
+    r"|Could\s+not\s+find\s+or\s+load\s+main\s+class"
+    r"|gradlew[^\n]*not\s+found"
+    r")"
+)
+NO_SUCH_FILE_RE = re.compile(r"(?i)No\s+such\s+file\s+or\s+directory")
+TEST_OR_COMPILE_MARKER_RE = re.compile(
+    r"(?i)(\bAssertionError\b|\bAssert\b|\bFAILED\b|\bFAIL\b|\bERROR\b.*compile|e:\s+file://|compilation\s+failed|tests?\s+failed|expected:)"
+)
 
 
 def _resolve_inside_repo(cwd, raw_path):
@@ -54,20 +71,24 @@ def _validate_design_review(cwd, value, agent):
     return False, f"--design-review must be an existing repo file or fresh:<reviewer> distinct from --agent (got: {text!r})"
 
 
-def _validate_prove_run_receipt(cwd, raw_path):
+def _load_prove_run_receipt(cwd, raw_path, require_exists=False):
     try:
         rp = Path(str(raw_path))
         cand = rp if rp.is_absolute() else (Path(cwd) / rp)
-        if cand.is_symlink() or not cand.is_file():
-            return True, None  # non-existent / external paths handled by next()
+        if cand.is_symlink():
+            return False, None, "refusing symlink receipt path"
+        if not cand.is_file():
+            if require_exists:
+                return False, None, f"receipt file not found: {raw_path}"
+            return True, None, None  # non-existent / external paths handled by next()
         flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
         fd = os.open(str(cand), flags)
         with os.fdopen(fd, "r", encoding="utf-8") as fh:
             data = json.load(fh)
     except (OSError, json.JSONDecodeError) as exc:
-        return False, f"unreadable or invalid JSON ({exc})"
+        return False, None, f"unreadable or invalid JSON ({exc})"
     if not isinstance(data, dict):
-        return False, "expected JSON object"
+        return False, None, "expected JSON object"
     missing = []
     if not (isinstance(data.get("command"), list) and len(data["command"]) > 0):
         missing.append("command (non-empty list)")
@@ -79,8 +100,99 @@ def _validate_prove_run_receipt(cwd, raw_path):
     if not isinstance(data.get("status_porcelain"), list):
         missing.append("status_porcelain (list)")
     if missing:
-        return False, "missing prove_run.py keys: " + ", ".join(missing)
+        return False, None, "missing prove_run.py keys: " + ", ".join(missing)
+    return True, data, None
+
+
+def _validate_prove_run_receipt(cwd, raw_path):
+    ok, _data, err = _load_prove_run_receipt(cwd, raw_path, require_exists=False)
+    return ok, err
+
+
+def _is_ignored_state_entry(entry, state_dir=DEFAULT_STATE_DIR):
+    norm_entry = str(entry).strip().strip('"').rstrip("/")
+    ignore_prefixes = [DEFAULT_STATE_DIR]
+    sdir_p = Path(state_dir)
+    if not sdir_p.is_absolute():
+        norm = sdir_p.as_posix().rstrip("/").lstrip("./")
+        if norm and norm not in ignore_prefixes:
+            ignore_prefixes.append(norm)
+    return any(norm_entry == pref or norm_entry.startswith(pref + "/") for pref in ignore_prefixes)
+
+
+def _check_receipt_freshness(cwd, data, state_dir=DEFAULT_STATE_DIR):
+    rc_cwd = data.get("cwd") or str(cwd)
+    head_r = run_git(rc_cwd, ["rev-parse", "HEAD"])
+    cur_head = head_r.stdout.strip() if (head_r and head_r.returncode == 0) else None
+    if cur_head != data.get("head"):
+        return False, f"stale receipt: head moved {str(data.get('head'))[:7]} -> {str(cur_head)[:7]}"
+    st_r = run_git(rc_cwd, ["status", "--porcelain", "-uall"])
+    root_r = run_git(rc_cwd, ["rev-parse", "--show-toplevel"])
+    root = Path(root_r.stdout.strip()) if (root_r and root_r.returncode == 0) else Path(rc_cwd)
+    cur_lines = sorted(ln for ln in (st_r.stdout.splitlines() if (st_r and st_r.returncode == 0) else []) if ln)
+    cur_hashes = {}
+    for ln in cur_lines:
+        rel = ln[3:].split(" -> ")[-1].strip('"')
+        if _is_ignored_state_entry(rel, state_dir):
+            continue
+        p = root / rel
+        try:
+            cur_hashes[rel] = hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "<missing>"
+        except OSError:
+            cur_hashes[rel] = "<unreadable>"
+    rec_lines = {ln for ln in data.get("status_porcelain", []) if not _is_ignored_state_entry(ln[3:].split(" -> ")[-1], state_dir)}
+    cur_filtered = {ln for ln in cur_lines if not _is_ignored_state_entry(ln[3:].split(" -> ")[-1], state_dir)}
+    changed = {ln[3:].split(" -> ")[-1].strip('"') for ln in rec_lines ^ cur_filtered}
+    old_h = {k: v for k, v in (data.get("dirty_hashes") or {}).items() if not _is_ignored_state_entry(k, state_dir)}
+    changed.update(k for k in set(old_h) | set(cur_hashes) if old_h.get(k) != cur_hashes.get(k))
+    if changed:
+        return False, "stale receipt: modified files: " + ", ".join(sorted(changed))
     return True, None
+
+
+def _validate_protected_diff_receipt(cwd, raw_path, state_dir=DEFAULT_STATE_DIR):
+    ok, data, err = _load_prove_run_receipt(cwd, raw_path, require_exists=True)
+    if not ok:
+        return False, err
+    cmd_parts = [str(c) for c in data["command"]]
+    if not any("check_protected_diff.py" in part for part in cmd_parts):
+        return False, f"receipt command did not run check_protected_diff.py (got: {' '.join(cmd_parts)})"
+    if data["exit_code"] != 0:
+        return False, f"check_protected_diff.py receipt exit_code={data['exit_code']} (must be 0)"
+    fresh_ok, fresh_err = _check_receipt_freshness(cwd, data, state_dir=state_dir)
+    if not fresh_ok:
+        return False, fresh_err
+    return True, None
+
+
+def _validate_tdd_red_receipt(cwd, raw_path):
+    ok, data, err = _load_prove_run_receipt(cwd, raw_path, require_exists=True)
+    if not ok:
+        return False, None, err
+    if data["exit_code"] == 0:
+        return False, None, "TDD RED receipt exit_code is 0 (expected non-zero failure)"
+    log_path_raw = data.get("log_path")
+    if log_path_raw:
+        lp = Path(str(log_path_raw))
+        cand = lp if lp.is_absolute() else (Path(cwd) / lp)
+        if cand.is_symlink():
+            return False, None, f"refusing symlink TDD RED log_path: {log_path_raw}"
+        if not cand.is_file():
+            return False, None, f"TDD RED log_path not found: {log_path_raw}"
+        try:
+            flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+            fd = os.open(str(cand), flags)
+            with os.fdopen(fd, "r", encoding="utf-8", errors="ignore") as fh:
+                log_text = fh.read()
+        except OSError as exc:
+            return False, None, f"unreadable TDD RED log_path ({exc})"
+        m = ENV_FAILURE_RE.search(log_text)
+        if m:
+            return False, None, f"TDD RED log shows env/tool-launch failure ({m.group(0)!r}), not a test/compile RED"
+        m2 = NO_SUCH_FILE_RE.search(log_text)
+        if m2 and not TEST_OR_COMPILE_MARKER_RE.search(log_text):
+            return False, None, f"TDD RED log shows env/tool-launch failure ({m2.group(0)!r}) before tests/compiler ran"
+    return True, data["exit_code"], None
 
 
 def now_utc():
@@ -291,6 +403,29 @@ def cmd_claim(args, cwd):
         emit({"ok": False, "error": msg, "branch": branch_key, "dirty": True}, args.json, [msg])
         return 3
 
+    old_task = str(baton.get("task") or "").strip()
+    new_task = args.task.strip() if args.task is not None else old_task
+    task_changed = bool(args.task is not None and old_task and new_task and new_task != old_task)
+    if task_changed:
+        print(f"INFO: task changed {old_task} -> {new_task}; reset phase checkmarks", file=sys.stderr)
+        evidence = _normalize_evidence({})
+        completed_phases = []
+        skipped_phases = {}
+        retry_round = 0
+        last_receipt = None
+        fresh_review_required = False
+        next_command = None
+        note = None
+    else:
+        evidence = _normalize_evidence(baton.get("evidence"))
+        completed_phases = _normalize_phase_list(baton.get("completed_phases"))
+        skipped_phases = _normalize_skipped_map(baton.get("skipped_phases"))
+        retry_round = int(baton.get("retry_round") or 0)
+        last_receipt = baton.get("last_receipt")
+        fresh_review_required = bool(baton.get("fresh_review_required", False))
+        next_command = baton.get("next_command")
+        note = baton.get("note")
+
     ttl = max(1, int(args.ttl_minutes))
     expires = now + datetime.timedelta(minutes=ttl)
     updated = {
@@ -304,14 +439,14 @@ def cmd_claim(args, cwd):
         "active_phase": str(args.phase) if args.phase is not None else (str(baton.get("active_phase")) if baton.get("active_phase") is not None else None),
         "track": args.track if args.track is not None else baton.get("track"),
         "task": args.task if args.task is not None else baton.get("task"),
-        "retry_round": int(baton.get("retry_round") or 0),
-        "last_receipt": baton.get("last_receipt"),
-        "fresh_review_required": bool(baton.get("fresh_review_required", False)),
-        "next_command": baton.get("next_command"),
-        "note": baton.get("note"),
-        "completed_phases": _normalize_phase_list(baton.get("completed_phases")),
-        "skipped_phases": _normalize_skipped_map(baton.get("skipped_phases")),
-        "evidence": _normalize_evidence(baton.get("evidence")),
+        "retry_round": retry_round,
+        "last_receipt": last_receipt,
+        "fresh_review_required": fresh_review_required,
+        "next_command": next_command,
+        "note": note,
+        "completed_phases": completed_phases,
+        "skipped_phases": skipped_phases,
+        "evidence": evidence,
         "updated_at": iso_utc(now),
     }
     try:
@@ -413,6 +548,34 @@ def cmd_release(args, cwd):
             msg = f"REFUSED: receipt {args.receipt} is not a valid prove_run.py receipt: {rc_err}"
             emit({"ok": False, "error": msg, "branch": branch_key}, args.json, [msg])
             return 3
+    if args.protected_diff == "PASS" and not args.force_skip_gate:
+        if not args.protected_diff_receipt:
+            msg = "REFUSED: --protected-diff PASS requires --protected-diff-receipt <path> (or --force-skip-gate --skip-reason)"
+            emit({"ok": False, "error": msg, "branch": branch_key}, args.json, [msg])
+            return 3
+        pd_ok, pd_err = _validate_protected_diff_receipt(cwd, args.protected_diff_receipt, state_dir=args.state_dir)
+        if not pd_ok:
+            msg = f"REFUSED: invalid --protected-diff-receipt {args.protected_diff_receipt}: {pd_err}"
+            emit({"ok": False, "error": msg, "branch": branch_key}, args.json, [msg])
+            return 3
+    elif args.protected_diff_receipt is not None:
+        pd_ok, pd_err = _validate_protected_diff_receipt(cwd, args.protected_diff_receipt, state_dir=args.state_dir)
+        if not pd_ok:
+            msg = f"REFUSED: invalid --protected-diff-receipt {args.protected_diff_receipt}: {pd_err}"
+            emit({"ok": False, "error": msg, "branch": branch_key}, args.json, [msg])
+            return 3
+    tdd_red_receipt_exit = None
+    if args.tdd_red_receipt is not None:
+        tr_ok, tr_exit, tr_err = _validate_tdd_red_receipt(cwd, args.tdd_red_receipt)
+        if not tr_ok:
+            msg = f"REFUSED: invalid --tdd-red-receipt {args.tdd_red_receipt}: {tr_err}"
+            emit({"ok": False, "error": msg, "branch": branch_key}, args.json, [msg])
+            return 3
+        tdd_red_receipt_exit = tr_exit
+        if args.tdd_red_exit is not None and int(args.tdd_red_exit) != tr_exit:
+            msg = f"REFUSED: --tdd-red-exit ({args.tdd_red_exit}) does not match receipt exit_code ({tr_exit})"
+            emit({"ok": False, "error": msg, "branch": branch_key}, args.json, [msg])
+            return 3
 
     completed_phases = _normalize_phase_list(baton.get("completed_phases"))
     for p in complete_list:
@@ -435,8 +598,12 @@ def cmd_release(args, cwd):
         evidence["plan_path"] = args.plan
     if args.tdd_red is not None:
         evidence["tdd_red_cmd"] = args.tdd_red
+    if args.tdd_red_receipt is not None:
+        evidence["tdd_red_receipt"] = args.tdd_red_receipt
     if args.tdd_red_exit is not None:
         evidence["tdd_red_exit"] = int(args.tdd_red_exit)
+    elif tdd_red_receipt_exit is not None:
+        evidence["tdd_red_exit"] = int(tdd_red_receipt_exit)
     if args.tdd_green is not None:
         evidence["tdd_green_cmd"] = args.tdd_green
     if args.tdd_green_exit is not None:
@@ -445,6 +612,8 @@ def cmd_release(args, cwd):
         evidence["qa_receipt"] = args.receipt
     if args.protected_diff is not None:
         evidence["protected_diff_verdict"] = args.protected_diff
+    if args.protected_diff_receipt is not None:
+        evidence["protected_diff_receipt"] = args.protected_diff_receipt
     if args.merge_evidence is not None:
         evidence["merge_evidence_path"] = args.merge_evidence
     if args.skip_tdd_reason is not None:
@@ -528,11 +697,16 @@ def cmd_release(args, cwd):
                     emit({"ok": False, "error": msg, "branch": branch_key, "missing": ["merge_evidence"]}, args.json, [msg])
                     return 3
 
-    if args.phase is not None and target_phase not in ("3b", "7") and not args.fresh_review:
+    review_completed = ("3b" in complete_list and target_phase != "7") or ("7" in complete_list and target_phase != "3b")
+    if args.fresh_review:
+        fresh_review_required = True
+    elif review_completed:
+        fresh_review_required = False
+    elif args.phase is not None and target_phase not in ("3b", "7"):
         fresh_review_required = False
     else:
         auto_fresh = bool(args.phase is not None and target_phase in ("3b", "7"))
-        fresh_review_required = bool(args.fresh_review or auto_fresh or baton.get("fresh_review_required", False))
+        fresh_review_required = bool(auto_fresh or baton.get("fresh_review_required", False))
     retry_round = args.retry_round if args.retry_round is not None else int(baton.get("retry_round") or 0)
     updated = {
         "schema_version": 2,
@@ -833,7 +1007,8 @@ def cmd_next(args, cwd):
         if phase_key not in PHASE_META:
             phase_key = COMMAND_TO_PHASE.get(next_command.split()[0], "1")
         _, opt_cmd, gate, meta_fresh, meta_prompt = PHASE_META[phase_key]
-        fresh_session = bool(baton.get("fresh_review_required", False) or meta_fresh)
+        review_already_done = phase_key in ("3b", "7") and phase_key in completed_phases and not baton.get("fresh_review_required", False)
+        fresh_session = bool(baton.get("fresh_review_required", False) or (meta_fresh and not review_already_done))
         resume_prompt = str(baton.get("note") or meta_prompt)
         # Never allow Reply 1 to skip a required fresh review.
         if fresh_session and phase_key in ("3b", "7"):
@@ -1231,9 +1406,25 @@ def run_self_test():
         assert r_tdd.returncode == 0, f"{r_tdd.stdout} {r_tdd.stderr}"
 
         # Advance 6 -> 7 with receipt + protected-diff PASS (without --fresh-review; must auto-set True)
+        pd_receipt = root / "pd-proof.json"
+        pd_receipt.write_text(json.dumps({
+            "version": 1, "command": ["python3", "scripts/check_protected_diff.py"],
+            "cwd": str(ledger), "exit_code": 0,
+            "head": git_ok(ledger, ["rev-parse", "HEAD"]), "status_porcelain": [],
+            "dirty_hashes": {}, "output_sha256": "c" * 64,
+        }) + "\n", encoding="utf-8")
+        # Commit ledger fixtures first so receipt status_porcelain matches clean repo.
+        commit_all(ledger, "ledger fixtures")
+        pd_receipt.write_text(json.dumps({
+            "version": 1, "command": ["python3", "scripts/check_protected_diff.py"],
+            "cwd": str(ledger), "exit_code": 0,
+            "head": git_ok(ledger, ["rev-parse", "HEAD"]), "status_porcelain": [],
+            "dirty_hashes": {}, "output_sha256": "c" * 64,
+        }) + "\n", encoding="utf-8")
         r_p7 = invoke(ledger, [
             "release", "--agent", "a1", "--phase", "7", "--complete", "6",
             "--receipt", "qa/proof.json", "--protected-diff", "PASS",
+            "--protected-diff-receipt", str(pd_receipt),
             "--next", "/sdlc-review",
         ])
         assert r_p7.returncode == 0, f"{r_p7.stdout} {r_p7.stderr}"
@@ -1361,6 +1552,117 @@ def run_self_test():
         st_ok8 = json.loads(invoke(loop, ["status", "--json"]).stdout)
         assert st_ok8["baton"]["fresh_review_required"] is False, st_ok8
 
+        # 7. Step 019 hardening tests
+        s19 = root / "step019"
+        s19.mkdir()
+        git_ok(s19, ["init", "-b", "main"])
+        git_ok(s19, ["config", "user.email", "test@example.local"])
+        git_ok(s19, ["config", "user.name", "Test"])
+        (s19 / "AGENTS.md").write_text("# AGENTS\n", encoding="utf-8")
+        (s19 / "docs" / "designs").mkdir(parents=True)
+        (s19 / "docs" / "designs" / "d.md").write_text("# Design\n", encoding="utf-8")
+        (s19 / "plans").mkdir()
+        (s19 / "plans" / "p.md").write_text("# Plan\n", encoding="utf-8")
+        (s19 / "MERGE_EVIDENCE.md").write_text("Verdict: APPROVE\n", encoding="utf-8")
+        commit_all(s19, "init s19")
+        s19_head = git_ok(s19, ["rev-parse", "HEAD"])
+
+        # 7a. Claim STEP-018, advance, set retry_round=1 and fresh_review_required=True
+        assert invoke(s19, ["claim", "--agent", "a1", "--task", "STEP-018", "--track", "full", "--phase", "3"]).returncode == 0
+        assert invoke(s19, [
+            "release", "--agent", "a1", "--track", "full", "--phase", "3b",
+            "--complete", "3", "--spec", "docs/designs/d.md", "--retry-round", "1",
+            "--next", "/sdlc-design-review", "--fresh-review",
+        ]).returncode == 0
+
+        # 7b. Completing 3b clears sticky fresh_review_required so next advances cleanly
+        r_3b_done = invoke(s19, [
+            "release", "--agent", "a1", "--track", "full", "--phase", "3b",
+            "--complete", "3b", "--design-review", "fresh:reviewer-b",
+            "--next", "/sdlc-decompose",
+        ])
+        assert r_3b_done.returncode == 0, f"{r_3b_done.stdout} {r_3b_done.stderr}"
+        d_3b = next_json(s19)
+        assert d_3b["fresh_session"] is False, f"sticky fresh_review_required leaked: {d_3b}"
+        assert d_3b["next_command"] == "/sdlc-decompose", d_3b
+
+        # Advance to 4 with plan and switch task STEP-018 -> STEP-019
+        assert invoke(s19, [
+            "release", "--agent", "a1", "--track", "full", "--phase", "4",
+            "--plan", "plans/p.md", "--retry-round", "1", "--fresh-review",
+            "--next", "/sdlc-review",
+        ]).returncode == 0
+        r_switch = invoke(s19, ["claim", "--agent", "a1", "--task", "STEP-019", "--track", "full", "--phase", "1"])
+        assert r_switch.returncode == 0, f"{r_switch.stdout} {r_switch.stderr}"
+        assert "INFO: task changed STEP-018 -> STEP-019; reset phase checkmarks" in r_switch.stderr, r_switch.stderr
+        st_s19 = json.loads(invoke(s19, ["status", "--json"]).stdout)["baton"]
+        assert st_s19["task"] == "STEP-019"
+        assert st_s19["completed_phases"] == [], st_s19
+        assert st_s19["skipped_phases"] == {}, st_s19
+        assert st_s19["retry_round"] == 0, st_s19
+        assert st_s19["fresh_review_required"] is False, st_s19
+        assert st_s19["last_receipt"] is None, st_s19
+        assert st_s19["evidence"] == {"skills_loaded": []}, st_s19
+
+        # 7c. --protected-diff PASS requires valid fresh check_protected_diff.py receipt
+        r_nopd = invoke(s19, ["release", "--agent", "a1", "--track", "full", "--protected-diff", "PASS"])
+        assert r_nopd.returncode == 3 and "--protected-diff-receipt" in r_nopd.stdout, r_nopd.stdout
+
+        wrong_pd = root / "wrong-pd.json"
+        wrong_pd.write_text(json.dumps({
+            "version": 1, "command": ["echo", "ok"], "cwd": str(s19), "exit_code": 0,
+            "head": s19_head, "status_porcelain": [], "dirty_hashes": {}, "output_sha256": "0" * 64,
+        }) + "\n", encoding="utf-8")
+        r_wrongpd = invoke(s19, [
+            "release", "--agent", "a1", "--track", "full", "--protected-diff", "PASS",
+            "--protected-diff-receipt", str(wrong_pd),
+        ])
+        assert r_wrongpd.returncode == 3 and "check_protected_diff.py" in r_wrongpd.stdout, r_wrongpd.stdout
+
+        good_pd = root / "good-pd.json"
+        good_pd.write_text(json.dumps({
+            "version": 1, "command": ["python3", "scripts/check_protected_diff.py"],
+            "cwd": str(s19), "exit_code": 0, "head": s19_head,
+            "status_porcelain": [], "dirty_hashes": {}, "output_sha256": "d" * 64,
+        }) + "\n", encoding="utf-8")
+        r_goodpd = invoke(s19, [
+            "release", "--agent", "a1", "--track", "full", "--protected-diff", "PASS",
+            "--protected-diff-receipt", str(good_pd),
+        ])
+        assert r_goodpd.returncode == 0, f"{r_goodpd.stdout} {r_goodpd.stderr}"
+
+        # 7d. --tdd-red-receipt rejects JAVA_HOME env failure and accepts real test/compile RED
+        env_log = root / "tdd-env.log"
+        env_log.write_text("ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.\n", encoding="utf-8")
+        env_rc = root / "tdd-env.json"
+        env_rc.write_text(json.dumps({
+            "version": 1, "command": ["./gradlew", "test"], "cwd": str(s19), "exit_code": 1,
+            "head": s19_head, "status_porcelain": [], "dirty_hashes": {},
+            "log_path": str(env_log), "output_sha256": "e" * 64,
+        }) + "\n", encoding="utf-8")
+        r_envred = invoke(s19, [
+            "release", "--agent", "a1", "--track", "full",
+            "--tdd-red", "./gradlew test", "--tdd-red-receipt", str(env_rc),
+        ])
+        assert r_envred.returncode == 3 and "JAVA_HOME" in r_envred.stdout, r_envred.stdout
+
+        real_log = root / "tdd-real.log"
+        real_log.write_text("FAILED tests/test_math.py::test_add - AssertionError: assert 3 == 4\n", encoding="utf-8")
+        real_rc = root / "tdd-real.json"
+        real_rc.write_text(json.dumps({
+            "version": 1, "command": ["pytest", "tests/test_math.py"], "cwd": str(s19), "exit_code": 1,
+            "head": s19_head, "status_porcelain": [], "dirty_hashes": {},
+            "log_path": str(real_log), "output_sha256": "f" * 64,
+        }) + "\n", encoding="utf-8")
+        r_realred = invoke(s19, [
+            "release", "--agent", "a1", "--track", "full",
+            "--tdd-red", "pytest tests/test_math.py", "--tdd-red-receipt", str(real_rc),
+        ])
+        assert r_realred.returncode == 0, f"{r_realred.stdout} {r_realred.stderr}"
+        st_red = json.loads(invoke(s19, ["status", "--json"]).stdout)["baton"]
+        assert st_red["evidence"]["tdd_red_exit"] == 1, st_red
+        assert st_red["evidence"]["tdd_red_receipt"] == str(real_rc), st_red
+
     print("HANDOFF_SELF_TEST: PASS")
     return 0
 
@@ -1399,10 +1701,12 @@ def build_parser():
     p_rel.add_argument("--plan", help="task plan path (Phase 4 evidence)")
     p_rel.add_argument("--tdd-red", help="failing-first TDD test command")
     p_rel.add_argument("--tdd-red-exit", type=int, help="exit code of failing-first TDD command (must be non-zero)")
+    p_rel.add_argument("--tdd-red-receipt", help="prove_run.py receipt JSON for TDD RED (rejects exit 0 and env-failure logs)")
     p_rel.add_argument("--tdd-green", help="passing TDD test command")
     p_rel.add_argument("--tdd-green-exit", type=int, help="exit code of passing TDD command (must be 0)")
     p_rel.add_argument("--skip-tdd-reason", help="explicit rationale for skipping TDD RED->GREEN (e.g., docs-only)")
     p_rel.add_argument("--protected-diff", choices=("PASS", "FAIL"), help="protected-diff check verdict")
+    p_rel.add_argument("--protected-diff-receipt", help="fresh prove_run.py receipt JSON from check_protected_diff.py (required for PASS)")
     p_rel.add_argument("--merge-evidence", help="path to MERGE_EVIDENCE.md")
     p_rel.add_argument("--skill-loaded", action="append", help="record a loaded skill name (repeatable)")
     p_rel.add_argument("--skip-gate-reason", help="explicit rationale for skipping QA/Phase 7 gate")

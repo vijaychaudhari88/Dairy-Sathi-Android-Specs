@@ -1,0 +1,18 @@
+#!/bin/sh
+# Harness-blind pre-push hook template (opt-in: git config core.hooksPath .githooks).
+set -eu
+if [ ! -f "scripts/check_verify_drift.py" ] || ! command -v python3 >/dev/null 2>&1; then
+  exit 0
+fi
+rc=0
+for dir in .opencode/skills .agents/skills; do
+  [ -d "$dir" ] || continue
+  for skill in "$dir"/verify-*/SKILL.md; do
+    [ -f "$skill" ] || continue
+    if ! python3 scripts/check_verify_drift.py --skill "$skill"; then
+      echo "WARN: Verification skill drift detected in $skill; run /sdlc-verify-maintain before pushing." >&2
+      rc=1
+    fi
+  done
+done
+exit "$rc"
