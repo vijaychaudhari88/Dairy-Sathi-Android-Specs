@@ -6,12 +6,15 @@
 
 ## 1. Stack & Platform Lock (Anti-Drift)
 - **Target Platform**: Personal, offline-first **native Android application**.
-- **Allowed Stack**:
-  - Kotlin `2.4.21` + Jetpack Compose (`BOM 2025.12.00`) + Material 3
-  - Room SQLite `2.8.5` (local persistence)
+- **Allowed Stack** (authoritative version pins live in [`gradle/libs.versions.toml`](gradle/libs.versions.toml)):
+  - Kotlin `2.4.21` + AGP `9.5.1` + KSP `2.3.14` + Jetpack Compose (`BOM 2025.12.00`) + Material 3
+  - Room SQLite `2.8.5` (local persistence), DataStore `1.3.0`, WorkManager `2.10.1`, Hilt `2.61`
+  - Optional/future sync libraries present in catalog (`OkHttp 4.12.0`, `Retrofit 2.11.0`): MUST NOT introduce cloud-required runtime flows (app stays 100% offline-first in the barn)
   - Package: `com.vghost.dairysathiapp` (spec docs reference `com.dairysathi.app`)
   - Android SDK: `compileSdk = 36`, `targetSdk = 36`, `minSdk = 26`, `JDK 21` (`JavaVersion.VERSION_21`)
   - On-device build/test runner: `adev ./gradlew testDebugUnitTest --no-daemon` and `adev ./gradlew assembleDebug --no-daemon` (never parallel Gradle daemons on-device)
+  - APK size budget task: `./gradlew verifyApkSizeBudget` (`14 MB` warn / `15 MB` fail / `20 MB` escalation)
+  - **Pre-release gap (tracked)**: `app/build.gradle.kts` currently sets `release { isMinifyEnabled = false; signingConfig = debug }`; enable R8 minification + release keystore signing before Play Store distribution.
 - **AntiGem Environment Guardrails**:
   - Keep project files inside `$HOME/AndroidProjects/dairy-sathi` (never `/sdcard`); temp files & receipts in `$TMPDIR` (never `/tmp`).
   - Never run `sudo`/`su`/`adb`/`rish` unless explicitly requested by the user.
@@ -124,5 +127,6 @@ Enforced at both `domain/` validation and UI layers:
   5. `docs/profile.md` & `docs/profiles/android.md` (Android verify stack & Play halt-and-hotfix rules)
   6. `docs/TOOLS.md` (lazy registry of preserved skills, overlap candidates, CLIs/MCPs)
   7. Directory/spec contracts: `docs/designs/`, `docs/prd/` (63 specs), `docs/plan/` (50 phases / 300 steps), `docs/agent-index/lookup.py` (`python3 docs/agent-index/lookup.py step <NNN>`), `openspec/project.md`, `.interface-design/system.md`
+- **ADR vs. Live Catalog Note**: `docs/adr/ADR-001-native-kotlin-compose-room.md` cites `composeBom = 2026.09.00`; live `gradle/libs.versions.toml` pins `2025.12.00`. Live code/catalog wins when docs disagree.
 - **Evidence Receipts Outside Repo**: Store verification receipts outside git (e.g., `--receipt "$TMPDIR/dairy-sathi-receipt.json"`).
 - **Claude Code Plugin Isolation**: `.claude/settings.local.json` keeps global `superpowers@superpowers-dev`, `egm@egm`, and `agent-skills@addy-agent-skills` disabled inside this repo.
