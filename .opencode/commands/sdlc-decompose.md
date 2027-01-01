@@ -5,4 +5,4 @@ agent: sdlc-planner
 
 Phase 4 Decompose for $ARGUMENTS. Load `writing-plans`, `to-tickets`, `handoff`, `karpathy-guidelines`, `principle-*` by exact ID. Write `templates/feature_list.json` tasks with dependencies, context-window sizing, and verification commands; do not expand approved scope.
 
-Hard gate: read the phase's primary `.agents/skills/<name>/SKILL.md` first (print `Skills loaded: <paths>`), run ONE phase this turn, update `handoff.py` with real artifacts/`prove_run.py` receipts (never hand-write JSON or self-review `3b`), then STOP at the human gate.
+Hard gate: read the phase's primary `.agents/skills/<name>/SKILL.md` **in full** (print exact paths under `Skills loaded:`), run ONE phase this turn, call `handoff.py release` with `--plan <path>` and real flags, paste `handoff.py next` stdout verbatim, then STOP at the human gate.

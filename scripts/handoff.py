@@ -18,6 +18,7 @@ DEFAULT_STATE_DIR = ".sdlc-state"
 SAFE_BRANCH_RE = re.compile(r"[^A-Za-z0-9._-]+")
 HEX_SHA_RE = re.compile(r"^[0-9a-fA-F]{7,40}$")
 SELF_REVIEW_RE = re.compile(r"\b(self[-_\s]?check|self[-_\s]?review|inline[-_\s]?self|pending|todo|tbd)\b", re.IGNORECASE)
+PLACEHOLDER_REVIEW_RE = re.compile(r"(?i)^(self|none|n/a|na|tbd|pending|ok|pass|done)$")
 ENV_FAILURE_RE = re.compile(
     r"(?i)("
     r"JAVA_HOME\s+is\s+not\s+set"
@@ -56,7 +57,7 @@ def _validate_design_review(cwd, value, agent):
     text = str(value or "").strip()
     if not text:
         return False, "empty --design-review value"
-    if SELF_REVIEW_RE.search(text):
+    if SELF_REVIEW_RE.search(text) or PLACEHOLDER_REVIEW_RE.match(text):
         return False, f"self-review/pending phrase rejected in --design-review: {text!r}"
     if text.startswith("fresh:"):
         reviewer = text[len("fresh:"):].strip()
@@ -65,9 +66,12 @@ def _validate_design_review(cwd, value, agent):
         if reviewer == str(agent or "").strip():
             return False, f"--design-review reviewer {reviewer!r} must be distinct from --agent {agent!r}"
         return True, None
+    looks_like_path = ("/" in text) or text.lower().endswith((".md", ".txt", ".json"))
     resolved = _resolve_inside_repo(cwd, text)
     if resolved is not None and resolved.is_file():
         return True, None
+    if looks_like_path:
+        return False, f"--design-review file not found inside repo (or is a symlink): {text!r}"
     return False, f"--design-review must be an existing repo file or fresh:<reviewer> distinct from --agent (got: {text!r})"
 
 
@@ -627,40 +631,24 @@ def cmd_release(args, cwd):
 
     # Transition & gate checks (when moving to a phase).
     if args.phase is not None and target_phase != prev_phase:
-        # 1. Full track: block advancing to Phase 5+ from pre-build without 3, 3b, 4.
+        missing_all = []
+        # 1. Full track: require 3, 3b, 4 before advancing to Phase 5+ from pre-build.
         if track == "full" and target_phase in BUILD_AND_LATER_PHASES and (prev_phase is None or prev_phase in PRE_BUILD_PHASES):
-            missing_design = []
             spec_val = evidence.get("spec_path")
             spec_ok = bool(spec_val and (_resolve_inside_repo(cwd, spec_val) or Path()).is_file())
             if not (spec_ok or "3" in skipped_phases):
-                missing_design.append(("3", "spec_path (--spec existing file)"))
+                missing_all.append(("3", "spec_path (--spec existing file)"))
             if not ("3b" in completed_phases or "3b" in skipped_phases):
-                missing_design.append(("3b", "3b in ledger (--complete 3b with --design-review or --skip 3b --skip-reason)"))
+                missing_all.append(("3b", "3b in ledger (--complete 3b with --design-review or --skip 3b --skip-reason)"))
             plan_val = evidence.get("plan_path")
             plan_ok = bool(plan_val and (_resolve_inside_repo(cwd, plan_val) or Path()).is_file())
             if not (plan_ok or "4" in skipped_phases):
-                missing_design.append(("4", "plan_path (--plan existing file)"))
-            if missing_design:
-                if args.force_skip_gate:
-                    for mp, _ in missing_design:
-                        skipped_phases[mp] = override_reason
-                else:
-                    detail = ", ".join(f"{mp} ({lbl})" for mp, lbl in missing_design)
-                    msg = f"REFUSED: cannot advance to phase {target_phase} on full track; missing: {detail} (or pass --skip <phase> --skip-reason / --force-skip-gate --skip-reason)"
-                    emit({"ok": False, "error": msg, "branch": branch_key, "missing": [mp for mp, _ in missing_design]}, args.json, [msg])
-                    return 3
+                missing_all.append(("4", "plan_path (--plan existing file)"))
 
-        # 2. TDD gate: block advancing from Phase 5 to Phase 6 or 7 without RED->GREEN or --skip-tdd-reason.
-        if prev_phase == "5" and target_phase in ("6", "7") and not _check_tdd_evidence(evidence):
-            if args.force_skip_gate:
-                evidence["skip_tdd_reason"] = override_reason
-            else:
-                msg = (
-                    f"REFUSED: cannot advance from phase 5 to {target_phase}; missing failing-first TDD evidence "
-                    "(--tdd-red-exit <nonzero> and --tdd-green-exit 0) or --skip-tdd-reason"
-                )
-                emit({"ok": False, "error": msg, "branch": branch_key, "missing": ["tdd_red_green"]}, args.json, [msg])
-                return 3
+        # 2. TDD gate: block advancing from Phase 5 to 6/7, or jumping pre-build -> 7, without RED->GREEN or --skip-tdd-reason.
+        if ((prev_phase == "5" and target_phase in ("6", "7")) or (prev_phase in PRE_BUILD_PHASES and target_phase == "7")):
+            if not _check_tdd_evidence(evidence) and "5" not in skipped_phases:
+                missing_all.append(("5", "TDD RED->GREEN (--tdd-red-exit <nonzero> and --tdd-green-exit 0) or --skip-tdd-reason"))
 
         # 3. QA gate: block advancing to Phase 7 without qa_receipt or protected_diff_verdict == PASS.
         if target_phase == "7":
@@ -670,17 +658,28 @@ def cmd_release(args, cwd):
                 or bool((evidence.get("skip_gate_reason") or "").strip())
             )
             if not qa_ok:
-                if args.force_skip_gate:
-                    evidence["skip_gate_reason"] = override_reason
-                    if "6" not in completed_phases and "6" not in skipped_phases:
-                        skipped_phases["6"] = override_reason
-                else:
-                    msg = (
-                        "REFUSED: cannot advance to phase 7; missing qa_receipt (--receipt) or "
-                        "--protected-diff PASS (or --skip-gate-reason)"
-                    )
-                    emit({"ok": False, "error": msg, "branch": branch_key, "missing": ["qa_receipt_or_protected_diff"]}, args.json, [msg])
-                    return 3
+                missing_all.append(("6", "qa_receipt (--receipt) or --protected-diff PASS (or --skip-gate-reason)"))
+
+        if missing_all:
+            if args.force_skip_gate:
+                for mp, _ in missing_all:
+                    if mp in ("3", "3b", "4"):
+                        skipped_phases[mp] = override_reason
+                    elif mp == "5":
+                        evidence["skip_tdd_reason"] = override_reason
+                    elif mp == "6":
+                        evidence["skip_gate_reason"] = override_reason
+                        if "6" not in completed_phases and "6" not in skipped_phases:
+                            skipped_phases["6"] = override_reason
+            else:
+                detail = ", ".join(f"{mp} ({lbl})" for mp, lbl in missing_all)
+                msg = (
+                    f"REFUSED: cannot advance from phase {prev_phase or 'none'} to {target_phase} "
+                    f"on {track} track; missing: {detail} "
+                    "(or pass --skip <phase> --skip-reason / --force-skip-gate --skip-reason)"
+                )
+                emit({"ok": False, "error": msg, "branch": branch_key, "missing": [mp for mp, _ in missing_all]}, args.json, [msg])
+                return 3
 
         # 4. Full track Phase 7 -> 8 gate: require existing --merge-evidence or --skip-gate-reason.
         if track == "full" and prev_phase == "7" and target_phase == "8":
@@ -750,6 +749,16 @@ def cmd_release(args, cwd):
     return 0
 
 
+def _check_expect_task(baton, expect_task):
+    if not expect_task:
+        return None, False
+    stored = str((baton or {}).get("task") or "").strip()
+    exp = str(expect_task).strip()
+    if stored and exp and stored != exp:
+        return f"baton task mismatch ({stored} != {exp}) — run claim --task {exp}", True
+    return None, False
+
+
 def cmd_status(args, cwd):
     branch_key, dirty, raw_branch = detect_git_state(cwd, args.state_dir)
     sdir, bpath = state_path_for(cwd, args.state_dir, branch_key)
@@ -761,6 +770,10 @@ def cmd_status(args, cwd):
         return 1
 
     active, age_s, remaining_s = claim_status(baton, now)
+    mismatch_msg, task_mismatch = _check_expect_task(baton, args.expect_task)
+    task_val = (baton or {}).get("task")
+    task_label = str(task_val).strip() if task_val else "UNCLAIMED"
+    updated_at = (baton or {}).get("updated_at")
     data = {
         "branch": branch_key,
         "git_branch": raw_branch,
@@ -770,6 +783,9 @@ def cmd_status(args, cwd):
         "claim_active": active,
         "claim_age_seconds": age_s,
         "claim_remaining_seconds": remaining_s,
+        "task": task_val,
+        "updated_at": updated_at,
+        "task_mismatch": task_mismatch,
         "baton": baton,
     }
     if not baton:
@@ -777,18 +793,30 @@ def cmd_status(args, cwd):
     else:
         holder = baton.get("holder") or "none"
         state_lbl = "active" if active else ("expired" if baton.get("holder") else "released")
+        track = baton.get("track") or "full"
+        max_retry = 1 if track == "fast" else 2
+        retry_round = int(baton.get("retry_round") or 0)
+        progress_strip = _build_progress_strip(
+            baton.get("active_phase"), track,
+            baton.get("completed_phases"), baton.get("skipped_phases"),
+        )
         lines = [
+            f"Task: {task_label} | Progress: {progress_strip} | Track: {track} | Retry: {retry_round}/{max_retry}",
+            f"Baton: {bpath} @ {updated_at or 'unknown'}",
             f"HANDOFF_STATUS: branch={branch_key} dirty={dirty} claim={state_lbl} "
             f"holder={holder} age_s={age_s} rem_s={remaining_s}",
             f"  phase={baton.get('active_phase')} track={baton.get('track')} "
-            f"task={baton.get('task')} retry_round={baton.get('retry_round', 0)} "
+            f"task={task_val} retry_round={retry_round} "
             f"fresh_review={baton.get('fresh_review_required', False)}",
             f"  receipt={baton.get('last_receipt')} next={baton.get('next_command')}",
         ]
         if baton.get("note"):
             lines.append(f"  note={baton.get('note')}")
+    if mismatch_msg:
+        print(f"WARN: {mismatch_msg}", file=sys.stderr)
+        lines.append(f"WARN: {mismatch_msg}")
     emit(data, args.json, lines)
-    return 0
+    return 3 if task_mismatch else 0
 
 
 def _safe_read_text(path):
@@ -1027,15 +1055,27 @@ def cmd_next(args, cwd):
                 resume_prompt = f"Draft the design doc under docs/designs/*.md (existing inputs: {', '.join(design_inputs)})."
 
     progress_strip = _build_progress_strip(phase_key, track, completed_phases, skipped_phases)
+    task_val = (baton or {}).get("task")
+    task_label = str(task_val).strip() if task_val else "UNCLAIMED"
+    updated_at = (baton or {}).get("updated_at")
+    mismatch_msg, task_mismatch = _check_expect_task(baton, args.expect_task)
+    if mismatch_msg:
+        warnings.append(mismatch_msg)
+        print(f"WARN: {mismatch_msg}", file=sys.stderr)
     reply1_note = "recommended"
     if fresh_session and retry_round > 0:
         reply1_note = "re-run fresh review; required before approval"
     elif fresh_session:
         reply1_note = "fresh session required"
+    baton_line = f"Baton: {bpath} @ {updated_at or 'unknown'}" if baton else "Baton: none (heuristic)"
     data = {
         "schema_version": 2,
         "source": source,
         "branch": branch_key,
+        "task": task_val,
+        "updated_at": updated_at,
+        "baton_file": str(bpath) if baton else None,
+        "task_mismatch": task_mismatch,
         "track": track,
         "phase": phase_key,
         "next_command": next_command,
@@ -1055,7 +1095,8 @@ def cmd_next(args, cwd):
         "warnings": warnings,
     }
     lines = [
-        f"Progress: {progress_strip} | Track: {track} | Retry: {retry_round}/{max_retry}",
+        f"Task: {task_label} | Progress: {progress_strip} | Track: {track} | Retry: {retry_round}/{max_retry}",
+        baton_line,
         f"Source: {source} | Gate: {gate} | Fresh session: {'yes' if fresh_session else 'no'}",
         f"Reply:  1 = Continue → {next_command} ({reply1_note})",
         f"        2 = Optional → {opt_cmd}",
@@ -1067,7 +1108,7 @@ def cmd_next(args, cwd):
     for w in warnings:
         lines.append(f"WARN: {w}")
     emit(data, args.json, lines)
-    return 0
+    return 3 if task_mismatch else 0
 
 
 def cmd_clear(args, cwd):
@@ -1663,6 +1704,53 @@ def run_self_test():
         assert st_red["evidence"]["tdd_red_exit"] == 1, st_red
         assert st_red["evidence"]["tdd_red_receipt"] == str(real_rc), st_red
 
+        # 8. Step 35: Task ID visibility, --expect-task, 3/3b/4->7 missing 5+6, --complete 0, --design-review file check
+        s35 = root / "step35"
+        s35.mkdir()
+        git_ok(s35, ["init", "-b", "main"])
+        git_ok(s35, ["config", "user.email", "test@example.local"])
+        git_ok(s35, ["config", "user.name", "Test"])
+        (s35 / "AGENTS.md").write_text("# AGENTS\n", encoding="utf-8")
+        (s35 / "docs" / "designs").mkdir(parents=True)
+        (s35 / "docs" / "designs" / "d.md").write_text("# Design\n", encoding="utf-8")
+        (s35 / "docs" / "reviews").mkdir(parents=True)
+        (s35 / "docs" / "reviews" / "step35-design-review-3b.md").write_text("# Review 3b\nApproved.\n", encoding="utf-8")
+        (s35 / "plans").mkdir()
+        (s35 / "plans" / "p.md").write_text("# Plan\n", encoding="utf-8")
+        commit_all(s35, "init s35")
+
+        # 8a. --complete 0 marks 0✓ cleanly and Task: UNCLAIMED shown when no task set
+        r_c0 = invoke(s35, ["release", "--agent", "a1", "--track", "full", "--phase", "1", "--complete", "0", "--next", "/sdlc-plan"])
+        assert r_c0.returncode == 0, f"{r_c0.stdout} {r_c0.stderr}"
+        t_c0 = invoke(s35, ["next"]).stdout
+        assert "Task: UNCLAIMED | Progress: [0✓ 1▶" in t_c0, t_c0
+        assert "Baton: " in t_c0, t_c0
+
+        # 8b. Claim STEP-019 -> Task: STEP-019 visible; --expect-task mismatch exits 3, match exits 0
+        assert invoke(s35, ["claim", "--agent", "a1", "--task", "STEP-019", "--track", "full", "--phase", "3"]).returncode == 0
+        t_s19_next = invoke(s35, ["next"]).stdout
+        t_s19_stat = invoke(s35, ["status"]).stdout
+        assert "Task: STEP-019 | Progress:" in t_s19_next, t_s19_next
+        assert "Task: STEP-019 | Progress:" in t_s19_stat, t_s19_stat
+        r_mm_next = invoke(s35, ["next", "--expect-task", "STEP-020"])
+        assert r_mm_next.returncode == 3 and "task mismatch" in r_mm_next.stderr, r_mm_next.stderr
+        r_mm_stat = invoke(s35, ["status", "--expect-task", "STEP-020", "--json"])
+        assert r_mm_stat.returncode == 3 and json.loads(r_mm_stat.stdout)["task_mismatch"] is True, r_mm_stat.stdout
+        assert invoke(s35, ["next", "--expect-task", "STEP-019"]).returncode == 0
+
+        # 8c. Missing --design-review file exits 3; placeholder exits 3; real file passes
+        r_miss_dr = invoke(s35, ["release", "--agent", "a1", "--track", "full", "--phase", "3b", "--design-review", "docs/reviews/missing-3b.md"])
+        assert r_miss_dr.returncode == 3 and "not found" in r_miss_dr.stdout, r_miss_dr.stdout
+        r_ph_dr = invoke(s35, ["release", "--agent", "a1", "--track", "full", "--phase", "3b", "--design-review", "self"])
+        assert r_ph_dr.returncode == 3, r_ph_dr.stdout
+        assert invoke(s35, ["release", "--agent", "a1", "--track", "full", "--phase", "3", "--complete", "1", "--spec", "docs/designs/d.md"]).returncode == 0
+        assert invoke(s35, ["release", "--agent", "a1", "--track", "full", "--phase", "4", "--complete", "3b", "--design-review", "docs/reviews/step35-design-review-3b.md", "--plan", "plans/p.md"]).returncode == 0
+
+        # 8d. Jumping 4 -> 7 without 5 (TDD) and 6 (QA) exits 3 naming BOTH 5 and 6
+        r_4to7 = invoke(s35, ["release", "--agent", "a1", "--track", "full", "--phase", "7", "--next", "/sdlc-review"])
+        assert r_4to7.returncode == 3, f"expected 3 on 4->7 jump, got {r_4to7.returncode}: {r_4to7.stdout}"
+        assert "5 (TDD" in r_4to7.stdout and "6 (qa_receipt" in r_4to7.stdout, r_4to7.stdout
+
     print("HANDOFF_SELF_TEST: PASS")
     return 0
 
@@ -1713,8 +1801,10 @@ def build_parser():
     p_rel.add_argument("--force-skip-gate", action="store_true", help="override transition gate with explicit --skip-reason")
     p_rel.add_argument("--force", action="store_true", help="release even if held by another agent")
 
-    sub.add_parser("status", parents=[common], help="read-only baton status for current branch")
-    sub.add_parser("next", parents=[common], help="read-only state detector: suggest next phase/command and 1/2/3 choices")
+    p_status = sub.add_parser("status", parents=[common], help="read-only baton status for current branch")
+    p_status.add_argument("--expect-task", help="exit 3 with WARN if baton task differs from expected ID")
+    p_next = sub.add_parser("next", parents=[common], help="read-only state detector: suggest next phase/command and 1/2/3 choices")
+    p_next.add_argument("--expect-task", help="exit 3 with WARN if baton task differs from expected ID")
 
     p_clear = sub.add_parser("clear", parents=[common], help="remove current branch baton file")
     p_clear.add_argument("--force", action="store_true", help="remove even if an active claim exists")
