@@ -1,6 +1,12 @@
 package com.vghost.dairysathiapp
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -98,7 +104,21 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import java.time.Clock
 
+@AndroidEntryPoint
 class MainActivity : FragmentActivity() {
+
+    private val _deepLinkUri = MutableStateFlow<Uri?>(null)
+    val deepLinkUri: StateFlow<Uri?> = _deepLinkUri.asStateFlow()
+
+    fun consumeDeepLink() {
+        _deepLinkUri.value = null
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        _deepLinkUri.value = intent.data
+    }
 
     private lateinit var db: DairySathiDatabase
     private lateinit var onboardingRepo: RoomOnboardingRepository
@@ -125,6 +145,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        _deepLinkUri.value = intent?.data
 
         db = DairySathiDatabase.build(applicationContext)
         onboardingRepo = RoomOnboardingRepository(db)
