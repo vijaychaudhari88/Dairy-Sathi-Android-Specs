@@ -7,6 +7,11 @@ build/
 .kotlin/
 .maestro/diffs/
 
+# signing keys & Firebase config (keep app/schemas/ tracked)
+*.jks
+*.keystore
+google-services.json
+
 # knowledge base originals (provenance kept in entry frontmatter)
 raw/
 
