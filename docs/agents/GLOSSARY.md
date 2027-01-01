@@ -137,3 +137,52 @@ These locks must be enforced at both the `domain/` rule layer (infallible valida
 | Prolapse | ગર્ભાશય બહાર આવવું | प्रोलेप्स | Prolapse |
 | Stillbirth | મરેલું બચ્ચું જન્મવું | मृत बच्चा जन्म | Stillbirth |
 | Abortion | ગર્ભપાત | गर्भपात | Abortion |
+
+---
+
+## 8. Slice 3: Veterinary Health, Mastitis, Withdrawal & EVP Terminology
+
+### 8.1 Vernacular Barn Glossary (`gu-IN` / `hi-IN` / `en-IN`)
+| Concept | Gujarati (`gu-IN`) | Hindi (`hi-IN`) | English (`en-IN`) |
+|---|---|---|---|
+| Health | આરોગ્ય | स्वास्थ्य | Health |
+| Vaccination | રસીકરણ | टीकाकरण | Vaccination |
+| Deworming | કૃમિનાશક | कृमिनाशक (डीवर्मिंग) | Deworming |
+| Dehorning / Disbudding | શિંગડા કાપવા / દામ | सींग दागना / डीहॉर्निंग | Dehorning / Disbudding |
+| Treatment | સારવાર | उपचार / इलाज | Treatment |
+| Mastitis | ગળાનો સોજો / થનેલા | थनेला | Mastitis |
+| Milk Withdrawal Period | દૂધ બંધ સમય (દવા પ્રતિબંધ અવધિ) | दूध निकासी अवधि | Milk Withdrawal Period |
+| Ethno-Veterinary Practice (EVP) | આયુર્વેદિક / EVP (દેશી ઉપચાર) | आयुर्वेदिक / EVP | Ethno-Veterinary (EVP) |
+
+### 8.2 Canonical Slice 3 Domain & Safety Rules
+- **Active Drug Milk Withdrawal Lock (`દૂધ બંધ સમય`)**: While `todayEpochDay <= withdrawal_end_epoch_day`, commercial milk sales are strictly blocked (`Sold = 0` enforced) and all logged milk routes to `Waste`.
+- **Quarantine Lock (`ક્વોરેન્ટાઇન`)**: Animals with `is_quarantined = true` are strictly blocked from sales, dispatches, and herd transfers until quarantine is explicitly cleared.
+- **Cattle-Only `<30d` Dehorning Cap (`શિંગડા કાપવા / દામ`)**: Permitted strictly for `Species.CATTLE` with `ageDays < 30`; hard-blocked for `Species.BUFFALO` and any animal `>= 30d`.
+- **NDDB EVP vs. Allopathic Distinction (`આયુર્વેદિક / EVP`)**: NDDB Ethno-Veterinary Practice (EVP) preparations carry zero/minimal residue (`withdrawalDays = 0` unless flagged) and are tracked separately from allopathic antibiotics/anthelmintics with mandatory withdrawal days.
+- **Mastitis Quarter Matrix (`થનેલા`)**: Tracks quarter-level (`LF`, `RF`, `LH`, `RH` — Left Fore, Right Fore, Left Hind, Right Hind) severity, CMT/clinical status, and treatment/withdrawal linkage.
+
+---
+
+## 9. Slice 4: Milk Production, Sold-First Allocation, Co-op Fat/SNF/CLR & OCR/SMS Terminology
+
+### 9.1 Vernacular Barn Glossary (`gu-IN` / `hi-IN` / `en-IN`)
+| Concept | Gujarati (`gu-IN`) | Hindi (`hi-IN`) | English (`en-IN`) |
+|---|---|---|---|
+| Milk Production | દૂધ ઉત્પાદન | दूध उत्पादन | Milk Production |
+| Morning / Midday / Evening | સવાર / બપોર / સાંજ | सुबह / दोपहर / शाम | Morning / Midday / Evening |
+| Home Consumption | ઘર વપરાશ | घर उपयोग | Home Consumption |
+| Cooperative / Mandli | મંડળી / સહકારી ડેરી | मंडली / सहकारी डेयरी | Cooperative / Mandli |
+| Fat / SNF / CLR | ફેટ / SNF / CLR | फैट / SNF / CLR | Fat / SNF / CLR |
+| Milk Slip OCR | દૂધ સ્લિપ OCR | दूध पर्ची OCR | Milk Slip OCR |
+| Acute Milk Drop (`>20%`) | તીવ્ર દૂધ ઘટાડો (`>20%`) | तीव्र दूध गिरावट (`>20%`) | Acute Milk Drop (`>20%`) |
+| 15-Day Billing Cycle | ૧૫ દિવસનું બિલ | 15-दिन का बिल | 15-Day Billing Cycle |
+
+### 9.2 Canonical Slice 4 Dimensional & Domain Rules
+- **Integer Milliliter (`Long` mL) Volume Conservation**: All milk volumes (`total_ml`, `sold_ml`, `calf_ml`, `waste_ml`, `home_ml`) are stored and computed in integer milliliters (`Long` mL, `1 L = 1,000 mL`). Display-only `L` conversion happens at the UI boundary.
+- **Sold-First Reverse Allocation**: `home_ml = total_ml - sold_ml - calf_ml - waste_ml` with strict non-negative conservation (`sold_ml + calf_ml + waste_ml <= total_ml`).
+- **Integer Paise (`Long` paise) Money Conservation**: All cooperative rates, gross/net payouts, deductions, and `is_auto_generated` income ledger entries are stored in `Long` paise (`₹1 = 100 paise`) with `₹1,50,000` Indian lakhs/crores grouping at the UI boundary.
+- **Epoch Day vs. Timestamp Separation**: Session dates and 15-day billing cycle bounds use `epochDay: Long` (`DD/MM/YYYY` in UI), distinct from `created_at` / `updated_at` epoch-millisecond timestamps.
+- **Cross-Slice Safety Locks**:
+  - `Sex.MALE` and `<730d` calves are hard-blocked from milking sessions.
+  - Active Slice 3 drug withdrawal (`todayEpochDay <= withdrawal_end_epoch_day`) enforces `sold_ml = 0L` and defaults milk to `waste_ml` unless explicitly overridden via `"WITHDRAWAL_CALF_FEED_OVERRIDE"`.
+  - Acute milk drop (`>20%` vs. 7-day rolling baseline or Wood's Gamma curve) raises `milk_drop_alerts` and links directly to Slice 3's `mastitis_records.trigger_milk_drop_id`.
