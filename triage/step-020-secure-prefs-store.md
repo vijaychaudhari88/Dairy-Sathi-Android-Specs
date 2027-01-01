@@ -63,11 +63,11 @@ Must handle `KeyStoreException` / key-corruption / AEAD tamper recovery safely b
 
 ## Acceptance Criteria
 
-- [ ] Stored values are encrypted on disk (unreadable plaintext in app-data dump / file inspection).
-- [ ] All 9 required keys (`device_id`, `auth_token_last_refresh`, `last_active_epoch_ms`, `pin_hash`, `pin_salt`, `pin_failed_attempts`, `pin_lockout_until_ms`, `sqlcipher_enabled`, `rolling_clock_offsets_json`) round-trip accurately with sensible defaults when absent/reset.
-- [ ] Corrupted-key / `KeyStoreException` / tampered-file recovery resets encrypted prefs cleanly without crashing launch and without touching Room DB.
-- [ ] Zero plaintext secrets, keys, IVs, or raw exception messages logged.
-- [ ] Unit/Robolectric tests pass via `adev ./gradlew testDebugUnitTest --no-daemon` and `adev ./gradlew assembleDebug --no-daemon`.
+- [x] Stored values are encrypted on disk (unreadable plaintext in app-data dump / file inspection).
+- [x] All 9 required keys (`device_id`, `auth_token_last_refresh`, `last_active_epoch_ms`, `pin_hash`, `pin_salt`, `pin_failed_attempts`, `pin_lockout_until_ms`, `sqlcipher_enabled`, `rolling_clock_offsets_json`) round-trip accurately with sensible defaults when absent/reset.
+- [x] Corrupted-key / `KeyStoreException` / tampered-file recovery resets encrypted prefs cleanly without crashing launch and without touching Room DB.
+- [x] Zero plaintext secrets, keys, IVs, or raw exception messages logged.
+- [x] Unit/Robolectric tests pass via `adev ./gradlew testDebugUnitTest --no-daemon` and `adev ./gradlew assembleDebug --no-daemon`.
 
 ## Dependencies and Constraints
 

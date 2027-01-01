@@ -39,7 +39,9 @@
 | Final `:app:assembleDebug` (post-fix) | `0` | `BUILD SUCCESSFUL` | `/data/user/0/ai.antigem/files/usr/tmp/s020-final-debug.json` |
 | Final `:app:assembleRelease` (post-fix) | `0` | `BUILD SUCCESSFUL` | `/data/user/0/ai.antigem/files/usr/tmp/s020-final-release.json` |
 | Final `:app:verifyApkSizeBudget` (post-fix) | `0` | **`13.09 MB` (`13,721,502` bytes)** — under `14 MB` warn / `15 MB` fail budget | `/data/user/0/ai.antigem/files/usr/tmp/s020-final-apk-budget.json` |
-| Final `:app:lintDebug` (post-fix) | `1` | `TOTAL=88` (`3` pre-existing `StateFlowValueCalledInComposition` errors in `ui/health/`, `85` warnings); **`0` errors in `core/security/`**, `2` warnings in `SecurePrefsStore.kt` (`ApplySharedPref` L112 intentional synchronous `.commit()`, `UseKtx` L109 style) | `/data/user/0/ai.antigem/files/usr/tmp/s020-final-lint.json` |
+| Final `:app:lintDebug` (post-fix) | `1` | `TOTAL=88` (`3` pre-existing `StateFlowValueCalledInComposition` errors in `ui/health/MastitisAndEvpScreenTest.kt:131,154` & `TreatmentQuarantineAndWithdrawalTest.kt:187`, `85` warnings); **`0` errors in `core/security/`**, `2` warnings in `SecurePrefsStore.kt` (`ApplySharedPref` L112 intentional sync `.commit()`, `UseKtx` L109 style) | `/data/user/0/ai.antigem/files/usr/tmp/s020-final-lint.json` |
+| Protected-diff `--head` (superseded — pre-`13d852c`) | `0` *(empty diff)* | Disclosed: ran `git diff HEAD` on a clean tree (`0` files inspected — did NOT inspect `f17e52c`) | `/data/user/0/ai.antigem/files/usr/tmp/s020-head-protected-diff.json` |
+| Protected-diff `--commit f17e52c` (real commit check) | `1` *(PO-approved manifest)* | `INSPECTED_FILES: 11`, `CODE_PROTECTED_VERDICT: PASS (0 issues)`, `TEST_DIFF_VERDICT: PASS (0 issues)`, `MANIFEST_VERDICT: FAIL (1 issues): app/build.gradle.kts` (PO-approved) | `/data/user/0/ai.antigem/files/usr/tmp/s020-commit-protected-diff.json` |
 
 ## Review Fix Changes Applied (Post-Phase 7)
 
@@ -51,6 +53,8 @@
 
 ## Deferred / Disclosed Gaps
 
+- **Phase 7 human closeout approval:** Approved by Product Owner / Release Manager for deferred release (no standalone Play rollout), acknowledging `gradle/libs.versions.toml` (`+2 -0`) and `app/build.gradle.kts` (`+1 -0`) for `tink-android:1.24.0`, the `3` pre-existing `ui/health/` lint errors, the `2` `SecurePrefsStore.kt` warnings, and open device/Play gates.
+- Old `s020-head-protected-diff.json` (`--head` before pack upgrade `13d852c`) inspected an empty `git diff HEAD` diff; superseded by `s020-commit-protected-diff.json` (`--commit f17e52c`, `INSPECTED_FILES: 11`).
 - Real-device/emulator `AndroidKeyStore` TEE/StrongBox + `AndroidKeysetManager` smoke (API 26 & API 36).
 - R8 minification & Tink consumer keep-rules (`app/build.gradle.kts` still has `isMinifyEnabled = false` and debug signing config).
 - `android:dataExtractionRules` for Android 12+ device-to-device transfer (`AndroidManifest.xml:24` already sets `android:allowBackup="false"`).

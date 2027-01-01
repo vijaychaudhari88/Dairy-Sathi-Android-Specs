@@ -21,7 +21,8 @@
 | Debug APK build | **PASS** | `s020-final-debug.json` (`exit=0`, standalone post-fix build; earlier combined `s020-qa-build-and-budget.json` exited `1` because `verifyApkSizeBudget` ran early) |
 | Release APK build & size budget | **PASS** | `s020-final-release.json` (`exit=0`), `s020-final-apk-budget.json` (`exit=0`): **`13.09 MB` (`13,721,502` bytes)** — under `14 MB` warn / `15 MB` fail budget |
 | Android Lint (`lintDebug`) | **PASS (0 `core/security/` errors)** | `s020-final-lint.json` (`exit=1`): `88` total (`3` pre-existing `ui/health/` errors, `85` warnings); `2` warnings in `SecurePrefsStore.kt` (`ApplySharedPref` L112 intentional sync `.commit()`, `UseKtx` L109 style) |
-| Fresh-context Phase 7 review | **PASS (all 5 minor notes resolved)** | `b0203d76-277f-4dd9-82ed-386feb7df361` ([step-020-merge-evidence.md](step-020-merge-evidence.md)) |
+| Fresh-context Phase 7 review | **PASS (all 5 minor notes resolved; PO approved)** | `b0203d76-277f-4dd9-82ed-386feb7df361` ([step-020-merge-evidence.md](step-020-merge-evidence.md)) |
+| Protected-diff (`--commit f17e52c`) | **PO-APPROVED (`MANIFEST_VERDICT: FAIL: app/build.gradle.kts`)** | `s020-commit-protected-diff.json` (`exit=1`, `INSPECTED_FILES: 11`, `CODE_PROTECTED: PASS`, `TEST_DIFF: PASS`; supersedes empty-diff `s020-head-protected-diff.json`) |
 | Real-device `AndroidKeyStore` / Tink smoke | **PENDING** | API 26 & API 36 device/AVD smoke for `AndroidKeysetManager` + key-loss recovery |
 | Production signing key | **BLOCKER (for Play)** | `app/build.gradle.kts:39` uses `signingConfigs.getByName("debug")` |
 | R8 minification & Tink keep rules | **BLOCKER (for Play)** | `app/build.gradle.kts:32` has `isMinifyEnabled = false`; verify Tink keep rules when enabled |

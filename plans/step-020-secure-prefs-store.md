@@ -45,8 +45,8 @@
 
 ### Task 1: Add Approved Dependency (`tink-android:1.24.0`)
 
-- [ ] **Step 1:** Add `tink = "1.24.0"` and `tink-android = { group = "com.google.crypto.tink", name = "tink-android", version.ref = "tink" }` to `gradle/libs.versions.toml`.
-- [ ] **Step 2:** Add `implementation(libs.tink.android)` to `app/build.gradle.kts`.
+- [x] **Step 1:** Add `tink = "1.24.0"` and `tink-android = { group = "com.google.crypto.tink", name = "tink-android", version.ref = "tink" }` to `gradle/libs.versions.toml`.
+- [x] **Step 2:** Add `implementation(libs.tink.android)` to `app/build.gradle.kts`.
 
 ---
 
@@ -55,7 +55,7 @@
 **Files:**
 - Create: `app/src/test/java/com/vghost/dairysathiapp/core/security/SecurePrefsStoreTest.kt` (`@RunWith(RobolectricTestRunner::class)`)
 
-- [ ] **Step 1: Write all 10 test cases from `SPEC-S020-SECURE-PREFS` §6:**
+- [x] **Step 1: Write all 10 test cases from `SPEC-S020-SECURE-PREFS` §6:**
   1. Ciphertext-at-rest proof (string AND numeric sentinels + JSON key names absent from raw file bytes).
   2. All-9-keys round-trip + explicit `null` safety (`cancel` + `join` first scope before reopening same file).
   3. Defaults on new empty store (`null`, `0L`, `0`, `false`, `"[]"`).
@@ -67,7 +67,7 @@
   9. Privacy check (only bounded `SecurePrefsEventReason` values emitted; `CorruptionException.cause == null`).
   10. Real sentinel `.db` file beside DataStore remains byte-identical after recovery.
 
-- [ ] **Step 2: Run targeted test to prove RED**
+- [x] **Step 2: Run targeted test to prove RED**
   - `python3 scripts/prove_run.py --receipt "$TMPDIR/s020-tdd-red.json" -- ./gradlew :app:testDebugUnitTest --tests "com.vghost.dairysathiapp.core.security.SecurePrefsStoreTest" --no-daemon`
   - Expected: **non-zero exit** (missing `SecurePrefsStore`).
 
@@ -78,7 +78,7 @@
 **Files:**
 - Create: `app/src/main/java/com/vghost/dairysathiapp/core/security/SecurePrefsStore.kt`
 
-- [ ] **Step 1: Write `SecurePrefsStore.kt`** matching `SPEC-S020-SECURE-PREFS` §§2–5 verbatim:
+- [x] **Step 1: Write `SecurePrefsStore.kt`** matching `SPEC-S020-SECURE-PREFS` §§2–5 verbatim:
   - `SecurePrefsData` (all 9 keys + defaults) + `SecurePrefsEventReason` enum.
   - `internal interface SecurePrefsAead` (`encrypt`, `decrypt`, `resetKeyset`).
   - `internal class TinkAndroidAead` with `synchronized(keysetLock)`, lazy `AeadConfig.register()`, `AndroidKeysetManager` using `android-keystore://dairysathi.secure_prefs_master.v1`, synchronous `.commit()` on clear, Keystore entry deletion ignoring missing alias.
@@ -86,7 +86,7 @@
   - `@Singleton class SecurePrefsStore` with `@Inject constructor(@ApplicationContext context: Context)` plus `internal constructor(...)` for tests, exposing `dataFlow`, `readSnapshot()`, `update(...)`, all 7 typed convenience setters, and `clearAll()`.
   - `writeTo()` single-retry on `KeyStoreException` / `GeneralSecurityException` before surfacing bounded error; writes only *after* `encrypt()` succeeds.
 
-- [ ] **Step 2: Run targeted test to prove GREEN**
+- [x] **Step 2: Run targeted test to prove GREEN**
   - `python3 scripts/prove_run.py --receipt "$TMPDIR/s020-tdd-green.json" -- ./gradlew :app:testDebugUnitTest --tests "com.vghost.dairysathiapp.core.security.SecurePrefsStoreTest" --no-daemon`
   - Expected: **exit 0**, all tests pass, `0` failures, `0` skipped.
 
@@ -94,6 +94,6 @@
 
 ### Task 4: Phase 6 Verification & APK Budget Check
 
-- [ ] **Step 1:** Run full debug build & unit tests (`--no-daemon`) with `prove_run.py` receipts.
-- [ ] **Step 2:** Run `assembleRelease` + `verifyApkSizeBudget` (`--no-daemon`) to record exact `tink-android:1.24.0` APK byte delta; escalate if unminified APK exceeds `15 MB`.
-- [ ] **Step 3:** Confirm diff scope (`gradle/libs.versions.toml`, `app/build.gradle.kts`, `SecurePrefsStore.kt`, `SecurePrefsStoreTest.kt`).
+- [x] **Step 1:** Run full debug build & unit tests (`--no-daemon`) with `prove_run.py` receipts.
+- [x] **Step 2:** Run `assembleRelease` + `verifyApkSizeBudget` (`--no-daemon`) to record exact `tink-android:1.24.0` APK byte delta; escalate if unminified APK exceeds `15 MB`.
+- [x] **Step 3:** Confirm diff scope (`gradle/libs.versions.toml`, `app/build.gradle.kts`, `SecurePrefsStore.kt`, `SecurePrefsStoreTest.kt`).
