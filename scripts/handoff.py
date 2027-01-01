@@ -166,6 +166,26 @@ def _validate_protected_diff_receipt(cwd, raw_path, state_dir=DEFAULT_STATE_DIR)
     fresh_ok, fresh_err = _check_receipt_freshness(cwd, data, state_dir=state_dir)
     if not fresh_ok:
         return False, fresh_err
+    log_path_raw = data.get("log_path")
+    if log_path_raw:
+        lp = Path(str(log_path_raw))
+        cand = lp if lp.is_absolute() else (Path(cwd) / lp)
+        if cand.is_symlink():
+            return False, f"refusing symlink protected-diff log_path: {log_path_raw}"
+        if cand.is_file():
+            try:
+                flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+                fd = os.open(str(cand), flags)
+                with os.fdopen(fd, "r", encoding="utf-8", errors="ignore") as fh:
+                    log_text = fh.read()
+            except OSError as exc:
+                return False, f"unreadable protected-diff log_path ({exc})"
+            if "INSPECTED_FILES: 0" in log_text or "WARN: empty diff" in log_text:
+                return (
+                    False,
+                    "check_protected_diff.py receipt shows an empty diff (0 files inspected); "
+                    "re-run with --head (post-commit), --commit <sha>, or --diff <file>",
+                )
     return True, None
 
 
@@ -1027,14 +1047,20 @@ def cmd_next(args, cwd):
     skipped_phases = _normalize_skipped_map((baton or {}).get("skipped_phases"))
     evidence = _normalize_evidence((baton or {}).get("evidence"))
     baton_next = ((baton or {}).get("next_command") or "").strip()
-    if baton and baton_next:
+    raw_phase = baton.get("active_phase") if baton else None
+    has_baton_phase = raw_phase is not None and str(raw_phase) in PHASE_META
+    unchecked_plan_items = 0
+    unchecked_plan_path = None
+    if baton and (has_baton_phase or baton_next):
         source = "baton"
-        next_command = baton_next
-        raw_phase = baton.get("active_phase")
-        phase_key = str(raw_phase) if raw_phase is not None else COMMAND_TO_PHASE.get(next_command.split()[0], "1")
-        if phase_key not in PHASE_META:
-            phase_key = COMMAND_TO_PHASE.get(next_command.split()[0], "1")
-        _, opt_cmd, gate, meta_fresh, meta_prompt = PHASE_META[phase_key]
+        if has_baton_phase:
+            phase_key = str(raw_phase)
+        else:
+            phase_key = COMMAND_TO_PHASE.get(baton_next.split()[0], "1")
+            if phase_key not in PHASE_META:
+                phase_key = "1"
+        meta_next, opt_cmd, gate, meta_fresh, meta_prompt = PHASE_META[phase_key]
+        next_command = baton_next or meta_next
         review_already_done = phase_key in ("3b", "7") and phase_key in completed_phases and not baton.get("fresh_review_required", False)
         fresh_session = bool(baton.get("fresh_review_required", False) or (meta_fresh and not review_already_done))
         resume_prompt = str(baton.get("note") or meta_prompt)
@@ -1043,6 +1069,24 @@ def cmd_next(args, cwd):
             expected_cmd = "/sdlc-design-review" if phase_key == "3b" else "/sdlc-review"
             if next_command.split()[0] != expected_cmd:
                 next_command = expected_cmd
+        if phase_key in ("6", "7", "8", "9"):
+            plan_candidates = []
+            ev_plan = evidence.get("plan_path")
+            if ev_plan:
+                rp = _resolve_inside_repo(cwd, ev_plan)
+                if rp is not None and rp.is_file():
+                    plan_candidates.append((ev_plan, rp))
+            if not plan_candidates:
+                task_slug = str(baton.get("task") or "").strip().lower()
+                for pf in _md_files(Path(cwd) / "plans"):
+                    if not task_slug or task_slug in pf.name.lower():
+                        plan_candidates.append((f"plans/{pf.name}", pf))
+            for rel_p, full_p in plan_candidates:
+                cnt = len(UNCHECKED_TASK_RE.findall(_safe_read_text(full_p)))
+                if cnt > 0:
+                    unchecked_plan_items += cnt
+                    if unchecked_plan_path is None:
+                        unchecked_plan_path = rel_p
     else:
         source = "heuristic"
         phase_key = _detect_phase_heuristic(cwd, track, dirty, last_receipt, receipt_status)
@@ -1092,6 +1136,7 @@ def cmd_next(args, cwd):
         "receipt_status": receipt_status,
         "dirty": dirty,
         "resume_prompt": resume_prompt,
+        "unchecked_plan_items": unchecked_plan_items,
         "warnings": warnings,
     }
     lines = [
@@ -1103,6 +1148,8 @@ def cmd_next(args, cwd):
         f"        3 = Explain  → /sdlc-tutor",
         f"Resume prompt: \"{resume_prompt}\"",
     ]
+    if unchecked_plan_items > 0 and unchecked_plan_path:
+        lines.append(f"Note: {unchecked_plan_items} unchecked checkbox(es) remain in {unchecked_plan_path}")
     if fresh_session:
         lines.append("Open a fresh chat/thread (ideally another harness/model) and paste: /sdlc continue")
     for w in warnings:
@@ -1750,6 +1797,60 @@ def run_self_test():
         r_4to7 = invoke(s35, ["release", "--agent", "a1", "--track", "full", "--phase", "7", "--next", "/sdlc-review"])
         assert r_4to7.returncode == 3, f"expected 3 on 4->7 jump, got {r_4to7.returncode}: {r_4to7.stdout}"
         assert "5 (TDD" in r_4to7.stdout and "6 (qa_receipt" in r_4to7.stdout, r_4to7.stdout
+
+        # 9. Step 36: Baton-first precedence over unchecked plan checkboxes + empty-diff receipt refusal
+        s36 = root / "step36"
+        s36.mkdir()
+        git_ok(s36, ["init", "-b", "main"])
+        git_ok(s36, ["config", "user.email", "test@example.local"])
+        git_ok(s36, ["config", "user.name", "Test"])
+        (s36 / "AGENTS.md").write_text("# A\n", encoding="utf-8")
+        (s36 / "CONSTRAINTS.md").write_text("# C\n", encoding="utf-8")
+        (s36 / "GLOSSARY.md").write_text("# G\n", encoding="utf-8")
+        (s36 / "triage").mkdir()
+        (s36 / "triage" / "T-1.md").write_text("status: approved\n", encoding="utf-8")
+        (s36 / "docs" / "designs").mkdir(parents=True)
+        (s36 / "docs" / "designs" / "d.md").write_text("# Design\n\n## Review Revisions\nDone.\n", encoding="utf-8")
+        (s36 / "plans").mkdir()
+        (s36 / "plans" / "step-020.md").write_text("- [ ] pending check\n- [ ] second check\n", encoding="utf-8")
+        commit_all(s36, "init s36")
+        s36_head = git_ok(s36, ["rev-parse", "HEAD"])
+
+        # 9a. No baton + unchecked plan lines -> still heuristic Phase 5
+        d_s36_h = next_json(s36)
+        assert d_s36_h["source"] == "heuristic" and d_s36_h["phase"] == "5", d_s36_h
+
+        # 9b. Baton at active_phase=7 (no next_command!) + unchecked plan lines -> baton 7▶, Fresh session: yes, advisory note
+        (s36 / DEFAULT_STATE_DIR).mkdir()
+        (s36 / DEFAULT_STATE_DIR / "main.json").write_text(json.dumps({
+            "schema_version": 2, "branch": "main", "holder": None,
+            "active_phase": "7", "track": "full", "task": "STEP-020",
+            "completed_phases": ["1", "3", "3b", "4", "5", "6"],
+            "fresh_review_required": True, "retry_round": 0,
+            "evidence": {"skills_loaded": []},
+            "updated_at": "2027-01-01T00:00:00+00:00",
+        }), encoding="utf-8")
+        t_s36_b = invoke(s36, ["next"]).stdout
+        assert "Source: baton" in t_s36_b and "7▶" in t_s36_b and "Fresh session: yes" in t_s36_b, t_s36_b
+        assert "Note: 2 unchecked checkbox(es) remain in plans/step-020.md" in t_s36_b, t_s36_b
+        d_s36_b = next_json(s36)
+        assert d_s36_b["source"] == "baton" and d_s36_b["phase"] == "7" and d_s36_b["unchecked_plan_items"] == 2, d_s36_b
+
+        # 9c. Empty-diff --protected-diff-receipt -> exit 3 with clear refusal
+        ed_log = root / "empty-pd.log"
+        ed_log.write_text("INSPECTED_FILES: 0\nCODE_PROTECTED_VERDICT: PASS (0 issues)\nWARN: empty diff (0 files inspected)\n", encoding="utf-8")
+        ed_rc = root / "empty-pd.json"
+        ed_rc.write_text(json.dumps({
+            "version": 1, "command": ["python3", "scripts/check_protected_diff.py", "--head"],
+            "cwd": str(s36), "exit_code": 0, "head": s36_head,
+            "status_porcelain": [], "dirty_hashes": {},
+            "log_path": str(ed_log), "output_sha256": "0" * 64,
+        }) + "\n", encoding="utf-8")
+        r_ed = invoke(s36, [
+            "release", "--agent", "a1", "--track", "full",
+            "--protected-diff", "PASS", "--protected-diff-receipt", str(ed_rc),
+        ])
+        assert r_ed.returncode == 3 and "empty diff" in r_ed.stdout and "--head" in r_ed.stdout, r_ed.stdout
 
     print("HANDOFF_SELF_TEST: PASS")
     return 0

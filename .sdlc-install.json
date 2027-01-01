@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "pack_sha": "d5fa1bcb84726682b0f551e88302cb9757473b27",
-  "installed_at": "2027-01-01T06:32:53+00:00",
+  "pack_sha": "13d852cd3fc7b87e02efc5ba0ca872ef6900d9eb",
+  "installed_at": "2027-01-01T07:59:52+00:00",
   "preset": "full",
   "harness": "opencode,claude,antigravity,dsh",
   "harnesses": [
@@ -1057,9 +1057,9 @@
     "docs/profiles/android.md": "b7f0ffc72913f29adb51b9730b779378c42879b1f7614b5e8bf6c4f988e167b4",
     "opencode.jsonc": "4fbef31a79032c6877223d5ba9b5156f44b723190eb996c4d3ae4e455c0db5d5",
     "scripts/check_careful.py": "067ecc8f58221652c6951af70b24df77340f6349bb2ac48333608a1d75a8b706",
-    "scripts/check_protected_diff.py": "f0b2990c726ca75620102393c768a5162e18da4918eb8353c6394eb7abd16850",
+    "scripts/check_protected_diff.py": "d905c9db36f510e81a514c17763877a85daf1dfa4848e9e67dabe82da3550865",
     "scripts/check_verify_drift.py": "eded16d921afa85228a63856cf53270f7fda5702f53efca79570e6cdc6feae1f",
-    "scripts/handoff.py": "4742680de6703eea17903b78b3cfc5735ae09a291c9bd97525181a7b255e3ca0",
+    "scripts/handoff.py": "526b998b28a48722a80a730a2c2aa6325eed6d8f972abdf95a89000def3fe610",
     "scripts/prove_run.py": "ddf7422155742944c1d578ca4b776ec9f6f85c9da5f8ee1e83ca7c7e4b6eeea6",
     "scripts/sanitize_untrusted.py": "08ee80757df03d44a18f1efbf64bb356cf35799ef6950de8d918b231ffa27d40",
     "templates/MERGE_EVIDENCE.md": "72ef60b506e66f0fb9b3662983575a01d72bfe4c70c557976fbc918264a9a82a",
