@@ -23,3 +23,5 @@ forbidden_actions:
 - [ ] Stayed strictly within `allowed_paths` and `read_only` mode.
 - [ ] Cited exact `file:line` paths and command output for every claim.
 - [ ] Returned findings inline (no unrequested report files written).
+- [ ] Kept return concise and structured (paths, verdict, exact evidence; omit raw logs).
+- [ ] Aborted and escalated after 2 identical failing tool calls on a cheap/fast model.
