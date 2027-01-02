@@ -30,6 +30,14 @@ class DefaultPinSecurityPolicy : PinSecurityPolicy {
         return MessageDigest.isEqual(actual, expected)
     }
 
+    /**
+     * Legacy stateless lockout helper kept for existing domain tests.
+     *
+     * When `lockoutUntilEpochMs != null && nowEpochMs >= lockoutUntilEpochMs`, the cooldown has
+     * expired and this method returns [PinAttemptDecision.Allowed]; callers MUST reset failed
+     * attempt counters on success or re-lock on failure.
+     * Authoritative escalating lockout state management lives in `core.security.PinManager`.
+     */
     override fun evaluateAttempt(
         failedAttempts: Int,
         nowEpochMs: Long,
@@ -39,7 +47,7 @@ class DefaultPinSecurityPolicy : PinSecurityPolicy {
             return PinAttemptDecision.LockedOut(lockoutUntilEpochMs)
         }
         val nextFailures = failedAttempts + 1
-        return if (nextFailures >= MAX_ATTEMPTS && (lockoutUntilEpochMs == null || nowEpochMs < lockoutUntilEpochMs)) {
+        return if (lockoutUntilEpochMs == null && nextFailures >= MAX_ATTEMPTS) {
             PinAttemptDecision.LockedOut(nowEpochMs + LOCKOUT_DURATION_MS)
         } else {
             PinAttemptDecision.Allowed

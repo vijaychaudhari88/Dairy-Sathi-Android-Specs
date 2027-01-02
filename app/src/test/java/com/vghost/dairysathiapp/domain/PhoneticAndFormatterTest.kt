@@ -46,6 +46,11 @@ class PhoneticAndFormatterTest {
 
         val unlockedAfterCooldown = policy.evaluateAttempt(failedAttempts = 5, nowEpochMs = 130_000L, lockoutUntilEpochMs = 130_000L)
         assertTrue(unlockedAfterCooldown is PinAttemptDecision.Allowed)
+
+        // Post-reset: when caller clears lockoutUntilEpochMs, 5th failure locks out again
+        val relockedAfterReset = policy.evaluateAttempt(failedAttempts = 4, nowEpochMs = 140_000L, lockoutUntilEpochMs = null)
+        assertTrue(relockedAfterReset is PinAttemptDecision.LockedOut)
+        assertEquals(170_000L, (relockedAfterReset as PinAttemptDecision.LockedOut).untilEpochMs)
     }
 
     @Test

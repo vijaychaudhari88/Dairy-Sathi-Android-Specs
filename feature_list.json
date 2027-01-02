@@ -1,0 +1,37 @@
+{
+  "task_id": "STEP-021",
+  "spec": "docs/designs/step-021-pin-manager.md",
+  "plan": "plans/step-021-pin-manager.md",
+  "track": "full",
+  "features": [
+    {
+      "id": "S021-T1",
+      "title": "Failing-first Robolectric test suite for PinManager.kt",
+      "status": "completed",
+      "files": [
+        "app/src/test/java/com/vghost/dairysathiapp/core/security/PinManagerTest.kt"
+      ],
+      "verification": "RED receipt via scripts/prove_run.py running PinManagerTest --no-daemon (exit != 0 before implementation)"
+    },
+    {
+      "id": "S021-T2",
+      "title": "Implement PinManager.kt and clean up PinSecurityPolicy.kt:42",
+      "status": "completed",
+      "depends_on": ["S021-T1"],
+      "files": [
+        "app/src/main/java/com/vghost/dairysathiapp/core/security/PinManager.kt",
+        "app/src/main/java/com/vghost/dairysathiapp/domain/rules/PinSecurityPolicy.kt",
+        "app/src/test/java/com/vghost/dairysathiapp/domain/PhoneticAndFormatterTest.kt"
+      ],
+      "verification": "GREEN receipt via scripts/prove_run.py running PinManagerTest + PhoneticAndFormatterTest --no-daemon (exit 0)"
+    },
+    {
+      "id": "S021-T3",
+      "title": "Full debug unit tests and assembleDebug verification",
+      "status": "completed",
+      "depends_on": ["S021-T2"],
+      "files": [],
+      "verification": "Full :app:testDebugUnitTest --no-daemon and :app:assembleDebug --no-daemon pass with prove_run.py receipts; zero manifest edits"
+    }
+  ]
+}
