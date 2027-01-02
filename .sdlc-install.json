@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "pack_sha": "13d852cd3fc7b87e02efc5ba0ca872ef6900d9eb",
-  "installed_at": "2027-01-01T07:59:52+00:00",
+  "pack_sha": "14b76dc7c8b6307a1d1494ceb944d0bb2ab8a689",
+  "installed_at": "2027-01-02T01:29:21+00:00",
   "preset": "full",
   "harness": "opencode,claude,antigravity,dsh",
   "harnesses": [
@@ -23,11 +23,35 @@
   "include_agents_md": true,
   "claude_md": "off",
   "command_view": "full",
+  "alias_count": 56,
+  "aliases_in_slim": false,
+  "antigravity_legacy_workflows": false,
+  "antigravity_agents": true,
+  "antigravity_hide_vendored_slash": false,
+  "include_legacy_commands": false,
+  "codex_openai_yaml": false,
   "link_skills": true,
   "managed_symlinks": {
     ".claude/skills": "../.agents/skills"
   },
   "managed_hashes": {
+    ".agents/agents/egm-codebase-details.md": "ad02d3859e17c9b1027b3f8f2fd6195f249ec106756ed3d8bbdd839d6d3ea636",
+    ".agents/agents/egm-comprehension.md": "ff1350ef30a1b327177f76ea2d8dc430e006031209a14bc47f0c05fac0d945c6",
+    ".agents/agents/egm-design.md": "98cf0168325e4e03a020cb51bfb03e0c5eb5024660d62a1fd477422cfbdb07b9",
+    ".agents/agents/egm-inventive-catalyst.md": "0be8fec2487e964cfe0c0984482a8ee22a4a891ceff4aa3a259d448692eeb2ab",
+    ".agents/agents/egm-synthesizer.md": "d91024fe148390d489e0a6cb648ee72c202e5f96593b03bcf5d70c4a2fcb9299",
+    ".agents/agents/egm-zoom-out.md": "4e659df242b77490af9537881ce317c29c21290aed96756620e5ae51fe8059e5",
+    ".agents/agents/sdlc-architect.md": "23d831747fa3750d84e94de5f6e12cc7851e270bf2d116ee2777a0c310be32e9",
+    ".agents/agents/sdlc-coding.md": "938ac2e5032ea0e27378ffe758236df8069c186eb5c31f83aabb16ec6e86a465",
+    ".agents/agents/sdlc-foundation.md": "e6604dae0ae4f886dbea2f359f207a823ce33e90c94c4a756d8dd1fe69d9bf2d",
+    ".agents/agents/sdlc-planner.md": "33d58b6471e661a7961220ea37bdcf766160b2475f216292895b114434625f31",
+    ".agents/agents/sdlc-qa.md": "d0d3651e3a055ca60eecbaab363e051f33b683e9ed465a81b6ba5175413b0b89",
+    ".agents/agents/sdlc-release.md": "5e4e24dd80198b5d4268d5cdc36e12fa3ff99cca23760b6fcd704f984256ed77",
+    ".agents/agents/sdlc-review.md": "6ae6b3a70fff120eaa9ea50ea3fb49d4b8db2b65566f251671d70892b486339d",
+    ".agents/agents/sdlc-router.md": "d95d7ce0273b1688da28c60a4eb847a69efef656618e1e57d46fa435e0ff183e",
+    ".agents/agents/sdlc-spike.md": "ab9f79ef158f8098013d153ba1df0df1ab066dde1fb978a6d208552e91880aa8",
+    ".agents/agents/sdlc-sre.md": "66ca453eb14e8fa31052582a5212a17986a051213bcab5419228f39c5abc7cef",
+    ".agents/agents/sdlc-triage.md": "44a65bcbb98ae97f0f0148c63e9757604ec83dcbdef4f73f1624ef208ad0093d",
     ".agents/rules/08-principles.md": "0b26b85292f0c09768abe727c9e92987dbf81f5b439a4871034c2fd1c4cb1723",
     ".agents/rules/CLAUDE.md": "694a2d721e41c385f3db492838c23299826df5ba9809e3b0721aac70021e196a",
     ".agents/rules/CURSOR.md": "ef0850c959524000801ce8ea6b8393b00196cb502ff407fb4a449b45e15ae937",
@@ -312,7 +336,70 @@
     ".agents/skills/research/agents/openai.yaml": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d",
     ".agents/skills/retro/SKILL.md": "627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1",
     ".agents/skills/retro/agents/openai.yaml": "cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c",
-    ".agents/skills/sdlc-auto-route/SKILL.md": "824e2e8b657ed69a3e9c6956f0731f2bbe08449515fe8f74babb7364986484c0",
+    ".agents/skills/sdlc-0-1/SKILL.md": "b68aec97c7ad697114ab4ac157c3eab160352c562ca07ae7b565ec15941ee29e",
+    ".agents/skills/sdlc-0-2/SKILL.md": "bb2cb0fb33082bfd21e717c771d145580202efa123f977a6d19e296777b22ab4",
+    ".agents/skills/sdlc-0-3/SKILL.md": "304dc4c05557fc64752f74916b9b495f0cd91eb9ab8862bb871860a9b7a77039",
+    ".agents/skills/sdlc-0-4/SKILL.md": "437f07d70b992df56fbcde1e0b2dbc1f7ec62abead5b2931b8b3f10d90c014e5",
+    ".agents/skills/sdlc-0/SKILL.md": "eb08a7063f05326d964a5303c41286f01f0ce7394bc831499d7d99b21f3d77d3",
+    ".agents/skills/sdlc-1-1/SKILL.md": "63d4a9981b52b1f47ba158a1262f90ea0486ead965683e96b1f2b3cb74f9d051",
+    ".agents/skills/sdlc-1-2/SKILL.md": "2e8fadda69e871c82fc3a8acf25caf1a48fae05c87674a832dfa18b723c01258",
+    ".agents/skills/sdlc-1-3/SKILL.md": "3e96dfa27106dd9a5414e78ddbde8bd67ab0b5c68dab0260fecb4c71616fe444",
+    ".agents/skills/sdlc-1-4/SKILL.md": "0817430ac11800edbcb7cef78f5ee1e1af2c1e5415c38513c37f39c14a945da1",
+    ".agents/skills/sdlc-1/SKILL.md": "cae813cd39ee154bb3e4f50009e4d21bf34e58fc4767f7d2650dfdd3c12e8230",
+    ".agents/skills/sdlc-2/SKILL.md": "ddc9955682da8d1c5e52a24bcac7a2bfc5c994b663fc70c6aea54f949d9fe31d",
+    ".agents/skills/sdlc-3-1/SKILL.md": "859342f90670b985628ad6fb4c8deb9614f47d4db085ed24186a7350b2bbf915",
+    ".agents/skills/sdlc-3-2/SKILL.md": "4c7a147b69cf03f310ed6e15eeb4634262eacbad823216da970a0fe48cf1dda1",
+    ".agents/skills/sdlc-3-3/SKILL.md": "97bb1b7ca61770cadcec10d1b64a473d7b167775d7011b2fbe4e9d8b5d0807a0",
+    ".agents/skills/sdlc-3-4/SKILL.md": "fa5fbc49e217c65017986a06db662620f2ee1b7eeb56d5a9ced366f28ddf8300",
+    ".agents/skills/sdlc-3/SKILL.md": "fbc814f2bf5d49c545c509e16261f1372a8399698b0b58da909e8b46b15acc74",
+    ".agents/skills/sdlc-3b-1/SKILL.md": "11167d7f06e5eab51efbc10ec35ca71c912b817c37ed1b0b123bd67f175d9d29",
+    ".agents/skills/sdlc-3b-2/SKILL.md": "2fda9e06d046c1813b24005d4e90e10db734688c7a47f46ca128083f40ccb64c",
+    ".agents/skills/sdlc-3b-3/SKILL.md": "23f2091cf9e2ac35dac10ac7ac60c592e7cde0d299a3164ca460980c1f45147b",
+    ".agents/skills/sdlc-3b-4/SKILL.md": "714dcfe4c82561702a5aed94b0b952d712ad0307e426b0cdda66d9584694eadf",
+    ".agents/skills/sdlc-3b/SKILL.md": "691d901740f1e83b0426f9e7b1fbfba8caa150342e0ed08804b2135c7a6bc279",
+    ".agents/skills/sdlc-4-1/SKILL.md": "5c61465b0a973fdd6bd6943c0740b7adda7acbb174f4095d4919748d0123bec9",
+    ".agents/skills/sdlc-4-2/SKILL.md": "1ccd8564d7412dd6ebec7381a88fa69ab4060c984c66f844db153d0814e0ed70",
+    ".agents/skills/sdlc-4-3/SKILL.md": "2fdc8f7fc47e144abe7b54ead70f39340d96687d14cedc399aaa832da484204f",
+    ".agents/skills/sdlc-4/SKILL.md": "9d16507f69b5ba9e1cea6538813f3dead895d36fd6d7b85fb1bd5d439e69a0c9",
+    ".agents/skills/sdlc-5-1/SKILL.md": "3316aed9722e8fe73733f4acb9f1d50882448178f691bed39a60796d798eb980",
+    ".agents/skills/sdlc-5-2/SKILL.md": "ab04929ef952c09435c1ea809956dfdb3ef8542f97db9cd1da1c29ca3304610f",
+    ".agents/skills/sdlc-5-3/SKILL.md": "222de5cac4f521f98632f2634b36bc8bb1ed59375d07e6a6d4881e296bde4956",
+    ".agents/skills/sdlc-5-4/SKILL.md": "ffa866d5d8609d6c51ab70d97a712ca21c0b0b507f6ce4db15238f1d3b1a6f0c",
+    ".agents/skills/sdlc-5-5/SKILL.md": "25ad7248508873267ff57ba618803c51a8d14e337f233e442f05213c252557e9",
+    ".agents/skills/sdlc-5-6/SKILL.md": "3d3b34ad6b3c59fce847716fdc74cb3cd04e8f2faf29603a879b4db15f6beb1c",
+    ".agents/skills/sdlc-5/SKILL.md": "f51a5ca2d8f51ecd035ceb6278ec976260afbf2c17795c819bfb3c27f9ac1a67",
+    ".agents/skills/sdlc-6-1/SKILL.md": "a00cc408a9e83919f2b78dfff521748f7d10f1dc6072484779a98da2c2299fb9",
+    ".agents/skills/sdlc-6-2/SKILL.md": "d198dc65633e8add19b7632fcdaf0c8e17bac92509e339f7fe46c34002f794e9",
+    ".agents/skills/sdlc-6-3/SKILL.md": "4ec91d09566a483561f366cfd2d59cec7dd12d62a4a1d214e41de1733a218177",
+    ".agents/skills/sdlc-6/SKILL.md": "06bbcfb5b761f70ccf0f9ba2ad847296a805b05f8cea09ecb7a2cdde4ffcc956",
+    ".agents/skills/sdlc-6b/SKILL.md": "463b7cfbd75f44eb7357204bcf281108cd02a128954acef126a54fa323587942",
+    ".agents/skills/sdlc-6c/SKILL.md": "d367e1d3a70edc484533b91091467594e32ccf66ccd92874395e906a0805c779",
+    ".agents/skills/sdlc-6d/SKILL.md": "0fd021ca2b25e3d5ad6151426a15e929c6716c09176f552eee779648cff5960c",
+    ".agents/skills/sdlc-6e/SKILL.md": "adac4eab1dac5e9f1df043ebadca0535d78ea1c5ef7feb44d3f49052c16d4002",
+    ".agents/skills/sdlc-7-1/SKILL.md": "6ce22033763cbf87d9507a3a9aeafae02c622b9b480445ea09186bdf98933ed3",
+    ".agents/skills/sdlc-7-2/SKILL.md": "4687c60b58d395b3beb69083a7bcdcd5e69b3458a0642198a2de6edeb7167943",
+    ".agents/skills/sdlc-7-3/SKILL.md": "a46d63f4c3cfb5c028d2efd0159d940019335d2d55d9cf7b0c9fe840b9884e1b",
+    ".agents/skills/sdlc-7/SKILL.md": "cb0fbf90852c4731c7fdb0dd0d36b9600a4dc0fe6c8da71c0377d5b369b3b257",
+    ".agents/skills/sdlc-7b/SKILL.md": "15948aaa7677f88f562e41468ef526dca5c99dca77bef71551d6172f70a2d99d",
+    ".agents/skills/sdlc-8-1/SKILL.md": "44cf85717c66d0aff6abbb681f81278e9a2d27577e3fc04f9495f09726ae13b2",
+    ".agents/skills/sdlc-8-2/SKILL.md": "ae04004aa7692a0738579f0c1d765fb71764d47fc247b039a13db468057839eb",
+    ".agents/skills/sdlc-8-3/SKILL.md": "5764375d327b8107803214c3f271adfc40e2a944bc4a2780fb8a32ecbe0c3d20",
+    ".agents/skills/sdlc-8/SKILL.md": "3140b38ed7ae4be545475870174835869ef0d3a26e2f4937bd6b70c58ee25d50",
+    ".agents/skills/sdlc-9-1/SKILL.md": "029337b92777401f2822884a460fff48e4bd47e407bb06837a163ed7eff441ca",
+    ".agents/skills/sdlc-9-2/SKILL.md": "e90592eeba974395e5a9dd5b2ebd232abd8af9b1b4db6795c1970e92a18caff7",
+    ".agents/skills/sdlc-9/SKILL.md": "5f3b7f2d631ba81deebbe1e15719ad5bc480d198d8f371c289c493e20e455928",
+    ".agents/skills/sdlc-auto-route/SKILL.md": "78a218d2a773963899f91d5e419938f40fa04128cf9766f539c47b62fafe9116",
+    ".agents/skills/sdlc-fast/SKILL.md": "3dde3cb87221023bbf6f5f8f5cfbbc6db04f1e72dff9c1bfc39e15a5a501d053",
+    ".agents/skills/sdlc-fb-1/SKILL.md": "e6a35180e6d68dfdcbef36bf5c3604bb926d7f47fe4f580d32a9cea9b995d638",
+    ".agents/skills/sdlc-fb-2/SKILL.md": "2d9a7b82d230838e9e3ca575971cb806e0c7aefc7f52d25887c0689c6d388480",
+    ".agents/skills/sdlc-fb-3/SKILL.md": "7d8008065af84f17400ec3db2391ff30e8d27b518244e55f8f6961eddb925a4e",
+    ".agents/skills/sdlc-fb/SKILL.md": "304c8851ee9b8aeff9492b7b1616ff18d9679dc86b6e15f3875d7f40223c27ed",
+    ".agents/skills/sdlc-full/SKILL.md": "88a98fad5aacb6cd9b5d6aace5d43f3928b3b3fef5351524f5d42684afae8bb3",
+    ".agents/skills/sdlc-help/SKILL.md": "d62a960f962d80989b74457962c6cdd373ce8b91efe6d714f92412c6c5241eaa",
+    ".agents/skills/sdlc-high-assurance/SKILL.md": "4a073f4dc3882105a055b13d6f8e0f0eb9979963cb93043637ce9bcaf8dc5d33",
+    ".agents/skills/sdlc-standard/SKILL.md": "476987fc9259bcdddbc0238841ad49499d3c386d7ff05555d3c29eee7a5a2384",
+    ".agents/skills/sdlc-tutor/SKILL.md": "cd07ac785ee7cb21ade0c45208005f2c4af6628cbb6e0b363950ee5820d1ab22",
+    ".agents/skills/sdlc/SKILL.md": "e2e5d70c308b239f9919568ff3d0afd8c1a26a49ea5bdf19d6bb0b5913b964c3",
     ".agents/skills/security-and-hardening/SKILL.md": "61eb8050566ffab5ab0f891c247cacae615f685b83f0d9e02283561761ea692b",
     ".agents/skills/security-and-hardening/references/hardening-patterns.md": "85cb48a714e73c6a27cf7f75c807cb9af95dc124bc8926e257f68175f529eaba",
     ".agents/skills/security-and-hardening/references/shared/security-checklist.md": "f3b3c226fad0c11df5c2e4f658c045064954ced9b5dca460ea92a0c33babf8d0",
@@ -1018,18 +1105,74 @@
     ".opencode/commands/addyosmani/spec.md": "89bf32226f6ad924c6f51aa8a225eb8b2aecd266f53489f2e2681a46b92f33ed",
     ".opencode/commands/addyosmani/test.md": "6655d78484ff0457ce3f249ecf30448dd42b3ea3529e89399c2c789fd0f52f51",
     ".opencode/commands/addyosmani/webperf.md": "ad8ab43ce3e9e1757ae47856e8e943d16b010612f935f78d139ae4dfe5644215",
+    ".opencode/commands/sdlc-0-1.md": "6e477627eb21d008dbb976aa016554ae518a7302004470390ea324ad47cbdbde",
+    ".opencode/commands/sdlc-0-2.md": "7f3ed4812f00bd5ed55b75f80a739b19b589382cbff088c62c4759c15290a403",
+    ".opencode/commands/sdlc-0-3.md": "1878f614af1a7d702233db0b1e1bb85f8a273cd0c1836852444fdd0e8bb39265",
+    ".opencode/commands/sdlc-0-4.md": "10d9a9bfd13e81fe0c67a88e9327bec592fa123a5f90c44dde458da9a09e1ad8",
+    ".opencode/commands/sdlc-0.md": "1dceb5428c994ad3a3d93d318b5371ba5f7e13bf325d3f0ab1d5382facf9ed37",
+    ".opencode/commands/sdlc-1-1.md": "c26f7eea4558ff736ca1512ce0b9fd6e4a47574ce2c8eb30eabac0fc0a9eb8b1",
+    ".opencode/commands/sdlc-1-2.md": "7595daed730e53dee25b541a54bc6b39c59bfa280072ff955ff59d72a6513db0",
+    ".opencode/commands/sdlc-1-3.md": "76aeab3496aec5a20788590b2ef1e021e4dadf982f74749eeeaf84256367bd7f",
+    ".opencode/commands/sdlc-1-4.md": "9df0ff45c7fc7c0b64be4732801f9c553dcc7bc2fd714e139b4f9d4c37746fbc",
+    ".opencode/commands/sdlc-1.md": "30248fba6499f92e7cb79b82d5437fd358cfa5073b9a0dc8b080fabf4c94bc4f",
+    ".opencode/commands/sdlc-2.md": "29f821631a52638d3f0f289fa26e2e0592adffd2eedf33387bb485e9a531e0e9",
+    ".opencode/commands/sdlc-3-1.md": "e7785262d5466cd97fc20ff49d63b442c4fb68d7f51c717ef26fb62b4ba2aeb7",
+    ".opencode/commands/sdlc-3-2.md": "3d38a1391e5bc0364ac8fb53c80e1abdaffc1b51379a0b4a96692c1cb48ad5db",
+    ".opencode/commands/sdlc-3-3.md": "14ddbd9f18e8f823853ecbe2e4ab1fbc762185291d57370370c084456f19ae9d",
+    ".opencode/commands/sdlc-3-4.md": "eec94f2de7d3592d60c79ba28c0eb580a2a7837f762c8e8265b1d60fb503e792",
+    ".opencode/commands/sdlc-3.md": "a88a876f021aaedd9b88025459a4c396fabfbd44713c8ab770e42f0874866394",
+    ".opencode/commands/sdlc-3b-1.md": "12bd68ea8988c9e363ee68d00869a400ea1ac78b21edc8a661902dacb0d704aa",
+    ".opencode/commands/sdlc-3b-2.md": "b595c785aea2805682846b9ff826f4e855ef413ada6a9b76c33aab6bc1321d04",
+    ".opencode/commands/sdlc-3b-3.md": "4f12d667eb4a64407e61950780ae1abe291d5f9c442286597e87ad590083ee94",
+    ".opencode/commands/sdlc-3b-4.md": "b0f99db3eb87bddd8defe3e51d5ecf04489aa2ff0db651c699e306cd23fa7661",
+    ".opencode/commands/sdlc-3b.md": "c829131ac1d305c267fbd17b182b9b8efa28af35f0f9d3e2ef35f74260ec7190",
+    ".opencode/commands/sdlc-4-1.md": "a9419805b2a502423ba2cdd214e00d2d2c31d112431003e969c70280665ca64b",
+    ".opencode/commands/sdlc-4-2.md": "30b732ff930dd4c5cbe8eacb924e154def82478439b14d8ce2962448b03953aa",
+    ".opencode/commands/sdlc-4-3.md": "6592704d0e97be414fce94627a7b6390c8dc14b133fe3a268015bcae8cf39e78",
+    ".opencode/commands/sdlc-4.md": "779542632be6c35f18495c3a8e3196ee097b503be3c1cc832ac55e47890eeee0",
+    ".opencode/commands/sdlc-5-1.md": "2fe901c83364f8486f15ef76a7e71c438a884e31dcde0f5954c35d004e00d8e8",
+    ".opencode/commands/sdlc-5-2.md": "523bc9c3d3f926a3331e85790cc4b71329f004a61a8180dcae2128ac00c38900",
+    ".opencode/commands/sdlc-5-3.md": "07b08958f9a4d60e9f7b326fa125b6020d869fc758596cbb396562588e077c2c",
+    ".opencode/commands/sdlc-5-4.md": "a0081d8b32e318aee8d28cb63dbb0481058ecb3793f8e72e0a91373e1b2ad5ff",
+    ".opencode/commands/sdlc-5-5.md": "57f2283a99bd5099f16af3e517e4a807566f1619ed58885878550c0926af67c3",
+    ".opencode/commands/sdlc-5-6.md": "bb5d70a6dbe1e0931b619b4d72358bfb66f34b719690c1d9f5d40ff1f41e4305",
+    ".opencode/commands/sdlc-5.md": "9e5d24fe186db6144ea34c7006aa7ef7aaff969272fb896e5878bdf08cd14975",
+    ".opencode/commands/sdlc-6-1.md": "518922acb5ee30851eceaaa996c9bd6f4feebca7ef94469b6f9a4a0b7dad82ca",
+    ".opencode/commands/sdlc-6-2.md": "4a8c730391e1ddedbac158d6cb6bdaa888139d70f1b22909fa448b088236d602",
+    ".opencode/commands/sdlc-6-3.md": "55dcdfe5d81f40e001b5c24ad661ebd66cf97dbd7226c8fa75105da4a3beaff5",
+    ".opencode/commands/sdlc-6.md": "7b1b7434a23297302ceb4516e423a74193f22394a40f6cc277ddf4775b90b87c",
+    ".opencode/commands/sdlc-6b.md": "4db7b7924a88c49990936b4c850b9875b102604edccb25588216beb579bcf2c3",
+    ".opencode/commands/sdlc-6c.md": "f272d0a6b63bdb0749e0439ee59c274e4b6788be4b2d4149f13b01cf4c1a21ca",
+    ".opencode/commands/sdlc-6d.md": "a8d2204ef3b5592f065e23fc1e46228617b3db8872e6c027146baa3f6820cb33",
+    ".opencode/commands/sdlc-6e.md": "175af56ed1fec1f4947d6303df5bdbd6c65c04eff2ad1f7d922a1bae9158ec6b",
+    ".opencode/commands/sdlc-7-1.md": "c5d118b516ea126bc7eb4f27c275eceab9ebd44cb232025c90e56922e807fb25",
+    ".opencode/commands/sdlc-7-2.md": "203f00ea99f93d493d9b2e8bf50f88d255a34b5bb984e5463bd64861f232f415",
+    ".opencode/commands/sdlc-7-3.md": "4cb2fad491ff7527e60c27cb845b9c4c37ed72580550616040c1824ec4b16d08",
+    ".opencode/commands/sdlc-7.md": "d5a28a81a7681080968e2df42530ad627553eed1ba8daa5cea6030c595446914",
+    ".opencode/commands/sdlc-7b.md": "d14f20bcc41efb320a16f4ed1e5cb4d183307fa405b694fc4fb27aca4c2e96c0",
+    ".opencode/commands/sdlc-8-1.md": "f32cc997d5860c861b576e17d6b75687193be86c1a1c418f19f1c9245b7f8023",
+    ".opencode/commands/sdlc-8-2.md": "9c2d4a6588ca6151bce8728f6befd33e077ec2405aae1338c62a3e49124233fd",
+    ".opencode/commands/sdlc-8-3.md": "8bb07defac49af41d33ac1a86848afaa24a8f0b968b1d87b6d2a5dbe79eee2e3",
+    ".opencode/commands/sdlc-8.md": "8849087426519591d93c7cdc82ade4f9d03b81258000c9c7bdd0b515d0b60447",
+    ".opencode/commands/sdlc-9-1.md": "87005ce1b5f3d9a79a3448208a9d962990d00773b7a37d0e62108065932dee0c",
+    ".opencode/commands/sdlc-9-2.md": "76267c3505af1383ea9d43bdfff274879b3f8d8ba73fec2040cfd3c7fc1ba42a",
+    ".opencode/commands/sdlc-9.md": "f89d8ce796627043df0b39f59f656e5c119576eaddb77f7c56d3c3ea598c7d4d",
     ".opencode/commands/sdlc-blast-radius.md": "daaad9249cc67b2aeae98eba995e2a4cc0d1c883d587a71b0ab275500bb1e020",
     ".opencode/commands/sdlc-build.md": "bc72792bf20e11531cfd69e93be4fcffe5b7db6b6d0229ecc29c201044937f0d",
     ".opencode/commands/sdlc-decompose.md": "d68fa02ed78a3e985f2ac9bd2afa1b9d47bdf9a964cac52a1da8af7117b46407",
     ".opencode/commands/sdlc-deploy.md": "28358899a1b4ff1f3000eb1a2d9feffce1b8034cc1ead2054fc083a56aae992d",
     ".opencode/commands/sdlc-design-review.md": "f9314796cdf4ff4753c57afba9f3e5c1665a221b5a990a5c3723c417ccb65000",
     ".opencode/commands/sdlc-design.md": "50e9907f4f7a4f6f7d6f543c4bbd5f4085e9efbf75ac2442861b23386a95cb2d",
-    ".opencode/commands/sdlc-fast.md": "bdc071beeb9a8d270b4128bde446f1ec8c53e24ceaec48497a8bfb21b2bedf5c",
+    ".opencode/commands/sdlc-fast.md": "7d7288d61b799b9ed01e2e139ea9b154bd8c97d04b5a0728e91772143800faa3",
+    ".opencode/commands/sdlc-fb-1.md": "017d080731ee011d6828b1447c2b7aac7820216d863570a17661921f678b327b",
+    ".opencode/commands/sdlc-fb-2.md": "fa5089f2298e773bfdedc1ac66788515898dc12a52471977723c49377e514a1e",
+    ".opencode/commands/sdlc-fb-3.md": "143dd08430f69332062d4470d204827a9a8b0255f635107ef381c674f2aaa842",
+    ".opencode/commands/sdlc-fb.md": "bd0211913d542702a0c67cf0e9238649bea5cb1fc71b85f9ceece3bf112c446d",
     ".opencode/commands/sdlc-feedback.md": "6fbfcd4d20fe9a0906562a3488fcddaa571e2e1b706f0b8b0d2d7cfb75535a4b",
     ".opencode/commands/sdlc-formal-create.md": "956d9af17b44ad98bae2837cfbddca67c742685d415691206b6d795308319138",
     ".opencode/commands/sdlc-formal-maintain.md": "e21fbfd136f627a3c3a3473bcaf41f94d3229f4e5a6b02a91cb0a6085b4891bb",
     ".opencode/commands/sdlc-foundation.md": "b5a47395f40d8d3fe60a3e8628d8c06ae083deb8842c02fbaed70b9fc8a161d3",
-    ".opencode/commands/sdlc-full.md": "7a6d5c2d4a6d5132715ddfebcfd08d8d4e85e5d77e226e393609c3b082e7b70d",
+    ".opencode/commands/sdlc-full.md": "68e7faa50bfc4b6490ccea45da1c3da789bc8a1b2524ba71db4253b16d38bcde",
     ".opencode/commands/sdlc-help.md": "6fbb259f20ca5d8a5c4791c9b49d1ac39c6ff6fb94307f5e55ad2fab0e737667",
     ".opencode/commands/sdlc-high-assurance.md": "26ec1321d72763e4b4bfe88f8abbfa71129ba35c225a7553497222926aaee58c",
     ".opencode/commands/sdlc-operate.md": "d5afe91d9deb81056eab95c8a374b47def1fe6d0d56685239539482f56cf879c",
@@ -1042,8 +1185,8 @@
     ".opencode/commands/sdlc-tutor.md": "87bb27320afdecbcbe6bb9dcc0e0d8950ca4a64ccb288d1cadf125c1b42f310e",
     ".opencode/commands/sdlc-verify-create.md": "2a8dd27557ecb0395fef4c93b2bec1e8b6d7e5637d0d62641d05b35e305fdc4e",
     ".opencode/commands/sdlc-verify-maintain.md": "9b3cb08980af155ca1c2f333ae50e86891d330a6e1aabf39034cd9df638eaded",
-    ".opencode/commands/sdlc.md": "2c7e8ad320bc40db9a926c7efd7c662e725b704eaee39c2db079eccd06fac28c",
-    ".opencode/skills/sdlc-auto-route/SKILL.md": "824e2e8b657ed69a3e9c6956f0731f2bbe08449515fe8f74babb7364986484c0",
+    ".opencode/commands/sdlc.md": "69d6a9e1874757a0c2966369e815e00aee5e3cc57526fddd310393175c457ac3",
+    ".opencode/skills/sdlc-auto-route/SKILL.md": "78a218d2a773963899f91d5e419938f40fa04128cf9766f539c47b62fafe9116",
     ".sdlc-profile.json": "69eb43d3a3ed47c34349c2d58f276baec8c82b9094be431da901e6c3708e60b0",
     "AGENTS.md": "e8a32d275f45ed000cf92ef1bcfdc4ae9c28b92adefd841c4eff4f819822d0a0",
     "docs/CONTROL_PLANES.md": "b004a4e405022bdceb60eb17e589afc004ceaaf3bdc1efb0e8afd06eef7b90c7",
@@ -1059,8 +1202,8 @@
     "scripts/check_careful.py": "067ecc8f58221652c6951af70b24df77340f6349bb2ac48333608a1d75a8b706",
     "scripts/check_protected_diff.py": "d905c9db36f510e81a514c17763877a85daf1dfa4848e9e67dabe82da3550865",
     "scripts/check_verify_drift.py": "eded16d921afa85228a63856cf53270f7fda5702f53efca79570e6cdc6feae1f",
-    "scripts/handoff.py": "526b998b28a48722a80a730a2c2aa6325eed6d8f972abdf95a89000def3fe610",
-    "scripts/prove_run.py": "ddf7422155742944c1d578ca4b776ec9f6f85c9da5f8ee1e83ca7c7e4b6eeea6",
+    "scripts/handoff.py": "4ad8c9f34cec61bfa109c35b2de46cc71849a3b8f41d0e51d963529345c41cfb",
+    "scripts/prove_run.py": "295afd02ac514b7094f4d8296abefeb9c76a40438ec2a1bc99821568f71b7324",
     "scripts/sanitize_untrusted.py": "08ee80757df03d44a18f1efbf64bb356cf35799ef6950de8d918b231ffa27d40",
     "templates/MERGE_EVIDENCE.md": "72ef60b506e66f0fb9b3662983575a01d72bfe4c70c557976fbc918264a9a82a",
     "templates/SPEC-DELTA.md": "e85b47b74f605beb2385fe68bd9f6e5e6036fe71128cd2f6463f10421ad6d0cb",
@@ -1149,6 +1292,57 @@
     "vendor/skills-skipped/pstack/tdd/agents/openai.yaml": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95"
   },
   "file_owners": {
+    ".agents/agents/egm-codebase-details.md": [
+      "antigravity"
+    ],
+    ".agents/agents/egm-comprehension.md": [
+      "antigravity"
+    ],
+    ".agents/agents/egm-design.md": [
+      "antigravity"
+    ],
+    ".agents/agents/egm-inventive-catalyst.md": [
+      "antigravity"
+    ],
+    ".agents/agents/egm-synthesizer.md": [
+      "antigravity"
+    ],
+    ".agents/agents/egm-zoom-out.md": [
+      "antigravity"
+    ],
+    ".agents/agents/sdlc-architect.md": [
+      "antigravity"
+    ],
+    ".agents/agents/sdlc-coding.md": [
+      "antigravity"
+    ],
+    ".agents/agents/sdlc-foundation.md": [
+      "antigravity"
+    ],
+    ".agents/agents/sdlc-planner.md": [
+      "antigravity"
+    ],
+    ".agents/agents/sdlc-qa.md": [
+      "antigravity"
+    ],
+    ".agents/agents/sdlc-release.md": [
+      "antigravity"
+    ],
+    ".agents/agents/sdlc-review.md": [
+      "antigravity"
+    ],
+    ".agents/agents/sdlc-router.md": [
+      "antigravity"
+    ],
+    ".agents/agents/sdlc-spike.md": [
+      "antigravity"
+    ],
+    ".agents/agents/sdlc-sre.md": [
+      "antigravity"
+    ],
+    ".agents/agents/sdlc-triage.md": [
+      "antigravity"
+    ],
     ".agents/rules/08-principles.md": [
       "antigravity",
       "dsh",
@@ -2845,7 +3039,385 @@
       "dsh",
       "opencode"
     ],
+    ".agents/skills/sdlc-0-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-0-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-0-3/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-0-4/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-0/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-1-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-1-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-1-3/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-1-4/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-3-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-3-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-3-3/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-3-4/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-3/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-3b-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-3b-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-3b-3/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-3b-4/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-3b/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-4-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-4-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-4-3/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-4/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-5-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-5-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-5-3/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-5-4/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-5-5/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-5-6/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-5/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-6-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-6-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-6-3/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-6/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-6b/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-6c/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-6d/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-6e/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-7-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-7-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-7-3/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-7/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-7b/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-8-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-8-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-8-3/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-8/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-9-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-9-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-9/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
     ".agents/skills/sdlc-auto-route/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-fast/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-fb-1/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-fb-2/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-fb-3/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-fb/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-full/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-help/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-high-assurance/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-standard/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc-tutor/SKILL.md": [
+      "antigravity",
+      "claude",
+      "dsh",
+      "opencode"
+    ],
+    ".agents/skills/sdlc/SKILL.md": [
       "antigravity",
       "claude",
       "dsh",
@@ -6445,81 +7017,6 @@
       "dsh",
       "opencode"
     ],
-    ".agents/workflows/sdlc-blast-radius.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-build.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-decompose.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-deploy.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-design-review.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-design.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-fast.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-feedback.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-formal-create.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-formal-maintain.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-foundation.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-full.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-help.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-high-assurance.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-operate.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-plan.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-review.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-spike.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-standard.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-statechart.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-test.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-tutor.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-verify-create.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc-verify-maintain.md": [
-      "antigravity"
-    ],
-    ".agents/workflows/sdlc.md": [
-      "antigravity"
-    ],
     ".claude/agents/egm-codebase-details.md": [
       "claude"
     ],
@@ -6569,111 +7066,6 @@
       "claude"
     ],
     ".claude/agents/sdlc-triage.md": [
-      "claude"
-    ],
-    ".claude/commands/addyosmani/a11y.md": [
-      "claude"
-    ],
-    ".claude/commands/addyosmani/build.md": [
-      "claude"
-    ],
-    ".claude/commands/addyosmani/code-simplify.md": [
-      "claude"
-    ],
-    ".claude/commands/addyosmani/constraints.md": [
-      "claude"
-    ],
-    ".claude/commands/addyosmani/plan.md": [
-      "claude"
-    ],
-    ".claude/commands/addyosmani/review.md": [
-      "claude"
-    ],
-    ".claude/commands/addyosmani/ship.md": [
-      "claude"
-    ],
-    ".claude/commands/addyosmani/spec.md": [
-      "claude"
-    ],
-    ".claude/commands/addyosmani/test.md": [
-      "claude"
-    ],
-    ".claude/commands/addyosmani/webperf.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-blast-radius.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-build.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-decompose.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-deploy.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-design-review.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-design.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-fast.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-feedback.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-formal-create.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-formal-maintain.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-foundation.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-full.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-help.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-high-assurance.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-operate.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-plan.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-review.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-spike.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-standard.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-statechart.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-test.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-tutor.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-verify-create.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc-verify-maintain.md": [
-      "claude"
-    ],
-    ".claude/commands/sdlc.md": [
       "claude"
     ],
     ".githooks/pre-commit": [
@@ -6763,6 +7155,162 @@
     ".opencode/commands/addyosmani/webperf.md": [
       "opencode"
     ],
+    ".opencode/commands/sdlc-0-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-0-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-0-3.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-0-4.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-0.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-1-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-1-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-1-3.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-1-4.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-3-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-3-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-3-3.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-3-4.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-3.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-3b-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-3b-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-3b-3.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-3b-4.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-3b.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-4-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-4-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-4-3.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-4.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-5-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-5-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-5-3.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-5-4.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-5-5.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-5-6.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-5.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-6-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-6-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-6-3.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-6.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-6b.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-6c.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-6d.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-6e.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-7-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-7-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-7-3.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-7.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-7b.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-8-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-8-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-8-3.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-8.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-9-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-9-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-9.md": [
+      "opencode"
+    ],
     ".opencode/commands/sdlc-blast-radius.md": [
       "opencode"
     ],
@@ -6782,6 +7330,18 @@
       "opencode"
     ],
     ".opencode/commands/sdlc-fast.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-fb-1.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-fb-2.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-fb-3.md": [
+      "opencode"
+    ],
+    ".opencode/commands/sdlc-fb.md": [
       "opencode"
     ],
     ".opencode/commands/sdlc-feedback.md": [

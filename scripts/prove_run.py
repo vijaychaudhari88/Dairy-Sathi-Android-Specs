@@ -5,6 +5,7 @@ exec python3 "$0" "$@"
 """Run a verification command (shell=False), redact secrets, and bind a git receipt."""
 import argparse
 import datetime as dt
+import errno
 import hashlib
 import json
 import os
@@ -98,7 +99,12 @@ def main(argv):
         ap.error("provide a command after '--' or use --verify-receipt")
     cwd = os.path.abspath(args.cwd or os.getcwd())
     head, lines, hashes = _git_state(cwd)
-    proc = subprocess.run(cmd, cwd=cwd, shell=False, capture_output=True, text=True)
+    try:
+        proc = subprocess.run(cmd, cwd=cwd, shell=False, capture_output=True, text=True)
+    except OSError as exc:
+        code = 127 if exc.errno == errno.ENOENT else 126
+        print(f"PROVE_RUN_ERROR: failed to execute {cmd[0]!r}: {exc.strerror or exc}", file=sys.stderr)
+        return code
     combined = redact((proc.stdout or "") + (("\n" + proc.stderr) if proc.stderr else ""))
     proof_dir = Path(os.environ.get("TMPDIR") or tempfile.gettempdir()) / "sdlc-proofs"
     proof_dir.mkdir(parents=True, exist_ok=True)

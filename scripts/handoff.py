@@ -356,6 +356,7 @@ def emit(data, json_out, lines):
 
 
 PHASE_SLOTS = ("0", "1", "2", "3", "3b", "4", "5", "6", "7", "8", "9")
+TRACKED_PHASES = PHASE_SLOTS + ("fb",)
 FAST_SKIP_SLOTS = frozenset({"0", "2", "3", "3b", "4", "9"})
 PRE_BUILD_PHASES = frozenset({"0", "1", "2", "3", "3b", "4"})
 BUILD_AND_LATER_PHASES = frozenset({"5", "6", "7", "8", "9"})
@@ -367,7 +368,7 @@ def _normalize_phase_list(val):
     out = []
     for item in val:
         s = str(item)
-        if s in PHASE_SLOTS and s not in out:
+        if s in TRACKED_PHASES and s not in out:
             out.append(s)
     return out
 
@@ -604,13 +605,13 @@ def cmd_release(args, cwd):
     completed_phases = _normalize_phase_list(baton.get("completed_phases"))
     for p in complete_list:
         ps = str(p)
-        if ps in PHASE_SLOTS and ps not in completed_phases:
+        if ps in TRACKED_PHASES and ps not in completed_phases:
             completed_phases.append(ps)
 
     skipped_phases = _normalize_skipped_map(baton.get("skipped_phases"))
     for p in skip_list:
         ps = str(p)
-        if ps in PHASE_SLOTS:
+        if ps in TRACKED_PHASES:
             skipped_phases[ps] = skip_reason
 
     evidence = _normalize_evidence(baton.get("evidence"))
@@ -716,8 +717,25 @@ def cmd_release(args, cwd):
                     emit({"ok": False, "error": msg, "branch": branch_key, "missing": ["merge_evidence"]}, args.json, [msg])
                     return 3
 
-    review_completed = ("3b" in complete_list and target_phase != "7") or ("7" in complete_list and target_phase != "3b")
+    next_raw = args.next.strip() if args.next is not None else None
+    if next_raw is not None:
+        nt_tok = next_raw.split()[0].lstrip("/")
+        if nt_tok in ALIAS_PROGRESSION and not next_raw.startswith("/"):
+            next_raw = "/" + next_raw
+    next_base, next_alias = _normalize_phase_token(next_raw) if next_raw else (None, None)
+    next_stays_in_review = (
+        (prev_phase == "3b" or target_phase == "3b") and next_base == "3b"
+    ) or (
+        (prev_phase == "7" or target_phase == "7") and next_base == "7"
+    )
+    review_completed = (
+        ("3b" in complete_list and target_phase != "7" and next_base != "3b")
+        or ("7" in complete_list and target_phase != "3b" and next_base != "7")
+    )
     if args.fresh_review:
+        fresh_review_required = True
+    elif next_stays_in_review and next_alias is not None:
+        # Keep fresh_review_required=True on intra-phase 3b/7 alias transitions even if --complete 7/3b was passed.
         fresh_review_required = True
     elif review_completed:
         fresh_review_required = False
@@ -726,6 +744,15 @@ def cmd_release(args, cwd):
     else:
         auto_fresh = bool(args.phase is not None and target_phase in ("3b", "7"))
         fresh_review_required = bool(auto_fresh or baton.get("fresh_review_required", False))
+    # ISS-005: when --complete marks the current phase done and --next points to another phase, advance active_phase.
+    final_active_phase = target_phase
+    if (
+        next_base is not None
+        and next_base != target_phase
+        and target_phase in complete_list
+        and not (next_stays_in_review and next_alias is not None)
+    ):
+        final_active_phase = next_base
     retry_round = args.retry_round if args.retry_round is not None else int(baton.get("retry_round") or 0)
     updated = {
         "schema_version": 2,
@@ -736,13 +763,13 @@ def cmd_release(args, cwd):
         "claimed_at": None,
         "expires_at": None,
         "ttl_minutes": None,
-        "active_phase": target_phase,
+        "active_phase": final_active_phase,
         "track": args.track if args.track is not None else baton.get("track"),
         "task": baton.get("task"),
         "retry_round": retry_round,
         "last_receipt": args.receipt if args.receipt is not None else baton.get("last_receipt"),
         "fresh_review_required": fresh_review_required,
-        "next_command": args.next if args.next is not None else baton.get("next_command"),
+        "next_command": next_raw if next_raw is not None else baton.get("next_command"),
         "note": args.note if args.note is not None else baton.get("note"),
         "completed_phases": completed_phases,
         "skipped_phases": skipped_phases,
@@ -903,28 +930,129 @@ PHASE_META = {
           "Draft release plan under releases/*.md with rollout and rollback steps."),
     "9": ("/sdlc-operate", "/sdlc-feedback", "On-call / PO", False,
           "Monitor live operation, SLOs, and drift; route findings to /sdlc-feedback."),
+    "fb": ("/sdlc-feedback", "/sdlc-plan", "Product owner", False,
+           "Process drift/incident feedback and re-prioritize into Phase 1 intake."),
 }
 
-COMMAND_TO_PHASE = {
-    "/sdlc-foundation": "0",
-    "/sdlc-plan": "1",
-    "/sdlc-spike": "2",
-    "/sdlc-design": "3",
-    "/sdlc-design-review": "3b",
-    "/sdlc-statechart": "3",
-    "/sdlc-decompose": "4",
-    "/sdlc-build": "5",
-    "/sdlc-test": "6",
-    "/sdlc-verify-create": "6",
-    "/sdlc-verify-maintain": "6",
-    "/sdlc-formal-create": "6",
-    "/sdlc-formal-maintain": "6",
-    "/sdlc-review": "7",
-    "/sdlc-blast-radius": "7",
-    "/sdlc-deploy": "8",
-    "/sdlc-operate": "9",
-    "/sdlc-feedback": "9",
+# BEGIN GENERATED ALIAS_PROGRESSION
+# Auto-generated by: python3 scripts/export_harnesses.py --sync-handoff
+ALIAS_PROGRESSION = {
+    'sdlc-0': ('0', 'sdlc-0-1', None),
+    'sdlc-0-1': ('0', 'sdlc-0-2', None),
+    'sdlc-0-2': ('0', 'sdlc-0-3', None),
+    'sdlc-0-3': ('0', 'sdlc-0-4', None),
+    'sdlc-0-4': ('0', 'sdlc-1-1', None),
+    'sdlc-1': ('1', 'sdlc-1-1', 'sdlc-1-1'),
+    'sdlc-1-1': ('1', 'sdlc-1-2', 'sdlc-5-1'),
+    'sdlc-1-2': ('1', 'sdlc-1-3', None),
+    'sdlc-1-3': ('1', 'sdlc-3-1', None),
+    'sdlc-1-4': ('1', 'sdlc-3-1', None),
+    'sdlc-2': ('2', 'sdlc-3-1', None),
+    'sdlc-3': ('3', 'sdlc-3-1', None),
+    'sdlc-3-1': ('3', 'sdlc-3-2', None),
+    'sdlc-3-2': ('3', 'sdlc-3b-1', None),
+    'sdlc-3-3': ('3', 'sdlc-3b-1', None),
+    'sdlc-3-4': ('3', 'sdlc-3b-1', None),
+    'sdlc-3b': ('3b', 'sdlc-3b-1', None),
+    'sdlc-3b-1': ('3b', 'sdlc-3b-2', None),
+    'sdlc-3b-2': ('3b', 'sdlc-3b-3', None),
+    'sdlc-3b-3': ('3b', 'sdlc-3b-4', None),
+    'sdlc-3b-4': ('3b', 'sdlc-4-1', None),
+    'sdlc-4': ('4', 'sdlc-4-1', None),
+    'sdlc-4-1': ('4', 'sdlc-4-2', None),
+    'sdlc-4-2': ('4', 'sdlc-4-3', None),
+    'sdlc-4-3': ('4', 'sdlc-5-1', None),
+    'sdlc-5': ('5', 'sdlc-5-1', 'sdlc-5-1'),
+    'sdlc-5-1': ('5', 'sdlc-5-3', 'sdlc-5-2'),
+    'sdlc-5-2': ('5', 'sdlc-5-3', 'sdlc-5-3'),
+    'sdlc-5-3': ('5', 'sdlc-5-5', 'sdlc-5-5'),
+    'sdlc-5-4': ('5', 'sdlc-5-5', 'sdlc-5-5'),
+    'sdlc-5-5': ('5', 'sdlc-5-6', 'sdlc-6-1'),
+    'sdlc-5-6': ('5', 'sdlc-6-1', None),
+    'sdlc-6': ('6', 'sdlc-6-1', 'sdlc-6-1'),
+    'sdlc-6-1': ('6', 'sdlc-6-2', 'sdlc-7-1'),
+    'sdlc-6-2': ('6', 'sdlc-7-1', None),
+    'sdlc-6-3': ('6', 'sdlc-7-1', None),
+    'sdlc-6b': ('6', 'sdlc-6-1', None),
+    'sdlc-6c': ('6', 'sdlc-6-1', None),
+    'sdlc-6d': ('6', 'sdlc-6-1', None),
+    'sdlc-6e': ('6', 'sdlc-6-1', None),
+    'sdlc-7': ('7', 'sdlc-7-1', 'sdlc-7-1'),
+    'sdlc-7-1': ('7', 'sdlc-7-2', 'sdlc-7-2'),
+    'sdlc-7-2': ('7', 'sdlc-8-1', 'sdlc-8-1'),
+    'sdlc-7-3': ('7', 'sdlc-8-1', 'sdlc-8-1'),
+    'sdlc-7b': ('7', 'sdlc-8-1', None),
+    'sdlc-8': ('8', 'sdlc-8-1', 'sdlc-8-1'),
+    'sdlc-8-1': ('8', 'sdlc-8-2', 'done'),
+    'sdlc-8-2': ('8', 'sdlc-9-1', None),
+    'sdlc-8-3': ('8', 'sdlc-9-1', None),
+    'sdlc-9': ('9', 'sdlc-9-1', None),
+    'sdlc-9-1': ('9', 'sdlc-9-2', None),
+    'sdlc-9-2': ('9', 'sdlc-fb-1', None),
+    'sdlc-fb': ('fb', 'sdlc-fb-1', None),
+    'sdlc-fb-1': ('fb', 'sdlc-fb-2', None),
+    'sdlc-fb-2': ('fb', 'sdlc-fb-3', None),
+    'sdlc-fb-3': ('fb', 'sdlc-1-1', None),
 }
+# END GENERATED ALIAS_PROGRESSION
+
+def _normalize_phase_token(val):
+    """Map PHASE_SLOTS, 'fb', or any sdlc-* alias token (with or without '/') to (base_phase, alias_id)."""
+    s = str(val or "").strip()
+    if not s:
+        return None, None
+    tok = s.split()[0].lstrip("/")
+    if tok in TRACKED_PHASES:
+        return tok, None
+    if tok in ALIAS_PROGRESSION:
+        ph = ALIAS_PROGRESSION[tok][0]
+        return ph, tok
+    return None, None
+
+
+def _argparse_phase_token(val):
+    base, _ = _normalize_phase_token(val)
+    if base is None:
+        raise argparse.ArgumentTypeError(
+            f"invalid phase or alias {val!r} (expected one of {PHASE_SLOTS}, 'fb', or a known sdlc-* alias)"
+        )
+    return base
+
+
+def _alias_footer_hint(cmd):
+    tok = str(cmd or "").strip().split()[0].lstrip("/") if str(cmd or "").strip() else ""
+    if tok in ALIAS_PROGRESSION:
+        return f' (Codex: ${tok} · Devin: @{tok} · Fallback: "run skill {tok}")'
+    return ""
+
+
+def _build_command_to_phase():
+    mapping = {
+        "/sdlc-foundation": "0",
+        "/sdlc-plan": "1",
+        "/sdlc-spike": "2",
+        "/sdlc-design": "3",
+        "/sdlc-design-review": "3b",
+        "/sdlc-statechart": "3",
+        "/sdlc-decompose": "4",
+        "/sdlc-build": "5",
+        "/sdlc-test": "6",
+        "/sdlc-verify-create": "6",
+        "/sdlc-verify-maintain": "6",
+        "/sdlc-formal-create": "6",
+        "/sdlc-formal-maintain": "6",
+        "/sdlc-review": "7",
+        "/sdlc-blast-radius": "7",
+        "/sdlc-deploy": "8",
+        "/sdlc-operate": "9",
+        "/sdlc-feedback": "fb",
+    }
+    for aid, (ph, _, _) in ALIAS_PROGRESSION.items():
+        mapping[f"/{aid}"] = ph
+    return mapping
+
+
+COMMAND_TO_PHASE = _build_command_to_phase()
 
 DESIGN_REVIEW_RE = re.compile(
     r"(?im)(^#{1,6}\s+.*\b(review|egm|goldfish|critique|approved|review revisions)\b|\bstatus:\s*approved\b)"
@@ -952,6 +1080,9 @@ def _build_progress_strip(phase_key, track, completed_phases=None, skipped_phase
         else:
             mark = "·"
         tokens.append(f"{slot}{mark}")
+    if active == "fb" or "fb" in completed or "fb" in skipped:
+        fb_mark = "▶" if active == "fb" else ("⊘" if "fb" in skipped else "✓")
+        tokens.append(f"fb{fb_mark}")
     return "[" + " ".join(tokens) + "]"
 
 
@@ -1064,10 +1195,12 @@ def cmd_next(args, cwd):
         review_already_done = phase_key in ("3b", "7") and phase_key in completed_phases and not baton.get("fresh_review_required", False)
         fresh_session = bool(baton.get("fresh_review_required", False) or (meta_fresh and not review_already_done))
         resume_prompt = str(baton.get("note") or meta_prompt)
-        # Never allow Reply 1 to skip a required fresh review.
+        # Never allow Reply 1 to skip a required fresh review, but allow valid intra-phase aliases.
         if fresh_session and phase_key in ("3b", "7"):
             expected_cmd = "/sdlc-design-review" if phase_key == "3b" else "/sdlc-review"
-            if next_command.split()[0] != expected_cmd:
+            nc_tok = next_command.split()[0]
+            nc_base, nc_alias = _normalize_phase_token(nc_tok)
+            if nc_tok != expected_cmd and not (nc_alias is not None and nc_base == phase_key):
                 next_command = expected_cmd
         if phase_key in ("6", "7", "8", "9"):
             plan_candidates = []
@@ -1143,7 +1276,7 @@ def cmd_next(args, cwd):
         f"Task: {task_label} | Progress: {progress_strip} | Track: {track} | Retry: {retry_round}/{max_retry}",
         baton_line,
         f"Source: {source} | Gate: {gate} | Fresh session: {'yes' if fresh_session else 'no'}",
-        f"Reply:  1 = Continue → {next_command} ({reply1_note})",
+        f"Reply:  1 = Continue → {next_command} ({reply1_note}){_alias_footer_hint(next_command)}",
         f"        2 = Optional → {opt_cmd}",
         f"        3 = Explain  → /sdlc-tutor",
         f"Resume prompt: \"{resume_prompt}\"",
@@ -1852,6 +1985,79 @@ def run_self_test():
         ])
         assert r_ed.returncode == 3 and "empty diff" in r_ed.stdout and "--head" in r_ed.stdout, r_ed.stdout
 
+        # 10. Numbered alias progression, intra-phase 3b/7 fresh_review_required preservation, fb phase, and footer hint
+        al = root / "alias-repo"
+        al.mkdir()
+        subprocess.run(["git", "-C", str(al), "init", "-q"], check=True)
+        subprocess.run(["git", "-C", str(al), "config", "user.email", "t@example.com"], check=True)
+        subprocess.run(["git", "-C", str(al), "config", "user.name", "T"], check=True)
+        (al / "README.md").write_text("hi\n", encoding="utf-8")
+        subprocess.run(["git", "-C", str(al), "add", "-A"], check=True)
+        subprocess.run(["git", "-C", str(al), "commit", "-q", "-m", "init"], check=True)
+
+        # 10a. 3b-1 -> 3b-2 via alias tokens (with and without leading '/')
+        assert invoke(al, ["claim", "--agent", "arch", "--phase", "/sdlc-3b-1", "--track", "full", "--task", "AL-1"]).returncode == 0
+        r_3b1 = invoke(al, ["release", "--agent", "arch", "--phase", "/sdlc-3b-1", "--next", "sdlc-3b-2", "--fresh-review"])
+        assert r_3b1.returncode == 0, r_3b1.stdout + r_3b1.stderr
+        d_3b2 = next_json(al)
+        assert d_3b2["next_command"] == "/sdlc-3b-2" and d_3b2["fresh_session"] is True, d_3b2
+        t_3b2 = invoke(al, ["next"]).stdout
+        assert "Codex: $sdlc-3b-2" in t_3b2 and "Devin: @sdlc-3b-2" in t_3b2 and 'Fallback: "run skill sdlc-3b-2"' in t_3b2, t_3b2
+
+        # 10b. 3b-4 -> 4-1 with --complete 3b clears fresh_review_required
+        (al / "review.md").write_text("# Design Review\nStatus: Approved\n", encoding="utf-8")
+        assert invoke(al, ["claim", "--agent", "arch", "--phase", "sdlc-3b-4", "--force"]).returncode == 0
+        r_3b4 = invoke(al, ["release", "--agent", "arch", "--phase", "sdlc-3b-4", "--complete", "3b", "--design-review", "review.md", "--next", "/sdlc-4-1"])
+        assert r_3b4.returncode == 0, r_3b4.stdout + r_3b4.stderr
+        b_3b4 = json.loads((al / ".sdlc-state" / f"{next_json(al)['branch']}.json").read_text(encoding="utf-8"))
+        assert b_3b4["fresh_review_required"] is False and b_3b4["next_command"] == "/sdlc-4-1", b_3b4
+
+        # 10c. 7-1 -> 7-2 and 7-2 -> 7b (even if --complete 7 is accidentally passed!) keep fresh_review_required=True
+        assert invoke(al, ["claim", "--agent", "rev", "--phase", "sdlc-7-1", "--force"]).returncode == 0
+        r_71 = invoke(al, ["release", "--agent", "rev", "--phase", "sdlc-7-1", "--next", "/sdlc-7-2", "--fresh-review"])
+        assert r_71.returncode == 0 and next_json(al)["next_command"] == "/sdlc-7-2" and next_json(al)["fresh_session"] is True
+        assert invoke(al, ["claim", "--agent", "rev", "--phase", "sdlc-7-2", "--force"]).returncode == 0
+        r_7b = invoke(al, ["release", "--agent", "rev", "--phase", "sdlc-7-2", "--complete", "7", "--next", "/sdlc-7b"])
+        assert r_7b.returncode == 0, r_7b.stdout + r_7b.stderr
+        d_7b = next_json(al)
+        b_7b = json.loads((al / ".sdlc-state" / f"{d_7b['branch']}.json").read_text(encoding="utf-8"))
+        assert b_7b["fresh_review_required"] is True and d_7b["next_command"] == "/sdlc-7b", (b_7b, d_7b)
+        r_73 = invoke(al, ["release", "--agent", "rev", "--phase", "sdlc-7-2", "--next", "/sdlc-7-3", "--fresh-review"])
+        assert r_73.returncode == 0 and next_json(al)["next_command"] == "/sdlc-7-3" and next_json(al)["fresh_session"] is True
+        # Exiting review via --next without --complete 7 must NOT clear fresh_review_required
+        r_7_no_comp = invoke(al, ["release", "--agent", "rev", "--phase", "sdlc-7-2", "--next", "/sdlc-8-1"])
+        assert r_7_no_comp.returncode == 0
+        b_7nc = json.loads((al / ".sdlc-state" / f"{next_json(al)['branch']}.json").read_text(encoding="utf-8"))
+        assert b_7nc["fresh_review_required"] is True, b_7nc
+
+        # 10d. 9-2 -> fb-1 -> fb-2 -> fb-3 -> 1-1 (ISS-009: tracks 'fb' phase & advances active_phase on --complete fb)
+        assert invoke(al, ["claim", "--agent", "sre", "--phase", "sdlc-9-2", "--force"]).returncode == 0
+        for cur, nxt in (("sdlc-9-2", "/sdlc-fb-1"), ("sdlc-fb-1", "/sdlc-fb-2"), ("sdlc-fb-2", "/sdlc-fb-3")):
+            r_fb = invoke(al, ["release", "--agent", "sre", "--phase", cur, "--next", nxt])
+            assert r_fb.returncode == 0, f"{cur}->{nxt}: {r_fb.stdout}{r_fb.stderr}"
+            assert next_json(al)["next_command"] == nxt, next_json(al)
+        b_fb = json.loads((al / ".sdlc-state" / f"{next_json(al)['branch']}.json").read_text(encoding="utf-8"))
+        assert b_fb["active_phase"] == "fb", b_fb
+        r_fb_done = invoke(al, ["release", "--agent", "sre", "--phase", "sdlc-fb-3", "--next", "/sdlc-1-1", "--complete", "fb"])
+        assert r_fb_done.returncode == 0, f"{r_fb_done.stdout}{r_fb_done.stderr}"
+        b_fb_done = json.loads((al / ".sdlc-state" / f"{next_json(al)['branch']}.json").read_text(encoding="utf-8"))
+        assert "fb" in b_fb_done["completed_phases"] and b_fb_done["active_phase"] == "1", b_fb_done
+
+        # 10f. ISS-005: 0-4 -> 1-1 with --complete 0 renders 0✓ and advances active_phase to "1"
+        assert invoke(al, ["claim", "--agent", "fnd", "--phase", "sdlc-0-4", "--force"]).returncode == 0
+        r_0_done = invoke(al, ["release", "--agent", "fnd", "--phase", "sdlc-0-4", "--next", "/sdlc-1-1", "--complete", "0"])
+        assert r_0_done.returncode == 0, f"{r_0_done.stdout}{r_0_done.stderr}"
+        d_0 = next_json(al)
+        assert d_0["phase"] == "1" and "0✓" in d_0["progress_strip"] and "1▶" in d_0["progress_strip"], d_0
+
+        # 10e. Unknown active_phase with next_command="/sdlc-5-3" resolves to phase "5", not "1"
+        b_path = al / ".sdlc-state" / f"{next_json(al)['branch']}.json"
+        b_obj = json.loads(b_path.read_text(encoding="utf-8"))
+        b_obj["active_phase"] = None
+        b_obj["next_command"] = "/sdlc-5-3"
+        b_path.write_text(json.dumps(b_obj, indent=2) + "\n", encoding="utf-8")
+        assert next_json(al)["phase"] == "5", next_json(al)
+
     print("HANDOFF_SELF_TEST: PASS")
     return 0
 
@@ -1867,7 +2073,7 @@ def build_parser():
 
     p_claim = sub.add_parser("claim", parents=[common], help="claim the current branch baton (refuses dirty tree; exit 3 unless --force)")
     p_claim.add_argument("--agent", required=True, help="freeform agent label (e.g., t3:codex)")
-    p_claim.add_argument("--phase", type=str, choices=PHASE_SLOTS, help="active SDLC phase (0-9 or 3b)")
+    p_claim.add_argument("--phase", type=_argparse_phase_token, help="active SDLC phase (0-9, 3b, fb, or sdlc-* alias)")
     p_claim.add_argument("--track", choices=("fast", "full"), help="workflow track")
     p_claim.add_argument("--task", help="task identifier")
     p_claim.add_argument("--ttl-minutes", type=int, default=120, help="claim TTL in minutes (default: 120)")
@@ -1875,15 +2081,15 @@ def build_parser():
 
     p_rel = sub.add_parser("release", parents=[common], help="release the current branch baton (warns on dirty tree; exit 0)")
     p_rel.add_argument("--agent", required=True, help="agent label releasing the baton")
-    p_rel.add_argument("--phase", type=str, choices=PHASE_SLOTS, help="handoff SDLC phase (0-9 or 3b)")
+    p_rel.add_argument("--phase", type=_argparse_phase_token, help="handoff SDLC phase (0-9, 3b, fb, or sdlc-* alias)")
     p_rel.add_argument("--track", choices=("fast", "full"), help="workflow track (preserves existing baton track if omitted)")
     p_rel.add_argument("--retry-round", type=int, choices=(0, 1, 2), help="bounded auto-retry round (0-2)")
     p_rel.add_argument("--receipt", help="last verification receipt path")
     p_rel.add_argument("--next", help="next command for incoming agent")
     p_rel.add_argument("--fresh-review", action="store_true", help="require fresh-context review next")
     p_rel.add_argument("--note", help="brief handoff note")
-    p_rel.add_argument("--complete", action="append", choices=PHASE_SLOTS, help="mark a completed phase (repeatable)")
-    p_rel.add_argument("--skip", action="append", choices=PHASE_SLOTS, help="explicitly skip a phase (repeatable; requires --skip-reason)")
+    p_rel.add_argument("--complete", action="append", type=_argparse_phase_token, help="mark a completed phase or alias (repeatable)")
+    p_rel.add_argument("--skip", action="append", type=_argparse_phase_token, help="explicitly skip a phase or alias (repeatable; requires --skip-reason)")
     p_rel.add_argument("--skip-reason", help="reason for --skip or --force-skip-gate")
     p_rel.add_argument("--spec", help="spec/design doc path (Phase 3 evidence)")
     p_rel.add_argument("--design-review", help="design review receipt/status (Phase 3b evidence)")
